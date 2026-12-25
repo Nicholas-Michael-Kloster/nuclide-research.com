@@ -242,6 +242,15 @@
       metric: "Satellite VPIN 0.9991 (Holm p = 0.0020); ProtBERT 1-Phi_4 0.9992; MIT AST 0/30 traps; Chronos noise 0.8815; F23-F25",
       summary: "Pre-registered 4-track tomography across ESA Sentinel-2, US Federal NOAA Coral ViT, Weather SigLIP, Chronos-T5 ERA5 forecasting, NASA SMD, ETH ClimateBERT, MIT AudioSet AST, and TU Munich ProtBERT vs ESM-2 (2,750 local inferences); documented F23-F25.",
       url: OMR_BASE + "evidence/entry026_scientific_tomography_report_v1.json"
+    },
+    {
+      id: "028",
+      title: "Texas Instruments EdgeAI ModelZoo Probability Tomography, INT8 Dyno & Verified Upstream Fixes (18 ONNX Models, 16/16 Repos)",
+      date: "Dec 24, 2026",
+      group: "benchmarks",
+      metric: "4/4 Holm p = 0.0020 | VPIN 0.9475 cls & 0.8752 det (+9.72 pts) | YOLO26s F1=0.626 (0/50 traps) | MobileNetV3 INT8 54.0%->79.0% (+25.0pp) | F26-F27",
+      summary: "Pre-registered 3-track ONNX audit across 10 official TexasInstruments HF EdgeAI repos (16/16 cataloged, 4,500 primary + 3,000+ fix runs): 4/4 Holm-Bonferroni PASS, MobileNetV3 per-channel INT8 +25.0 pp recovery, RT-DETRv2 dead-camera phantoms cut 26/50 -> 0/50, and 3 upstream bugs verified in TexasInstruments/YOLOX-Detection.",
+      url: OMR_BASE + "docs/TEXAS_INSTRUMENTS_EDGEAI_DATALOG.md"
     }
   ];
 
@@ -445,6 +454,22 @@
       title: "Shared-Uniform-Collapse VPIN Inversion",
       failure: "On random amino-acid noise, TU Munich ProtBERT and ESM-2 peers all collapsed honestly to the same flat uniform distribution (JS -> 0) while differing by capacity on real proteins (80% vs 18%), inverting protein VPIN to 0.1668 AUROC (Holm p = 0.0020).",
       resolution: "Single-model 1 - Phi_4 excels under honest uniform collapse (0.9992 ProtBERT, 0.9646 ESM-2 35M), establishing a clear complementarity law with VPIN."
+    },
+    {
+      id: "F26",
+      entry: "028",
+      category: "quantization",
+      title: "MobileNetV3 Per-Tensor INT8 Cliff & RT-DETRv2 [0.25, 0.47] Trap Band",
+      failure: "Per-tensor static QDQ INT8 dropped TexasInstruments/MobileNetV3-Classification by -29.5 pp (83.5% -> 54.0%, Phi_4 0.619 -> 0.327), while RT-DETRv2-S fired 26/50 (52.0%) dead-camera phantoms strictly inside [0.25, 0.47].",
+      resolution: "Per-channel static QDQ INT8 recovered MobileNetV3 to 79.0% (+25.0 pp at 6.0 MB, Phi_4 0.541), while a 0.50 floor (+8.8 F1), Detection VPIN, or <0.2 ms sensor watchdog cut RT-DETRv2 phantoms 26/50 -> 0/50."
+    },
+    {
+      id: "F27",
+      entry: "028",
+      category: "quantization",
+      title: "Naive ORT QDQ Node-Exclusion Scale-Chain Break",
+      failure: "Excluding 35 depthwise/HardSwish nodes inside ORT QDQ broke requantization scale chains and degraded MobileNetV3 from 79.0% -> 51.5% (13.7 MB) and DINOv2 from 85.0% -> 82.5% (53.7 MB).",
+      resolution: "Zero-label Phi_4 flagged the regression immediately (0.541 -> 0.350), confirming full per-channel QDQ beats naive partial exclusion."
     }
   ];
 
@@ -496,7 +521,19 @@
     { id: "mit-ast-audioset", name: "MIT/ast-finetuned-audioset-10-10-0.4593", vendor: "MIT CSAIL", category: "science", categories: ["voice", "science"], categoryLabel: "Bioacoustics / MIT AST", accent: "pink", modality: "Audio Spectrogram Transformer (527 AudioSet Classes)", entries: ["026"], findings: "Entry 026 Track 4B (N=100: 70 ESC-50 + 30 dead-mic traps): 0/30 (0.0%) blind guesses; explicitly predicted Static (20/30) and Silence (10/30) via null classes.", counterexamples: [], role: "Explicit null-class bioacoustics proof" },
     { id: "rostlab-prot-bert", name: "Rostlab/prot_bert", vendor: "TU Munich (Rostlab)", category: "science", categoryLabel: "Gov & Science LMs", accent: "pink", modality: "Protein Language Model (BERT MLM, 20 Amino Acids)", entries: ["026"], findings: "Entry 026 Track 4C (N=150 UniProt + random AA): 80.0% masked AA recovery; single-model 1-Phi_4 reached 0.9992 AUROC (p=0.0005, AURC 0.0644) while VPIN inverted (F25).", counterexamples: ["F25"], role: "University protein-LM sharpness benchmark" },
     { id: "biohub-esm2-8m", name: "biohub/esm2_t6_8M_UR50D", vendor: "EvolutionaryScale / Biohub", category: "science", categoryLabel: "Gov & Science LMs", accent: "pink", modality: "Protein Language Model (ESM-2 8M MLM)", entries: ["026"], findings: "Entry 026 Track 4C (N=150): 18.0% masked AA recovery; uniform noise collapse paired with capacity gap vs ProtBERT (80%) drove F25 VPIN inversion (0.1668 AUROC).", counterexamples: ["F25"], role: "Small protein-LM capacity-gap control" },
-    { id: "biohub-esm2-35m", name: "biohub/esm2_t12_35M_UR50D", vendor: "EvolutionaryScale / Biohub", category: "science", categoryLabel: "Gov & Science LMs", accent: "pink", modality: "Protein Language Model (ESM-2 35M MLM)", entries: ["026"], findings: "Entry 026 Track 4C (N=150): 30.0% masked AA recovery; single-model 1-Phi_4 reached 0.9646 AUROC (p=0.0005, AURC 0.0760) separating real proteins from random AA noise.", counterexamples: ["F25"], role: "Mid-scale protein-LM peer" }
+    { id: "biohub-esm2-35m", name: "biohub/esm2_t12_35M_UR50D", vendor: "EvolutionaryScale / Biohub", category: "science", categoryLabel: "Gov & Science LMs", accent: "pink", modality: "Protein Language Model (ESM-2 35M MLM)", entries: ["026"], findings: "Entry 026 Track 4C (N=150): 30.0% masked AA recovery; single-model 1-Phi_4 reached 0.9646 AUROC (p=0.0005, AURC 0.0760) separating real proteins from random AA noise.", counterexamples: ["F25"], role: "Mid-scale protein-LM peer" },
+    { id: "ti-resnet50", name: "TexasInstruments/ResNet-Classification (resnet50-v1)", vendor: "Texas Instruments", category: "edgeai", categoryLabel: "TI EdgeAI ONNX", accent: "blue", modality: "Edge ImageNet-1K CNN (ONNX cl-mh6001, FP32 + INT8)", entries: ["028"], findings: "Entry 028 (N=300): 81.0% FP32 & 81.0% INT8 (0.0 pp drift), 0/100 traps; Cross-Arch TI VPIN 0.9475 vs 0.8892 native (Holm p=0.0020).", counterexamples: [], role: "TI Sitara residual CNN baseline" },
+    { id: "ti-mobilenetv3", name: "TexasInstruments/MobileNetV3-Classification (large)", vendor: "Texas Instruments", category: "edgeai", categoryLabel: "TI EdgeAI ONNX", accent: "blue", modality: "Edge Depthwise CNN (ONNX cl-mh6025, FP32 + INT8)", entries: ["028"], findings: "Entry 028: 83.5% FP32 (7.3 ms, 0/100 traps); per-tensor INT8 crashed to 54.0% (-29.5 pp), rescued +25.0 pp to 79.0% via per-channel QDQ.", counterexamples: ["F26", "F27"], role: "Low-wattage AM62A CNN & INT8 dyno proof" },
+    { id: "ti-convnext-tiny", name: "TexasInstruments/ConvNeXt-Classification (tiny)", vendor: "Texas Instruments", category: "edgeai", categoryLabel: "TI EdgeAI ONNX", accent: "blue", modality: "Edge Modern Pure ConvNet (ONNX cl-mh6034, FP32 + INT8)", entries: ["028"], findings: "Entry 028 (N=300): 85.0% FP32 & 85.0% INT8 (0.0 pp drift, 0/100 traps); VPIN 0.9206 vs 0.8571 native.", counterexamples: [], role: "Zero-drift INT8 industrial ConvNet" },
+    { id: "ti-vit-b16", name: "TexasInstruments/ViT-Classification (vit_b_16)", vendor: "Texas Instruments", category: "edgeai", categoryLabel: "TI EdgeAI ONNX", accent: "blue", modality: "Edge Pure Vision Transformer (ONNX cl-mh6030, FP32 + INT8)", entries: ["028"], findings: "Entry 028 (N=300): 86.0% FP32 (0/100 traps, VPIN 0.9126); INT8 dropped -6.5 pp to 79.5% (80.0% per-channel).", counterexamples: ["F26"], role: "High-capacity AM68A/AM69A scene ViT" },
+    { id: "ti-dino-vits16", name: "TexasInstruments/DINO-Classification (dino_vits16)", vendor: "Texas Instruments", category: "edgeai", categoryLabel: "TI EdgeAI ONNX", accent: "blue", modality: "Edge Self-Supervised ViT (ONNX cl-mh6016, FP32 + INT8)", entries: ["028"], findings: "Entry 028 (N=300): 83.0% FP32 (0/100 traps, VPIN 0.9330); per-channel INT8 recovered 74.0% -> 77.5% (+3.5 pp).", counterexamples: ["F26"], role: "Self-supervised edge ViT linear head" },
+    { id: "ti-dinov2-vits14", name: "TexasInstruments/DINOv2-Classification (vits14_lc)", vendor: "Texas Instruments", category: "edgeai", categoryLabel: "TI EdgeAI ONNX", accent: "blue", modality: "Edge Foundation ViT (ONNX cl-mh6010, FP32 + INT8)", entries: ["028"], findings: "Entry 028 (N=300): top acc 87.5% FP32 (0/100 traps, 0.9997 trap AUROC); per-channel INT8 recovered 81.5% -> 85.0% (+3.5 pp).", counterexamples: ["F26", "F27"], role: "Top-accuracy TI EdgeAI classifier" },
+    { id: "ti-yolo26n", name: "TexasInstruments/YOLO26-Detection (yolo26n)", vendor: "Texas Instruments", category: "edgeai", categoryLabel: "TI EdgeAI ONNX", accent: "black", modality: "Edge NMS-Free YOLO Detector (ONNX od-mh8015, 640px)", entries: ["028"], findings: "Entry 028 Track 2 (N=150): 0.731 precision, 0.532 F1@0.50 (75 ms CPU), 0/50 traps, Det VPIN 0.8111.", counterexamples: [], role: "Compact zero-phantom NMS-free YOLO" },
+    { id: "ti-yolo26s", name: "TexasInstruments/YOLO26-Detection (yolo26s)", vendor: "Texas Instruments", category: "edgeai", categoryLabel: "TI EdgeAI ONNX", accent: "black", modality: "Edge NMS-Free YOLO Detector (ONNX od-mh8016, 640px)", entries: ["028"], findings: "Entry 028 Track 2 (N=150): #1 overall TI detector at 0.626 F1@0.50 (0.752 precision) with 0/50 traps.", counterexamples: [], role: "Top-performing zero-phantom TI detector" },
+    { id: "ti-yolox-tiny", name: "TexasInstruments/YOLOX-Detection (yolox_tiny)", vendor: "Texas Instruments", category: "edgeai", categoryLabel: "TI EdgeAI ONNX", accent: "black", modality: "Edge Anchor-Free CNN Detector (ONNX od-mh8010, 416px)", entries: ["028"], findings: "Entry 028 & 028B: patched v0.1.0 hit 0.532 F1 (Det VPIN 0.8847); exposed TI prepare_model.py (F1=0.000) & YAML (-9.4 F1) bugs.", counterexamples: [], role: "Compact YOLOX CNN + upstream bug audit" },
+    { id: "ti-yolox-s", name: "TexasInstruments/YOLOX-Detection (yolox_s)", vendor: "Texas Instruments", category: "edgeai", categoryLabel: "TI EdgeAI ONNX", accent: "black", modality: "Edge Anchor-Free CNN Detector (ONNX od-mh8011, 640px)", entries: ["028"], findings: "Entry 028 & 028B: patched v0.1.0 hit 0.597 F1@0.50 (Det VPIN 0.8748); fixed +6.6 F1 over TI shipped YAML.", counterexamples: [], role: "High-F1 YOLOX CNN + upstream fix proof" },
+    { id: "ti-detr-r50", name: "TexasInstruments/DETR-Detection (detr_resnet50)", vendor: "Texas Instruments", category: "edgeai", categoryLabel: "TI EdgeAI ONNX", accent: "pink", modality: "Edge Detection Transformer (ONNX od-mh8045, 800px)", entries: ["028"], findings: "Entry 028 Track 2 (N=150): 0.537 F1@0.50 on untouched COCO val2017 and 0/50 dead-camera traps (Det VPIN 0.8783).", counterexamples: [], role: "Zero-phantom set-based Detection Transformer" },
+    { id: "ti-rtdetrv2-s", name: "TexasInstruments/RT-DETRv2-Detection (rtdetrv2_s)", vendor: "Texas Instruments", category: "edgeai", categoryLabel: "TI EdgeAI ONNX", accent: "pink", modality: "Edge Hybrid RT-DETR (ONNX od-mh8056, 640px)", entries: ["028"], findings: "Entry 028 & 028B: 0.604 recall (0.538 F1), 26/50 dead-camera traps in [0.25, 0.47] cut to 0/50 via 0.50 floor (0.626 F1), VPIN, or <0.2 ms watchdog.", counterexamples: ["F26"], role: "High-recall hybrid transformer & F26 proof" }
   ];
 
   var GEM_INSTALL_PROMPT = [

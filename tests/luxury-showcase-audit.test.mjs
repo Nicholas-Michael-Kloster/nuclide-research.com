@@ -197,30 +197,29 @@ test("Zero legacy content bleed, zero GEM Dashboard misnaming, zero sales string
   }
 });
 
-test("All 26 OMR entries (001-026), 25 Counterexamples (F1-F25), Entry 023/024/025/026 benchmarks, HF Model Registry (48 checkpoints), Blue/Black/Pink GEM emblem, and GEM v2.4.0 portal content exist", () => {
+test("All 27 OMR entries (001-026, 028), 27 Counterexamples (F1-F27), Entry 023/024/025/026/028 benchmarks, HF Model Registry (60 checkpoints), Blue/Black/Pink GEM emblem, and GEM v2.4.0 portal content exist", () => {
   const dataJs = fs.readFileSync(path.join(REPO_ROOT, "assets/nuclide-data.js"), "utf8");
   const homeHtml = fs.readFileSync(path.join(REPO_ROOT, "index.html"), "utf8");
   const researchHtml = fs.readFileSync(path.join(REPO_ROOT, "research/index.html"), "utf8");
   const gemHtml = fs.readFileSync(path.join(REPO_ROOT, "gem/index.html"), "utf8");
 
-  for (let i = 1; i <= 26; i += 1) {
-    const pad = String(i).padStart(3, "0");
+  for (const pad of [...Array.from({ length: 26 }, (_, i) => String(i + 1).padStart(3, "0")), "028"]) {
     assert.ok(dataJs.includes(`id: "${pad}"`), `nuclide-data.js missing Entry ${pad}`);
     assert.ok(researchHtml.includes(`data-entry-id="${pad}"`), `research/index.html missing Entry ${pad}`);
   }
-  for (let i = 1; i <= 25; i += 1) {
+  for (let i = 1; i <= 27; i += 1) {
     const fid = `F${i}`;
     assert.ok(dataJs.includes(`id: "${fid}"`), `nuclide-data.js missing Counterexample ${fid}`);
     assert.ok(researchHtml.includes(`data-ce-id="${fid}"`), `research/index.html missing Counterexample ${fid}`);
   }
 
   assert.ok(dataJs.includes("OMR_MODELS"), "nuclide-data.js missing OMR_MODELS");
-  assert.equal((researchHtml.match(/data-model-id="/g) || []).length, 48, "research/index.html expected 48 tested model cards");
+  assert.equal((researchHtml.match(/data-model-id="/g) || []).length, 60, "research/index.html expected 60 tested model cards");
   for (const tok of [
     'id="model-registry"',
     'id="models-search"',
     'id="models-count"',
-    "48 of 48 models",
+    "60 of 60 models",
     'id="sec-community"',
     "Open Model Tomography / Community Registry",
     "Entry 025 Track A",
@@ -235,7 +234,12 @@ test("All 26 OMR entries (001-026), 25 Counterexamples (F1-F25), Entry 023/024/0
     "0.9991",
     "0.9992",
     "9052b54e",
-    "F1-F25",
+    "5c35c3b2",
+    "0.9475",
+    "0.8752",
+    "TexasInstruments/YOLO26-Detection",
+    "TexasInstruments/MobileNetV3-Classification",
+    "F1-F27",
     "medgemma2:latest",
     "flaviagiammarino/pubmed-clip-vit-base-patch32",
     "Studentrnt/convnext-tiny-224-finetuned-eurosat-albumentations",
@@ -243,6 +247,7 @@ test("All 26 OMR entries (001-026), 25 Counterexamples (F1-F25), Entry 023/024/0
     "amazon/chronos-t5-small",
     "MIT/ast-finetuned-audioset-10-10-0.4593",
     "Rostlab/prot_bert",
+    'data-bench-tab="entry028"',
     'data-bench-tab="entry026"',
     'data-bench-tab="entry025b"',
     "bench-chart-svg",
@@ -250,13 +255,14 @@ test("All 26 OMR entries (001-026), 25 Counterexamples (F1-F25), Entry 023/024/0
     "data-bench-tab",
     'id="sec-field-guide"',
     'id="sec-visual-atlas"',
+    'data-fg-filter="texas-instruments"',
     'data-fg-filter="government"',
     'data-fg-filter="university"',
     'data-fg-filter="satellite"',
     'data-fg-filter="weather"',
     'data-fg-filter="audio"',
     'data-fg-filter="protein"',
-    "15 of 15 models",
+    "25 of 25 models",
     "tomography-matrix-svg",
     "architecture-taxonomy-svg",
     "data-svg-zoom"
@@ -273,7 +279,7 @@ test("All 26 OMR entries (001-026), 25 Counterexamples (F1-F25), Entry 023/024/0
     false,
     "Raw white-background NotebookLM mindmap export must not exist in assets/studio/"
   );
-  assert.equal((researchHtml.match(/data-fg-id="/g) || []).length, 15, "research/index.html expected 15 Field Guide cards");
+  assert.equal((researchHtml.match(/data-fg-id="/g) || []).length, 25, "research/index.html expected 25 Field Guide cards");
 
   for (const [label, htmlStr] of [
     ["index.html", homeHtml],

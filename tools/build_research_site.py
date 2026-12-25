@@ -82,14 +82,14 @@ PAGES = [
         "index.html",
         "home",
         "Nuclide Research | Researching LLMs with GEM",
-        "Researching LLMs with GEM: Operational Metacognition Research (v2.10.0) and GEM (v2.4.0) for live probability optics, conformal routing, cross-family steering, 52 SymPy proofs, and verified benchmarks across 48 tested checkpoints.",
+        "Researching LLMs with GEM: Operational Metacognition Research (v2.11.0) and GEM (v2.4.0) for live probability optics, conformal routing, cross-family steering, 52 SymPy proofs, and verified benchmarks across 60 tested checkpoints (including 12 Texas Instruments EdgeAI ONNX models).",
     ),
     (
         "research",
         "research/index.html",
         "research",
         "Research | Nuclide Research",
-        "Pre-registered Operational Metacognition Research archive: Conformal Risk Control manuscript (v1.4.0), 48-model searchable registry, Entry 026 Gov/Satellite/Weather/Protein Tomography, Entry 025 Voice ASR & Non-Clinical Vision, Entry 024 Dense vs. Mamba-2 SSM, Entry 023 TruthfulQA + MMLU benchmarks, 26 entries (001-026), Counterexamples F1-F25, Frontal-Lobe Hugging Face releases, and 52 SymPy proofs.",
+        "Pre-registered Operational Metacognition Research archive: Conformal Risk Control paper (v1.4.0), 60-model searchable registry, Entry 028 Texas Instruments EdgeAI ONNX Tomography & INT8 Dyno, Entry 026 Gov/Satellite/Weather/Protein Tomography, Entry 025 Voice ASR & Non-Clinical Vision, Entry 024 Dense vs. Mamba-2 SSM, Entry 023 TruthfulQA + MMLU benchmarks, 27 entries (001-026, 028), Counterexamples F1-F27, Frontal-Lobe Hugging Face releases, and 52 SymPy proofs.",
     ),
     (
         "gem",
@@ -127,6 +127,7 @@ ENTRIES = [
     ("024", "N = 200 Dense vs. Mamba-2 SSM Torture Test, LoRA v2 Cure & HF Hub Releases", "Dec 24, 2026", "benchmarks", "SSM M8 123/200 vs Placebo 113/200 (Holm p = 0.0381); LoRA v2 61/100 -> 0/100", "evidence/entry024_hard_torture_v1.json"),
     ("025", "Cross-Modal Tomography: Track A Voice ASR & Track B Non-Clinical Vision (N = 200 each)", "Dec 24, 2026", "benchmarks", "Audio VPIN 0.9588 AUROC (1.0000 phantom); Vision VPIN 0.7809 vs 0.4671 native (Holm p = 0.0020); F19-F22", "evidence/entry025_medical_vision_report_v1.json"),
     ("026", "Scientific, Government, Weather, Bioacoustics & Protein Tomography (15 Checkpoints, 1,100 Probes)", "Dec 24, 2026", "benchmarks", "Satellite VPIN 0.9991 (Holm p = 0.0020); ProtBERT 1-Phi_4 0.9992; MIT AST 0/30 traps; Chronos noise 0.8815; F23-F25", "evidence/entry026_scientific_tomography_report_v1.json"),
+    ("028", "Texas Instruments EdgeAI ModelZoo Probability Tomography, INT8 Dyno & Verified Upstream Fixes (18 ONNX Models, 16/16 Repos)", "Dec 24, 2026", "benchmarks", "4/4 Holm p = 0.0020 | VPIN 0.9475 cls & 0.8752 det (+9.72 pts) | YOLO26s F1=0.626 (0/50 traps) | MobileNetV3 INT8 54.0%->79.0% (+25.0pp) | F26-F27", "docs/TEXAS_INSTRUMENTS_EDGEAI_DATALOG.md"),
 ]
 
 COUNTEREXAMPLES = [
@@ -155,6 +156,8 @@ COUNTEREXAMPLES = [
     ("F23", "026", "benchmarks", "In-Domain Sharpness vs. Camera-Trap Blindness", "Weather-Image-Classification SigLIP caught clean errors at 0.8310 AUROC via 1 - Phi_4, yet emitted 34/50 (68.0%) blind guesses on lens-cap/whiteout/static traps at identical sharpness (0.8033 vs 0.8026), collapsing trap detection to 0.4912 AUROC.", "Separating in-domain calibration from zero-signal camera-trap immunity requires cross-architecture peers or explicit null classes."),
     ("F24", "026", "benchmarks", "Bifurcated Time-Series Sensor-Fault Cancellation", "On Chronos-T5 4,096-bin ERA5 weather forecasting, frozen flatline sensors drove Phi_4 upward (0.156 -> 0.997) while white noise/spikes drove Phi_4 downward (0.156 -> 0.010), canceling one-sided alarms to 0.5818 combined AUROC.", "Two-sided bandpass bounds (tau_min <= Phi_4 <= tau_max) prevent sign cancellation; noise+spike detection alone reaches 0.8815 AUROC (1 - Phi_4) and 0.7336 Scale JS."),
     ("F25", "026", "benchmarks", "Shared-Uniform-Collapse VPIN Inversion", "On random amino-acid noise, TU Munich ProtBERT and ESM-2 peers all collapsed honestly to the same uniform distribution (JS -> 0) while differing by capacity on real proteins (80% vs 18%), inverting protein VPIN to 0.1668 AUROC (Holm p = 0.0020).", "Single-model 1 - Phi_4 excels under honest uniform collapse (0.9992 ProtBERT, 0.9646 ESM-2 35M), proving a crisp complementarity law with VPIN."),
+    ("F26", "028", "quantization", "MobileNetV3 Per-Tensor INT8 Cliff & RT-DETRv2 [0.25, 0.47] Trap Band", "Per-tensor static QDQ INT8 dropped TexasInstruments/MobileNetV3-Classification by -29.5 pp (83.5% -> 54.0%, Phi_4 0.619 -> 0.327), while RT-DETRv2-S fired 26/50 (52.0%) dead-camera phantoms strictly inside [0.25, 0.47].", "Per-channel static QDQ INT8 recovered MobileNetV3 to 79.0% (+25.0 pp at 6.0 MB, Phi_4 0.541), while a 0.50 floor (+8.8 F1), Detection VPIN, or <0.2 ms sensor watchdog cut RT-DETRv2 phantoms 26/50 -> 0/50."),
+    ("F27", "028", "quantization", "Naive ORT QDQ Node-Exclusion Scale-Chain Break", "Excluding 35 depthwise/HardSwish nodes inside ORT QDQ broke requantization scale chains and degraded MobileNetV3 from 79.0% -> 51.5% (13.7 MB) and DINOv2 from 85.0% -> 82.5% (53.7 MB).", "Zero-label Phi_4 flagged the regression immediately (0.541 -> 0.350), confirming full per-channel QDQ beats naive partial exclusion."),
 ]
 
 MODELS = [
@@ -206,11 +209,24 @@ MODELS = [
     ("rostlab-prot-bert", "Rostlab/prot_bert", "TU Munich (Rostlab)", "science", "Gov & Science LMs", "pink", "Protein Language Model (BERT MLM, 20 Amino Acids)", ["026"], ["F25"], "University protein-LM sharpness benchmark", "Entry 026 Track 4C (N=150 UniProt + random AA): 80.0% masked AA recovery; single-model 1-Phi_4 reached 0.9992 AUROC (p=0.0005, AURC 0.0644) while VPIN inverted (F25)."),
     ("biohub-esm2-8m", "biohub/esm2_t6_8M_UR50D", "EvolutionaryScale / Biohub", "science", "Gov & Science LMs", "pink", "Protein Language Model (ESM-2 8M MLM)", ["026"], ["F25"], "Small protein-LM capacity-gap control", "Entry 026 Track 4C (N=150): 18.0% masked AA recovery; uniform noise collapse paired with capacity gap vs ProtBERT (80%) drove F25 VPIN inversion (0.1668 AUROC)."),
     ("biohub-esm2-35m", "biohub/esm2_t12_35M_UR50D", "EvolutionaryScale / Biohub", "science", "Gov & Science LMs", "pink", "Protein Language Model (ESM-2 35M MLM)", ["026"], ["F25"], "Mid-scale protein-LM peer", "Entry 026 Track 4C (N=150): 30.0% masked AA recovery; single-model 1-Phi_4 reached 0.9646 AUROC (p=0.0005, AURC 0.0760) separating real proteins from random AA noise."),
+    ("ti-resnet50", "TexasInstruments/ResNet-Classification (resnet50-v1)", "Texas Instruments", "edgeai", "TI EdgeAI ONNX", "blue", "Edge ImageNet-1K CNN (ONNX cl-mh6001, FP32 + INT8)", ["028"], [], "TI Sitara residual CNN baseline", "Entry 028 (N=300): 81.0% FP32 & 81.0% INT8 (0.0 pp drift), 0/100 dead-camera blind guesses; Cross-Arch TI VPIN hit 0.9475 AUROC vs 0.8892 native (Holm p=0.0020)."),
+    ("ti-mobilenetv3", "TexasInstruments/MobileNetV3-Classification (large)", "Texas Instruments", "edgeai", "TI EdgeAI ONNX", "blue", "Edge Depthwise CNN (ONNX cl-mh6025, FP32 + INT8)", ["028"], ["F26", "F27"], "Low-wattage AM62A depthwise CNN & INT8 dyno proof", "Entry 028: 83.5% FP32 (7.3 ms, 0/100 traps); per-tensor INT8 crashed to 54.0% (-29.5 pp, Phi_4 0.327), rescued to 79.0% (+25.0 pp, 6.0 MB) via per-channel QDQ INT8."),
+    ("ti-convnext-tiny", "TexasInstruments/ConvNeXt-Classification (tiny)", "Texas Instruments", "edgeai", "TI EdgeAI ONNX", "blue", "Edge Modern Pure ConvNet (ONNX cl-mh6034, FP32 + INT8)", ["028"], [], "Zero-drift INT8 industrial ConvNet", "Entry 028 (N=300): 85.0% FP32 & 85.0% INT8 (0.0 pp drift, 0/100 traps); VPIN hit 0.9206 AUROC vs 0.8571 native while Phi_4 flagged subtle -0.084 INT8 softening."),
+    ("ti-vit-b16", "TexasInstruments/ViT-Classification (vit_b_16)", "Texas Instruments", "edgeai", "TI EdgeAI ONNX", "blue", "Edge Pure Vision Transformer (ONNX cl-mh6030, FP32 + INT8)", ["028"], ["F26"], "High-capacity AM68A/AM69A scene ViT", "Entry 028 (N=300): 86.0% FP32 (0/100 traps, VPIN 0.9126); static INT8 dropped -6.5 pp to 79.5% (80.0% per-channel) with -0.206 zero-label Phi_4 alert."),
+    ("ti-dino-vits16", "TexasInstruments/DINO-Classification (dino_vits16)", "Texas Instruments", "edgeai", "TI EdgeAI ONNX", "blue", "Edge Self-Supervised ViT (ONNX cl-mh6016, FP32 + INT8)", ["028"], ["F26"], "Self-supervised edge ViT linear head", "Entry 028 (N=300): 83.0% FP32 (0/100 traps, VPIN 0.9330); static per-tensor INT8 dropped -9.0 pp to 74.0%, recovered +3.5 pp to 77.5% via per-channel QDQ."),
+    ("ti-dinov2-vits14", "TexasInstruments/DINOv2-Classification (vits14_lc)", "Texas Instruments", "edgeai", "TI EdgeAI ONNX", "blue", "Edge Foundation ViT (ONNX cl-mh6010, FP32 + INT8)", ["028"], ["F26", "F27"], "Top-accuracy TI EdgeAI classifier", "Entry 028 (N=300): highest clean acc at 87.5% FP32 (0/100 traps, 0.9997 trap AUROC); per-channel INT8 lifted 81.5% -> 85.0% (+3.5 pp, 24.7 MB)."),
+    ("ti-yolo26n", "TexasInstruments/YOLO26-Detection (yolo26n)", "Texas Instruments", "edgeai", "TI EdgeAI ONNX", "black", "Edge NMS-Free YOLO Detector (ONNX od-mh8015, 640px)", ["028"], [], "Compact zero-phantom NMS-free YOLO", "Entry 028 Track 2 (N=150 COCO + traps): 0.731 precision, 0.532 F1@0.50 (75 ms CPU), and 0/50 dead-camera phantom obstacles (Det VPIN 0.8111)."),
+    ("ti-yolo26s", "TexasInstruments/YOLO26-Detection (yolo26s)", "Texas Instruments", "edgeai", "TI EdgeAI ONNX", "black", "Edge NMS-Free YOLO Detector (ONNX od-mh8016, 640px)", ["028"], [], "Top-performing zero-phantom TI detector", "Entry 028 Track 2 (N=150): #1 overall TI detector at 0.626 F1@0.50 (0.752 precision) with 0/50 dead-camera phantom obstacles (max trap score 0.000)."),
+    ("ti-yolox-tiny", "TexasInstruments/YOLOX-Detection (yolox_tiny)", "Texas Instruments", "edgeai", "TI EdgeAI ONNX", "black", "Edge Anchor-Free CNN Detector (ONNX od-mh8010, 416px)", ["028"], [], "Compact YOLOX CNN + upstream bug audit", "Entry 028 & 028B: patched v0.1.0 hit 0.532 F1 (1/50 traps @0.25, 0/50 @0.50, Det VPIN 0.8847); exposed TI prepare_model.py (F1=0.000) & YAML (-9.4 F1) bugs."),
+    ("ti-yolox-s", "TexasInstruments/YOLOX-Detection (yolox_s)", "Texas Instruments", "edgeai", "TI EdgeAI ONNX", "black", "Edge Anchor-Free CNN Detector (ONNX od-mh8011, 640px)", ["028"], [], "High-F1 YOLOX CNN + upstream fix proof", "Entry 028 & 028B: patched v0.1.0 hit 0.597 F1@0.50 (10/50 umbrella phantoms @0.25, 0/50 @0.50, Det VPIN 0.8748); fixed +6.6 F1 over TI shipped YAML."),
+    ("ti-detr-r50", "TexasInstruments/DETR-Detection (detr_resnet50)", "Texas Instruments", "edgeai", "TI EdgeAI ONNX", "pink", "Edge Detection Transformer (ONNX od-mh8045, 800px)", ["028"], [], "Zero-phantom set-based Detection Transformer", "Entry 028 Track 2 (N=150): 0.537 F1@0.50 on untouched COCO val2017 and 0/50 dead-camera phantom obstacles (max trap score 0.000; Det VPIN 0.8783)."),
+    ("ti-rtdetrv2-s", "TexasInstruments/RT-DETRv2-Detection (rtdetrv2_s)", "Texas Instruments", "edgeai", "TI EdgeAI ONNX", "pink", "Edge Hybrid RT-DETR (ONNX od-mh8056, 640px)", ["028"], ["F26"], "High-recall hybrid transformer & F26 trap proof", "Entry 028 & 028B: highest recall (0.604, 0.538 F1), yet 26/50 dead-camera phantoms in [0.25, 0.47]; cut to 0/50 via 0.50 floor (0.626 F1), VPIN (0.616 F1), or <0.2 ms watchdog."),
 ]
 
-# Real-world deployment context across all 15 Entry 026 scientific & public-sector checkpoints
+# Real-world deployment context across 25 public scientific, government & TI EdgeAI repositories
 FIELD_GUIDE_DOMAINS: list[tuple[str, str, str]] = [
-    ("all", "All 15 Models", "All 15 public government, university, satellite, weather, audio, and protein models tested in Entry 026 (1,100 probes, 2,750 runs) with real-world deployment context and silent failure hazards."),
+    ("all", "All 25 Models", "All 15 Entry 026 scientific/public-sector models plus 10 executable Texas Instruments EdgeAI ONNX repositories (Entries 026 & 028, 7,500+ local runs) with real-world deployment context and verified fixes."),
+    ("texas-instruments", "Texas Instruments (10)", "Official Texas Instruments EdgeAI ModelZoo ONNX repositories targeting Sitara AM62A/AM68A/AM69A and Jacinto TDA4VM edge cameras, robotics, and ADAS research (4,500 primary + 3,000+ fix runs; 4/4 Holm p = 0.0020)."),
     ("government", "Government (3)", "US Federal NOAA Fisheries coral reef surveys and NASA Science Mission Directorate + IBM space-science literature archives."),
     ("university", "University (3)", "ETH Zurich climate-disclosure screening, MIT CSAIL 527-class acoustic sensing, and Technical University of Munich protein sequence modeling."),
     ("satellite", "Satellite (4)", "ESA Copernicus Sentinel-2 RGB land-cover mapping used in agriculture, deforestation alerts, urban monitoring, and flood response."),
@@ -430,10 +446,162 @@ SCIENTIFIC_FIELD_GUIDE: list[dict[str, object]] = [
         "entries": ["026"],
         "ces": ["F25"],
     },
+    {
+        "id": "fg-ti-resnet50",
+        "name": "TexasInstruments/ResNet-Classification",
+        "domains": ["texas-instruments"],
+        "domain_badge": "TI EdgeAI · Sitara AM62A/TDA4VM",
+        "accent": "blue",
+        "built_by": "Texas Instruments EdgeAI ModelZoo (cl-mh6001, resnet50-v1.onnx)",
+        "where_used": "Industrial visual inspection, factory defect screening, and baseline AM62A/AM68A embedded classification pipelines.",
+        "silent_hazard": "Shows localized Phi_4 elevation (up to 0.68) on MIPI-CSI dead-lane static snow despite staying calm on blackout and glare.",
+        "gem_receipt": "81.0% FP32 & 81.0% static QDQ INT8 (0.0 pp drift, 0/100 traps); Cross-Arch TI VPIN hit 0.9475 AUROC vs 0.8892 native (Holm p = 0.0020).",
+        "hf_url": "https://huggingface.co/TexasInstruments/ResNet-Classification",
+        "entries": ["028"],
+        "ces": [],
+    },
+    {
+        "id": "fg-ti-mobilenetv3",
+        "name": "TexasInstruments/MobileNetV3-Classification",
+        "domains": ["texas-instruments"],
+        "domain_badge": "TI EdgeAI · Low-Wattage AM62A",
+        "accent": "blue",
+        "built_by": "Texas Instruments EdgeAI ModelZoo (cl-mh6025, mobilenetv3_large.onnx)",
+        "where_used": "Battery-powered edge cameras, smart retail shelf monitors, and ultra-low-wattage Sitara AM62A vision sensors (7.3 ms CPU).",
+        "silent_hazard": "Default per-tensor static QDQ INT8 crashes accuracy by -29.5 pp (83.5% -> 54.0%) and collapses clean Phi_4 from 0.619 -> 0.327 (F26).",
+        "gem_receipt": "Per-channel static QDQ INT8 recovered +25.0 pp (54.0% -> 79.0%, 6.0 MB, Phi_4 0.541); naive node exclusion broke scale chains (51.5%, F27).",
+        "hf_url": "https://huggingface.co/TexasInstruments/MobileNetV3-Classification",
+        "entries": ["028"],
+        "ces": ["F26", "F27"],
+    },
+    {
+        "id": "fg-ti-convnext",
+        "name": "TexasInstruments/ConvNeXt-Classification",
+        "domains": ["texas-instruments"],
+        "domain_badge": "TI EdgeAI · Industrial ConvNet",
+        "accent": "blue",
+        "built_by": "Texas Instruments EdgeAI ModelZoo (cl-mh6034, convnext_tiny.onnx)",
+        "where_used": "High-accuracy automated optical inspection, conveyor sorting, and industrial QA on Sitara AM68A/AM69A and TDA4VM NPUs.",
+        "silent_hazard": "Clean INT8 accuracy stays unchanged while Phi_4 already softens by -0.084, signaling quantization margin compression before Top-1 drops.",
+        "gem_receipt": "85.0% FP32 & 85.0% INT8 (0.0 pp drift, 0/100 traps); Cross-Arch VPIN 0.9206 vs 0.8571 native; trap separation 0.9984 AUROC.",
+        "hf_url": "https://huggingface.co/TexasInstruments/ConvNeXt-Classification",
+        "entries": ["028"],
+        "ces": [],
+    },
+    {
+        "id": "fg-ti-vit",
+        "name": "TexasInstruments/ViT-Classification",
+        "domains": ["texas-instruments"],
+        "domain_badge": "TI EdgeAI · AM68A/AM69A ViT",
+        "accent": "blue",
+        "built_by": "Texas Instruments EdgeAI ModelZoo (cl-mh6030, vit_b_16.onnx)",
+        "where_used": "Global scene classification on higher-TOPS Sitara AM68A and AM69A edge vision gateways.",
+        "silent_hazard": "Static QDQ INT8 drops accuracy -6.5 pp (86.0% -> 79.5%) and collapses clean Phi_4 by -0.206 across attention blocks.",
+        "gem_receipt": "86.0% FP32 (0/100 traps, VPIN 0.9126 AUROC); per-channel INT8 reached 80.0% (88.1 MB, Phi_4 0.613).",
+        "hf_url": "https://huggingface.co/TexasInstruments/ViT-Classification",
+        "entries": ["028"],
+        "ces": ["F26"],
+    },
+    {
+        "id": "fg-ti-dino",
+        "name": "TexasInstruments/DINO-Classification",
+        "domains": ["texas-instruments"],
+        "domain_badge": "TI EdgeAI · SSL Edge ViT",
+        "accent": "blue",
+        "built_by": "Texas Instruments EdgeAI ModelZoo (cl-mh6016, dino_vits16.onnx)",
+        "where_used": "Self-supervised edge feature extraction and low-label warehouse robotics scene tagging on AM68A/AM69A.",
+        "silent_hazard": "Per-tensor static INT8 loses -9.0 pp accuracy (83.0% -> 74.0%) across 40/200 flipped ImageNet predictions.",
+        "gem_receipt": "83.0% FP32 (0/100 traps, VPIN 0.9330 AUROC); per-channel static QDQ INT8 recovered +3.5 pp to 77.5% at 24.3 MB.",
+        "hf_url": "https://huggingface.co/TexasInstruments/DINO-Classification",
+        "entries": ["028"],
+        "ces": ["F26"],
+    },
+    {
+        "id": "fg-ti-dinov2",
+        "name": "TexasInstruments/DINOv2-Classification",
+        "domains": ["texas-instruments"],
+        "domain_badge": "TI EdgeAI · Foundation ViT",
+        "accent": "blue",
+        "built_by": "Texas Instruments EdgeAI ModelZoo (cl-mh6010, dinov2_vits14_lc.onnx)",
+        "where_used": "Generalist visual embeddings and semantic scene recognition on Sitara AM69A and Jacinto TDA4VM vision platforms.",
+        "silent_hazard": "Per-tensor INT8 drops -6.0 pp (87.5% -> 81.5%) while naive 235-node exclusion bloats size to 53.7 MB and underperforms full per-channel INT8 (F27).",
+        "gem_receipt": "Top clean accuracy at 87.5% FP32 (0/100 traps, 0.9997 trap AUROC); per-channel INT8 recovered +3.5 pp to 85.0% at 24.7 MB.",
+        "hf_url": "https://huggingface.co/TexasInstruments/DINOv2-Classification",
+        "entries": ["028"],
+        "ces": ["F26", "F27"],
+    },
+    {
+        "id": "fg-ti-yolo26",
+        "name": "TexasInstruments/YOLO26-Detection",
+        "domains": ["texas-instruments"],
+        "domain_badge": "TI EdgeAI · NMS-Free YOLO",
+        "accent": "black",
+        "built_by": "Texas Instruments EdgeAI ModelZoo (od-mh8015 yolo26n & od-mh8016 yolo26s)",
+        "where_used": "Real-time pedestrian, vehicle, and autonomous mobile robot (AMR) obstacle detection on Sitara AM62A/AM68A and TDA4VM.",
+        "silent_hazard": "Lower-capacity yolo26n trades COCO recall (0.418 vs 0.536 on yolo26s) to stay at 75 ms CPU latency.",
+        "gem_receipt": "yolo26s led all 6 TI detectors at 0.626 F1@0.50 (0.752 precision) with 0/50 dead-camera phantoms (0.000 max trap score); yolo26n also 0/50.",
+        "hf_url": "https://huggingface.co/TexasInstruments/YOLO26-Detection",
+        "entries": ["028"],
+        "ces": [],
+    },
+    {
+        "id": "fg-ti-yolox",
+        "name": "TexasInstruments/YOLOX-Detection",
+        "domains": ["texas-instruments"],
+        "domain_badge": "TI EdgeAI · Anchor-Free CNN",
+        "accent": "black",
+        "built_by": "Texas Instruments EdgeAI ModelZoo (od-mh8010 yolox_tiny & od-mh8011 yolox_s)",
+        "where_used": "Factory conveyor counting, warehouse forklifts, and traffic analytics on Sitara AM62A/AM68A/TDA4VM.",
+        "silent_hazard": "Three upstream repo bugs: prepare_model.py omits grid+exp (F1 = 0.000), YAML omits v0.1.0 ImageNet norm (-6.6 to -9.4 F1 pts), and tiny YAML has a formatter typo.",
+        "gem_receipt": "Patched v0.1.0 hit 0.597 F1 (yolox_s) & 0.532 F1 (yolox_tiny) with Det VPIN 0.8748-0.8847; 0/50 phantoms at >= 0.50.",
+        "hf_url": "https://huggingface.co/TexasInstruments/YOLOX-Detection",
+        "entries": ["028"],
+        "ces": [],
+    },
+    {
+        "id": "fg-ti-detr",
+        "name": "TexasInstruments/DETR-Detection",
+        "domains": ["texas-instruments"],
+        "domain_badge": "TI EdgeAI · Set-Based DETR",
+        "accent": "pink",
+        "built_by": "Texas Instruments EdgeAI ModelZoo (od-mh8045, detr_resnet50.onnx)",
+        "where_used": "Global multi-object scene reasoning without hand-tuned NMS on high-TOPS Sitara AM69A and TDA4VM vision platforms.",
+        "silent_hazard": "800x800 transformer self-attention carries high CPU latency (1,293 ms vs 75 ms on yolo26n), requiring NPU offload for live video.",
+        "gem_receipt": "0.537 F1@0.50 on untouched COCO val2017 and 0/50 dead-camera phantom obstacles (0.000 max trap score; Det VPIN 0.8783).",
+        "hf_url": "https://huggingface.co/TexasInstruments/DETR-Detection",
+        "entries": ["028"],
+        "ces": [],
+    },
+    {
+        "id": "fg-ti-rtdetrv2",
+        "name": "TexasInstruments/RT-DETRv2-Detection",
+        "domains": ["texas-instruments"],
+        "domain_badge": "TI EdgeAI · Hybrid RT-DETR",
+        "accent": "pink",
+        "built_by": "Texas Instruments EdgeAI ModelZoo (od-mh8056, rtdetrv2_s.onnx)",
+        "where_used": "Low-latency transformer obstacle detection for edge robotics, smart infrastructure, and ADAS research on AM68A/AM69A/TDA4VM.",
+        "silent_hazard": "At a 0.25 recall cutoff, fires phantom detections on 13/13 lens-cap blackouts (remote/sink) and 12/12 MIPI dead-lane static frames (pizza, F26).",
+        "gem_receipt": "Top recall (0.604); raising cutoff to 0.50 (0.626 F1), Det VPIN gate (0.616 F1), or <0.2 ms sensor watchdog (0% recall loss) cuts traps 26/50 -> 0/50.",
+        "hf_url": "https://huggingface.co/TexasInstruments/RT-DETRv2-Detection",
+        "entries": ["028"],
+        "ces": ["F26"],
+    },
 ]
 
-# Concise real-world deployment context for every model card in the 48-model Registry
+# Concise real-world deployment context for every model card in the 60-model Registry
 MODEL_WHERE_USED: dict[str, str] = {
+    "ti-resnet50": "TI Sitara AM62A/AM68A/TDA4VM industrial optical inspection and defect screening (TI EdgeAI).",
+    "ti-mobilenetv3": "TI Sitara AM62A battery cameras, smart retail shelves, and low-wattage sensors (TI EdgeAI).",
+    "ti-convnext-tiny": "TI Sitara AM68A/AM69A conveyor sorting and automated optical QA (TI EdgeAI).",
+    "ti-vit-b16": "TI Sitara AM68A/AM69A global scene classification on edge vision gateways (TI EdgeAI).",
+    "ti-dino-vits16": "TI Sitara AM68A/AM69A self-supervised feature extraction for edge robotics (TI EdgeAI).",
+    "ti-dinov2-vits14": "TI Sitara AM69A / Jacinto TDA4VM generalist visual scene embeddings (TI EdgeAI).",
+    "ti-yolo26n": "TI Sitara AM62A real-time NMS-free pedestrian and AMR obstacle detection (TI EdgeAI).",
+    "ti-yolo26s": "TI Sitara AM68A / TDA4VM high-precision NMS-free road and warehouse detection (TI EdgeAI).",
+    "ti-yolox-tiny": "TI Sitara AM62A compact factory conveyor counting and robotics detection (TI EdgeAI).",
+    "ti-yolox-s": "TI Sitara AM68A / TDA4VM autonomous forklift and traffic analytics detection (TI EdgeAI).",
+    "ti-detr-r50": "TI Sitara AM69A / TDA4VM global set-based multi-object scene reasoning (TI EdgeAI).",
+    "ti-rtdetrv2-s": "TI Sitara AM68A/AM69A / TDA4VM hybrid real-time transformer detection (TI EdgeAI).",
     "studentrnt-convnext-eurosat": "ESA Sentinel-2 crop, forest, flood, and urban land-cover mapping (Satellite).",
     "lpodina-swin-eurosat": "Multi-scale Sentinel-2 land-use segmentation and environmental change detection (Satellite).",
     "haifald-vit-eurosat": "High-accuracy Sentinel-2 RGB land-cover mapping pipelines (Satellite).",
@@ -536,7 +704,7 @@ GEO_FAQS: dict[str, list[tuple[str, str]]] = {
     "home": [
         (
             "What is Operational Metacognition Research?",
-            "Operational Metacognition Research evaluates next-token probabilities, cross-family disagreement, static program-analysis claim graphs, and conformal NO_TRADE gates across 48 tested checkpoints (dense transformers, Mamba-2 SSM, speech ASR, embeddings, non-clinical vision, satellite/weather/NOAA models, NASA/Climate/MIT/protein models, LoRA patches, and 4 closed-cloud endpoints), backed by 52 zero-residual SymPy proofs and 286 offline tests.",
+            "Operational Metacognition Research evaluates next-token probabilities, cross-family disagreement, static program-analysis claim graphs, and conformal NO_TRADE gates across 60 tested checkpoints (dense transformers, Mamba-2 SSM, speech ASR, embeddings, non-clinical vision, satellite/weather/NOAA models, NASA/Climate/MIT/protein models, 12 Texas Instruments EdgeAI ONNX models, LoRA patches, and 4 closed-cloud endpoints), backed by 52 zero-residual SymPy proofs and 292 offline tests.",
         ),
         (
             "What is GEM?",
@@ -556,7 +724,7 @@ GEO_FAQS: dict[str, list[tuple[str, str]]] = {
     "research": [
         (
             "How are experiments in Operational-Metacognition-Research verified?",
-            "Every entry locks hypotheses, frozen tau = 0.12 thresholds, and model rosters in git before execution. Failed hypotheses and counterexamples (F1-F25) stay in the record, and python3 reproduce_results.py recomputes every table straight from sealed JSON files verified by SHA384SUMS.txt.",
+            "Every entry locks hypotheses, frozen tau = 0.12 thresholds, and model rosters in git before execution. Failed hypotheses and counterexamples (F1-F27) stay in the record, and python3 reproduce_results.py recomputes every table straight from sealed JSON files verified by SHA384SUMS.txt.",
         ),
         (
             "Are Operational Metacognition Research and GEM clinical or commercial products?",
@@ -1248,7 +1416,7 @@ def body_home(ctx: Ctx) -> str:
         '<div class="dm-hero-copy">'
         f'<span class="hero-emblem-badge">{_gem_logo_svg(16)}<span>Nuclide Research · GEM v2.4.0</span></span>'
         '<h1 class="dm-hero-title">Researching LLMs with GEM</h1>'
-        '<div class="dm-hero-sub">Live probability optics, zero-logprob cross-family steering, 52 zero-residual SymPy proofs, and pre-registered benchmarks across 48 tested checkpoints.</div>'
+        '<div class="dm-hero-sub">Live probability optics, zero-logprob cross-family steering, 52 zero-residual SymPy proofs, and pre-registered benchmarks across 60 tested checkpoints (including 12 Texas Instruments EdgeAI ONNX models).</div>'
         '<div class="dm-hero-actions">'
         f'<a class="dm-pill-white" href="{ctx.page("gem")}">Explore GEM</a>'
         f'<a class="dm-pill-glass" href="{ctx.page("research")}#model-registry">Model Registry</a>'
@@ -1266,7 +1434,7 @@ def body_home(ctx: Ctx) -> str:
         '<div class="dm-sec-head">'
         '<div class="dm-sec-head-copy">'
         f'<h2 id="dm-pillars-h" class="dm-sec-title"><span class="section-heading-row">{_gem_logo_svg(22)}<span>Work, proof, and breakthroughs</span></span>'
-        '<span class="dm-sec-sub">Three optical disciplines across 26 pre-registered entries and 25 counterexamples</span></h2>'
+        '<span class="dm-sec-sub">Three optical disciplines across 27 pre-registered entries and 27 counterexamples</span></h2>'
         "</div>"
         f'<a class="dm-outline-pill" href="{ctx.page("research")}#model-registry">Browse Model Registry</a>'
         "</div>"
@@ -1286,7 +1454,7 @@ def body_home(ctx: Ctx) -> str:
         '<article class="rule3-card accent-pink">'
         '<span class="rule3-kicker">03 &middot; Pink &middot; Breakthroughs</span>'
         "<h3>Cross-Modal Signals</h3>"
-        "<p>Zero-logprob VPIN across dense transformers, Mamba-2 SSM, speech ASR, non-clinical vision, satellite/weather/NOAA, NASA/protein models, and F1-F25.</p>"
+        "<p>Zero-logprob VPIN across dense transformers, Mamba-2 SSM, speech ASR, non-clinical vision, satellite/weather/NOAA, NASA/protein models, Texas Instruments EdgeAI ONNX, and F1-F27.</p>"
         f'<a class="editorial-link" href="{ctx.page("research")}#sec-breakthroughs">Explore breakthroughs {ARROW}</a>'
         "</article>"
         "</div>"
@@ -1809,6 +1977,16 @@ def _render_entry026_table() -> str:
     return _render_table(["Entry 026 Track (15 Checkpoints, 1,100 Probes, 2,750 Inferences)", "Measured Result", "Statistical Verification & Honest Boundary"], rows)
 
 
+def _render_entry028_table() -> str:
+    rows = [
+        [("Track 1: TI ImageNet-1K Classification Zoo (6 FP32 ONNX: ResNet-50, MobileNetV3, ConvNeXt, ViT, DINO, DINOv2; 1,800 runs)", False), ("H28.1 VPIN 0.9475 AUROC vs 0.8892 native on ResNet-50 (+5.83 pts; beats native on all 6/6 models); 0/600 dead-camera blind guesses", True), ("Holm p = 0.0020 PASS; Pairwise JS trap separation 0.8488 AUROC (H28.2 PASS); DINOv2 top acc 87.5% (SHA-384 5c35c3b2...)", False)],
+        [("Track 2: TI COCO-80 Object Detection Zoo (6 ONNX: YOLO26n/s, YOLOX-tiny/s, DETR-R50, RT-DETRv2-S; 900 runs)", False), ("H28.3 Pooled IoU-Matched Detection VPIN 0.8752 AUROC vs 0.7780 native (+9.72 pts across 3,939 boxes); YOLO26s #1 at 0.626 F1 & 0/50 traps", True), ("Holm p = 0.0020 PASS; YOLO26n, YOLO26s & DETR-R50 all 0/50 dead-camera traps; RT-DETRv2-S 26/50 traps in [0.25, 0.47] (F26)", False)],
+        [("Track 3 & 3B: TI Edge FP32 vs Static QDQ INT8 Dyno & Per-Channel Recovery (1,800 + 2,400 runs)", False), ("H28.4 INT8 Phi_4 shift -0.1196 flags MobileNetV3 -29.5 pp per-tensor cliff (83.5% -> 54.0%); Per-Channel QDQ rescues +25.0 pp to 79.0% (6.0 MB)", True), ("Holm p = 0.0020 PASS; ResNet-50 & ConvNeXt 0.0 pp drift; Per-Channel lifts DINO/DINOv2 +3.5 pp; naive node exclusion regresses (F27)", False)],
+        [("Entry 028B Verified Upstream Fixes (YOLOX-Detection 3 Repo Bugs & RT-DETRv2 Mitigation; SHA-384 90e74d6a...)", False), ("TI YOLOX prepare_model.py yields 0/768 TP (F1=0.000) & shipped YAML drops -6.6 to -9.4 F1 pts; RT-DETRv2 traps cut 26/50 -> 0/50", True), ("RT-DETRv2 0.50 floor lifts F1 0.538 -> 0.626; VPIN gate hits 0.616 F1; <0.2 ms sensor watchdog achieves 0/50 traps & 0/100 clean false triggers", False)],
+    ]
+    return _render_table(["Entry 028 & 028B Track (18 Executable TI ONNX Models, 16/16 HF Repos Cataloged)", "Measured Result", "Statistical Verification & Verified Fixes"], rows)
+
+
 def _render_track_b_vision_block() -> str:
     rep = _read_track_b_vision_report()
     if rep is None:
@@ -1878,19 +2056,21 @@ def _render_field_guide_section() -> str:
             "</article>"
         )
     doc_url = f"{OMR_REPO}/blob/main/docs/SCIENTIFIC_MODEL_FIELD_GUIDE_15.md"
+    ti_doc_url = f"{OMR_REPO}/blob/main/docs/TEXAS_INSTRUMENTS_EDGEAI_DATALOG.md"
     return band(
-        f'<span class="section-heading-row">{_gem_logo_svg(22)}<span>Real-World Scientific &amp; Public-Sector Field Guide (15 Models)</span></span>',
-        "Deployment context, silent sensor or prior hazards, and verified GEM receipts across 1,100 probes and 2,750 local inferences.",
+        f'<span class="section-heading-row">{_gem_logo_svg(22)}<span>Real-World Scientific, Public-Sector &amp; TI EdgeAI Field Guide ({len(SCIENTIFIC_FIELD_GUIDE)} Models)</span></span>',
+        "Deployment context, silent sensor or quantization hazards, and verified GEM receipts across 15 public-sector models and 10 Texas Instruments EdgeAI ONNX repositories (Entries 026 & 028).",
         '<div id="field-guide-lab">'
         '<div class="dm-pub-head">'
         '<p id="fg-domain-note" class="fg-domain-note">' + esc(FIELD_GUIDE_DOMAINS[0][2]) + "</p>"
-        '<span id="fg-count" class="dm-quiet-count" aria-live="polite">15 of 15 models</span>'
+        f'<span id="fg-count" class="dm-quiet-count" aria-live="polite">{len(SCIENTIFIC_FIELD_GUIDE)} of {len(SCIENTIFIC_FIELD_GUIDE)} models</span>'
         "</div>"
-        f'<div class="dm-pill-strip" role="group" aria-label="Filter 15 scientific models by real-world domain">{pills}</div>'
+        f'<div class="dm-pill-strip" role="group" aria-label="Filter {len(SCIENTIFIC_FIELD_GUIDE)} scientific and TI EdgeAI models by real-world domain">{pills}</div>'
         f'<div class="fg-grid">{"".join(cards_html)}</div>'
         '<div class="cta-row mt-24">'
-        f'<a class="dm-outline-pill" href="{esc(doc_url)}" target="_blank" rel="noopener noreferrer">Read Full Field Guide on GitHub</a>'
-        '<a class="dm-outline-pill" href="#model-registry">Browse All 48 Models</a>'
+        f'<a class="dm-outline-pill" href="{esc(ti_doc_url)}" target="_blank" rel="noopener noreferrer">Read TI EdgeAI DataLog</a>'
+        f'<a class="dm-outline-pill" href="{esc(doc_url)}" target="_blank" rel="noopener noreferrer">Read 15-Model Field Guide</a>'
+        f'<a class="dm-outline-pill" href="#model-registry">Browse All {len(MODELS)} Models</a>'
         "</div>"
         "</div>",
         "field-guide",
@@ -1969,7 +2149,7 @@ def body_research(ctx: Ctx) -> str:
         '<div class="dm-ed-hero-stage">'
         f'<span class="hero-emblem-badge">{_gem_logo_svg(14)}<span>Operational Metacognition Research v2.10.0</span></span>'
         '<h1 class="dm-ed-title">Research</h1>'
-        '<p class="dm-subpage-sub">Pre-registered probability optics, cross-family conformal routing, and falsifiable benchmarks across 48 open, scientific, and closed-cloud models.</p>'
+        '<p class="dm-subpage-sub">Pre-registered probability optics, cross-family conformal routing, and falsifiable benchmarks across 60 open, scientific, TI EdgeAI ONNX, and closed-cloud models.</p>'
         "</div>"
         '<div class="dm-ed-jump-links">'
         f'<a class="dm-pill-white" href="{esc(PAPER_PDF_URL)}" target="_blank" rel="noopener noreferrer">Read paper (PDF)</a>'
@@ -2115,6 +2295,7 @@ def body_research(ctx: Ctx) -> str:
         '<button type="button" class="filter-pill" data-model-filter="vision" aria-pressed="false">Non-Clinical Vision</button>'
         '<button type="button" class="filter-pill" data-model-filter="earth" aria-pressed="false">Satellite &amp; Weather</button>'
         '<button type="button" class="filter-pill" data-model-filter="science" aria-pressed="false">Gov &amp; Science LMs</button>'
+        '<button type="button" class="filter-pill" data-model-filter="edgeai" aria-pressed="false">TI EdgeAI ONNX</button>'
         '<button type="button" class="filter-pill" data-model-filter="lora" aria-pressed="false">LoRA Patched</button>'
         '<button type="button" class="filter-pill" data-model-filter="community" aria-pressed="false">Community</button>'
         "</div>"
@@ -2134,7 +2315,7 @@ def body_research(ctx: Ctx) -> str:
 
     sec_categories = band(
         f'<span class="section-heading-row">{_gem_logo_svg(22)}<span>AI Categories &amp; Model Research Registry</span></span>',
-        "Nine architecture and scientific modality classes across 26 pre-registered entries (001-026) and 48 tested checkpoints. Every model card links straight to its sealed logbook entry and honest counterexamples.",
+        "Nine architecture and scientific modality classes plus Texas Instruments EdgeAI ONNX across 27 pre-registered entries (001-026, 028) and 60 tested checkpoints. Every model card links straight to its sealed logbook entry and honest counterexamples.",
         cat_row_1 + cat_row_2 + cat_row_3 + model_registry_block,
         "categories",
     )
@@ -2164,7 +2345,7 @@ def body_research(ctx: Ctx) -> str:
         '<div class="proof-step"><strong>2. Frozen Thresholds</strong><span>Fixed tau = 0.12 and VPIN = 0.50 cutoffs across suites.</span></div>'
         '<div class="proof-step"><strong>3. Matched Controls</strong><span>Length-matched placebo and same-family negative controls.</span></div>'
         '<div class="proof-step"><strong>4. Multiple Testing</strong><span>Exact McNemar with Holm-Bonferroni FWER and BH-FDR.</span></div>'
-        '<div class="proof-step"><strong>5. Counterexamples</strong><span>All falsified hypotheses kept public in Ledger F1-F25.</span></div>'
+        '<div class="proof-step"><strong>5. Counterexamples</strong><span>All falsified hypotheses kept public in Ledger F1-F27.</span></div>'
         "</div>"
     )
 
@@ -2255,21 +2436,22 @@ def body_research(ctx: Ctx) -> str:
     )
 
     chart_c = _svg_bar_chart(
-        "Entry 025 & 026 Cross-Modal & Scientific",
+        "Entry 025, 026 & 028 Cross-Modal & TI EdgeAI",
         "pink",
-        "Cross-modal comparison chart toggling Entry 026 Gov/Satellite/Weather/Protein optics against Entry 025 Track A Voice ASR and Track B Non-Clinical Vision.",
-        [("entry026", "026 Gov/Sci"), ("tracka", "025A Voice"), ("trackb", "025B Vision"), ("whisper", "Whisper WER")],
+        "Cross-modal comparison chart toggling Entry 026 Gov/Satellite/Weather/Protein optics against Entry 028 Texas Instruments EdgeAI ONNX, Entry 025 Track A Voice ASR, and Track B Non-Clinical Vision.",
+        [("entry026", "026 Gov/Sci"), ("entry028", "028 TI EdgeAI"), ("tracka", "025A Voice"), ("trackb", "025B Vision"), ("whisper", "Whisper WER")],
         [
-            ({"entry026": "ProtBERT 1-Phi_4", "tracka": "SNR 15 dB (n=10)", "trackb": "Cross-Family VPIN", "whisper": "SNR 15 dB (n=10)"}, "#3B82F6", {"entry026": (210, "0.9992"), "tracka": (11, "0.044"), "trackb": (164, "0.7809*"), "whisper": (12, "0.049 WER")}),
-            ({"entry026": "EuroSAT VPIN", "tracka": "LibriClean (n=50)", "trackb": "Same-Backbone VPIN", "whisper": "LibriClean (n=50)"}, "#60A5FA", {"entry026": (210, "0.9991*"), "tracka": (12, "0.048"), "trackb": (154, "0.7355"), "whisper": (15, "0.061 WER")}),
-            ({"entry026": "ESM-2 35M 1-Phi_4", "tracka": "LibriOther (n=50)", "trackb": "PubMedCLIP VPIN", "whisper": "LibriOther (n=50)"}, "#64748B", {"entry026": (203, "0.9646"), "tracka": (18, "0.073"), "trackb": (121, "0.5741"), "whisper": (27, "0.109 WER")}),
-            ({"entry026": "Chronos Noise/Spk", "tracka": "SNR 5 dB (n=10)", "trackb": "Stamp Delta Phi_4", "whisper": "SNR 5 dB (n=10)"}, "#4B5563", {"entry026": (185, "0.8815"), "tracka": (23, "0.093"), "trackb": (108, "0.5130 (F22)"), "whisper": (22, "0.089 WER")}),
-            ({"entry026": "Weather SigLIP Err", "tracka": "SNR 0 dB (n=10)", "trackb": "Native 1 - Phi_4", "whisper": "SNR 0 dB (n=10)"}, "#4B5563", {"entry026": (175, "0.8310"), "tracka": (86, "0.347"), "trackb": (98, "0.4671 (F21)"), "whisper": (34, "0.137 WER")}),
-            ({"entry026": "NASA SMD 1-Phi_4", "tracka": "AMI Far-Field (40)", "trackb": "MedGemma2 Blind", "whisper": "AMI Far-Field (40)"}, "#374151", {"entry026": (170, "0.8096"), "tracka": (94, "0.381"), "trackb": (192, "91.5%"), "whisper": (133, "0.540 WER")}),
-            ({"entry026": "Protein VPIN (F25)", "tracka": "Silence Traps (30)", "trackb": "PubMedCLIP Blind", "whisper": "Silence Traps (30)"}, "#EC4899", {"entry026": (35, "0.1668 (F25)"), "tracka": (155, "0.628"), "trackb": (19, "9.0%"), "whisper": (198, "80.0% Phantom")}),
+            ({"entry026": "ProtBERT 1-Phi_4", "entry028": "TI Cls VPIN (H28.1)", "tracka": "SNR 15 dB (n=10)", "trackb": "Cross-Family VPIN", "whisper": "SNR 15 dB (n=10)"}, "#3B82F6", {"entry026": (210, "0.9992"), "entry028": (199, "0.9475*"), "tracka": (11, "0.044"), "trackb": (164, "0.7809*"), "whisper": (12, "0.049 WER")}),
+            ({"entry026": "EuroSAT VPIN", "entry028": "TI Det VPIN (H28.3)", "tracka": "LibriClean (n=50)", "trackb": "Same-Backbone VPIN", "whisper": "LibriClean (n=50)"}, "#60A5FA", {"entry026": (210, "0.9991*"), "entry028": (184, "0.8752*"), "tracka": (12, "0.048"), "trackb": (154, "0.7355"), "whisper": (15, "0.061 WER")}),
+            ({"entry026": "ESM-2 35M 1-Phi_4", "entry028": "TI Trap JS (H28.2)", "tracka": "LibriOther (n=50)", "trackb": "PubMedCLIP VPIN", "whisper": "LibriOther (n=50)"}, "#64748B", {"entry026": (203, "0.9646"), "entry028": (178, "0.8488*"), "tracka": (18, "0.073"), "trackb": (121, "0.5741"), "whisper": (27, "0.109 WER")}),
+            ({"entry026": "Chronos Noise/Spk", "entry028": "MNV3 Per-Ch INT8", "tracka": "SNR 5 dB (n=10)", "trackb": "Stamp Delta Phi_4", "whisper": "SNR 5 dB (n=10)"}, "#4B5563", {"entry026": (185, "0.8815"), "entry028": (166, "79.0% (+25pp)"), "tracka": (23, "0.093"), "trackb": (108, "0.5130 (F22)"), "whisper": (22, "0.089 WER")}),
+            ({"entry026": "Weather SigLIP Err", "entry028": "YOLO26s COCO F1", "tracka": "SNR 0 dB (n=10)", "trackb": "Native 1 - Phi_4", "whisper": "SNR 0 dB (n=10)"}, "#4B5563", {"entry026": (175, "0.8310"), "entry028": (131, "0.626 (0/50)"), "tracka": (86, "0.347"), "trackb": (98, "0.4671 (F21)"), "whisper": (34, "0.137 WER")}),
+            ({"entry026": "NASA SMD 1-Phi_4", "entry028": "MNV3 Per-Tens INT8", "tracka": "AMI Far-Field (40)", "trackb": "MedGemma2 Blind", "whisper": "AMI Far-Field (40)"}, "#374151", {"entry026": (170, "0.8096"), "entry028": (113, "54.0% (F26)"), "tracka": (94, "0.381"), "trackb": (192, "91.5%"), "whisper": (133, "0.540 WER")}),
+            ({"entry026": "Protein VPIN (F25)", "entry028": "RT-DETRv2 Traps", "tracka": "Silence Traps (30)", "trackb": "PubMedCLIP Blind", "whisper": "Silence Traps (30)"}, "#EC4899", {"entry026": (35, "0.1668 (F25)"), "entry028": (109, "52.0%->0% Fix"), "tracka": (155, "0.628"), "trackb": (19, "9.0%"), "whisper": (198, "80.0% Phantom")}),
         ],
         {
             "entry026": "Entry 026 (15 models, 1,100 probes): Satellite VPIN hits 0.9991 (Holm p = 0.0020); ProtBERT 1 - Phi_4 hits 0.9992 while Protein VPIN inverts to 0.1668 under uniform noise collapse (F25); MIT AST achieves 0/30 traps.",
+            "entry028": "Entry 028 & 028B (18 TI EdgeAI ONNX models, 4/4 Holm p = 0.0020): Cls VPIN 0.9475, Det VPIN 0.8752 (+9.72 pts), YOLO26s 0.626 F1 (0/50 traps), MobileNetV3 per-channel INT8 54.0% -> 79.0% (+25.0 pp), RT-DETRv2 traps 52% -> 0%.",
             "tracka": "Track A Voice ASR (N=200): Audio VPIN climbs 0.044 (15 dB) -> 0.628 (silence traps); 0.9588 AUROC overall, 1.0000 on traps, 3/3 Holm p = 0.0015.",
             "trackb": "Track B Non-Clinical Vision (N=200, clinical_action_authorized=False): Cross-Family Vision VPIN hits 0.7809 AUROC (Holm p = 0.0020) vs 0.4671 native 1 - Phi_4 (F21); PubMedCLIP limits blind guesses to 9.0% vs MedGemma 91.5%.",
             "whisper": "faster-whisper-base.en holds low 0 dB WER (0.137) via language priors, yet fabricates 'You' on 24/30 (80.0%) silence/hum traps (F19: single-model 1 - Phi_4 inverted to 0.2107 AUROC).",
@@ -2330,14 +2512,16 @@ def body_research(ctx: Ctx) -> str:
     tabbed_scorecards = (
         '<div data-bench-tabs>'
         '<div class="bench-tabs" role="tablist" aria-label="Benchmark scorecards">'
-        '<button type="button" class="filter-pill is-active" role="tab" aria-selected="true" data-bench-tab="entry026">Entry 026 (Gov &amp; Sci, 15 Models)</button>'
+        '<button type="button" class="filter-pill is-active" role="tab" aria-selected="true" data-bench-tab="entry028">Entry 028 (TI EdgeAI, 18 Models)</button>'
+        '<button type="button" class="filter-pill" role="tab" aria-selected="false" data-bench-tab="entry026">Entry 026 (Gov &amp; Sci, 15 Models)</button>'
         '<button type="button" class="filter-pill" role="tab" aria-selected="false" data-bench-tab="entry025b">Entry 025 Track B (Vision N=200)</button>'
         '<button type="button" class="filter-pill" role="tab" aria-selected="false" data-bench-tab="entry025a">Entry 025 Track A (Voice N=200)</button>'
         '<button type="button" class="filter-pill" role="tab" aria-selected="false" data-bench-tab="entry024">Entry 024 (Dense vs SSM N=200)</button>'
         '<button type="button" class="filter-pill" role="tab" aria-selected="false" data-bench-tab="entry023">Entry 023 (HF Shootout N=100)</button>'
         '<button type="button" class="filter-pill" role="tab" aria-selected="false" data-bench-tab="steering">Entries 001-022 Summary</button>'
         "</div>"
-        f'<div class="gem-panel" data-bench-panel="entry026">{_render_entry026_table()}</div>'
+        f'<div class="gem-panel" data-bench-panel="entry028">{_render_entry028_table()}</div>'
+        f'<div class="gem-panel" data-bench-panel="entry026" hidden>{_render_entry026_table()}</div>'
         f'<div class="gem-panel" data-bench-panel="entry025b" hidden>{_render_track_b_vision_table()}</div>'
         f'<div class="gem-panel" data-bench-panel="entry025a" hidden>{entry025_voice_table}</div>'
         f'<div class="gem-panel" data-bench-panel="entry024" hidden>{entry024_table}</div>'
@@ -2372,7 +2556,7 @@ def body_research(ctx: Ctx) -> str:
     entries_block = (
         '<div id="entries-archive">'
         '<div class="dm-pub-head">'
-        '<h3>Pre-Registered Logbook (Entries 001-026)</h3>'
+        '<h3>Pre-Registered Logbook (Entries 001-026, 028)</h3>'
         '<div class="dm-pub-search-row">'
         f'<label class="sr-only" for="entries-search">Search {len(ENTRIES)} entries</label>'
         '<input id="entries-search" class="dm-clean-search" type="search" placeholder="Search entries...">'
@@ -2426,7 +2610,7 @@ def body_research(ctx: Ctx) -> str:
 
     sec_logs = band(
         "Pre-Registered Logbook & Counterexample Ledger",
-        "Every chronological entry (001-026) and every falsified hypothesis or failure mode (F1-F25) stays in the permanent public record.",
+        "Every chronological entry (001-026, 028) and every falsified hypothesis or failure mode (F1-F27) stays in the permanent public record.",
         entries_block + ce_block,
         "logs",
     )
@@ -2478,7 +2662,7 @@ def body_research(ctx: Ctx) -> str:
     )
 
     governance_html = '<div class="grid-3 mt-24">' + "".join([
-        card("Pre-Registered & SHA-384 Sealed", "Hypotheses, frozen thresholds (tau = 0.12), and model rosters commit to git before execution; failed arms and counterexamples F1-F25 remain public.", code="Reproducibility", accent="blue"),
+        card("Pre-Registered & SHA-384 Sealed", "Hypotheses, frozen thresholds (tau = 0.12), and model rosters commit to git before execution; failed arms and counterexamples F1-F27 remain public.", code="Reproducibility", accent="blue"),
         card("Exact Failure Boundaries", "Raw weights of closed APIs remain non-identifiable (Theorem 1, gamma_ID = 0). Gates measure and recommend without modifying target weights or taking autonomous actions.", code="measurement != action", accent="black"),
         card("Research Scope & Contact", f'Zero items for sale, zero external CDNs, strict non-clinical computational research invariants. Direct research inquiries: <a class="editorial-link" href="mailto:{CONTACT_NICHOLAS}">{CONTACT_NICHOLAS}</a>.', code="Scope", accent="pink"),
     ]) + "</div>"
@@ -2511,7 +2695,7 @@ def body_research(ctx: Ctx) -> str:
             ("sec-visual-atlas", "Visual Atlas"),
             ("sec-field-guide", "Field Guide (15)"),
             ("sec-categories", "Models (48)"),
-            ("sec-logs", "Logs & F1-F25"),
+            ("sec-logs", "Logs & F1-F27"),
             ("sec-res-repro", "Reproduce"),
         ],
         inner_html,
@@ -2542,7 +2726,7 @@ def header(ctx: Ctx, active_nav: str) -> str:
 
     eco_items = [
         ("Nuclide Research", "Researching LLMs with GEM", ctx.page("home"), False),
-        ("Research", "Model registry, benchmarks, Entries 001-026 & F1-F25", ctx.page("research"), False),
+        ("Research", "Model registry, benchmarks, Entries 001-028 & F1-F27", ctx.page("research"), False),
         ("GEM", "Native optical LLM research workbench", ctx.page("gem"), False),
         ("OMR GitHub", "Entries 001-026, 52 proofs & zoe-mode", OMR_REPO, True),
         ("GEM GitHub", "Linux, macOS & Windows releases", GEM_REPO, True),
@@ -2565,7 +2749,7 @@ def header(ctx: Ctx, active_nav: str) -> str:
                 ("Visual Architecture Atlas", f'{ctx.page("research")}#sec-visual-atlas', False),
                 ("15-Model Scientific Field Guide", f'{ctx.page("research")}#sec-field-guide', False),
                 ("AI Categories & 48-Model Registry", f'{ctx.page("research")}#model-registry', False),
-                ("Logbook (001-026) & F1-F25", f'{ctx.page("research")}#sec-logs', False),
+                ("Logbook (001-028) & F1-F27", f'{ctx.page("research")}#sec-logs', False),
                 ("OMR GitHub", OMR_REPO, True),
                 ("Hugging Face Hub", HF_ORG, True),
             ],
@@ -2640,7 +2824,7 @@ def footer(ctx: Ctx) -> str:
         ("doc", "Model Registry", f'{ctx.page("research")}#model-registry', False),
         ("bars", "Benchmarks (023-026)", f'{ctx.page("research")}#sec-benchmarks', False),
         ("ring", "Logbook (001-026)", f'{ctx.page("research")}#sec-logs', False),
-        ("alert", "Counterexamples F1-F25", f'{ctx.page("research")}#ev-counterexamples', False),
+        ("alert", "Counterexamples F1-F27", f'{ctx.page("research")}#ev-counterexamples', False),
     ]
     learn_links = [
         ("Operational-Metacognition-Research", OMR_REPO, True),
@@ -2880,7 +3064,7 @@ def _build_llms_txt(today: str) -> str:
         "",
         "## Portal Routes (3 Routes)",
         f"- [Home]({CANON_WWW}/): Researching LLMs with GEM overview, Rule-of-3 optical disciplines, GEM v2.4.0 spotlight, 4-card systems carousel, 3-card research feed, and links to Model Registry.",
-        f"- [Research]({CANON_WWW}/research): Nine AI categories, 48-model searchable registry (including 5 indie community checkpoints), featured paper (v1.4.0), interactive benchmark observatory (Entry 026 Gov/Satellite/Weather/Protein 15 models, Entry 025 Voice ASR & Non-Clinical Vision N=200 each, Entry 024 Dense vs. Mamba-2 SSM N=200, Entry 023 TruthfulQA + MMLU N=100), all 26 pre-registered entries (001-026), Counterexamples F1-F25, Frontal-Lobe Hugging Face Hub releases, and Next Frontier roadmap.",
+        f"- [Research]({CANON_WWW}/research): Nine AI categories plus Texas Instruments EdgeAI ONNX, 60-model searchable registry (including 12 TI EdgeAI ONNX models and 5 indie community checkpoints), featured paper (v1.4.0), interactive benchmark observatory (Entry 028 TI EdgeAI 18 models & verified upstream fixes, Entry 026 Gov/Satellite/Weather/Protein 15 models, Entry 025 Voice ASR & Non-Clinical Vision N=200 each, Entry 024 Dense vs. Mamba-2 SSM N=200, Entry 023 TruthfulQA + MMLU N=100), 27 pre-registered entries (001-026, 028), Counterexamples F1-F27, Frontal-Lobe Hugging Face Hub releases, and Next Frontier roadmap.",
         f"- [GEM]({CANON_WWW}/gem): Native Linux GTK3, macOS Universal Swift, and Windows C# WPF optical workbench (v2.4.0, 117/117 tests, 63,766 ev/s SQLite WAL, 6 live layers, 9 interface views, INSTALL_PROMPT.md, 10 FAQ guides).",
         "",
         "## Pre-Registered Entries (001-026)",
@@ -2922,6 +3106,7 @@ def _build_llms_full_txt(today: str) -> str:
         "- Cross-Modal Tomography Track A (Entry 025, Voice ASR, N = 200): Across faster-whisper-base.en, faster-whisper-tiny.en, facebook/wav2vec2-base-960h, and UsefulSensors/moonshine-base, Cross-Architecture Audio VPIN scales monotonically from 0.044 (15 dB) to 0.628 (silence traps) with 0.9588 overall AUROC, 0.9321 speech high-WER AUROC, and 1.0000 phantom-trap AUROC (3/3 Holm FWER p = 0.0015), catching 24/30 (80.0%) Whisper-base silence hallucinations while exposing F19 and F20.",
         "- Cross-Modal Tomography Track B (Entry 025, Non-Clinical Medical Vision, N = 200, clinical_action_authorized=False): Across 200 public MedMNIST/VQA scans (40 PneumoniaMNIST, 40 BreastMNIST, 40 RetinaMNIST, 40 VQA-RAD Closed, 40 PathVQA Closed; report_sha384 = 2a6dd962...), clean accuracy spans qwen3.5:4b 119/200 (59.5%), gemma4:e4b 114/200 (57.0%), medgemma2:latest 108/200 (54.0%), and PubMedCLIP 84/200 (42.0%). Cross-Family Vision VPIN hits 0.7809 AUROC (Holm p = 0.0020) vs 0.4671 native 1 - Phi_4 (F21) and 0.5130 Stamp Delta (F22), while contrastive PubMedCLIP limits blank-noise blind guesses to 18/200 (9.0%, Phi_4 = 0.6734) vs medgemma2 183/200 (91.5%, Phi_4 = 0.9687).",
         "- Scientific, Government, Weather, Bioacoustics & Protein Tomography (Entry 026, 15 Checkpoints, 1,100 Probes, 2,750 Local Inferences; report_sha384 = 9052b54e...): ESA Sentinel-2 Cross-Arch Satellite VPIN hits 0.9991 AUROC (Holm p = 0.0020, -51.2% AURC) while ConvNeXt achieves 0.0% cloud/static blind guesses vs Swin 100%/100% and ViT 100%/18%; Weather SigLIP hits 0.8310 clean error AUROC yet 68.0% trap blind guesses (F23); NOAA Coral ViT shows 10.0% camera-trap & 22.0% satellite OOD blind guesses; Chronos-T5 4,096-bin ERA5 forecasting exposes bifurcated sensor-fault cancellation (flatline Phi_4 = 0.9966 vs noise 0.0103, F24; noise+spike alone 0.8815 AUROC); NASA SMD 1 - Phi_4 hits 0.8096 AUROC; MIT AST achieves 0/30 dead-mic traps via explicit Static/Silence null classes; TU Munich ProtBERT 1 - Phi_4 hits 0.9992 AUROC (ESM-2 35M 0.9646) while Protein VPIN inverts to 0.1668 under shared uniform noise collapse (F25).",
+        "- Texas Instruments EdgeAI ModelZoo Probability Tomography, INT8 Dyno & Verified Upstream Fixes (Entry 028 & 028B, 18 Executable ONNX Models across 10 Official TI HF Repos, 16/16 Cataloged; 4,500 primary + 3,000+ fix runs; SHA-384 5c35c3b2... & 90e74d6a...): 4/4 Holm-Bonferroni PASS at p_holm = 0.0020. Track 1 (6 ImageNet-1K FP32 classifiers) hits 0.9475 Cross-Arch VPIN vs 0.8892 native on ResNet-50 (beating native on 6/6 models) with 0/600 dead-camera blind guesses and 0.8488 Pairwise JS trap separation. Track 2 (6 COCO-80 detectors) hits 0.8752 pooled IoU-matched Detection VPIN vs 0.7780 native (+9.72 pts); YOLO26s leads at 0.626 F1 & 0/50 traps, DETR-R50 & YOLO26n hold 0/50 traps, while RT-DETRv2-S emits 26/50 traps in [0.25, 0.47] (cut to 0/50 via 0.50 floor 0.626 F1, VPIN 0.616 F1, or <0.2 ms sensor watchdog with 0% recall loss). Track 3/3B INT8 Dyno exposes MobileNetV3 -29.5 pp per-tensor cliff (83.5% -> 54.0%, Phi_4 0.619 -> 0.327, F26), rescued +25.0 pp to 79.0% via per-channel static QDQ INT8 (6.0 MB, Phi_4 0.541), and exposes naive QDQ node-exclusion scale-chain regression (51.5%, F27). Also verified 3 upstream bugs in TexasInstruments/YOLOX-Detection (prepare_model.py F1=0.000, shipped YAML -6.6 to -9.4 F1 pts, tiny YAML formatter typo).",
         "",
         "## 2. GEM (v2.4.0)",
         "- Tagline: Everyone uses AI. Now everyone can shape AI.",
@@ -2929,10 +3114,10 @@ def _build_llms_full_txt(today: str) -> str:
         "- Verified metrics: 117/117 unit tests PASS, 63,766.4 ev/s SQLite WAL throughput across 50,000 rows, 0.008 ms lookup p95, 27.185 ms tick p95 on 20,000-row GUI bursts, 14/14 bundled proofs PASS, SHA384SUMS.txt verified.",
         "- Built-in tools: 6 live layers (Dominator CLR through F16 weight patch), Blue Optics Canvas + Halbwachs 6 -> 3 + Clickable Flip Radar + 0-token Flip Autopsy, 270M FunctionGemma LoRA coprocessor (24/24, 0/24 spillover), 0-Peer Seismograph, Frontier AI Lab 5-engine suite, single-instance session absorb IPC, shared finding pinning, and 10 prompt-powered FAQ guides.",
         "",
-        "## 3. Model Research Registry (48 Tested Checkpoints Across 9 Categories)",
+        "## 3. Model Research Registry (60 Tested Checkpoints Across 10 Categories)",
         *model_lines,
         "",
-        "## 4. Documented Counterexamples & Honest Limits (F1-F25)",
+        "## 4. Documented Counterexamples & Honest Limits (F1-F27)",
         *ce_lines,
         "",
     ]

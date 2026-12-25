@@ -137,17 +137,17 @@ def run_interactive_desktop_checks(page, base_url: str) -> dict[str, dict[str, o
 
     checks["research_entries_and_counterexamples"] = {
         "passed": (
-            "26 of 26" in init_count
-            and "1 of 26" in mamba_count
+            "27 of 27" in init_count
+            and "1 of 27" in mamba_count
             and bench_count != init_count
-            and "25 of 25" in ce_init
-            and "1 of 25" in ce_cloud
-            and "1 of 25" in ce_search
+            and "27 of 27" in ce_init
+            and "1 of 27" in ce_cloud
+            and "1 of 27" in ce_search
         ),
         "counts": [init_count, bench_count, mamba_count, ce_init, ce_cloud, ce_search],
     }
 
-    # Model Research Registry checks (48 models)
+    # Model Research Registry checks (60 models including 12 TI EdgeAI ONNX)
     models_init = page.locator("#models-count").inner_text()
     page.locator('[data-model-filter="ssm"]').click()
     models_ssm = page.locator("#models-count").inner_text()
@@ -159,6 +159,8 @@ def run_interactive_desktop_checks(page, base_url: str) -> dict[str, dict[str, o
     models_earth = page.locator("#models-count").inner_text()
     page.locator('[data-model-filter="science"]').click()
     models_science = page.locator("#models-count").inner_text()
+    page.locator('[data-model-filter="edgeai"]').click()
+    models_edgeai = page.locator("#models-count").inner_text()
     page.locator('[data-model-filter="community"]').click()
     models_comm = page.locator("#models-count").inner_text()
     page.locator('[data-model-filter="vision"]').click()
@@ -184,25 +186,26 @@ def run_interactive_desktop_checks(page, base_url: str) -> dict[str, dict[str, o
 
     checks["research_model_registry"] = {
         "passed": (
-            "48 of 48" in models_init
-            and "1 of 48" in models_ssm
-            and "4 of 48" in models_vision
-            and "14 of 48" in models_dense
-            and "8 of 48" in models_earth
-            and "7 of 48" in models_science
-            and "5 of 48" in models_comm
-            and "0 of 48" in vision_nomatch
+            "60 of 60" in models_init
+            and "1 of 60" in models_ssm
+            and "4 of 60" in models_vision
+            and "14 of 60" in models_dense
+            and "8 of 60" in models_earth
+            and "7 of 60" in models_science
+            and "12 of 60" in models_edgeai
+            and "5 of 60" in models_comm
+            and "0 of 60" in vision_nomatch
             and vision_notice_vis
             and "Pending N=200 Seal" not in vision_notice_text
-            and "1 of 48" in models_search
+            and "1 of 60" in models_search
             and jump_entry_val == "Entry 026"
-            and "1 of 26" in jump_entry_count
+            and "1 of 27" in jump_entry_count
             and jump_ce_val == "F25"
-            and "1 of 25" in jump_ce_count
+            and "1 of 27" in jump_ce_count
         ),
         "counts": [
             models_init, models_ssm, models_vision, models_dense, models_earth, models_science,
-            models_comm, vision_nomatch, models_search, jump_entry_count, jump_ce_count,
+            models_edgeai, models_comm, vision_nomatch, models_search, jump_entry_count, jump_ce_count,
         ],
     }
 
@@ -213,6 +216,10 @@ def run_interactive_desktop_checks(page, base_url: str) -> dict[str, dict[str, o
     svg_tqa_text = page.locator(".bench-chart-svg").first.text_content() or ""
     page.locator('.bench-chart-card [data-chart-metric="trackb"]').click()
     svg_trackb_text = page.locator(".bench-chart-svg").nth(2).text_content() or ""
+    page.locator('.bench-chart-card [data-chart-metric="entry028"]').click()
+    svg_28_text = page.locator(".bench-chart-svg").nth(2).text_content() or ""
+    tab28_vis = page.locator('[data-bench-panel="entry028"]').is_visible()
+    page.locator('[data-bench-tab="entry026"]').click()
     tab26_vis = page.locator('[data-bench-panel="entry026"]').is_visible()
     page.locator('[data-bench-tab="entry025b"]').click()
     tab25b_vis = page.locator('[data-bench-panel="entry025b"]').is_visible()
@@ -225,21 +232,26 @@ def run_interactive_desktop_checks(page, base_url: str) -> dict[str, dict[str, o
             svg_count == 3
             and "0.9992" in svg_26_text
             and "0.9991" in svg_26_text
+            and "0.9475" in svg_28_text
             and "0.9618" in svg_tqa_text
             and "0.7809" in svg_trackb_text
+            and tab28_vis
             and tab26_vis
             and tab25b_vis
             and tab24_vis
             and tab26_hid
         ),
         "svg_count": svg_count,
+        "tab28_vis": tab28_vis,
         "tab26_vis": tab26_vis,
         "tab25b_vis": tab25b_vis,
         "tab24_vis": tab24_vis,
     }
 
-    # 15-Model Real-World Field Guide (6 Domains) & Studio Visual Atlas
+    # 25-Model Real-World Field Guide (7 Domains incl. Texas Instruments) & Publication Visual Atlas
     fg_init = page.locator("#fg-count").inner_text()
+    page.locator('[data-fg-filter="texas-instruments"]').click()
+    fg_ti = page.locator("#fg-count").inner_text()
     page.locator('[data-fg-filter="government"]').click()
     fg_gov = page.locator("#fg-count").inner_text()
     page.locator('[data-fg-filter="university"]').click()
@@ -297,28 +309,29 @@ def run_interactive_desktop_checks(page, base_url: str) -> dict[str, dict[str, o
 
     checks["research_field_guide_and_studio_atlas"] = {
         "passed": (
-            "15 of 15" in fg_init
-            and "3 of 15" in fg_gov
-            and "3 of 15" in fg_uni
-            and "4 of 15" in fg_sat
-            and "3 of 15" in fg_wx
-            and "1 of 15" in fg_aud
-            and "3 of 15" in fg_pro
-            and "15 of 15" in fg_all
+            "25 of 25" in fg_init
+            and "10 of 25" in fg_ti
+            and "3 of 25" in fg_gov
+            and "3 of 25" in fg_uni
+            and "4 of 25" in fg_sat
+            and "3 of 25" in fg_wx
+            and "1 of 25" in fg_aud
+            and "3 of 25" in fg_pro
+            and "25 of 25" in fg_all
             and studio_state["tomographyW"] >= 500
             and studio_state["taxonomyW"] >= 500
             and studio_state["heightDelta"] <= 2
             and studio_state["taxonomyNodes"] >= 45
-            and studio_state["whereUsedCount"] == 48
+            and studio_state["whereUsedCount"] == 60
             and studio_state["minBandMargin"] >= 40
             and studio_state["maxBandAsym"] <= 2
             and studio_state["initialVisibleFg"] == 6
-            and fg_expanded_vis == 15
-            and "4 of 48" in cat_cloud_count
+            and fg_expanded_vis == 25
+            and "4 of 60" in cat_cloud_count
             and svg_lb_open
             and svg_lb_closed
         ),
-        "counts": [fg_init, fg_gov, fg_uni, fg_sat, fg_wx, fg_aud, fg_pro, fg_all, cat_cloud_count],
+        "counts": [fg_init, fg_ti, fg_gov, fg_uni, fg_sat, fg_wx, fg_aud, fg_pro, fg_all, cat_cloud_count],
         "studio": studio_state,
     }
 
