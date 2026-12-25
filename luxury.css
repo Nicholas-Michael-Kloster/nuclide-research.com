@@ -56,7 +56,7 @@
   --gem-code-ink: #E8EAED;
 
   --font-sans: "Google Sans Flex", "Google Sans", "Product Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
-  --font-mono: ui-monospace, SFMono-Regular, "SF Mono", Menlo, Monaco, Consolas, monospace;
+  --font-mono: "MonoLisa", "MonoLisa Variable", "MonoLisaCode", "MonoLisaText", ui-monospace, SFMono-Regular, "SF Mono", Menlo, Monaco, Consolas, monospace;
   --font-heading: var(--font-sans);
   --font-body: var(--font-sans);
 
@@ -117,8 +117,15 @@ body {
 .cmp-table td,
 .bench-num,
 .dm-quiet-count,
-.filter-count {
-  font-variant-numeric: tabular-nums;
+.filter-count,
+code,
+pre,
+.atlas-code,
+.hero-emblem-badge,
+.model-name,
+.model-card-name,
+.eq-formula {
+  font-variant-numeric: tabular-nums slashed-zero;
 }
 
 body.modal-open {
@@ -147,8 +154,10 @@ textarea {
 
 code,
 pre,
-.mono-cell {
+.mono-cell,
+.eq-formula {
   font-family: var(--font-mono);
+  letter-spacing: 0.015em;
 }
 
 :focus-visible {
@@ -711,6 +720,7 @@ p {
   font-family: var(--font-mono);
   font-size: 0.78rem;
   font-weight: 500;
+  letter-spacing: 0.015em;
   color: #E5E7EB;
 }
 
@@ -853,13 +863,17 @@ p {
 }
 
 /* Rule-of-3 Optical Strip & GEM Spotlight */
-.rule3-strip {
+.rule3-strip,
+.dm-option-cards {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: var(--space-grid);
 }
 
-.rule3-card {
+.rule3-card,
+.dm-option-card {
+  min-width: 0;
+  overflow-wrap: anywhere;
   background: var(--surface);
   border: 1px solid var(--border);
   border-top: 2px solid var(--border-strong);
@@ -870,9 +884,12 @@ p {
   gap: 10px;
 }
 
-.rule3-card.accent-blue { border-top-color: var(--gem-blue-ink); }
-.rule3-card.accent-black { border-top-color: var(--gem-black-ink); }
-.rule3-card.accent-pink { border-top-color: var(--gem-pink-ink); }
+.rule3-card.accent-blue,
+.dm-option-card.opt-blue { border-top-color: var(--gem-blue-ink); }
+.rule3-card.accent-black,
+.dm-option-card.opt-black { border-top-color: var(--gem-black-ink); }
+.rule3-card.accent-pink,
+.dm-option-card.opt-pink { border-top-color: var(--gem-pink-ink); }
 
 .rule3-kicker {
   display: inline-flex;
@@ -884,9 +901,12 @@ p {
   color: var(--ink-muted);
 }
 
-.rule3-card.accent-blue .rule3-kicker { color: var(--gem-blue-ink); }
-.rule3-card.accent-black .rule3-kicker { color: var(--gem-black-ink); }
-.rule3-card.accent-pink .rule3-kicker { color: var(--gem-pink-ink); }
+.rule3-card.accent-blue .rule3-kicker,
+.opt-blue .rule3-kicker { color: var(--gem-blue-ink); }
+.rule3-card.accent-black .rule3-kicker,
+.opt-black .rule3-kicker { color: var(--gem-black-ink); }
+.rule3-card.accent-pink .rule3-kicker,
+.opt-pink .rule3-kicker { color: var(--gem-pink-ink); }
 
 .rule3-card h3 {
   font-size: 1.12rem;
@@ -898,6 +918,67 @@ p {
   font-size: 0.94rem;
   color: var(--ink-sec);
   margin: 0;
+}
+
+.dm-option-card {
+  border-radius: var(--radius-lg);
+  padding: 0;
+  gap: 0;
+  overflow: hidden;
+  transition: transform 180ms ease, border-color 180ms ease;
+}
+
+.dm-option-card:hover { transform: translateY(-2px); }
+.dm-option-card.opt-blue:hover { border-color: rgba(96, 165, 250, .55); }
+.dm-option-card.opt-black:hover { border-color: rgba(229, 231, 235, .44); }
+.dm-option-card.opt-pink:hover { border-color: rgba(244, 114, 182, .55); }
+
+.dm-option-media {
+  position: relative;
+  aspect-ratio: 16/10;
+  overflow: hidden;
+  background: #0B0B0D;
+  border-bottom: 1px solid rgba(255, 255, 255, .08);
+}
+
+.dm-option-media img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.dm-option-media::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(180deg, transparent 58%, rgba(20, 22, 29, .72));
+  pointer-events: none;
+}
+
+.dm-option-body {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  gap: 10px;
+  padding: var(--pad-card);
+}
+
+.dm-option-body h3 {
+  font-size: 1.24rem;
+  margin: 0;
+  color: #FFF;
+}
+
+.dm-option-body p {
+  font-size: .94rem;
+  color: var(--ink-sec);
+  margin: 0;
+  line-height: 1.56;
+}
+
+.dm-option-cta {
+  margin-top: auto;
+  padding-top: 10px;
 }
 
 .gem-spotlight {
@@ -1145,6 +1226,7 @@ p {
   font-family: var(--font-mono);
   font-size: 0.78rem;
   font-weight: 500;
+  letter-spacing: 0.015em;
   color: #9AA0A6;
 }
 
@@ -1617,6 +1699,8 @@ p {
 
 .atlas-card,
 .shot-card {
+  min-width: 0;
+  overflow-wrap: anywhere;
   background: var(--surface);
   color: var(--ink);
   border: 1px solid var(--border);
@@ -1850,7 +1934,7 @@ p {
 .cmp-table th.num-col,
 .cmp-table td.num-cell {
   text-align: right;
-  font-variant-numeric: tabular-nums;
+  font-variant-numeric: tabular-nums slashed-zero;
   white-space: nowrap;
 }
 
@@ -2465,6 +2549,7 @@ details.dm-drawer > summary:hover { color: var(--link); }
   font-family: var(--font-mono);
   font-size: 0.96rem;
   font-weight: 600;
+  letter-spacing: 0.01em;
   color: #FFFFFF;
   margin: 0;
   overflow-wrap: anywhere;
@@ -2726,7 +2811,7 @@ details.dm-drawer > summary:hover { color: var(--link); }
   padding: 14px 16px;
   max-height: 300px;
   overflow: auto;
-  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-family: var(--font-mono);
   font-size: 0.82rem;
   line-height: 1.55;
   color: #E2E8F0;
@@ -3051,6 +3136,13 @@ details.dm-drawer > summary:hover { color: var(--link); }
   }
   .dm-feat-grid,
   .rule3-strip {
+    grid-template-columns: 1fr;
+    gap: 20px;
+  }
+}
+
+@media (max-width: 900px) {
+  .dm-option-cards {
     grid-template-columns: 1fr;
     gap: 20px;
   }

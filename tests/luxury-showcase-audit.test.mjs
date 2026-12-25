@@ -127,6 +127,36 @@ test("Clean-slate 3-route OMR + GEM structure: exact HTML routes, all retired pa
   for (const shot of EXPECTED_GEM_SHOTS) {
     assert.ok(fs.statSync(path.join(shotsDir, shot)).size > 1000, `GEM view ${shot} is unexpectedly small`);
   }
+
+  const deletedBrandPngs = [
+    "gem-dipole.png",
+    "gem-fresnel.png",
+    "gem-hyper.png",
+    "gem-phase.png",
+    "gem-sphere.png",
+    "gem-torus.png"
+  ];
+  for (const png of deletedBrandPngs) {
+    assert.equal(
+      fs.existsSync(path.join(REPO_ROOT, "assets", "brand", png)),
+      false,
+      `Deleted legacy pixel bitmap still present in assets/brand/: ${png}`
+    );
+  }
+
+  const expectedArt = [
+    "opt-blue-hypercube.webp",
+    "opt-black-phase-field.webp",
+    "opt-pink-spiral.webp"
+  ];
+  const artDir = path.join(REPO_ROOT, "assets", "art");
+  assert.ok(fs.existsSync(artDir), "Missing assets/art/ directory");
+  for (const artFile of expectedArt) {
+    const artPath = path.join(artDir, artFile);
+    assert.ok(fs.existsSync(artPath), `Missing Milestone 1 artwork: assets/art/${artFile}`);
+    const sz = fs.statSync(artPath).size;
+    assert.ok(sz > 0 && sz <= 30720, `assets/art/${artFile} size ${sz}B must be non-empty and <= 30,720 bytes`);
+  }
 });
 
 test("Zero legacy content bleed, zero GEM Dashboard misnaming, zero sales strings, zero em dashes, zero CDNs, and strict OMR + GEM GitHub allowlist", () => {
@@ -162,7 +192,7 @@ test("Zero legacy content bleed, zero GEM Dashboard misnaming, zero sales string
     ["localStorage", /\blocalStorage\b/],
     ["target=_top", /target=["']_top["']/i],
     ["em dash", /\u2014|&mdash;|&#8212;|&#x2014;/i],
-    ["external CDN reference", /(?:fonts\.googleapis\.com|cdn\.jsdelivr\.net|unpkg\.com|cdnjs\.cloudflare\.com)/i]
+    ["external CDN reference", /(?:fonts\.googleapis\.com|cdn\.jsdelivr\.net|unpkg\.com|cdnjs\.cloudflare\.com|api\.monolisa\.dev)/i]
   ];
 
   const textExts = new Set([".html", ".js", ".mjs", ".css", ".json", ".xml", ".md", ".svg", ".txt"]);
@@ -307,6 +337,62 @@ test("All 28 OMR entries (001-028), 28 Counterexamples (F1-F28), Entry 023/024/0
     assert.equal(txt.includes("Pending N=200 Seal"), false, `${label} must not contain stale 'Pending N=200 Seal'`);
     assert.equal(txt.includes("Awaiting SHA-384 Seal"), false, `${label} must not contain stale 'Awaiting SHA-384 Seal'`);
   }
+
+  // Milestone 2 checks: MonoLisa CSS stack without bundled MonoLisa fonts, 16/16 TI EdgeAI catalog, OMR archive, and lockstep parity
+  const cssStr = fs.readFileSync(path.join(REPO_ROOT, "luxury.css"), "utf8");
+  assert.ok(/--font-mono:\s*"MonoLisa"/i.test(cssStr), "luxury.css --font-mono must prepend \"MonoLisa\"");
+  assert.ok(/tabular-nums\s+slashed-zero/.test(cssStr), "luxury.css must declare tabular-nums slashed-zero");
+  const fontFiles = fs.readdirSync(path.join(REPO_ROOT, "assets/fonts"));
+  assert.equal(fontFiles.some((f) => /MonoLisa.*\.woff2/i.test(f)), false, "assets/fonts/ must not contain MonoLisa*.woff2");
+
+  for (const tok of [
+    'class="omr-filtration-svg"',
+    'id="sec-ti-catalog"',
+    'id="sec-omr-archive"',
+    "16/16",
+    "RTMDet",
+    "YOLOv8",
+    "YOLO11",
+    "DEIMv2",
+    "RF-DETR",
+    "Deformable-DETR",
+    "90e74d6a",
+    "TexasInstruments/YOLOX-Detection/discussions/1",
+    "TexasInstruments/RT-DETRv2-Detection/discussions/1",
+    "TexasInstruments/MobileNetV3-Classification/discussions/1",
+    "verify_proof_packet.py",
+    "DATA_DICTIONARY.md",
+    "TIMELINE.md",
+    "STORYBOARD.md",
+    "CITATION.cff",
+    "media/captures/README.md",
+    "zoe-mode v2.7.0",
+    "Entries 023-028",
+    "Verified Complete · Entry 027",
+    "Next Frontier · Entry 029+"
+  ]) {
+    assert.ok(researchHtml.includes(tok), `research/index.html missing Milestone 2 token: ${tok}`);
+  }
+  assert.equal(researchHtml.includes("Entry 023-026"), false, "research/index.html must not contain stale 'Entry 023-026'");
+  assert.equal(researchHtml.includes("Next Frontier · 02"), false, "research/index.html must not list completed Entry 027 as 'Next Frontier · 02'");
+
+  const buildPy = fs.readFileSync(path.join(REPO_ROOT, "tools/build_research_site.py"), "utf8");
+  const jsEntries = [...dataJs.matchAll(/^\s*id:\s*"(\d{3})"/gm)].map((m) => m[1]);
+  const jsCes = [...dataJs.matchAll(/^\s*id:\s*"(F\d+)"/gm)].map((m) => m[1]);
+  const jsModels = [...dataJs.matchAll(/\{\s*id:\s*"([^"]+)",\s*name:/g)].map((m) => m[1]);
+  const pyEntries = [...buildPy.slice(buildPy.indexOf("ENTRIES = ["), buildPy.indexOf("COUNTEREXAMPLES = [")).matchAll(/^\s*\("(\d{3})",/gm)].map((m) => m[1]);
+  const pyCes = [...buildPy.slice(buildPy.indexOf("COUNTEREXAMPLES = ["), buildPy.indexOf("MODELS = [")).matchAll(/^\s*\("(F\d+)",/gm)].map((m) => m[1]);
+  const pyModels = [...buildPy.slice(buildPy.indexOf("MODELS = ["), buildPy.indexOf("FIELD_GUIDE_DOMAINS")).matchAll(/^\s*\("([^"]+)",\s*"/gm)].map((m) => m[1]);
+  assert.equal(jsEntries.length, 28, "nuclide-data.js expected 28 entries");
+  assert.equal(jsCes.length, 28, "nuclide-data.js expected 28 counterexamples");
+  assert.equal(jsModels.length, 60, "nuclide-data.js expected 60 models");
+  assert.deepEqual(jsEntries, pyEntries, "OMR_ENTRIES / ENTRIES lockstep parity mismatch");
+  assert.deepEqual(jsCes, pyCes, "OMR_COUNTEREXAMPLES / COUNTEREXAMPLES lockstep parity mismatch");
+  assert.deepEqual(jsModels, pyModels, "OMR_MODELS / MODELS lockstep parity mismatch");
+
+  const featuredCeMatch = appJs.match(/var FEATURED_CE\s*=\s*\{([\s\S]*?)\};/);
+  assert.ok(featuredCeMatch && /\bF28\s*:\s*true\b/.test(featuredCeMatch[1]), "assets/nuclide-app.js FEATURED_CE must include F28: true");
+
   assert.ok(homeHtml.includes("assets/screenshots/gem-three-column.webp"), "index.html missing Meet GEM spotlight view");
   assert.ok(homeHtml.includes("Browse Model Registry"), "index.html missing Browse Model Registry link");
 
@@ -318,10 +404,50 @@ test("All 28 OMR entries (001-028), 28 Counterexamples (F1-F28), Entry 023/024/0
     "data-copy-prompt=\"install\"",
     "117/117 PASS",
     "63,766.4 ev/s",
-    "assets/screenshots/gem-three-column.webp"
+    "assets/screenshots/gem-three-column.webp",
+    "v2.4.0",
+    "v2.1.0",
+    "native/macos/",
+    "native/windows/",
+    "packaging/gem_windows.iss",
+    "gem-dashboard.rb",
+    "gem-dashboard.json",
+    "packaging/winget/manifests",
+    "caustic install-desktop",
+    "gem_functiongemma_lora_r8.npz",
+    "synchronous_observer_bisimulation_v1.json",
+    "AGENT_QUICKSTART.md",
+    "RELEASE_NOTES.md",
+    "gem_entry019_small_models_live.mp4",
+    "gem_entry020_functiongemma_lora_live.mp4",
+    "gem_entry021_absorb_and_live_fix.mp4",
+    'id="sec-gem-cli-all"'
   ]) {
     assert.ok(gemHtml.includes(tok), `gem/index.html missing required GEM token: ${tok}`);
   }
+
+  for (const shot of EXPECTED_GEM_SHOTS) {
+    assert.ok(gemHtml.includes(`assets/screenshots/${shot}`), `gem/index.html missing static screenshot view: ${shot}`);
+  }
+  assert.ok(
+    /<img\b[^>]*src=["']\.\.\/assets\/screenshots\/gem-setup-dialog\.webp["'][^>]*data-embed-defer=["']github["']/.test(gemHtml),
+    "gem/index.html gem-setup-dialog.webp must carry data-embed-defer=\"github\""
+  );
+
+  const cliAllMatch = gemHtml.match(/<details\b[^>]*id=["']sec-gem-cli-all["'][^>]*>([\s\S]*?)<\/details>/);
+  assert.ok(cliAllMatch, "gem/index.html missing #sec-gem-cli-all drawer");
+  const cliBodyMatch = cliAllMatch[1].match(/<tbody>([\s\S]*?)<\/tbody>/);
+  assert.ok(cliBodyMatch, "#sec-gem-cli-all missing <tbody>");
+  const cliCmds = [...cliBodyMatch[1].matchAll(/<tr><td class="mono-cell">([^<]+)<\/td>/g)].map((m) => m[1]);
+  const expectedCliCmds = [
+    "gui", "steer", "demo", "state", "emit", "probe", "models", "install-desktop",
+    "gateway", "hud", "shootout", "observe", "bench", "proxy", "claims", "taint",
+    "entropy", "code-check", "proofs", "stress", "export-csv", "compare", "preregister",
+    "sweep", "stats", "bundle", "audit", "eval", "zoe-status", "zoe-ask",
+    "sisters", "setup", "guides", "optimize", "frontier", "coprocessor", "absorb",
+    "pin", "seismograph", "doctor"
+  ];
+  assert.deepEqual(cliCmds, expectedCliCmds, "#sec-gem-cli-all must contain all 40 grounded CLI subcommands");
 });
 
 test("All 3 HTML pages preserve v52-editorial Obsidian Dark design system, strict CSP, zero inline code, and exact 3-item primary nav", () => {
@@ -368,11 +494,26 @@ test("Homepage / preserves Obsidian Dark hero, floating switcher/drawer, 4-card 
     "Researching LLMs with GEM",
     "Explore GEM",
     "Read research",
+    "dm-option-cards",
+    "opt-blue",
+    "opt-black",
+    "opt-pink",
+    "assets/art/opt-blue-hypercube.webp",
+    "assets/art/opt-black-phase-field.webp",
+    "assets/art/opt-pink-spiral.webp",
+    "28 pre-registered entries",
+    "28 counterexamples logged",
     "dm-systems-track",
     "dm-research-feed",
     "dm-footer"
   ]) {
     assert.ok(homeHtml.includes(tok), `index.html missing required token: ${tok}`);
+  }
+
+  const feedMatch = homeHtml.match(/<div class="dm-research-feed">([\s\S]*?)<\/div><\/div><\/section>/);
+  assert.ok(feedMatch, "index.html missing .dm-research-feed");
+  for (const entryLabel of ["Entry 028", "Entry 027", "Entry 026"]) {
+    assert.ok(feedMatch[1].includes(entryLabel), `dm-research-feed missing ${entryLabel}`);
   }
 
   for (const [label, txt] of [["luxury.css", cssStr]]) {

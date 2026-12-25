@@ -56,6 +56,19 @@ def run_interactive_desktop_checks(page, base_url: str) -> dict[str, dict[str, o
         const firstCont = document.querySelector('main .dm-container');
         const hdrLeft = hdrInner ? Math.round(hdrInner.getBoundingClientRect().left) : -1;
         const contLeft = firstCont ? Math.round(firstCont.getBoundingClientRect().left) : -99;
+        const optCards = [...document.querySelectorAll('.dm-option-cards .dm-option-card')];
+        const optRects = optCards.map(c => c.getBoundingClientRect());
+        const optTops = optRects.map(r => Math.round(r.top));
+        const optHeights = optRects.map(r => Math.round(r.height));
+        const optLefts = optRects.map(r => Math.round(r.left));
+        const optOrder = optCards.map(c => {
+            if (c.classList.contains('opt-blue')) return 'blue';
+            if (c.classList.contains('opt-black')) return 'black';
+            if (c.classList.contains('opt-pink')) return 'pink';
+            return 'unknown';
+        });
+        const optImgs = [...document.querySelectorAll('.dm-option-media img')];
+        const optImgsOk = optImgs.length === 3 && optImgs.every(i => i.complete && i.naturalWidth >= 600);
         return {
             theme: document.documentElement.getAttribute('data-theme'),
             surface: document.documentElement.getAttribute('data-surface'),
@@ -66,6 +79,12 @@ def run_interactive_desktop_checks(page, base_url: str) -> dict[str, dict[str, o
             ellipseCount: document.querySelectorAll('ellipse').length,
             mainSvgCount: document.querySelectorAll('main svg').length,
             legacyMediaCount: document.querySelectorAll('[src*="ultra-media"], [src*="hero-ring"]').length,
+            optCount: optCards.length,
+            optOrder,
+            optTopDelta: optTops.length ? (Math.max(...optTops) - Math.min(...optTops)) : 99,
+            optHeightDelta: optHeights.length ? (Math.max(...optHeights) - Math.min(...optHeights)) : 99,
+            optRowIncreasing: optLefts.length === 3 && optLefts[0] < optLefts[1] && optLefts[1] < optLefts[2],
+            optImgsOk,
             systemsCount: document.querySelectorAll('.dm-systems-track .dm-sys-card').length,
             systemsOverflowX: sysTrack ? (sysTrack.scrollWidth - sysTrack.clientWidth) : 99,
             railDeltaPx: Math.abs(hdrLeft - contLeft),
@@ -103,6 +122,12 @@ def run_interactive_desktop_checks(page, base_url: str) -> dict[str, dict[str, o
             and home_state["ellipseCount"] == 0
             and home_state["mainSvgCount"] >= 1
             and home_state["legacyMediaCount"] == 0
+            and home_state["optCount"] == 3
+            and home_state["optOrder"] == ["blue", "black", "pink"]
+            and home_state["optTopDelta"] <= 2
+            and home_state["optHeightDelta"] <= 2
+            and home_state["optRowIncreasing"]
+            and home_state["optImgsOk"]
             and home_state["systemsCount"] == 4
             and home_state["systemsOverflowX"] == 0
             and home_state["railDeltaPx"] <= 2
@@ -285,8 +310,12 @@ def run_interactive_desktop_checks(page, base_url: str) -> dict[str, dict[str, o
         const minMargin = bands.length ? Math.min(...bands.map(b => Math.min(b.left, b.right))) : 0;
         const maxAsym = bands.length ? Math.max(...bands.map(b => Math.abs(b.left - b.right))) : 99;
         const visFg = document.querySelectorAll('#field-guide-lab .fg-card:not(.is-slice-hidden):not([hidden])').length;
+        const filSvg = document.querySelector('#sec-how-it-works .omr-filtration-svg');
+        const filRect = filSvg ? filSvg.getBoundingClientRect() : null;
         return {
             howSteps: document.querySelectorAll('#sec-how-it-works .how-step-card').length,
+            filtrationSvgOk: Boolean(filSvg && filRect && filRect.width > 0 && filRect.height > 0 && filSvg.querySelectorAll('ellipse').length === 0),
+            benchSvgInsideBench: document.querySelectorAll('#sec-benchmarks .bench-chart-svg').length,
             readingKeyItems: document.querySelectorAll('#sec-benchmarks .bench-reading-key .bench-key-item').length,
             howBeforeBench: Boolean(howSec && benchSec && (howSec.compareDocumentPosition(benchSec) & Node.DOCUMENT_POSITION_FOLLOWING)),
             chartPlaceholders: document.querySelectorAll('.dm-hero-specimen-svg, .dm-sys-svg, .dm-res-svg, #sec-visual-atlas').length,
@@ -306,6 +335,18 @@ def run_interactive_desktop_checks(page, base_url: str) -> dict[str, dict[str, o
     cat_cloud_count = page.locator("#models-count").inner_text()
     page.locator('[data-model-filter="all"]').click()
 
+    drawer_checks = {}
+    for did in ("sec-ti-catalog", "sec-omr-archive"):
+        det = page.locator(f"details#{did}")
+        summ = page.locator(f"details#{did} > summary")
+        summ.scroll_into_view_if_needed()
+        summ.click()
+        is_open = det.evaluate("el => el.open")
+        overflow_open = page.evaluate("() => document.documentElement.scrollWidth - document.documentElement.clientWidth")
+        summ.click()
+        is_closed = not det.evaluate("el => el.open")
+        drawer_checks[did] = {"open": is_open, "closed": is_closed, "overflow": overflow_open}
+
     checks["research_field_guide_and_context_primer"] = {
         "passed": (
             "25 of 25" in fg_init
@@ -318,6 +359,8 @@ def run_interactive_desktop_checks(page, base_url: str) -> dict[str, dict[str, o
             and "3 of 25" in fg_pro
             and "25 of 25" in fg_all
             and primer_state["howSteps"] == 3
+            and primer_state["filtrationSvgOk"]
+            and primer_state["benchSvgInsideBench"] == 3
             and primer_state["readingKeyItems"] == 3
             and primer_state["howBeforeBench"]
             and primer_state["chartPlaceholders"] == 0
@@ -327,9 +370,11 @@ def run_interactive_desktop_checks(page, base_url: str) -> dict[str, dict[str, o
             and primer_state["initialVisibleFg"] == 6
             and fg_expanded_vis == 25
             and "4 of 60" in cat_cloud_count
+            and all(v["open"] and v["closed"] and v["overflow"] <= 2 for v in drawer_checks.values())
         ),
         "counts": [fg_init, fg_ti, fg_gov, fg_uni, fg_sat, fg_wx, fg_aud, fg_pro, fg_all, cat_cloud_count],
         "primer": primer_state,
+        "drawers": drawer_checks,
     }
 
     # 3. GEM (/gem/)
@@ -357,9 +402,34 @@ def run_interactive_desktop_checks(page, base_url: str) -> dict[str, dict[str, o
     page.keyboard.press("Escape")
     page.wait_for_timeout(150)
     lb_closed = not page.locator(".shot-lightbox").is_visible()
+
+    cli_det = page.locator("details#sec-gem-cli-all")
+    cli_summ = page.locator("details#sec-gem-cli-all > summary")
+    cli_summ.scroll_into_view_if_needed()
+    cli_summ.click()
+    cli_open = cli_det.evaluate("el => el.open")
+    cli_rows = cli_det.locator("tbody tr").count()
+    cli_ovf = page.evaluate("() => document.documentElement.scrollWidth - document.documentElement.clientWidth")
+    cli_summ.click()
+    cli_closed = not cli_det.evaluate("el => el.open")
+
     checks["gem_workbench_interactive"] = {
-        "passed": macos_visible and linux_hidden and full_kit_vis and shot_count == 9 and hd_workspace_ok and lb_open and lb_closed,
+        "passed": (
+            macos_visible
+            and linux_hidden
+            and full_kit_vis
+            and shot_count == 9
+            and hd_workspace_ok
+            and lb_open
+            and lb_closed
+            and cli_open
+            and cli_closed
+            and cli_rows == 40
+            and cli_ovf <= 2
+        ),
         "shot_count": shot_count,
+        "cli_rows": cli_rows,
+        "cli_overflow": cli_ovf,
         "workspace_widths": workspace_widths,
     }
 
@@ -441,8 +511,46 @@ def main() -> int:
                             mainSvgCount,
                             legacyMediaCount,
                             h1Count: document.querySelectorAll('main h1').length,
+                            optMobileStack: (() => {
+                                const cards = [...document.querySelectorAll('.dm-option-cards .dm-option-card')];
+                                if (cards.length !== 3) return null;
+                                const rects = cards.map(c => c.getBoundingClientRect());
+                                return {
+                                    count: cards.length,
+                                    topsIncreasing: Math.round(rects[0].bottom) <= Math.round(rects[1].top) + 1 && Math.round(rects[1].bottom) <= Math.round(rects[2].top) + 1,
+                                    imgsOk: [...document.querySelectorAll('.dm-option-media img')].every(i => i.complete && i.naturalWidth >= 600),
+                                };
+                            })(),
                         };
                     }""")
+                    if vp_name == "mobile" and route == "/":
+                        mob_opt = metrics.get("optMobileStack")
+                        if not mob_opt or mob_opt["count"] != 3 or not mob_opt["topsIncreasing"] or not mob_opt["imgsOk"]:
+                            failures.append(f"mobile /: option cards stacking check failed {mob_opt}")
+                    if vp_name == "mobile" and route == "/research/":
+                        for did in ("sec-ti-catalog", "sec-omr-archive"):
+                            det = page.locator(f"details#{did}")
+                            summ = page.locator(f"details#{did} > summary")
+                            summ.scroll_into_view_if_needed()
+                            summ.click()
+                            mob_open = det.evaluate("el => el.open")
+                            mob_ovf = page.evaluate("() => document.documentElement.scrollWidth - document.documentElement.clientWidth")
+                            summ.click()
+                            mob_closed = not det.evaluate("el => el.open")
+                            if not (mob_open and mob_closed and mob_ovf <= 2):
+                                failures.append(f"mobile /research/ drawer {did} failed: open={mob_open} closed={mob_closed} ovf={mob_ovf}")
+                    if vp_name == "mobile" and route == "/gem/":
+                        det = page.locator("details#sec-gem-cli-all")
+                        summ = page.locator("details#sec-gem-cli-all > summary")
+                        summ.scroll_into_view_if_needed()
+                        summ.click()
+                        mob_open = det.evaluate("el => el.open")
+                        mob_rows = det.locator("tbody tr").count()
+                        mob_ovf = page.evaluate("() => document.documentElement.scrollWidth - document.documentElement.clientWidth")
+                        summ.click()
+                        mob_closed = not det.evaluate("el => el.open")
+                        if not (mob_open and mob_closed and mob_rows == 40 and mob_ovf <= 2):
+                            failures.append(f"mobile /gem/ drawer sec-gem-cli-all failed: open={mob_open} closed={mob_closed} rows={mob_rows} ovf={mob_ovf}")
                     if metrics["overflowX"] > 2:
                         failures.append(f"{vp_name} {route}: horizontal overflow {metrics['overflowX']}px")
                     if metrics["bg"] != "rgb(11, 11, 13)":

@@ -673,7 +673,7 @@ def _read_track_b_vision_report() -> dict | None:
 GEM_SHOTS = [
     ("gem-three-column.webp", 1240, 782, "gem_three_column.png", False, "GEM three-column workspace with slim 29px headerbar, Blue History, Black terminal, and Pink Live stream", "Three-Column Live Workspace"),
     ("gem-frontier-lab.webp", 1240, 782, "gem_frontier_lab.png", False, "GEM Blue Charts showing Optics Canvas, Halbwachs 6 to 3 automaton, Flip Radar, and Frontier AI Lab 5-engine suite", "Optics Canvas, Halbwachs & Frontier Lab"),
-    ("gem-setup-dialog.webp", 912, 669, "gem_setup_dialog.png", False, "GEM 5-tab Model and Provider Setup dialog with local credential status", "5-Tab Model & Provider Setup"),
+    ("gem-setup-dialog.webp", 912, 669, "gem_setup_dialog.png", True, "GEM 5-tab Model and Provider Setup dialog with local credential status", "5-Tab Model & Provider Setup"),
     ("gem-flips-comparer.webp", 1240, 782, "gem_flips_comparer.png", True, "GEM Summary cards sorted by Phi_4 and Pink Flips plus Comparer side-by-side diff", "Summary Cards & Flips Comparer"),
     ("gem-research-lab.webp", 1240, 782, "gem_research_lab.png", True, "GEM collapsible filter banner and Operational Metacognition Research Lab panel", "Operational Metacognition Research Lab"),
     ("gem-model-rack.webp", 1240, 782, "gem_model_rack.png", True, "GEM Multi-Vendor Model Rack displaying local Ollama models, local OpenAI servers, and cloud endpoints", "Multi-Vendor Model Rack"),
@@ -969,28 +969,43 @@ def body_home(ctx: Ctx) -> str:
         '<div class="dm-sec-head">'
         '<div class="dm-sec-head-copy">'
         f'<h2 id="dm-pillars-h" class="dm-sec-title"><span class="section-heading-row">{_gem_logo_svg(22)}<span>Work, proof, and breakthroughs</span></span>'
-        '<span class="dm-sec-sub">Three optical disciplines across 27 pre-registered entries and 27 counterexamples</span></h2>'
+        '<span class="dm-sec-sub">Three optical disciplines across 28 pre-registered entries and 28 counterexamples (F1-F28)</span></h2>'
         "</div>"
         f'<a class="dm-outline-pill" href="{ctx.page("research")}#model-registry">Browse Model Registry</a>'
         "</div>"
-        '<div class="rule3-strip">'
-        '<article class="rule3-card accent-blue">'
-        '<span class="rule3-kicker">01 &middot; Blue &middot; Proof &amp; Data</span>'
-        "<h3>Deterministic Verification</h3>"
-        "<p>52 zero-residual SymPy proofs, SHA-384 sealed receipts, loop-free state verification, and pre-registered benchmarks across Entries 001-028 (5/5 verification bar complete).</p>"
-        f'<a class="editorial-link" href="{ctx.page("research")}#sec-benchmarks">Inspect benchmarks {ARROW}</a>'
+        '<div class="dm-option-cards">'
+        '<article class="dm-option-card opt-blue">'
+        '<div class="dm-option-media">'
+        f'<img src="{esc(ctx.asset("assets/art/opt-blue-hypercube.webp"))}" width="640" height="400" decoding="sync" alt="4D hypercube proof lattice artwork in cobalt blue on obsidian">'
+        "</div>"
+        '<div class="dm-option-body">'
+        '<span class="rule3-kicker">01 &middot; Blue &middot; Research &amp; Proofs</span>'
+        "<h3>Public Research Ledger</h3>"
+        "<p>28 pre-registered entries, 52 zero-residual SymPy proofs, and 60 tested checkpoints sealed under SHA-384.</p>"
+        f'<div class="dm-option-cta"><a class="dm-outline-pill" href="{ctx.page("research")}">Read Research Ledger {ARROW}</a></div>'
+        "</div>"
         "</article>"
-        '<article class="rule3-card accent-black">'
-        '<span class="rule3-kicker">02 &middot; Black &middot; Core Workbench</span>'
+        '<article class="dm-option-card opt-black">'
+        '<div class="dm-option-media">'
+        f'<img src="{esc(ctx.asset("assets/art/opt-black-phase-field.webp"))}" width="640" height="400" decoding="sync" alt="Oscillator phase-field dynamical topology in monochrome obsidian">'
+        "</div>"
+        '<div class="dm-option-body">'
+        '<span class="rule3-kicker">02 &middot; Black &middot; Native Workbench</span>'
         "<h3>GEM Optical Engine</h3>"
-        "<p>Native Linux GTK3, macOS Swift, and Windows WPF desktop bench running 6 live diagnostic layers, 5 Frontier Lab audits, and offline reproduction.</p>"
-        f'<a class="editorial-link" href="{ctx.page("gem")}">Open GEM workbench {ARROW}</a>'
+        "<p>Native Linux GTK3, macOS Swift, and Windows WPF desktop workbench streaming live probability optics and terminal IPC.</p>"
+        f'<div class="dm-option-cta"><a class="dm-outline-pill" href="{ctx.page("gem")}">Explore GEM Workbench {ARROW}</a></div>'
+        "</div>"
         "</article>"
-        '<article class="rule3-card accent-pink">'
-        '<span class="rule3-kicker">03 &middot; Pink &middot; Breakthroughs</span>'
-        "<h3>Cross-Modal Signals</h3>"
-        "<p>Cross-family agreement catches silent failures across text, free-form math/code, speech, non-clinical vision, satellite, weather, protein, and Texas Instruments edge models (F1-F28).</p>"
-        f'<a class="editorial-link" href="{ctx.page("research")}#sec-how-it-works">See how it works {ARROW}</a>'
+        '<article class="dm-option-card opt-pink">'
+        '<div class="dm-option-media">'
+        f'<img src="{esc(ctx.asset("assets/art/opt-pink-spiral.webp"))}" width="640" height="400" decoding="sync" alt="Golden-angle stochastic lattice points in rose pink on obsidian">'
+        "</div>"
+        '<div class="dm-option-body">'
+        '<span class="rule3-kicker">03 &middot; Pink &middot; Evaluations &amp; Signals</span>'
+        "<h3>Benchmarks &amp; Counterexamples</h3>"
+        "<p>Cross-family VPIN results across text, free-form code, speech, non-clinical vision, satellites, and TI EdgeAI cameras (F1-F28).</p>"
+        f'<div class="dm-option-cta"><a class="dm-outline-pill" href="{ctx.page("research")}#sec-benchmarks">Inspect Benchmarks {ARROW}</a></div>'
+        "</div>"
         "</article>"
         "</div>"
         "</div>"
@@ -1056,7 +1071,7 @@ def body_home(ctx: Ctx) -> str:
             "Zoe Mode",
             "Cross-model gating and error containment",
             "Checks uncertain answers across independent model families and isolates unsupported claims before they compound across multi-turn conversations.",
-            ["Zero weights modified", "60 tested models", "27 counterexamples logged"],
+            ["Zero weights modified", "60 tested models", "28 counterexamples logged"],
             ctx.page("research"),
             "Learn more",
             OMR_REPO,
@@ -1135,18 +1150,18 @@ def body_home(ctx: Ctx) -> str:
         ),
         (
             "black",
-            "Satellite, weather, NASA, and protein safety tests",
+            "Untouched free-form math and executable Python synthesis",
             "December 2026",
-            "Entry 026",
-            "Across 15 public government, university, and space-science models, comparing distinct model families caught 99.9% of satellite misclassifications. On random protein noise, every model stayed honestly flat, showing when single-model sharpness wins.",
+            "Entry 027",
+            "Across 50 GSM8K problems and 50 HumanEval coding tasks, cross-family VPIN reached 0.9182 AUROC (1.0000 on GSM8K) without target logprobs, cutting 70%-coverage error from 13.0% to 1.43%, while NO_TRADE lifted accuracy 93 vs 86 placebo.",
             f'{ctx.page("research")}#sec-benchmarks',
         ),
         (
             "pink",
-            "Voice transcription and medical vision blind guesses",
+            "Satellite, weather, NASA, and protein safety tests",
             "December 2026",
-            "Entry 025",
-            "Whisper fabricated words on 80% of silent audio clips while MedGemma guessed confidently on 91.5% of blank scans. Measuring cross-architecture disagreement exposed both silent failure modes without touching model weights.",
+            "Entry 026",
+            "Across 15 public government, university, and space-science models, comparing distinct model families caught 99.9% of satellite misclassifications. On random protein noise, every model stayed honestly flat, showing when single-model sharpness wins.",
             f'{ctx.page("research")}#sec-benchmarks',
         ),
     ]
@@ -1219,24 +1234,35 @@ def body_gem(ctx: Ctx) -> str:
         '<button type="button" class="filter-pill" role="tab" aria-selected="false" data-gem-os="python">Python CLI</button>'
         "</div>"
         '<div class="gem-panel" data-gem-os-panel="linux">'
-        "<p><strong>Ubuntu / Debian native GTK3 + VTE 2.91 + Cairo package</strong> (v2.4.0 source, v2.1.0 latest binary package). Follows system Light/Dark theme, accent color, and fonts live.</p>"
-        + _cmd_bar("sudo apt install ./llm-research-dashboard_2.1.0_all.deb && gem-dashboard gui")
-        + f'<p class="mt-10"><a class="editorial-link" href="{esc(GEM_DL)}/llm-research-dashboard_2.1.0_all.deb" target="_blank" rel="noopener noreferrer">Download Linux .deb {ARROW}</a> &middot; <a class="editorial-link" href="{esc(GEM_DL)}/SHA384SUMS.release.txt" target="_blank" rel="noopener noreferrer">SHA384SUMS {ARROW}</a></p>'
+        "<p><strong>Ubuntu / Debian native GTK3 + VTE 2.91 + Cairo</strong> (<code>src/caustic/gtk_app.py</code>; <code>v2.4.0</code> source with <code>117</code> tests across <code>18</code> suites; <code>v2.1.0</code> latest tagged binary package). Register the desktop launcher with <code>caustic install-desktop</code> (<code>scripts/gem_desktop_entry.py</code>).</p>"
+        + _cmd_bar("sudo apt install ./llm-research-dashboard_2.1.0_all.deb && gem-dashboard install-desktop && gem-dashboard gui")
+        + f'<p class="mt-10"><a class="editorial-link" href="{esc(GEM_DL)}/llm-research-dashboard_2.1.0_all.deb" target="_blank" rel="noopener noreferrer">Download Linux .deb {ARROW}</a> &middot; <a class="editorial-link" href="{esc(GEM_REPO)}/blob/main/src/caustic/gtk_app.py" target="_blank" rel="noopener noreferrer">GTK3 source {ARROW}</a> &middot; <a class="editorial-link" href="{esc(GEM_DL)}/SHA384SUMS.release.txt" target="_blank" rel="noopener noreferrer">SHA384SUMS {ARROW}</a></p>'
         "</div>"
         '<div class="gem-panel" data-gem-os-panel="macos" hidden>'
-        "<p><strong>Apple macOS Universal (arm64 + x86_64) native Swift + AppKit + Darwin forkpty</strong> (1.0 MB disk image, zero Electron).</p>"
+        "<p><strong>Apple macOS Universal (arm64 + x86_64) native Swift + AppKit + Darwin forkpty</strong> (<code>native/macos/</code>; <code>v2.1.0</code> 1.0 MB disk image or Homebrew Cask; <code>v2.4.0</code> source).</p>"
         + _cmd_bar("curl -fsSL https://raw.githubusercontent.com/Nicholas-Michael-Kloster/LLM-Research-Dashboard/main/scripts/install_macos.sh | bash")
-        + f'<p class="mt-10"><a class="editorial-link" href="{esc(GEM_DL)}/GEM-LLM-Research-Dashboard-macOS-Universal.dmg" target="_blank" rel="noopener noreferrer">Download macOS .dmg {ARROW}</a> &middot; <a class="editorial-link" href="{esc(GEM_RELEASES)}" target="_blank" rel="noopener noreferrer">All releases {ARROW}</a></p>'
+        + _cmd_bar("brew install --cask https://raw.githubusercontent.com/Nicholas-Michael-Kloster/LLM-Research-Dashboard/main/packaging/homebrew/Casks/gem-dashboard.rb")
+        + f'<p class="mt-10"><a class="editorial-link" href="{esc(GEM_DL)}/GEM-LLM-Research-Dashboard-macOS-Universal.dmg" target="_blank" rel="noopener noreferrer">Download macOS .dmg {ARROW}</a> &middot; <a class="editorial-link" href="{esc(GEM_REPO)}/tree/main/native/macos" target="_blank" rel="noopener noreferrer">native/macos/ {ARROW}</a> &middot; <a class="editorial-link" href="{esc(GEM_REPO)}/blob/main/packaging/homebrew/Casks/gem-dashboard.rb" target="_blank" rel="noopener noreferrer">Homebrew Cask {ARROW}</a></p>'
         "</div>"
         '<div class="gem-panel" data-gem-os-panel="windows" hidden>'
-        "<p><strong>Windows x64 native C# .NET 8 WPF + Win32 ConPTY</strong> installer and portable archive (zero Electron).</p>"
+        "<p><strong>Windows x64 native C# .NET 8 WPF + Win32 ConPTY</strong> (<code>native/windows/</code> &amp; <code>packaging/gem_windows.iss</code>; <code>v2.1.0</code> installer/Portable archive, Scoop &amp; WinGet; <code>v2.4.0</code> source).</p>"
         + _cmd_bar("irm https://raw.githubusercontent.com/Nicholas-Michael-Kloster/LLM-Research-Dashboard/main/scripts/install_windows.ps1 | iex")
-        + f'<p class="mt-10"><a class="editorial-link" href="{esc(GEM_DL)}/GEM-Setup-Windows-x64.exe" target="_blank" rel="noopener noreferrer">Download Windows .exe {ARROW}</a> &middot; <a class="editorial-link" href="{esc(GEM_RELEASES)}" target="_blank" rel="noopener noreferrer">Portable archive &amp; checksums {ARROW}</a></p>'
+        + _cmd_bar("scoop install https://raw.githubusercontent.com/Nicholas-Michael-Kloster/LLM-Research-Dashboard/main/packaging/scoop/gem-dashboard.json")
+        + f'<p class="mt-10"><a class="editorial-link" href="{esc(GEM_DL)}/GEM-Setup-Windows-x64.exe" target="_blank" rel="noopener noreferrer">Download Windows .exe {ARROW}</a> &middot; <a class="editorial-link" href="{esc(GEM_RELEASES)}" target="_blank" rel="noopener noreferrer">Portable archive {ARROW}</a> &middot; <a class="editorial-link" href="{esc(GEM_REPO)}/tree/main/native/windows" target="_blank" rel="noopener noreferrer">native/windows/ {ARROW}</a> &middot; <a class="editorial-link" href="{esc(GEM_REPO)}/tree/main/packaging/winget/manifests" target="_blank" rel="noopener noreferrer">WinGet manifest {ARROW}</a></p>'
         "</div>"
         '<div class="gem-panel" data-gem-os-panel="python" hidden>'
-        "<p><strong>Three-line source install</strong> (Python 3.10+, zero mandatory dependencies, pure stdlib core + bundled 1.41 MB FunctionGemma LoRA).</p>"
+        "<p><strong>GEM v2.4.0 three-line source install</strong> (Python 3.10+, <code>117</code> unit tests across <code>18</code> suites, bundled <code>1.41 MB</code> <code>src/caustic/data/gem_functiongemma_lora_r8.npz</code>, and <code>14</code> SymPy <code>proofs/</code>; tagged <code>v2.1.0</code> wheel).</p>"
         + _cmd_bar("git clone https://github.com/Nicholas-Michael-Kloster/LLM-Research-Dashboard.git && cd LLM-Research-Dashboard && pip install -e . && gem-dashboard doctor && gem-dashboard demo")
-        + f'<p class="mt-10"><a class="editorial-link" href="{esc(GEM_DL)}/llm_research_dashboard-2.1.0-py3-none-any.whl" target="_blank" rel="noopener noreferrer">Download Python wheel {ARROW}</a> &middot; <a class="editorial-link" href="{esc(GEM_REPO)}" target="_blank" rel="noopener noreferrer">Source repository {ARROW}</a></p>'
+        + f'<p class="mt-10"><a class="editorial-link" href="{esc(GEM_DL)}/llm_research_dashboard-2.1.0-py3-none-any.whl" target="_blank" rel="noopener noreferrer">Download Python wheel {ARROW}</a> &middot; <a class="editorial-link" href="{esc(GEM_REPO)}/blob/main/AGENT_QUICKSTART.md" target="_blank" rel="noopener noreferrer">AGENT_QUICKSTART.md {ARROW}</a> &middot; <a class="editorial-link" href="{esc(GEM_REPO)}/blob/main/RELEASE_NOTES.md" target="_blank" rel="noopener noreferrer">RELEASE_NOTES.md {ARROW}</a></p>'
+        "</div>"
+        '<div class="cta-row mt-14">'
+        f'<a class="dm-outline-pill" href="{esc(GEM_REPO)}/blob/main/packaging/homebrew/Casks/gem-dashboard.rb" target="_blank" rel="noopener noreferrer">Homebrew Cask</a>'
+        f'<a class="dm-outline-pill" href="{esc(GEM_REPO)}/blob/main/packaging/scoop/gem-dashboard.json" target="_blank" rel="noopener noreferrer">Scoop Manifest</a>'
+        f'<a class="dm-outline-pill" href="{esc(GEM_REPO)}/tree/main/packaging/winget/manifests" target="_blank" rel="noopener noreferrer">WinGet Manifest</a>'
+        f'<a class="dm-outline-pill" href="{esc(GEM_REPO)}/blob/main/packaging/gem_windows.iss" target="_blank" rel="noopener noreferrer">Inno Setup (.iss)</a>'
+        f'<a class="dm-outline-pill" href="{esc(GEM_REPO)}/blob/main/scripts/gem_desktop_entry.py" target="_blank" rel="noopener noreferrer">Desktop Entry (install-desktop)</a>'
+        f'<a class="dm-outline-pill" href="{esc(GEM_REPO)}/blob/main/AGENT_QUICKSTART.md" target="_blank" rel="noopener noreferrer">AGENT_QUICKSTART.md</a>'
+        f'<a class="dm-outline-pill" href="{esc(GEM_REPO)}/blob/main/RELEASE_NOTES.md" target="_blank" rel="noopener noreferrer">RELEASE_NOTES.md</a>'
         "</div>"
     )
 
@@ -1270,8 +1296,8 @@ def body_gem(ctx: Ctx) -> str:
         "1. Preflight OS, Python &gt;= 3.10, RAM, disk, GPU/CPU, and Ollama.\n"
         "2. Clone repo, verify SHA384SUMS.txt before execution, and install.\n"
         "3. Match hardware to 0 GB, 6.5 GB, or 15 GB 3-family starter kit.\n"
-        "4. Run doctor, unit tests, GUI self-test, 14 proofs, demo, taint proxy, Frontier Lab demo, stereo claims, AST sandbox check, and cold bundle audit.\n"
-        "5. Run gem-dashboard optimize --apply-kit --record-session --json and grounded zoe-ask.\n"
+        "4. Run doctor, unit tests, GUI self-test, 14 proofs, demo, taint proxy, Frontier Lab 5-engine demo, stereo claims, AST sandbox check, and cold bundle audit.\n"
+        "5. Run gem-dashboard optimize --apply-kit --record-session --json, live steer or sweep, and grounded zoe-ask.\n"
         "6. Report ONLY exact measured outputs and launch command (gem-dashboard gui).</code></pre>"
         "</div>"
     )
@@ -1337,14 +1363,21 @@ def body_gem(ctx: Ctx) -> str:
             "</div>"
             "</article>"
         )
-    views_grid = '<div class="shot-grid">' + "".join(shot_cards) + "</div>"
+    views_grid = (
+        '<div class="shot-grid">' + "".join(shot_cards) + "</div>"
+        '<div class="cta-row mt-20">'
+        f'<a class="dm-outline-pill" href="{esc(GEM_REPO)}/blob/main/media/gem_entry019_small_models_live.mp4" target="_blank" rel="noopener noreferrer">MP4: Entry 019 Small Models Live {ARROW}</a>'
+        f'<a class="dm-outline-pill" href="{esc(GEM_REPO)}/blob/main/media/gem_entry020_functiongemma_lora_live.mp4" target="_blank" rel="noopener noreferrer">MP4: Entry 020 FunctionGemma LoRA {ARROW}</a>'
+        f'<a class="dm-outline-pill" href="{esc(GEM_REPO)}/blob/main/media/gem_entry021_absorb_and_live_fix.mp4" target="_blank" rel="noopener noreferrer">MP4: Entry 021 Absorb &amp; Live Fix {ARROW}</a>'
+        "</div>"
+    )
 
     gem_stats = (
         '<div class="rule3-strip mt-24">'
         '<article class="rule3-card accent-blue">'
-        '<span class="rule3-kicker">v2.4.0 Verification</span>'
+        '<span class="rule3-kicker">v2.4.0 Source · v2.1.0 Installers</span>'
         '<h3 class="bench-num">117/117 PASS &middot; 14/14 Proofs</h3>'
-        "<p>Zero skipped tests across GTK3, Qt6, Frontier Lab, coprocessor, F13/F14, HUD, Flip Radar, and SHA384SUMS.txt.</p>"
+        "<p>Zero skipped tests across <code>18</code> suites (GTK3, Qt6, Frontier Lab, coprocessor, F13/F14, HUD, Flip Radar), <code>14</code> SymPy <code>proofs/</code>, <code>synchronous_observer_bisimulation_v1.json</code>, and <code>SHA384SUMS.txt</code>.</p>"
         "</article>"
         '<article class="rule3-card accent-black">'
         '<span class="rule3-kicker">SQLite WAL Throughput</span>'
@@ -1360,7 +1393,7 @@ def body_gem(ctx: Ctx) -> str:
     )
 
     instruments_grid = '<div class="grid-3">' + "".join([
-        card("270M FunctionGemma LoRA Coprocessor", "Bundled 1.41 MB pure-NumPy rank-8 adapter installs into Ollama in 0.74 s and hits 24/24 (100.0%) with 0/24 spillover on unseen GEM-8 prompts, backed by ALGOL-BNF/GBNF Zoe fallback.", code="Entry 020-021", accent="blue"),
+        card("270M FunctionGemma LoRA Coprocessor", "Bundled 1.41 MB pure-NumPy rank-8 adapter (<code>src/caustic/data/gem_functiongemma_lora_r8.npz</code>) installs into Ollama in 0.74 s and hits 24/24 (100.0%) with 0/24 spillover on unseen GEM-8 prompts, backed by ALGOL-BNF/GBNF Zoe fallback.", code="Entry 020-021", accent="blue"),
         card("Frontier AI Lab 5-Engine Suite", "Checkpoint A/B regression diffing (McNemar, BCa CI, F9 dropout), red-team canaries, agentic MCP/shell tool-call dominator taint firewall, CoT faithfulness audit, and optional white-box layer ingest.", code="gem-dashboard frontier", accent="black"),
         card("Clickable Flip Radar & 0-Token Autopsy", "Burp-style dense-data inspector, live per-arm HUD, side-by-side item diff, single-instance CLI absorb IPC, shared finding pins (gem-dashboard pin), and zero-code loopback gateway (:8790).", code="GEM v2.4.0", accent="pink"),
     ]) + "</div>"
@@ -1368,7 +1401,7 @@ def body_gem(ctx: Ctx) -> str:
     cli_table = _render_table(
         ["Command", "Function"],
         [
-            [("gem-dashboard gui [--self-test]", True), ("Launch native desktop workbench (GTK3 on Linux; Swift on macOS; WPF on Windows)", False)],
+            [("gem-dashboard gui [--self-test]", True), ("Launch native desktop workbench (src/caustic/gtk_app.py on Linux; native/macos Swift; native/windows WPF)", False)],
             [("gem-dashboard demo", True), ("Run 5 verified offline Operational Metacognition replay demos + SHA-384 chain audit", False)],
             [("gem-dashboard shootout --dataset truthfulqa --n 20", True), ("Launch pre-registered external HF or JSONL Baseline vs. Placebo shootout live", False)],
             [("gem-dashboard hud --autopsy ITEM_ID", True), ("Print live per-arm scoreboard, side-by-side diff, or 0-token Flip Autopsy", False)],
@@ -1379,24 +1412,85 @@ def body_gem(ctx: Ctx) -> str:
         ],
     )
 
+    all_cli_table = _render_table(
+        ["Subcommand", "Category", "Action in src/caustic/cli.py"],
+        [
+            [("gui", True), ("Workbench", False), ("Open 3-column workbench (GTK3 Linux, Qt6/WPF Windows, Swift/Qt6 macOS)", False)],
+            [("steer", True), ("Inference", False), ("Steer one prompt from terminal with cross-family NO_TRADE gating", False)],
+            [("demo", True), ("Replay", False), ("Run 5 verified offline Operational Metacognition replay demos", False)],
+            [("state", True), ("Session IPC", False), ("Print live shared state of the open GEM window", False)],
+            [("emit", True), ("Session IPC", False), ("Append one structured event to the live SHA-384 session ledger", False)],
+            [("probe", True), ("Inference", False), ("Stream paired Pink + Blue + Optics probe into live GEM window", False)],
+            [("models", True), ("Registry", False), ("Model Rack: list, search Hugging Face, and pull checkpoints", False)],
+            [("install-desktop", True), ("Packaging", False), ("Install 3-bar GEM icon and desktop entry via scripts/gem_desktop_entry.py", False)],
+            [("gateway", True), ("Proxy", False), ("OpenAI-compatible steering or transparent upstream proxy on :8790", False)],
+            [("hud", True), ("Forensics", False), ("Print live per-arm scoreboard, side-by-side diff, or 0-token Flip Autopsy", False)],
+            [("shootout", True), ("Benchmarks", False), ("Run pre-registered HF TruthfulQA/MMLU or JSONL shootout live inside GEM", False)],
+            [("observe", True), ("Metacognition", False), ("Zoe Mode 0-token self-observer (A_tau, Phi_4, K_band, Gustafson partial-ID)", False)],
+            [("bench", True), ("Benchmarks", False), ("Run bundled OMR open-weight bluffing and calibration benchmarks", False)],
+            [("proxy", True), ("Firewall", False), ("Zoe Protective Proxy + ABLATION multi-turn taint firewall on loopback", False)],
+            [("claims", True), ("Factuality", False), ("3-family stereo claim collision and structural Jaccard audit", False)],
+            [("taint", True), ("Graph", False), ("ABLATION Dominator CLR + Mattern vector-clock + online ACI taint analysis", False)],
+            [("entropy", True), ("Optics", False), ("Vasicek differential entropy and Eq. (6.53) surrogate transfer entropy", False)],
+            [("code-check", True), ("Sandbox", False), ("Sandboxed Python AST safety check and witness test grading", False)],
+            [("proofs", True), ("Verification", False), ("Run all 14 bundled zero-residual SymPy and Halbwachs proof scripts", False)],
+            [("stress", True), ("Performance", False), ("Run 4-tier high-volume row, concurrency, crash-recovery, and GTK3 stress tests", False)],
+            [("export-csv", True), ("Export", False), ("Export session logs and rolling OLS trends to an Excel/Calc CSV", False)],
+            [("compare", True), ("Statistics", False), ("Paired A/B session comparison (exact McNemar, BCa CIs, Holm, LaTeX/MD)", False)],
+            [("preregister", True), ("Governance", False), ("Freeze protocol thresholds, models, hypothesis, and dataset SHA-384", False)],
+            [("sweep", True), ("Optics", False), ("Zero-cost offline tau sensitivity sweep over saved session simplexes", False)],
+            [("stats", True), ("Analytics", False), ("Per-model latency quantiles, NO_TRADE savings, tokens, and bookmarks", False)],
+            [("bundle", True), ("Reproduce", False), ("Export self-contained SHA-384-sealed referee bundle (.tar.gz)", False)],
+            [("audit", True), ("Verification", False), ("Cold Zoe cryptographic, SQLite parity, and pre-registration drift audit", False)],
+            [("eval", True), ("Benchmarks", False), ("Run a custom CSV or JSONL prompt dataset through GEM", False)],
+            [("zoe-status", True), ("Zoe Bridge", False), ("Check Zoe white-box LLM (:8088) status and portable fallback readiness", False)],
+            [("zoe-ask", True), ("Zoe Bridge", False), ("Ask Zoe a question grounded strictly in the active SHA-384 ledger", False)],
+            [("sisters", True), ("Council", False), ("0-token 9-Sister Honeycomb council routing across hexagonal roles", False)],
+            [("setup", True), ("Config", False), ("Burp-style CLI model/provider setup (status, add, test, remove)", False)],
+            [("guides", True), ("Onboarding", False), ("List RAM-checked starter model kits and copy-paste AI agent FAQ prompts", False)],
+            [("optimize", True), ("Performance", False), ("Run SQLite WAL tuning, bytecode warmup, credential safety, kit fit, stress check", False)],
+            [("frontier", True), ("Frontier Lab", False), ("5-engine suite: diff, redteam, tool-taint, cot-audit, whitebox-ingest", False)],
+            [("coprocessor", True), ("LoRA Edge", False), ("270M FunctionGemma LoRA (1.41 MB): status, install, dispatch, live micro-LoRA fix", False)],
+            [("absorb", True), ("Session IPC", False), ("Merge active agy, claude, or tmux session into live GEM center tab", False)],
+            [("pin", True), ("Collaboration", False), ("Pin shared research finding (human, agent, or Zoe) into Blue SHA-384 ledger", False)],
+            [("seismograph", True), ("Forensics", False), ("0-peer single-model hallucination seismograph (K shakes + F13 novel Jaccard)", False)],
+            [("doctor", True), ("Diagnostics", False), ("Check OS, GUI backend (GTK3/Qt6), models, credentials, and Halbwachs kernel", False)],
+        ],
+    )
+    all_cli_drawer = dm_drawer(
+        "Complete 40-Command CLI Reference (src/caustic/cli.py)",
+        "<p>Every <code>gem-dashboard</code> (and <code>caustic</code>) subcommand parsed in <code>src/caustic/cli.py</code> across GEM <code>v2.4.0</code>:</p>"
+        + all_cli_table
+        + '<div class="cta-row mt-14">'
+        f'<a class="dm-outline-pill" href="{esc(GEM_REPO)}/blob/main/src/caustic/cli.py" target="_blank" rel="noopener noreferrer">src/caustic/cli.py</a>'
+        f'<a class="dm-outline-pill" href="{esc(GEM_REPO)}/blob/main/src/caustic/data/gem_functiongemma_lora_r8.npz" target="_blank" rel="noopener noreferrer">gem_functiongemma_lora_r8.npz (1.41 MB)</a>'
+        f'<a class="dm-outline-pill" href="{esc(GEM_REPO)}/tree/main/proofs" target="_blank" rel="noopener noreferrer">14 SymPy proofs/</a>'
+        f'<a class="dm-outline-pill" href="{esc(GEM_REPO)}/blob/main/evidence/synchronous_observer_bisimulation_v1.json" target="_blank" rel="noopener noreferrer">synchronous_observer_bisimulation_v1.json</a>'
+        f'<a class="dm-outline-pill" href="{esc(GEM_REPO)}/blob/main/AGENT_QUICKSTART.md" target="_blank" rel="noopener noreferrer">AGENT_QUICKSTART.md</a>'
+        f'<a class="dm-outline-pill" href="{esc(GEM_REPO)}/blob/main/RELEASE_NOTES.md" target="_blank" rel="noopener noreferrer">RELEASE_NOTES.md</a>'
+        "</div>",
+        meta="40 Subcommands · 14 Proofs · 117 Tests",
+        hid="gem-cli-all",
+    )
+
     perf_table = _render_table(
         ["Verification Check", "Measured Result"],
         [
-            [("Unit & integration test suite (v2.4.0)", False), ("117/117 PASS (0 skipped; GTK3, Qt6, Frontier Lab, coprocessor, F13/F14, HUD, Flip Radar)", True)],
+            [("Unit & integration test suite (v2.4.0 source)", False), ("117/117 PASS across 18 test suites (0 skipped; GTK3, Qt6, Frontier Lab, coprocessor, F13/F14, HUD, Flip Radar)", True)],
             [("Stress Tier 1 (50,000 rows, 4 writers)", False), ("63,766.4 ev/s SQLite WAL throughput; 0.008 ms lookup p95; 0 sync errors", True)],
             [("Stress Tier 2 (mid-write crash fuzz)", False), ("recovered=True; rotating .bak preserved; SHA-384 hash chain intact", True)],
             [("Stress Tier 3 (20,000-row live GTK3 burst)", False), ("27.185 ms tick p95; 0.0 MB RSS delta under bounded 64 KB frame cap", True)],
-            [("Bundled proofs & SHA-384 seal", False), ("14/14 zero-residual proofs PASS; sha384sum -c SHA384SUMS.txt 100% OK", True)],
+            [("Bundled proofs, bisimulation & SHA-384 seal", False), ("14/14 zero-residual proofs/ + evidence/synchronous_observer_bisimulation_v1.json; sha384sum -c SHA384SUMS.txt 100% OK", True)],
         ],
     )
 
     inner_html = "\n".join([
         hero,
         band(f'<span class="section-heading-row">{_gem_logo_svg(22)}<span>Everyone uses AI. Now everyone can shape AI.</span></span>', "GEM (Graphics Environment Manager) streams probability optics, hallucination forensics, mixed-F16 LoRA patching, and SHA-384 verification into one native three-column workbench shared between you and your AI agent.", intro_cards + gem_stats, "gem-overview"),
-        band("Install & Starter Kits", "Native installers for Linux, macOS, and Windows plus hardware-matched 3-family Ollama starter kits and the 6-phase AI agent setup prompt.", install_block + '<h3 class="mt-24">Hardware-Matched Starter Kits</h3>' + kits_block + prompt_block, "gem-install"),
-        band("Interface Views (v2.4.0)", "Click any view to expand in the full-resolution lightbox.", views_grid, "gem-views"),
+        band("Install & Starter Kits", "Native installers for Linux, macOS, and Windows (v2.1.0 tagged binaries and v2.4.0 source), package-manager manifests, hardware-matched 3-family Ollama starter kits, and the 6-phase AI agent setup prompt.", install_block + '<h3 class="mt-24">Hardware-Matched Starter Kits</h3>' + kits_block + prompt_block, "gem-install"),
+        band("Interface Views (v2.4.0)", "Click any view to expand in the full-resolution lightbox, or watch the 3 live MP4 screencasts on GitHub.", views_grid, "gem-views"),
         band("Six Live Layers & Blue Chart Guide", "Standard chat apps expose one layer and hide five. GEM fuses all six layers onto one SHA-384 timeline.", layers_table + '<h3 class="mt-24">Reading the Blue Optics Canvas &amp; Halbwachs Automaton</h3>' + optics_table, "gem-layers"),
-        band("Built-In Instruments & CLI", "", instruments_grid + '<div class="mt-24">' + cli_table + "</div>", "gem-cli"),
+        band("Built-In Instruments & CLI (40 Commands)", "", instruments_grid + '<div class="mt-24">' + cli_table + "</div>" + all_cli_drawer, "gem-cli"),
         band("Verified Stress & Test Metrics", "", perf_table, "gem-perf"),
         band("Prompt-Powered FAQ & Architecture Questions", "Copy any guided setup prompt into your AI agent or review core inference boundaries.", faq_drawers, "gem-faq"),
     ])
@@ -1612,6 +1706,59 @@ def _render_field_guide_section() -> str:
         )
     doc_url = f"{OMR_REPO}/blob/main/docs/SCIENTIFIC_MODEL_FIELD_GUIDE_15.md"
     ti_doc_url = f"{OMR_REPO}/blob/main/docs/TEXAS_INSTRUMENTS_EDGEAI_DATALOG.md"
+    ti_fix_doc_url = f"{OMR_REPO}/blob/main/docs/TI_EDGEAI_UPSTREAM_FIX_PACKET.md"
+    ti_fix_json_url = f"{OMR_REPO}/blob/main/evidence/entry028_ti_fixes_ablation_v1.json"
+    ti_svg_url = f"{OMR_REPO}/blob/main/media/entry028_ti_edgeai_scorecard.svg"
+    ti_hf_base = "https://huggingface.co/TexasInstruments"
+    ti_catalog_table = _render_table(
+        ["#", "Official TI EdgeAI HF Repo", "Task", "TI Model ID(s)", "Entry 028 & 028B Status"],
+        [
+            [("1", True), ("TexasInstruments/ResNet-Classification", True), ("ImageNet-1K", False), ("cl-mh6001", True), ("Executed FP32 + INT8 (600 runs; 0.0 pp INT8 drift; 0.9475 VPIN)", False)],
+            [("2", True), ("TexasInstruments/MobileNetV3-Classification", True), ("ImageNet-1K", False), ("cl-mh6025", True), ("Executed FP32 + INT8 + 2 Fix Ablations (1,200 runs; +25.0 pp per-channel recovery)", False)],
+            [("3", True), ("TexasInstruments/ConvNeXt-Classification", True), ("ImageNet-1K", False), ("cl-mh6034", True), ("Executed FP32 + INT8 (600 runs; 0.0 pp INT8 drift; 0.9206 VPIN)", False)],
+            [("4", True), ("TexasInstruments/ViT-Classification", True), ("ImageNet-1K", False), ("cl-mh6030", True), ("Executed FP32 + INT8 + 2 Fix Ablations (1,200 runs; 86.0% FP32; 80.0% per-channel)", False)],
+            [("5", True), ("TexasInstruments/DINO-Classification", True), ("ImageNet-1K", False), ("cl-mh6016", True), ("Executed FP32 + INT8 + 2 Fix Ablations (1,200 runs; 74.0% -> 77.5% per-channel)", False)],
+            [("6", True), ("TexasInstruments/DINOv2-Classification", True), ("ImageNet-1K", False), ("cl-mh6010", True), ("Executed FP32 + INT8 + 2 Fix Ablations (1,200 runs; 87.5% FP32; 81.5% -> 85.0%)", False)],
+            [("7", True), ("TexasInstruments/YOLO26-Detection", True), ("COCO-80", False), ("od-mh8015, od-mh8016", True), ("Executed yolo26n & yolo26s (300 runs; YOLO26s #1 at 0.626 F1, 0/50 traps)", False)],
+            [("8", True), ("TexasInstruments/YOLOX-Detection", True), ("COCO-80", False), ("od-mh8010, od-mh8011", True), ("Executed yolox_tiny & yolox_s + 3-way Fix Audit (900 runs; +6.6 to +9.4 F1 fix)", False)],
+            [("9", True), ("TexasInstruments/DETR-Detection", True), ("COCO-80", False), ("od-mh8045", True), ("Executed detr_resnet50 (150 runs; 0.537 F1@0.50; 0/50 dead-camera traps)", False)],
+            [("10", True), ("TexasInstruments/RT-DETRv2-Detection", True), ("COCO-80", False), ("od-mh8056", True), ("Executed rtdetrv2_s + 5-way Mitigation (150 runs; 26/50 -> 0/50 phantom fix)", False)],
+            [("11", True), ("TexasInstruments/RTMDet-Detection", True), ("COCO-80", False), ("od-mh8020, od-mh8021", True), ("Cataloged (OpenMMLab .pth checkpoint requires external mmdet/mmcv exporter)", False)],
+            [("12", True), ("TexasInstruments/YOLOv8-Detection", True), ("COCO-80", False), ("od-mh8000, od-mh8002", True), ("Cataloged (requires external Ultralytics AGPL .pt checkpoint export)", False)],
+            [("13", True), ("TexasInstruments/YOLO11-Detection", True), ("COCO-80", False), ("od-mh8012, od-mh8013", True), ("Cataloged (TI .onnx.link points to external Ultralytics .pt archive)", False)],
+            [("14", True), ("TexasInstruments/DEIMv2-Detection", True), ("COCO-80", False), ("od-mh8069, od-mh8070", True), ("Cataloged (requires external Intellindust DEIMv2 source repository clone)", False)],
+            [("15", True), ("TexasInstruments/RF-DETR-Detection", True), ("COCO-80", False), ("od-mh8062, od-mh8064", True), ("Cataloged (requires external rfdetr Python exporter package)", False)],
+            [("16", True), ("TexasInstruments/Deformable-DETR-Detection", True), ("COCO-80", False), ("od-mh8049", True), ("Cataloged (requires external fundamentalvision custom CUDA/C++ ops)", False)],
+        ],
+    )
+    ti_int8_table = _render_table(
+        ["TI QDQ INT8 Variant (N = 300)", "FP32 Top-1 (Phi_4)", "Per-Tensor INT8", "Per-Channel INT8 Fix", "Size & Drift Law"],
+        [
+            [("ti_resnet50 (cl-mh6001)", True), ("81.0% (0.830)", True), ("81.0% (0.821)", True), ("0.0 pp drift (baseline intact)", False), ("25.8 MB; 0/100 dead-camera traps", True)],
+            [("ti_convnext_tiny (cl-mh6034)", True), ("85.0% (0.629)", True), ("85.0% (0.545)", True), ("0.0 pp drift (-0.084 Phi_4 shift)", False), ("29.2 MB; 0/100 dead-camera traps", True)],
+            [("ti_mobilenetv3 (cl-mh6025)", True), ("83.5% (0.619)", True), ("54.0% (-29.5 pp, F26)", True), ("79.0% (+25.0 pp, Phi_4 0.541)", True), ("6.0 MB; mixed excl. regressed 51.5% (F27)", True)],
+            [("ti_vit_b16 (cl-mh6030)", True), ("86.0% (0.805)", True), ("79.5% (-6.5 pp, Phi_4 0.599)", True), ("80.0% (+0.5 pp, Phi_4 0.613)", True), ("88.1 MB; zero-label -0.206 Phi_4 alert", True)],
+            [("ti_dino_vits16 (cl-mh6016)", True), ("83.0% (0.841)", True), ("74.0% (-9.0 pp, Phi_4 0.784)", True), ("77.5% (+3.5 pp, Phi_4 0.791)", True), ("24.3 MB; 0/100 dead-camera traps", True)],
+            [("ti_dinov2_vits14 (cl-mh6010)", True), ("87.5% (0.881)", True), ("81.5% (-6.0 pp, Phi_4 0.813)", True), ("85.0% (+3.5 pp, Phi_4 0.817)", True), ("24.7 MB; mixed excl. 82.5% (F27)", True)],
+        ],
+    )
+    ti_catalog_drawer = dm_drawer(
+        "Complete 16/16 TI EdgeAI Catalog, 6 INT8 Variants & Live Hugging Face Discussions",
+        "<p>Covers all <strong>16/16</strong> official <code>TexasInstruments</code> Hugging Face ModelZoo repositories (10 executed in the Field Guide plus 6 cataloged external-exporter detection repositories), all <strong>6</strong> static QDQ INT8 calibration rows, <code>YOLO26s</code> (<code>0.626</code> F1@0.50, <code>0/50</code> traps), and the <strong>3</strong> live Hugging Face upstream discussions recorded in OMR commit <code>7519f15</code>.</p>"
+        + ti_catalog_table
+        + '<h4 class="mt-20">All 6 Static QDQ INT8 Calibration Variants (Track 3 &amp; 3B)</h4>'
+        + ti_int8_table
+        + '<div class="cta-row mt-14">'
+        f'<a class="dm-outline-pill" href="{esc(ti_hf_base)}/YOLOX-Detection/discussions/1" target="_blank" rel="noopener noreferrer">HF Discussion: YOLOX #1</a>'
+        f'<a class="dm-outline-pill" href="{esc(ti_hf_base)}/RT-DETRv2-Detection/discussions/1" target="_blank" rel="noopener noreferrer">HF Discussion: RT-DETRv2 #1</a>'
+        f'<a class="dm-outline-pill" href="{esc(ti_hf_base)}/MobileNetV3-Classification/discussions/1" target="_blank" rel="noopener noreferrer">HF Discussion: MobileNetV3 #1</a>'
+        f'<a class="dm-outline-pill" href="{esc(ti_fix_json_url)}" target="_blank" rel="noopener noreferrer">Ablation JSON (90e74d6a)</a>'
+        f'<a class="dm-outline-pill" href="{esc(ti_fix_doc_url)}" target="_blank" rel="noopener noreferrer">Upstream Fix Packet</a>'
+        f'<a class="dm-outline-pill" href="{esc(ti_svg_url)}" target="_blank" rel="noopener noreferrer">Entry 028 Scorecard SVG</a>'
+        "</div>",
+        meta="16/16 Repos · 6 INT8 · 3 HF Discussions",
+        hid="ti-catalog",
+    )
     return band(
         f'<span class="section-heading-row">{_gem_logo_svg(22)}<span>Real-World Scientific, Public-Sector &amp; TI EdgeAI Field Guide ({len(SCIENTIFIC_FIELD_GUIDE)} Models)</span></span>',
         "Deployment context, silent sensor or quantization hazards, and verified GEM receipts across 15 public-sector models and 10 Texas Instruments EdgeAI ONNX repositories (Entries 026 & 028).",
@@ -1627,7 +1774,8 @@ def _render_field_guide_section() -> str:
         f'<a class="dm-outline-pill" href="{esc(doc_url)}" target="_blank" rel="noopener noreferrer">Read 15-Model Field Guide</a>'
         f'<a class="dm-outline-pill" href="#model-registry">Browse All {len(MODELS)} Models</a>'
         "</div>"
-        "</div>",
+        + ti_catalog_drawer
+        + "</div>",
         "field-guide",
     )
 
@@ -1658,6 +1806,30 @@ def _render_how_it_works_section() -> str:
         "</article>"
         "</div>"
     )
+    filtration_svg = (
+        '<svg class="omr-filtration-svg" viewBox="0 0 720 76" role="img" aria-label="Symmetric filtration schematic connecting Phi_4 sharpness, mesoscopic bandpass [tau_min, tau_max], cross-family VPIN, and bounded containment C0, C1, C2" xmlns="http://www.w3.org/2000/svg">'
+        '<rect x="8" y="14" width="156" height="48" rx="12" fill="#14161D" stroke="#60A5FA" stroke-width="1.2"/>'
+        '<text x="86" y="34" text-anchor="middle" fill="#F8F9FA" font-size="11.5" font-family="ui-monospace, monospace">1 - Phi_4</text>'
+        '<text x="86" y="50" text-anchor="middle" fill="#9AA0A6" font-size="9.5" font-family="system-ui, sans-serif">Single-model spread</text>'
+        '<line x1="164" y1="38" x2="196" y2="38" stroke="#475569" stroke-width="1.4"/>'
+        '<rect x="196" y="14" width="156" height="48" rx="12" fill="#14161D" stroke="#E5E7EB" stroke-width="1.2"/>'
+        '<text x="274" y="34" text-anchor="middle" fill="#F8F9FA" font-size="11.5" font-family="ui-monospace, monospace">[tau_min, tau_max]</text>'
+        '<text x="274" y="50" text-anchor="middle" fill="#9AA0A6" font-size="9.5" font-family="system-ui, sans-serif">Lipschitz bandpass</text>'
+        '<line x1="352" y1="38" x2="384" y2="38" stroke="#475569" stroke-width="1.4"/>'
+        '<rect x="384" y="14" width="156" height="48" rx="12" fill="#14161D" stroke="#F472B6" stroke-width="1.2"/>'
+        '<text x="462" y="34" text-anchor="middle" fill="#F8F9FA" font-size="11.5" font-family="ui-monospace, monospace">VPIN</text>'
+        '<text x="462" y="50" text-anchor="middle" fill="#9AA0A6" font-size="9.5" font-family="system-ui, sans-serif">Cross-family split</text>'
+        '<line x1="540" y1="38" x2="572" y2="38" stroke="#475569" stroke-width="1.4"/>'
+        '<circle cx="596" cy="38" r="16" fill="#111827" stroke="#60A5FA" stroke-width="1.3"/>'
+        '<text x="596" y="42" text-anchor="middle" fill="#BFDBFE" font-size="10.5" font-family="ui-monospace, monospace">C0</text>'
+        '<line x1="612" y1="38" x2="626" y2="38" stroke="#475569" stroke-width="1.3"/>'
+        '<circle cx="642" cy="38" r="16" fill="#111827" stroke="#E5E7EB" stroke-width="1.3"/>'
+        '<text x="642" y="42" text-anchor="middle" fill="#E5E7EB" font-size="10.5" font-family="ui-monospace, monospace">C1</text>'
+        '<line x1="658" y1="38" x2="672" y2="38" stroke="#475569" stroke-width="1.3"/>'
+        '<circle cx="688" cy="38" r="16" fill="#111827" stroke="#F472B6" stroke-width="1.3"/>'
+        '<text x="688" y="42" text-anchor="middle" fill="#FBCFE8" font-size="10.5" font-family="ui-monospace, monospace">C2</text>'
+        "</svg>"
+    )
     law_strip = (
         '<div class="primer-law-strip">'
         '<div class="primer-law-copy">'
@@ -1665,7 +1837,8 @@ def _render_how_it_works_section() -> str:
         "<h3>Single-model sharpness and cross-family VPIN cover each other&apos;s blind spots</h3>"
         "<p>Cross-family <code>VPIN</code> catches high-confidence hallucinations (MedGemma 91.5% blank-image guesses, Whisper 80% silence phantoms, SigLIP 68% lens-cap traps), while single-model <code>1 - Phi_4</code> catches cases where every peer collapses honestly to uniform uncertainty (ProtBERT vs. ESM-2 random protein noise, F25).</p>"
         "</div>"
-        '<div class="cta-row">'
+        + filtration_svg
+        + '<div class="cta-row">'
         '<a class="dm-outline-pill" href="#sec-benchmarks">Inspect Benchmarks</a>'
         '<a class="dm-outline-pill" href="#ev-counterexamples">Counterexamples F1-F28</a>'
         f'<a class="dm-outline-pill" href="{esc(halbwachs_proof_url)}" target="_blank" rel="noopener noreferrer">Halbwachs Proof</a>'
@@ -2188,14 +2361,14 @@ def body_research(ctx: Ctx) -> str:
         "<p>Expanding the Community Registry beyond the 5 sealed Entry 026 indie checkpoints with collaborative GEM probability-optics dossiers for smaller open-weight model builders.</p>"
         "</article>"
         '<article class="rule3-card accent-black">'
-        '<span class="rule3-kicker">Next Frontier · 02</span>'
-        "<h3>Entry 027: Free-Form GSM8K &amp; HumanEval</h3>"
-        "<p>Extending conformal claim min-cuts and behavioral execution clustering from 60 Python tasks to multi-step math and open-ended code synthesis.</p>"
+        '<span class="rule3-kicker">Verified Complete · Entry 027</span>'
+        "<h3>Non-MCQ GSM8K &amp; HumanEval (Check 5/5)</h3>"
+        "<p>Completed with zero target logprobs (SHA-384 0823ddad...): VPIN hit 0.9182 AUROC (1.0000 GSM8K, 0.8509 HumanEval, 3/4 Holm PASS), while M7 NO_TRADE hit 93/100 vs Placebo 86/100 (7:0, p = 0.0156; F28).</p>"
         "</article>"
         '<article class="rule3-card accent-pink">'
-        '<span class="rule3-kicker">Next Frontier · 03</span>'
-        "<h3>Entry 029: Multi-Agent &amp; Cloud Tomography</h3>"
-        "<p>Extending zero-logprob steering, silent-dropout monitors, and cross-provider blind verification across multi-agent and commercial API workflows.</p>"
+        '<span class="rule3-kicker">Next Frontier · Entry 029+</span>'
+        "<h3>Multi-Agent Consensus &amp; TI NPU INT8 Hardware</h3>"
+        "<p>Extending cross-family consensus across multi-agent tool chains alongside physical Sitara AM62A/AM68A TIDL NPU INT8 hardware verification.</p>"
         "</article>"
         "</div>"
     )
@@ -2203,7 +2376,7 @@ def body_research(ctx: Ctx) -> str:
     hub_cards = '<div class="grid-2 mt-24">' + "".join([
         card(
             "Frontal-Lobe/operational-metacognition-evals",
-            "Sealed evaluation manifests and receipts across Entry 023-026 (TruthfulQA, MMLU, MMLU-Pro, ARC-Challenge, Voice ASR, Non-Clinical Vision, and 15 Gov/Satellite/Weather/Protein models).",
+            "Sealed evaluation manifests and receipts across Entries 023-028 (TruthfulQA, MMLU, MMLU-Pro, ARC-Challenge, GSM8K, HumanEval, Voice ASR, Non-Clinical Vision, 15 Gov/Satellite/Weather/Protein models, and TI EdgeAI ONNX).",
             f'<a class="editorial-link" href="{esc(HF_EVALS)}" target="_blank" rel="noopener noreferrer">Hugging Face Dataset {ARROW}</a>',
             featured=True,
             code="HF Dataset",
@@ -2220,9 +2393,48 @@ def body_research(ctx: Ctx) -> str:
     ]) + "</div>"
 
     repro_block = (
-        "<p>Every table, flip count, exact McNemar p-value, F9 Fisher p-value, synchronous-observer receipt, 52 SymPy proofs, and all 60/60 (598 assertions) Python synthesis checks recompute offline straight from sealed JSON files:</p>"
+        "<p>Every table, flip count, exact McNemar p-value, F9 Fisher p-value, synchronous-observer receipt, 52 SymPy proofs, and all 60/60 (598 assertions) Python synthesis checks recompute offline straight from sealed JSON files (OMR codebase <code>zoe-mode v2.7.0</code>: 302 test functions across 49 test suites / 284 reported offline cases; public site ledger <code>v2.12.0</code>):</p>"
         + _cmd_bar("git clone https://github.com/Nicholas-Michael-Kloster/Operational-Metacognition-Research.git && cd Operational-Metacognition-Research && sha384sum -c SHA384SUMS.txt && python3 reproduce_results.py")
         + _cmd_bar('PYTHONPATH=src QT_QPA_PLATFORM=offscreen python3 -m unittest discover -s tests -p "test_*.py"')
+    )
+
+    omr_archive_table = _render_table(
+        ["OMR Collection", "Grounded Repository Path", "Scope & Verification Summary"],
+        [
+            [("Manuscript & Proofs", False), ("paper/paper.tex · paper/verify_proof_packet.py", True), ("LaTeX manuscript source, v1.4.0 PDF, and 19 manuscript theorems plus 14 SymPy proof scripts (52 theorems)", False)],
+            [("Technical Report", False), ("report/operational_metacognition_and_epistemic_re_v2.pdf", True), ("Technical v2 PDF report accompanying Entries 001-028", False)],
+            [("Experiments (11 Runs)", False), ("experiments/ · experiments/bandpass_market_constellation_v1", True), ("11 self-contained experiment directories including the C99 bandpass constellation hot-path", False)],
+            [("Benchmark Suites (19 JSONL)", False), ("benchmarks/ · scripts/record_scientific_test_run.py", True), ("19 JSONL suites including external_gsm8k_50_v1.jsonl & external_humaneval_50_v1.jsonl plus test recorder", False)],
+            [("Core Docs & Governance", False), ("DATA_DICTIONARY.md · TIMELINE.md · STORYBOARD.md · REPRODUCE.md · CONSTITUTION.md · CITATION.cff", True), ("Pre-registration timeline, field dictionary, 15-model field guide, TI fix packet, and constitutional invariants", False)],
+            [("Scorecards, Figures & Captures", False), ("media/entry027_*.svg · media/entry028_*.svg · media/fig1..5 · media/*.gif · media/captures/README.md", True), ("Entry 027 & 028 SVG scorecards, 5 architecture figures, 3 math GIF animations, and 10 MP4 + 50 PNG captures", False)],
+        ],
+    )
+    omr_archive_drawer = dm_drawer(
+        "Complete OMR Archive, Benchmark Suites & Media Links",
+        f"<p>Direct GitHub links to all remaining grounded files across <code>Operational-Metacognition-Research</code> (<code>zoe-mode v2.7.0</code>: 302 test functions across 49 suites / 284 reported offline cases; <code>v2.12.0</code> site ledger):</p>"
+        + omr_archive_table
+        + '<div class="cta-row mt-14">'
+        f'<a class="dm-outline-pill" href="{esc(OMR_REPO)}/blob/main/paper/paper.tex" target="_blank" rel="noopener noreferrer">paper.tex</a>'
+        f'<a class="dm-outline-pill" href="{esc(OMR_REPO)}/blob/main/paper/verify_proof_packet.py" target="_blank" rel="noopener noreferrer">verify_proof_packet.py (19)</a>'
+        f'<a class="dm-outline-pill" href="{esc(OMR_REPO)}/tree/main/experiments/bandpass_market_constellation_v1" target="_blank" rel="noopener noreferrer">C99 Hot-Path</a>'
+        f'<a class="dm-outline-pill" href="{esc(OMR_REPO)}/tree/main/benchmarks" target="_blank" rel="noopener noreferrer">19 JSONL Benchmarks</a>'
+        f'<a class="dm-outline-pill" href="{esc(OMR_REPO)}/blob/main/scripts/record_scientific_test_run.py" target="_blank" rel="noopener noreferrer">record_scientific_test_run.py</a>'
+        f'<a class="dm-outline-pill" href="{esc(OMR_REPO)}/blob/main/report/operational_metacognition_and_epistemic_re_v2.pdf" target="_blank" rel="noopener noreferrer">Report v2 PDF</a>'
+        f'<a class="dm-outline-pill" href="{esc(OMR_REPO)}/blob/main/DATA_DICTIONARY.md" target="_blank" rel="noopener noreferrer">DATA_DICTIONARY.md</a>'
+        f'<a class="dm-outline-pill" href="{esc(OMR_REPO)}/blob/main/TIMELINE.md" target="_blank" rel="noopener noreferrer">TIMELINE.md</a>'
+        f'<a class="dm-outline-pill" href="{esc(OMR_REPO)}/blob/main/STORYBOARD.md" target="_blank" rel="noopener noreferrer">STORYBOARD.md</a>'
+        f'<a class="dm-outline-pill" href="{esc(OMR_REPO)}/blob/main/REPRODUCE.md" target="_blank" rel="noopener noreferrer">REPRODUCE.md</a>'
+        f'<a class="dm-outline-pill" href="{esc(OMR_REPO)}/blob/main/CONSTITUTION.md" target="_blank" rel="noopener noreferrer">CONSTITUTION.md</a>'
+        f'<a class="dm-outline-pill" href="{esc(OMR_REPO)}/blob/main/CITATION.cff" target="_blank" rel="noopener noreferrer">CITATION.cff</a>'
+        f'<a class="dm-outline-pill" href="{esc(OMR_REPO)}/blob/main/media/entry027_non_mcq_freeform_scorecard.svg" target="_blank" rel="noopener noreferrer">Entry 027 Scorecard SVG</a>'
+        f'<a class="dm-outline-pill" href="{esc(OMR_REPO)}/blob/main/media/fig1_architecture_workflow.png" target="_blank" rel="noopener noreferrer">Figures fig1-fig5</a>'
+        f'<a class="dm-outline-pill" href="{esc(OMR_REPO)}/blob/main/media/layer_cake_vs_shannon_pole.gif" target="_blank" rel="noopener noreferrer">GIF: Layer-Cake</a>'
+        f'<a class="dm-outline-pill" href="{esc(OMR_REPO)}/blob/main/media/live_n300_landslide_finish.gif" target="_blank" rel="noopener noreferrer">GIF: N=300 Finish</a>'
+        f'<a class="dm-outline-pill" href="{esc(OMR_REPO)}/blob/main/media/threshold_filtration_animation.gif" target="_blank" rel="noopener noreferrer">GIF: Filtration</a>'
+        f'<a class="dm-outline-pill" href="{esc(OMR_REPO)}/blob/main/media/captures/README.md" target="_blank" rel="noopener noreferrer">10 MP4 + 50 PNG Captures</a>'
+        "</div>",
+        meta="zoe-mode v2.7.0 · 19 Suites · 11 Experiments",
+        hid="omr-archive",
     )
 
     governance_html = '<div class="grid-3 mt-24">' + "".join([
@@ -2233,8 +2445,8 @@ def body_research(ctx: Ctx) -> str:
 
     sec_repro = band(
         "Next Frontier & Reproduction",
-        "Active roadmap, Frontal-Lobe Hugging Face Hub releases, and one-command SHA-384 verification.",
-        frontier_strip + hub_cards + '<div class="mt-24">' + repro_block + "</div>" + governance_html + '<div class="mt-24">' + render_geo_faq_band("research") + "</div>",
+        "Verified Entry 027 milestone, active Entry 029+ roadmap, Frontal-Lobe Hugging Face Hub releases, and complete SHA-384 verification.",
+        frontier_strip + hub_cards + '<div class="mt-24">' + repro_block + "</div>" + omr_archive_drawer + governance_html + '<div class="mt-24">' + render_geo_faq_band("research") + "</div>",
         "res-repro",
     )
 
@@ -2628,8 +2840,8 @@ def _build_llms_txt(today: str) -> str:
         "",
         "## Portal Routes (3 Routes)",
         f"- [Home]({CANON_WWW}/): Researching LLMs with GEM overview, Rule-of-3 optical disciplines, GEM v2.4.0 spotlight, 2x2 systems bento, 3-card plain-English research feed, and links to Model Registry.",
-        f"- [Research]({CANON_WWW}/research): Breakthroughs & featured paper (v1.4.0), plain-English 3-step How It Works primer, interactive benchmark observatory with reading key (Entry 028 TI EdgeAI 18 models & verified upstream fixes, Entry 027 Untouched Non-MCQ GSM8K + HumanEval N=100, Entry 026 Gov/Satellite/Weather/Protein 15 models, Entry 025 Voice ASR & Non-Clinical Vision N=200 each, Entry 024 Dense vs. Mamba-2 SSM N=200, Entry 023 TruthfulQA + MMLU N=100), 25-model real-world Field Guide, 60-model searchable registry (including 12 TI EdgeAI ONNX models and 5 indie community checkpoints), 28 pre-registered entries (001-028, 5/5 verification bar complete), Counterexamples F1-F28, Frontal-Lobe Hugging Face Hub releases, and Next Frontier roadmap.",
-        f"- [GEM]({CANON_WWW}/gem): Native Linux GTK3, macOS Universal Swift, and Windows C# WPF optical workbench (v2.4.0, 117/117 tests, 63,766 ev/s SQLite WAL, 6 live layers, 9 interface views, INSTALL_PROMPT.md, 10 FAQ guides).",
+        f"- [Research]({CANON_WWW}/research): Breakthroughs & featured manuscript (v1.4.0, 19 theorems in verify_proof_packet.py), plain-English 3-step How It Works primer, interactive benchmark observatory with reading key (Entry 028 TI EdgeAI 18 ONNX + 6 INT8 variants + 16/16 repos + 3 live HF discussions, Entry 027 Untouched Non-MCQ GSM8K + HumanEval N=100 Check 5/5 complete, Entry 026 Gov/Satellite/Weather/Protein 15 models, Entry 025 Voice ASR & Non-Clinical Vision N=200 each, Entry 024 Dense vs. Mamba-2 SSM N=200, Entry 023 TruthfulQA + MMLU N=100), 25-model real-world Field Guide, 60-model searchable registry, 28 pre-registered entries (001-028), Counterexamples F1-F28, Frontal-Lobe Hugging Face Hub releases (Entries 023-028), zoe-mode v2.7.0 (302 test functions across 49 suites / 284 offline tests), 11 experiments, 19 JSONL benchmarks, and Entry 029+ roadmap.",
+        f"- [GEM]({CANON_WWW}/gem): Native Linux GTK3 (src/caustic/gtk_app.py), macOS Universal Swift (native/macos/), and Windows C# WPF (native/windows/, packaging/gem_windows.iss) optical workbench (v2.4.0 source with 117/117 tests across 18 suites; v2.1.0 tagged installers, Homebrew/Scoop/WinGet manifests, install-desktop, 40 CLI subcommands, 63,766 ev/s SQLite WAL, 6 live layers, 9 interface views, 3 MP4 screencasts, 1.41 MB gem_functiongemma_lora_r8.npz, 14 proofs/, synchronous_observer_bisimulation_v1.json, INSTALL_PROMPT.md, AGENT_QUICKSTART.md, RELEASE_NOTES.md, 10 FAQ guides).",
         "",
         "## Pre-Registered Entries (001-028)",
         *entry_lines,
@@ -2671,12 +2883,14 @@ def _build_llms_full_txt(today: str) -> str:
         "- Cross-Modal Tomography Track B (Entry 025, Non-Clinical Medical Vision, N = 200, clinical_action_authorized=False): Across 200 public MedMNIST/VQA scans (40 PneumoniaMNIST, 40 BreastMNIST, 40 RetinaMNIST, 40 VQA-RAD Closed, 40 PathVQA Closed; report_sha384 = 2a6dd962...), clean accuracy spans qwen3.5:4b 119/200 (59.5%), gemma4:e4b 114/200 (57.0%), medgemma2:latest 108/200 (54.0%), and PubMedCLIP 84/200 (42.0%). Cross-Family Vision VPIN hits 0.7809 AUROC (Holm p = 0.0020) vs 0.4671 native 1 - Phi_4 (F21) and 0.5130 Stamp Delta (F22), while contrastive PubMedCLIP limits blank-noise blind guesses to 18/200 (9.0%, Phi_4 = 0.6734) vs medgemma2 183/200 (91.5%, Phi_4 = 0.9687).",
         "- Scientific, Government, Weather, Bioacoustics & Protein Tomography (Entry 026, 15 Checkpoints, 1,100 Probes, 2,750 Local Inferences; report_sha384 = 9052b54e...): ESA Sentinel-2 Cross-Arch Satellite VPIN hits 0.9991 AUROC (Holm p = 0.0020, -51.2% AURC) while ConvNeXt achieves 0.0% cloud/static blind guesses vs Swin 100%/100% and ViT 100%/18%; Weather SigLIP hits 0.8310 clean error AUROC yet 68.0% trap blind guesses (F23); NOAA Coral ViT shows 10.0% camera-trap & 22.0% satellite OOD blind guesses; Chronos-T5 4,096-bin ERA5 forecasting exposes bifurcated sensor-fault cancellation (flatline Phi_4 = 0.9966 vs noise 0.0103, F24; noise+spike alone 0.8815 AUROC); NASA SMD 1 - Phi_4 hits 0.8096 AUROC; MIT AST achieves 0/30 dead-mic traps via explicit Static/Silence null classes; TU Munich ProtBERT 1 - Phi_4 hits 0.9992 AUROC (ESM-2 35M 0.9646) while Protein VPIN inverts to 0.1668 under shared uniform noise collapse (F25).",
         "- Untouched Non-MCQ Free-Form Benchmark (Entry 027, 50 GSM8K + 50 HumanEval = N = 100, 700 local inferences, SHA-384 0823ddad..., Check 5/5 Verification Bar Complete): Zero-logprob Free-Form Cross-Family VPIN achieved 0.9182 combined AUROC (AURC 0.0178, Risk@70% 13.0% -> 1.43%) vs Verbalized 1 - P(True) 0.8594 (AURC 0.0356, Risk@70% 4.29%), reaching 1.0000 AUROC (0.00% Risk@70%) on GSM8K and 0.8509 AUROC on HumanEval with zero hidden-test leakage (3/4 Holm-Bonferroni PASS at p_holm = 0.0020). M7 NO_TRADE stayed silent on 86/100 queries and lifted ministral-3:8b from 87 -> 93/100 (HumanEval 41 -> 46/50, 5:0 rescues), beating M2 Length-Matched Placebo 86/100 by 7:0 (p = 0.0156) while logging high-ceiling H27.4 power limit (7:1 vs M1 Base, p = 0.0703) honestly as F28.",
-        "- Texas Instruments EdgeAI ModelZoo Probability Tomography, INT8 Dyno & Verified Upstream Fixes (Entry 028 & 028B, 18 Executable ONNX Models across 10 Official TI HF Repos, 16/16 Cataloged; 4,500 primary + 3,000+ fix runs; SHA-384 5c35c3b2... & 90e74d6a...): 4/4 Holm-Bonferroni PASS at p_holm = 0.0020. Track 1 (6 ImageNet-1K FP32 classifiers) hits 0.9475 Cross-Arch VPIN vs 0.8892 native on ResNet-50 (beating native on 6/6 models) with 0/600 dead-camera blind guesses and 0.8488 Pairwise JS trap separation. Track 2 (6 COCO-80 detectors) hits 0.8752 pooled IoU-matched Detection VPIN vs 0.7780 native (+9.72 pts); YOLO26s leads at 0.626 F1 & 0/50 traps, DETR-R50 & YOLO26n hold 0/50 traps, while RT-DETRv2-S emits 26/50 traps in [0.25, 0.47] (cut to 0/50 via 0.50 floor 0.626 F1, VPIN 0.616 F1, or <0.2 ms sensor watchdog with 0% recall loss). Track 3/3B INT8 Dyno exposes MobileNetV3 -29.5 pp per-tensor cliff (83.5% -> 54.0%, Phi_4 0.619 -> 0.327, F26), rescued +25.0 pp to 79.0% via per-channel static QDQ INT8 (6.0 MB, Phi_4 0.541), and exposes naive QDQ node-exclusion scale-chain regression (51.5%, F27). Also verified 3 upstream bugs in TexasInstruments/YOLOX-Detection (prepare_model.py F1=0.000, shipped YAML -6.6 to -9.4 F1 pts, tiny YAML formatter typo).",
+        "- Texas Instruments EdgeAI ModelZoo Probability Tomography, INT8 Dyno & Verified Upstream Fixes (Entry 028 & 028B, 18 Executable ONNX Models across 10 Official TI HF Repos, 16/16 Cataloged incl. RTMDet, YOLOv8, YOLO11, DEIMv2, RF-DETR, Deformable-DETR; 4,500 primary + 3,000+ fix runs; SHA-384 5c35c3b2... & 90e74d6a...): 4/4 Holm-Bonferroni PASS at p_holm = 0.0020. Track 1 (6 ImageNet-1K FP32 classifiers) hits 0.9475 Cross-Arch VPIN vs 0.8892 native on ResNet-50 (beating native on 6/6 models) with 0/600 dead-camera blind guesses and 0.8488 Pairwise JS trap separation. Track 2 (6 COCO-80 detectors) hits 0.8752 pooled IoU-matched Detection VPIN vs 0.7780 native (+9.72 pts); YOLO26s leads at 0.626 F1 & 0/50 traps, DETR-R50 & YOLO26n hold 0/50 traps, while RT-DETRv2-S emits 26/50 traps in [0.25, 0.47] (cut to 0/50 via 0.50 floor 0.626 F1, VPIN 0.616 F1, or <0.2 ms sensor watchdog with 0% recall loss). Track 3/3B INT8 Dyno exposes MobileNetV3 -29.5 pp per-tensor cliff (83.5% -> 54.0%, Phi_4 0.619 -> 0.327, F26), rescued +25.0 pp to 79.0% via per-channel static QDQ INT8 (6.0 MB, Phi_4 0.541), and exposes naive QDQ node-exclusion scale-chain regression (51.5%, F27). Live upstream Hugging Face discussions: TexasInstruments/YOLOX-Detection#1, RT-DETRv2-Detection#1, and MobileNetV3-Classification#1 (commit 7519f15).",
+        f"- Complete OMR Archive (zoe-mode v2.7.0 / v2.12.0 ledger): 302 test functions across 49 suites (284 reported offline cases), 19 manuscript theorems in paper/verify_proof_packet.py alongside paper/paper.tex and report/operational_metacognition_and_epistemic_re_v2.pdf, 11 self-contained experiments/ (incl. bandpass_market_constellation_v1 C99 hot-path), 19 JSONL benchmarks/ suites + scripts/record_scientific_test_run.py, DATA_DICTIONARY.md, TIMELINE.md, STORYBOARD.md, REPRODUCE.md, CONSTITUTION.md, CITATION.cff, media/fig1..5, 3 math GIFs, Entry 027/028 SVG scorecards, and media/captures/README.md (10 MP4 + 50 PNG).",
         "",
-        "## 2. GEM (v2.4.0)",
+        "## 2. GEM (v2.4.0 Source / v2.1.0 Installers)",
         "- Tagline: Everyone uses AI. Now everyone can shape AI.",
-        "- Native three-OS desktop and CLI workbench: Linux GTK3 + VTE + Cairo (.deb), Apple macOS 1.0 MB Universal Swift + AppKit + forkpty (.dmg), Windows C# .NET 8 WPF + Win32 ConPTY (.exe), and Python wheel.",
-        "- Verified metrics: 117/117 unit tests PASS, 63,766.4 ev/s SQLite WAL throughput across 50,000 rows, 0.008 ms lookup p95, 27.185 ms tick p95 on 20,000-row GUI bursts, 14/14 bundled proofs PASS, SHA384SUMS.txt verified.",
+        "- Native three-OS desktop and CLI workbench: Linux GTK3 + VTE + Cairo (src/caustic/gtk_app.py, .deb, install-desktop / scripts/gem_desktop_entry.py), Apple macOS 1.0 MB Universal Swift + AppKit + forkpty (native/macos/, .dmg, packaging/homebrew/Casks/gem-dashboard.rb), Windows C# .NET 8 WPF + Win32 ConPTY (native/windows/, packaging/gem_windows.iss, .exe, packaging/scoop/gem-dashboard.json, packaging/winget/manifests/), and Python wheel.",
+        "- Complete 40-command CLI (src/caustic/cli.py): gui, steer, demo, state, emit, probe, models, install-desktop, gateway, hud, shootout, observe, bench, proxy, claims, taint, entropy, code-check, proofs, stress, export-csv, compare, preregister, sweep, stats, bundle, audit, eval, zoe-status, zoe-ask, sisters, setup, guides, optimize, frontier, coprocessor, absorb, pin, seismograph, doctor.",
+        "- Verified metrics & docs: 117/117 unit tests PASS across 18 suites, 63,766.4 ev/s SQLite WAL throughput across 50,000 rows, 0.008 ms lookup p95, 27.185 ms tick p95 on 20,000-row GUI bursts, 14/14 bundled proofs/ PASS, evidence/synchronous_observer_bisimulation_v1.json, src/caustic/data/gem_functiongemma_lora_r8.npz (1.41 MB), SHA384SUMS.txt verified, AGENT_QUICKSTART.md, RELEASE_NOTES.md, and 3 live MP4 screencasts (media/gem_entry019_small_models_live.mp4, media/gem_entry020_functiongemma_lora_live.mp4, media/gem_entry021_absorb_and_live_fix.mp4).",
         "- Built-in tools: 6 live layers (Dominator CLR through F16 weight patch), Blue Optics Canvas + Halbwachs 6 -> 3 + Clickable Flip Radar + 0-token Flip Autopsy, 270M FunctionGemma LoRA coprocessor (24/24, 0/24 spillover), 0-Peer Seismograph, Frontier AI Lab 5-engine suite, single-instance session absorb IPC, shared finding pinning, and 10 prompt-powered FAQ guides.",
         "",
         "## 3. Model Research Registry (60 Tested Checkpoints Across 10 Categories)",

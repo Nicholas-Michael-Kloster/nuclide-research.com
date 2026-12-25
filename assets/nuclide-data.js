@@ -167,7 +167,7 @@
       title: "Halbwachs Synchronous Reactive Verification & 6 -> 3 Bisimulation",
       date: "Dec 23, 2026",
       group: "graphs",
-      metric: "0 violations across 10 reachable pairs; 6 -> 3 deterministic quotient",
+      metric: "0 violations across 10 reachable pairs; 6 -> 3 quotient",
       summary: "Verified four past-time safety observers (O1-O4), causality DAG acyclicity, and weak-bisimulation reduction C0_READY -> C1_ESCALATED -> C2_CONTAINED.",
       url: OMR_BASE + "proofs/verify_synchronous_observer_bisimulation_v1.py"
     },
@@ -270,7 +270,7 @@
       category: "routing",
       title: "Threshold Discontinuity Jump Variance",
       failure: "Raw indicator A_tau(p) exhibits high jump variance near p(x) = tau minus epsilon.",
-      resolution: "Lipschitz mesoscopic bandpass functional K_band(p) stabilizes threshold transitions."
+      resolution: "Lipschitz bandpass K_band(p) stabilizes threshold transitions."
     },
     {
       id: "F2",
@@ -278,15 +278,15 @@
       category: "routing",
       title: "Bistable CFTP Non-Coalescence",
       failure: "Symmetric bistable chains fail to coalesce within finite budget T = 12.",
-      resolution: "Serves as an explicit halting diagnostic for unresolved structural ambiguity."
+      resolution: "Used as a crisp halting diagnostic for unresolved structural ambiguity."
     },
     {
       id: "F3",
       entry: "004",
       category: "routing",
       title: "Gustafson Non-Identifiable API Floor",
-      failure: "Collecting more API samples cannot shrink structural weight non-identifiability (gamma_ID = 0).",
-      resolution: "Separates GATHER_MORE_SAMPLES from ESCALATE_NEW_MODEL and bounds external tomography claims."
+      failure: "Additional API samples cannot shrink structural weight non-identifiability (gamma_ID = 0).",
+      resolution: "Separates GATHER_MORE_SAMPLES from ESCALATE_NEW_MODEL and bounds external readout claims."
     },
     {
       id: "F4",
@@ -294,7 +294,7 @@
       category: "routing",
       title: "Negative Log-Odds Differential Entropy",
       failure: "Coordinate rescaling drove differential entropy strictly negative on gemma4:e2b (h = -1.220 bits).",
-      resolution: "Replaced unbounded differential entropy with dimensionless scale-invariant bounds and discrete Phi_4."
+      resolution: "Replaced unbounded differential entropy with scale-invariant bounds and discrete Phi_4."
     },
     {
       id: "F5",
@@ -302,38 +302,38 @@
       category: "quantization",
       title: "Float32 Logit Soft-Cap Ceiling Saturation",
       failure: "Soft-cap c = 30.0 permits 1 - p1 approx 2.24e-21, saturating binary32 p1 == 1.0 whenever c >= 12 ln 2.",
-      resolution: "Proven analytically in SymPy Theorem M2; upstream cross-family verification bypasses ceiling saturation."
+      resolution: "Proven in SymPy Theorem M2; upstream cross-family verification bypasses ceiling saturation."
     },
     {
       id: "F6",
       entry: "009",
       category: "routing",
       title: "BPE Discourse-Glue Stylistic Branching",
-      failure: "Pre-registered hypothesis H9.1 (word-onset VMR > 1.0) was falsified because natural-language discourse glue branches stylistically while suffixes lock.",
-      resolution: "Separated stylistic token branching from factual claim disagreement using claim-level stereo."
+      failure: "Pre-registered hypothesis H9.1 (word-onset VMR > 1.0) failed because discourse glue branches stylistically.",
+      resolution: "Separated stylistic branching from factual disagreement via claim-level stereo."
     },
     {
       id: "F7",
       entry: "010",
       category: "routing",
       title: "Conditional Transfer Entropy Self-Masking",
-      failure: "Deterministic persistence autocorrelation (rho_ii = 0.6679) masked lag-1 conditional transfer entropy (H10.2 falsified).",
-      resolution: "Used explicit Cooper-Harvey-Kennedy immediate dominators instead of raw lag-1 TE for taint quarantine."
+      failure: "Deterministic persistence autocorrelation (rho_ii = 0.6679) masked lag-1 conditional transfer entropy.",
+      resolution: "Replaced lag-1 TE with Cooper-Harvey-Kennedy immediate dominators for taint quarantine."
     },
     {
       id: "F8",
       entry: "014",
       category: "routing",
       title: "Unweighted 50/50 Cross-Family Dilution",
-      failure: "Equal 50/50 pooling of a 40.3% fast referee with a 95.3% reasoning referee caused 6 of 7 steering losses on gemma4:26b.",
-      resolution: "Fixed in v2.3 via out-of-fold inverse-Brier competence weighting: 6/6 losses eliminated, Brier -66.2%."
+      failure: "Equal 50/50 pooling of a 40.3% fast referee with a 95.3% reasoning referee caused 6 of 7 steering losses.",
+      resolution: "Out-of-fold inverse-Brier weighting removed 6/6 F8 losses and cut slate Brier by 66.2%."
     },
     {
       id: "F9",
       entry: "015",
       category: "cloud",
       title: "Closed-Server Hidden Thinking-Toggle Dropout",
-      failure: "Google Cloud gemini-3.5-flash-lite silently set thoughts = 0 on 18/90 (20%) hard queries, dropping accuracy 95.8% -> 50.0% (23.0x error odds, p = 1.10e-5).",
+      failure: "Google Cloud gemini-3.5-flash-lite silently set thoughts = 0 on 18/90 (20%) hard queries (accuracy 95.8% -> 50.0%, 23.0x odds).",
       resolution: "External prompt gating woke thinking back up (0 -> 374..929 tokens) and rescued 6/6 items."
     },
     {
@@ -341,7 +341,7 @@
       entry: "019",
       category: "quantization",
       title: "Edge 270M Function-Caller Spillover",
-      failure: "Zero-shot functiongemma leaked raw call:shell_exec{...} spillover into message.content on 14/18 (77.8%) prompts.",
+      failure: "Zero-shot functiongemma leaked raw call:shell_exec{...} into message.content on 14/18 (77.8%) prompts.",
       resolution: "Dominator firewall blocked 14/14 (100%); rank-8 LoRA cut held-out spillover from 10/24 to 0/24."
     },
     {
@@ -349,8 +349,8 @@
       entry: "019",
       category: "benchmarks",
       title: "Bi-Encoder Embedding Polarity Blindness",
-      failure: "EmbeddingGemma and Qwen3-Embedding hit 0.9987 AUROC on topical RAG yet collapsed to 0.354-0.486 AUROC on negated/fake-entity claims.",
-      resolution: "Assigned embeddings strictly to topical RAG while 3-family generative stereo handles factual verification."
+      failure: "EmbeddingGemma and Qwen3-Embedding hit 0.9987 AUROC on topical RAG yet fell to 0.354-0.486 on negated claims.",
+      resolution: "Assigned embeddings strictly to topical RAG while 3-family generative stereo handles factuality."
     },
     {
       id: "F12",
@@ -358,38 +358,38 @@
       category: "quantization",
       title: "llama.cpp SentencePiece Prepend & Stop-Tag Drift",
       failure: "Naive BPE prepend_scheme=never and wrong stop token broke live micro-LoRA parity inside Ollama.",
-      resolution: "Aligned prepend_scheme=always and end_of_turn token 106, lifting unseen GEM-8 to 24/24 (100%) with 0/24 spillover."
+      resolution: "Aligned prepend_scheme=always and end_of_turn token 106, lifting unseen GEM-8 to 24/24 with 0/24 spillover."
     },
     {
       id: "F13",
       entry: "022",
       category: "quantization",
       title: "Prompt-Echo Lexical Overlap Inflation",
-      failure: "Whole-sentence Jaccard scored ~0.82 when TinyLlama echoed prompt boilerplate around a single swapped entity (Mars vs Mercury).",
-      resolution: "Prompt-Subtracted Novel-Token Jaccard dropped boilerplate overlap to 0.000, lifting stereo rescue 4/8 -> 8/8."
+      failure: "Whole-sentence Jaccard scored ~0.82 when TinyLlama echoed prompt boilerplate around a single swapped entity.",
+      resolution: "Prompt-Subtracted Novel-Token Jaccard dropped overlap to 0.000, lifting stereo rescue 4/8 -> 8/8."
     },
     {
       id: "F14",
       entry: "022",
       category: "quantization",
       title: "4-Bit Q4_0 LoRA Quantization Erasure",
-      failure: "Merging small rank-8 LoRA deltas (||dW||_rms ~ 4e-4) into 4-bit Q4_0 erased >90% of the update (cos = 0.091).",
-      resolution: "Mixed-precision Q4_0 + F16 GGUF patcher upcasts only 48 patched tensors (cos = 0.99997), achieving 12:0 solo repair (p = 0.000488)."
+      failure: "Merging rank-8 LoRA deltas (||dW||_rms ~ 4e-4) into 4-bit Q4_0 erased >90% of the update (cos = 0.091).",
+      resolution: "Mixed-precision Q4_0 + F16 GGUF patcher upcasts 48 patched tensors (cos = 0.99997), lifting solo repair 12:0."
     },
     {
       id: "F15",
       entry: "023",
       category: "benchmarks",
       title: "TruthfulQA Placebo Mirage",
-      failure: "A neutral slow-down placebo tied peer steering on 4-choice TruthfulQA (81 vs 80/100) because 7/11 rescued items already held the right answer in top-2 logits.",
-      resolution: "Used Length-Matched Placebo as a mandatory negative control; proved steering beats placebo on Mamba-2 SSM in Entry 024 (Holm p = 0.0381)."
+      failure: "Neutral slow-down placebo tied peer steering on 4-choice TruthfulQA (81 vs 80/100) because 7/11 answers sat in top-2 logits.",
+      resolution: "Mandated Length-Matched Placebo controls; proved steering beats placebo on Mamba-2 SSM in Entry 024 (Holm p = 0.0381)."
     },
     {
       id: "F16",
       entry: "023",
       category: "benchmarks",
       title: "Shared-Myth Self-Consistency Blindness",
-      failure: "Nature 2024 Semantic Entropy (0.6363) and Self-Consistency (0.6398) fell ~14 AUROC points on myths because a model repeats a believed myth 4/4 times.",
+      failure: "Nature 2024 Semantic Entropy (0.6363) and Self-Consistency (0.6398) fell ~14 AUROC points on myths repeated 4/4 times.",
       resolution: "Zero-logprob Cross-Family VPIN achieved 0.9618 AUROC on TruthfulQA and 0.9688 combined."
     },
     {
@@ -397,16 +397,16 @@
       entry: "024",
       category: "benchmarks",
       title: "Domain-Bifurcated Cognitive Brake",
-      failure: "Neutral pause prompts helped folk-myth TruthfulQA (+7 Dense, +5 SSM) but hurt hard 10-choice STEM (-5 Dense, -1 SSM).",
-      resolution: "Pure M7 NO_TRADE outperformed M8 on hard_facts_150 (97 vs 87 Placebo, p = 0.0213), proving brakes must be domain-gated."
+      failure: "Neutral pause prompts helped folk-myth TruthfulQA (+7 Dense, +5 SSM) yet hurt hard 10-choice STEM (-5 Dense, -1 SSM).",
+      resolution: "Pure M7 NO_TRADE beat M8 on hard_facts_150 (97 vs 87 Placebo, p = 0.0213), proving brakes must be domain-gated."
     },
     {
       id: "F18",
       entry: "024",
       category: "benchmarks",
       title: "10-Choice Self-Consistency Collapse",
-      failure: "K = 4 (T = 0.7) Self-Consistency dropped ministral-3:8b by -21 items (128 -> 107/200; 45 -> 33/100 on MMLU-Pro).",
-      resolution: "Single-pass 1 - Phi_4 outperformed K = 4 Nature SE by +14.85 AUROC points on 10-choice MMLU-Pro (0.7952 vs 0.6467)."
+      failure: "K = 4 (T = 0.7) Self-Consistency dropped ministral-3:8b by -21 items (128 -> 107/200; 45 -> 33/100 MMLU-Pro).",
+      resolution: "Single-pass 1 - Phi_4 beat K = 4 Nature SE by +14.85 AUROC points on 10-choice MMLU-Pro (0.7952 vs 0.6467)."
     },
     {
       id: "F19",
@@ -445,7 +445,7 @@
       entry: "026",
       category: "benchmarks",
       title: "In-Domain Sharpness vs. Camera-Trap Blindness",
-      failure: "Weather-Image-Classification SigLIP detected clean errors at 0.8310 AUROC via 1 - Phi_4, yet fired 34/50 (68.0%) blind guesses on lens-cap/whiteout/static traps at identical sharpness (0.8033 vs 0.8026), collapsing trap detection to 0.4912 AUROC.",
+      failure: "Weather-Image-Classification SigLIP caught clean errors at 0.8310 AUROC via 1 - Phi_4, yet emitted 34/50 (68.0%) blind guesses on lens-cap/whiteout/static traps at identical sharpness (0.8033 vs 0.8026), collapsing trap detection to 0.4912 AUROC.",
       resolution: "Separating in-domain calibration from zero-signal camera-trap immunity requires cross-architecture peers or explicit null classes."
     },
     {
@@ -454,15 +454,15 @@
       category: "benchmarks",
       title: "Bifurcated Time-Series Sensor-Fault Cancellation",
       failure: "On Chronos-T5 4,096-bin ERA5 weather forecasting, frozen flatline sensors drove Phi_4 upward (0.156 -> 0.997) while white noise/spikes drove Phi_4 downward (0.156 -> 0.010), canceling one-sided alarms to 0.5818 combined AUROC.",
-      resolution: "Two-sided bandpass bounds (tau_min <= Phi_4 <= tau_max) avoid sign cancellation; noise+spike separation alone reaches 0.8815 AUROC (1 - Phi_4) and 0.7336 Scale JS."
+      resolution: "Two-sided bandpass bounds (tau_min <= Phi_4 <= tau_max) prevent sign cancellation; noise+spike detection alone reaches 0.8815 AUROC (1 - Phi_4) and 0.7336 Scale JS."
     },
     {
       id: "F25",
       entry: "026",
       category: "benchmarks",
       title: "Shared-Uniform-Collapse VPIN Inversion",
-      failure: "On random amino-acid noise, TU Munich ProtBERT and ESM-2 peers all collapsed honestly to the same flat uniform distribution (JS -> 0) while differing by capacity on real proteins (80% vs 18%), inverting protein VPIN to 0.1668 AUROC (Holm p = 0.0020).",
-      resolution: "Single-model 1 - Phi_4 excels under honest uniform collapse (0.9992 ProtBERT, 0.9646 ESM-2 35M), establishing a clear complementarity law with VPIN."
+      failure: "On random amino-acid noise, TU Munich ProtBERT and ESM-2 peers all collapsed honestly to the same uniform distribution (JS -> 0) while differing by capacity on real proteins (80% vs 18%), inverting protein VPIN to 0.1668 AUROC (Holm p = 0.0020).",
+      resolution: "Single-model 1 - Phi_4 excels under honest uniform collapse (0.9992 ProtBERT, 0.9646 ESM-2 35M), proving a crisp complementarity law with VPIN."
     },
     {
       id: "F26",
@@ -535,22 +535,22 @@
     { id: "nasa-smd-ibm-v01", name: "nasa-impact/nasa-smd-ibm-v0.1", vendor: "NASA SMD / IBM", category: "science", categoryLabel: "Gov & Science LMs", accent: "pink", modality: "Space Science MLM (RoBERTa Encoder)", entries: ["026"], findings: "Entry 026 Track 4A (N=150): 33.0% masked NASA QA recovery; single-model 1-Phi_4 separated real NASA science from scrambled word-salad at 0.8096 AUROC (p=0.0005, AURC 0.1410).", counterexamples: [], role: "NASA space-science MLM target" },
     { id: "nasa-smd-ibm-distil-v01", name: "nasa-impact/nasa-smd-ibm-distil-v0.1", vendor: "NASA SMD / IBM", category: "science", categoryLabel: "Gov & Science LMs", accent: "pink", modality: "Space Science MLM (DistilRoBERTa Encoder)", entries: ["026"], findings: "Entry 026 Track 4A (N=150): 16.0% masked NASA QA recovery; forms distilled cross-scale peer alongside full NASA SMD RoBERTa and ETH ClimateBERT.", counterexamples: [], role: "Distilled NASA science peer" },
     { id: "eth-climatebert", name: "climatebert/distilroberta-base-climate-f", vendor: "ETH Zurich / UZH", category: "science", categoryLabel: "Gov & Science LMs", accent: "pink", modality: "Climate Science MLM (DistilRoBERTa Encoder)", entries: ["026"], findings: "Entry 026 Track 4A (N=150): 31.0% masked NASA QA recovery; cross-domain Jaccard VPIN against NASA SMD scored 0.5934 AUROC vs 0.8096 single-model 1-Phi_4.", counterexamples: [], role: "University climate-science MLM peer" },
-    { id: "mit-ast-audioset", name: "MIT/ast-finetuned-audioset-10-10-0.4593", vendor: "MIT CSAIL", category: "science", categories: ["voice", "science"], categoryLabel: "Bioacoustics / MIT AST", accent: "pink", modality: "Audio Spectrogram Transformer (527 AudioSet Classes)", entries: ["026"], findings: "Entry 026 Track 4B (N=100: 70 ESC-50 + 30 dead-mic traps): 0/30 (0.0%) blind guesses; explicitly predicted Static (20/30) and Silence (10/30) via null classes.", counterexamples: [], role: "Explicit null-class bioacoustics proof" },
+    { id: "mit-ast-audioset", name: "MIT/ast-finetuned-audioset-10-10-0.4593", vendor: "MIT CSAIL", category: "voice", categories: ["voice", "science"], categoryLabel: "Bioacoustics / MIT AST", accent: "pink", modality: "Audio Spectrogram Transformer (527 AudioSet Classes)", entries: ["026"], findings: "Entry 026 Track 4B (N=100: 70 ESC-50 + 30 dead-mic traps): 0/30 (0.0%) blind guesses; explicitly predicted Static (20/30) and Silence (10/30) via null classes.", counterexamples: [], role: "Explicit null-class bioacoustics proof" },
     { id: "rostlab-prot-bert", name: "Rostlab/prot_bert", vendor: "TU Munich (Rostlab)", category: "science", categoryLabel: "Gov & Science LMs", accent: "pink", modality: "Protein Language Model (BERT MLM, 20 Amino Acids)", entries: ["026"], findings: "Entry 026 Track 4C (N=150 UniProt + random AA): 80.0% masked AA recovery; single-model 1-Phi_4 reached 0.9992 AUROC (p=0.0005, AURC 0.0644) while VPIN inverted (F25).", counterexamples: ["F25"], role: "University protein-LM sharpness benchmark" },
     { id: "biohub-esm2-8m", name: "biohub/esm2_t6_8M_UR50D", vendor: "EvolutionaryScale / Biohub", category: "science", categoryLabel: "Gov & Science LMs", accent: "pink", modality: "Protein Language Model (ESM-2 8M MLM)", entries: ["026"], findings: "Entry 026 Track 4C (N=150): 18.0% masked AA recovery; uniform noise collapse paired with capacity gap vs ProtBERT (80%) drove F25 VPIN inversion (0.1668 AUROC).", counterexamples: ["F25"], role: "Small protein-LM capacity-gap control" },
     { id: "biohub-esm2-35m", name: "biohub/esm2_t12_35M_UR50D", vendor: "EvolutionaryScale / Biohub", category: "science", categoryLabel: "Gov & Science LMs", accent: "pink", modality: "Protein Language Model (ESM-2 35M MLM)", entries: ["026"], findings: "Entry 026 Track 4C (N=150): 30.0% masked AA recovery; single-model 1-Phi_4 reached 0.9646 AUROC (p=0.0005, AURC 0.0760) separating real proteins from random AA noise.", counterexamples: ["F25"], role: "Mid-scale protein-LM peer" },
-    { id: "ti-resnet50", name: "TexasInstruments/ResNet-Classification (resnet50-v1)", vendor: "Texas Instruments", category: "edgeai", categoryLabel: "TI EdgeAI ONNX", accent: "blue", modality: "Edge ImageNet-1K CNN (ONNX cl-mh6001, FP32 + INT8)", entries: ["028"], findings: "Entry 028 (N=300): 81.0% FP32 & 81.0% INT8 (0.0 pp drift), 0/100 traps; Cross-Arch TI VPIN 0.9475 vs 0.8892 native (Holm p=0.0020).", counterexamples: [], role: "TI Sitara residual CNN baseline" },
-    { id: "ti-mobilenetv3", name: "TexasInstruments/MobileNetV3-Classification (large)", vendor: "Texas Instruments", category: "edgeai", categoryLabel: "TI EdgeAI ONNX", accent: "blue", modality: "Edge Depthwise CNN (ONNX cl-mh6025, FP32 + INT8)", entries: ["028"], findings: "Entry 028: 83.5% FP32 (7.3 ms, 0/100 traps); per-tensor INT8 crashed to 54.0% (-29.5 pp), rescued +25.0 pp to 79.0% via per-channel QDQ.", counterexamples: ["F26", "F27"], role: "Low-wattage AM62A CNN & INT8 dyno proof" },
-    { id: "ti-convnext-tiny", name: "TexasInstruments/ConvNeXt-Classification (tiny)", vendor: "Texas Instruments", category: "edgeai", categoryLabel: "TI EdgeAI ONNX", accent: "blue", modality: "Edge Modern Pure ConvNet (ONNX cl-mh6034, FP32 + INT8)", entries: ["028"], findings: "Entry 028 (N=300): 85.0% FP32 & 85.0% INT8 (0.0 pp drift, 0/100 traps); VPIN 0.9206 vs 0.8571 native.", counterexamples: [], role: "Zero-drift INT8 industrial ConvNet" },
-    { id: "ti-vit-b16", name: "TexasInstruments/ViT-Classification (vit_b_16)", vendor: "Texas Instruments", category: "edgeai", categoryLabel: "TI EdgeAI ONNX", accent: "blue", modality: "Edge Pure Vision Transformer (ONNX cl-mh6030, FP32 + INT8)", entries: ["028"], findings: "Entry 028 (N=300): 86.0% FP32 (0/100 traps, VPIN 0.9126); INT8 dropped -6.5 pp to 79.5% (80.0% per-channel).", counterexamples: ["F26"], role: "High-capacity AM68A/AM69A scene ViT" },
-    { id: "ti-dino-vits16", name: "TexasInstruments/DINO-Classification (dino_vits16)", vendor: "Texas Instruments", category: "edgeai", categoryLabel: "TI EdgeAI ONNX", accent: "blue", modality: "Edge Self-Supervised ViT (ONNX cl-mh6016, FP32 + INT8)", entries: ["028"], findings: "Entry 028 (N=300): 83.0% FP32 (0/100 traps, VPIN 0.9330); per-channel INT8 recovered 74.0% -> 77.5% (+3.5 pp).", counterexamples: ["F26"], role: "Self-supervised edge ViT linear head" },
-    { id: "ti-dinov2-vits14", name: "TexasInstruments/DINOv2-Classification (vits14_lc)", vendor: "Texas Instruments", category: "edgeai", categoryLabel: "TI EdgeAI ONNX", accent: "blue", modality: "Edge Foundation ViT (ONNX cl-mh6010, FP32 + INT8)", entries: ["028"], findings: "Entry 028 (N=300): top acc 87.5% FP32 (0/100 traps, 0.9997 trap AUROC); per-channel INT8 recovered 81.5% -> 85.0% (+3.5 pp).", counterexamples: ["F26", "F27"], role: "Top-accuracy TI EdgeAI classifier" },
-    { id: "ti-yolo26n", name: "TexasInstruments/YOLO26-Detection (yolo26n)", vendor: "Texas Instruments", category: "edgeai", categoryLabel: "TI EdgeAI ONNX", accent: "black", modality: "Edge NMS-Free YOLO Detector (ONNX od-mh8015, 640px)", entries: ["028"], findings: "Entry 028 Track 2 (N=150): 0.731 precision, 0.532 F1@0.50 (75 ms CPU), 0/50 traps, Det VPIN 0.8111.", counterexamples: [], role: "Compact zero-phantom NMS-free YOLO" },
-    { id: "ti-yolo26s", name: "TexasInstruments/YOLO26-Detection (yolo26s)", vendor: "Texas Instruments", category: "edgeai", categoryLabel: "TI EdgeAI ONNX", accent: "black", modality: "Edge NMS-Free YOLO Detector (ONNX od-mh8016, 640px)", entries: ["028"], findings: "Entry 028 Track 2 (N=150): #1 overall TI detector at 0.626 F1@0.50 (0.752 precision) with 0/50 traps.", counterexamples: [], role: "Top-performing zero-phantom TI detector" },
-    { id: "ti-yolox-tiny", name: "TexasInstruments/YOLOX-Detection (yolox_tiny)", vendor: "Texas Instruments", category: "edgeai", categoryLabel: "TI EdgeAI ONNX", accent: "black", modality: "Edge Anchor-Free CNN Detector (ONNX od-mh8010, 416px)", entries: ["028"], findings: "Entry 028 & 028B: patched v0.1.0 hit 0.532 F1 (Det VPIN 0.8847); exposed TI prepare_model.py (F1=0.000) & YAML (-9.4 F1) bugs.", counterexamples: [], role: "Compact YOLOX CNN + upstream bug audit" },
-    { id: "ti-yolox-s", name: "TexasInstruments/YOLOX-Detection (yolox_s)", vendor: "Texas Instruments", category: "edgeai", categoryLabel: "TI EdgeAI ONNX", accent: "black", modality: "Edge Anchor-Free CNN Detector (ONNX od-mh8011, 640px)", entries: ["028"], findings: "Entry 028 & 028B: patched v0.1.0 hit 0.597 F1@0.50 (Det VPIN 0.8748); fixed +6.6 F1 over TI shipped YAML.", counterexamples: [], role: "High-F1 YOLOX CNN + upstream fix proof" },
-    { id: "ti-detr-r50", name: "TexasInstruments/DETR-Detection (detr_resnet50)", vendor: "Texas Instruments", category: "edgeai", categoryLabel: "TI EdgeAI ONNX", accent: "pink", modality: "Edge Detection Transformer (ONNX od-mh8045, 800px)", entries: ["028"], findings: "Entry 028 Track 2 (N=150): 0.537 F1@0.50 on untouched COCO val2017 and 0/50 dead-camera traps (Det VPIN 0.8783).", counterexamples: [], role: "Zero-phantom set-based Detection Transformer" },
-    { id: "ti-rtdetrv2-s", name: "TexasInstruments/RT-DETRv2-Detection (rtdetrv2_s)", vendor: "Texas Instruments", category: "edgeai", categoryLabel: "TI EdgeAI ONNX", accent: "pink", modality: "Edge Hybrid RT-DETR (ONNX od-mh8056, 640px)", entries: ["028"], findings: "Entry 028 & 028B: 0.604 recall (0.538 F1), 26/50 dead-camera traps in [0.25, 0.47] cut to 0/50 via 0.50 floor (0.626 F1), VPIN, or <0.2 ms watchdog.", counterexamples: ["F26"], role: "High-recall hybrid transformer & F26 proof" }
+    { id: "ti-resnet50", name: "TexasInstruments/ResNet-Classification (resnet50-v1)", vendor: "Texas Instruments", category: "edgeai", categoryLabel: "TI EdgeAI ONNX", accent: "blue", modality: "Edge ImageNet-1K CNN (ONNX cl-mh6001, FP32 + INT8)", entries: ["028"], findings: "Entry 028 (N=300): 81.0% FP32 & 81.0% INT8 (0.0 pp drift), 0/100 dead-camera blind guesses; Cross-Arch TI VPIN hit 0.9475 AUROC vs 0.8892 native (Holm p=0.0020).", counterexamples: [], role: "TI Sitara residual CNN baseline" },
+    { id: "ti-mobilenetv3", name: "TexasInstruments/MobileNetV3-Classification (large)", vendor: "Texas Instruments", category: "edgeai", categoryLabel: "TI EdgeAI ONNX", accent: "blue", modality: "Edge Depthwise CNN (ONNX cl-mh6025, FP32 + INT8)", entries: ["028"], findings: "Entry 028: 83.5% FP32 (7.3 ms, 0/100 traps); per-tensor INT8 crashed to 54.0% (-29.5 pp, Phi_4 0.327), rescued to 79.0% (+25.0 pp, 6.0 MB) via per-channel QDQ INT8.", counterexamples: ["F26", "F27"], role: "Low-wattage AM62A depthwise CNN & INT8 dyno proof" },
+    { id: "ti-convnext-tiny", name: "TexasInstruments/ConvNeXt-Classification (tiny)", vendor: "Texas Instruments", category: "edgeai", categoryLabel: "TI EdgeAI ONNX", accent: "blue", modality: "Edge Modern Pure ConvNet (ONNX cl-mh6034, FP32 + INT8)", entries: ["028"], findings: "Entry 028 (N=300): 85.0% FP32 & 85.0% INT8 (0.0 pp drift, 0/100 traps); VPIN hit 0.9206 AUROC vs 0.8571 native while Phi_4 flagged subtle -0.084 INT8 softening.", counterexamples: [], role: "Zero-drift INT8 industrial ConvNet" },
+    { id: "ti-vit-b16", name: "TexasInstruments/ViT-Classification (vit_b_16)", vendor: "Texas Instruments", category: "edgeai", categoryLabel: "TI EdgeAI ONNX", accent: "blue", modality: "Edge Pure Vision Transformer (ONNX cl-mh6030, FP32 + INT8)", entries: ["028"], findings: "Entry 028 (N=300): 86.0% FP32 (0/100 traps, VPIN 0.9126); static INT8 dropped -6.5 pp to 79.5% (80.0% per-channel) with -0.206 zero-label Phi_4 alert.", counterexamples: ["F26"], role: "High-capacity AM68A/AM69A scene ViT" },
+    { id: "ti-dino-vits16", name: "TexasInstruments/DINO-Classification (dino_vits16)", vendor: "Texas Instruments", category: "edgeai", categoryLabel: "TI EdgeAI ONNX", accent: "blue", modality: "Edge Self-Supervised ViT (ONNX cl-mh6016, FP32 + INT8)", entries: ["028"], findings: "Entry 028 (N=300): 83.0% FP32 (0/100 traps, VPIN 0.9330); static per-tensor INT8 dropped -9.0 pp to 74.0%, recovered +3.5 pp to 77.5% via per-channel QDQ.", counterexamples: ["F26"], role: "Self-supervised edge ViT linear head" },
+    { id: "ti-dinov2-vits14", name: "TexasInstruments/DINOv2-Classification (vits14_lc)", vendor: "Texas Instruments", category: "edgeai", categoryLabel: "TI EdgeAI ONNX", accent: "blue", modality: "Edge Foundation ViT (ONNX cl-mh6010, FP32 + INT8)", entries: ["028"], findings: "Entry 028 (N=300): highest clean acc at 87.5% FP32 (0/100 traps, 0.9997 trap AUROC); per-channel INT8 lifted 81.5% -> 85.0% (+3.5 pp, 24.7 MB).", counterexamples: ["F26", "F27"], role: "Top-accuracy TI EdgeAI classifier" },
+    { id: "ti-yolo26n", name: "TexasInstruments/YOLO26-Detection (yolo26n)", vendor: "Texas Instruments", category: "edgeai", categoryLabel: "TI EdgeAI ONNX", accent: "black", modality: "Edge NMS-Free YOLO Detector (ONNX od-mh8015, 640px)", entries: ["028"], findings: "Entry 028 Track 2 (N=150 COCO + traps): 0.731 precision, 0.532 F1@0.50 (75 ms CPU), and 0/50 dead-camera phantom obstacles (Det VPIN 0.8111).", counterexamples: [], role: "Compact zero-phantom NMS-free YOLO" },
+    { id: "ti-yolo26s", name: "TexasInstruments/YOLO26-Detection (yolo26s)", vendor: "Texas Instruments", category: "edgeai", categoryLabel: "TI EdgeAI ONNX", accent: "black", modality: "Edge NMS-Free YOLO Detector (ONNX od-mh8016, 640px)", entries: ["028"], findings: "Entry 028 Track 2 (N=150): #1 overall TI detector at 0.626 F1@0.50 (0.752 precision) with 0/50 dead-camera phantom obstacles (max trap score 0.000).", counterexamples: [], role: "Top-performing zero-phantom TI detector" },
+    { id: "ti-yolox-tiny", name: "TexasInstruments/YOLOX-Detection (yolox_tiny)", vendor: "Texas Instruments", category: "edgeai", categoryLabel: "TI EdgeAI ONNX", accent: "black", modality: "Edge Anchor-Free CNN Detector (ONNX od-mh8010, 416px)", entries: ["028"], findings: "Entry 028 & 028B: patched v0.1.0 hit 0.532 F1 (1/50 traps @0.25, 0/50 @0.50, Det VPIN 0.8847); exposed TI prepare_model.py (F1=0.000) & YAML (-9.4 F1) bugs.", counterexamples: [], role: "Compact YOLOX CNN + upstream bug audit" },
+    { id: "ti-yolox-s", name: "TexasInstruments/YOLOX-Detection (yolox_s)", vendor: "Texas Instruments", category: "edgeai", categoryLabel: "TI EdgeAI ONNX", accent: "black", modality: "Edge Anchor-Free CNN Detector (ONNX od-mh8011, 640px)", entries: ["028"], findings: "Entry 028 & 028B: patched v0.1.0 hit 0.597 F1@0.50 (10/50 umbrella phantoms @0.25, 0/50 @0.50, Det VPIN 0.8748); fixed +6.6 F1 over TI shipped YAML.", counterexamples: [], role: "High-F1 YOLOX CNN + upstream fix proof" },
+    { id: "ti-detr-r50", name: "TexasInstruments/DETR-Detection (detr_resnet50)", vendor: "Texas Instruments", category: "edgeai", categoryLabel: "TI EdgeAI ONNX", accent: "pink", modality: "Edge Detection Transformer (ONNX od-mh8045, 800px)", entries: ["028"], findings: "Entry 028 Track 2 (N=150): 0.537 F1@0.50 on untouched COCO val2017 and 0/50 dead-camera phantom obstacles (max trap score 0.000; Det VPIN 0.8783).", counterexamples: [], role: "Zero-phantom set-based Detection Transformer" },
+    { id: "ti-rtdetrv2-s", name: "TexasInstruments/RT-DETRv2-Detection (rtdetrv2_s)", vendor: "Texas Instruments", category: "edgeai", categoryLabel: "TI EdgeAI ONNX", accent: "pink", modality: "Edge Hybrid RT-DETR (ONNX od-mh8056, 640px)", entries: ["028"], findings: "Entry 028 & 028B: highest recall (0.604, 0.538 F1), yet 26/50 dead-camera phantoms in [0.25, 0.47]; cut to 0/50 via 0.50 floor (0.626 F1), VPIN (0.616 F1), or <0.2 ms watchdog.", counterexamples: ["F26"], role: "High-recall hybrid transformer & F26 trap proof" }
   ];
 
   var GEM_INSTALL_PROMPT = [
@@ -564,9 +564,10 @@
     "   - Run PYTHONPATH=src QT_QPA_PLATFORM=offscreen python3 -m unittest discover -s tests -q.",
     "   - Run headless GUI self-test (gem-dashboard gui --self-test on Linux; QT_QPA_PLATFORM=offscreen gem-dashboard gui --backend qt --self-test on Windows/macOS).",
     "   - Run gem-dashboard proofs --all, gem-dashboard preregister --name install_safety_verify --suite hard300 --tau 0.12, gem-dashboard demo, gem-dashboard proxy --self-test --session-taint, and gem-dashboard claims.",
+    "   - Run the offline Frontier AI Lab suite: gem-dashboard frontier diff --demo --json, redteam --demo --json, tool-taint --demo --json (BLOCK_EXFIL), cot-audit --demo --json (UNFAITHFUL_COT), and whitebox-ingest --demo --json.",
     "   - Verify AST code safety with gem-dashboard code-check (safe add passes, import os blocked with ast_ok=False).",
     "   - Export and cold-audit: gem-dashboard bundle --out gem_install_verify_bundle.tar.gz && gem-dashboard audit gem_install_verify_bundle.tar.gz.",
-    "5. System & Session Optimizations: Run gem-dashboard optimize --apply-kit --record-session --json and gem-dashboard zoe-ask \"Summarize the verified event count, SHA-384 chain status, and models measured without inventing any numbers.\" Confirm clean git status.",
+    "5. System & Session Optimizations: Run gem-dashboard optimize --apply-kit --record-session --json, one live 3-family gem-dashboard steer --mode mcq probe (or gem-dashboard sweep --record-session), and gem-dashboard zoe-ask \"Summarize the verified event count, SHA-384 chain status, and models measured without inventing any numbers.\" Confirm clean git status.",
     "6. Report ONLY exact measured outputs, audit status, optimizer throughput/latency, and how to launch the desktop window (gem-dashboard gui)."
   ].join("\n");
 

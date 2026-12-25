@@ -565,7 +565,7 @@
     applyFilter();
   }
 
-  /* 3. Counterexamples F1-F25 Explorer (/research/) */
+  /* 3. Counterexamples F1-F28 Explorer (/research/) */
   function initCounterexamplesFilter() {
     var root = document.getElementById("counterexamples-lab");
     if (!root) return;
@@ -576,8 +576,8 @@
     var activeCat = "all";
     var isExpanded = false;
     var FEATURED_CE = {
-      F1: true, F5: true, F8: true, F9: true, F14: true,
-      F16: true, F19: true, F25: true, F26: true
+      F1: true, F8: true, F9: true, F14: true,
+      F16: true, F19: true, F25: true, F26: true, F28: true
     };
     var totalCe = cards.length;
     var discRow = createDisclosureRow(
