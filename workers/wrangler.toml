@@ -20,7 +20,6 @@ INDEXNOW_KEY = "nuclide-indexnow-2026-4a9c7e1b8f0d"
 SITEMAP_LASTMOD = "2026-12-25"
 STATIC_MIRROR_ORIGIN = "https://raw.githubusercontent.com/Nicholas-Michael-Kloster/nuclide-research.com/main"
 
-# Uncomment after onboarding nuclide-research.com DNS onto Cloudflare (Orange-Cloud proxied):
-# routes = [
-#   { pattern = "www.nuclide-research.com/*", zone_name = "nuclide-research.com" }
-# ]
+routes = [
+  { pattern = "www.nuclide-research.com/*", zone_name = "nuclide-research.com" }
+]
