@@ -464,13 +464,13 @@ test("All 29 OMR entries (001-029), 30 Counterexamples (F1-F30), Entry 023/024/0
     "data-gem-os=\"macos\"",
     "data-gem-os=\"windows\"",
     "data-copy-prompt=\"install\"",
-    "135/135 PASS",
+    "143/143 PASS",
     "gem-dashboard vet",
     "gem-dashboard preempt",
     "Dual-Layer Diagnostic Inspector",
     "63,766.4 ev/s",
     "assets/screenshots/gem-three-column.webp",
-    "v2.5.0",
+    "v2.6.0",
     "os-download-grid",
     "os-svg-linux",
     "os-svg-macos",
@@ -533,9 +533,9 @@ test("All 29 OMR entries (001-029), 30 Counterexamples (F1-F30), Entry 023/024/0
     "entropy", "code-check", "proofs", "stress", "export-csv", "compare", "preregister",
     "sweep", "stats", "bundle", "audit", "eval", "zoe-status", "zoe-ask",
     "sisters", "setup", "guides", "optimize", "frontier", "coprocessor", "absorb",
-    "pin", "seismograph", "vet", "preempt", "doctor"
+    "pin", "seismograph", "vet", "preempt", "browser", "doctor"
   ];
-  assert.deepEqual(cliCmds, expectedCliCmds, "#sec-gem-cli-all must contain all 42 grounded CLI subcommands");
+  assert.deepEqual(cliCmds, expectedCliCmds, "#sec-gem-cli-all must contain all 43 grounded CLI subcommands");
 });
 
 test("All 3 HTML pages preserve v52-editorial Obsidian Dark design system, strict CSP, zero inline code, and exact 3-item primary nav", () => {

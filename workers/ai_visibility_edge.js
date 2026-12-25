@@ -79,7 +79,7 @@ export const ROUTE_SOCIAL_META = Object.freeze({
     url: `${WWW_ORIGIN}/gem/`,
     image: `${WWW_ORIGIN}/og-gem-1200x630.png`,
     imageAlt:
-      "GEM v2.5.0 LLM Research Dashboard social card showing the three-column optical workspace and 4-layer gem-dashboard vet supply-chain security"
+      "GEM v2.6.0 LLM Research Dashboard social card showing the Burp-style 50/50 optical workbench, dual-monitor pop-out GEM CLI, and 4-layer gem-dashboard vet supply-chain security"
   })
 });
 

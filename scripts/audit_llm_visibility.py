@@ -62,7 +62,7 @@ REQUIRED_OMR_TOKENS = (
     "NMFS-OSI/noaa-esd-coral-bleaching-vit-classifier-v1",
     "MIT/ast-finetuned-audioset-10-10-0.4593",
     "gem-tinyllama-f16lora-v2:latest",
-    "2.5.0",
+    "2.6.0",
     "F28",
     "Entry 027",
     "0.9182",
@@ -284,7 +284,7 @@ def audit_local(repo_root: Path) -> dict[str, object]:
                 if tok not in plain_text:
                     errors.append(f"{rel}: non-SVG/non-JS plain text missing {tok!r}")
         elif rel == "gem/index.html":
-            for tok in ("v2.5.0", "63,766.4"):
+            for tok in ("v2.6.0", "63,766.4"):
                 if tok not in plain_text:
                     errors.append(f"{rel}: non-SVG/non-JS plain text missing {tok!r}")
 
