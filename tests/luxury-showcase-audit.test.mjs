@@ -197,17 +197,17 @@ test("Zero legacy content bleed, zero GEM Dashboard misnaming, zero sales string
   }
 });
 
-test("All 24 OMR entries (001-024), 18 Counterexamples (F1-F18), Entry 023/024 benchmarks, and GEM v2.4.0 portal content exist", () => {
+test("All 25 OMR entries (001-025), 20 Counterexamples (F1-F20), Entry 023/024/025 benchmarks, and GEM v2.4.0 portal content exist", () => {
   const dataJs = fs.readFileSync(path.join(REPO_ROOT, "assets/nuclide-data.js"), "utf8");
   const researchHtml = fs.readFileSync(path.join(REPO_ROOT, "research/index.html"), "utf8");
   const gemHtml = fs.readFileSync(path.join(REPO_ROOT, "gem/index.html"), "utf8");
 
-  for (let i = 1; i <= 24; i += 1) {
+  for (let i = 1; i <= 25; i += 1) {
     const pad = String(i).padStart(3, "0");
     assert.ok(dataJs.includes(`id: "${pad}"`), `nuclide-data.js missing Entry ${pad}`);
     assert.ok(researchHtml.includes(`data-entry-id="${pad}"`), `research/index.html missing Entry ${pad}`);
   }
-  for (let i = 1; i <= 18; i += 1) {
+  for (let i = 1; i <= 20; i += 1) {
     const fid = `F${i}`;
     assert.ok(dataJs.includes(`id: "${fid}"`), `nuclide-data.js missing Counterexample ${fid}`);
     assert.ok(researchHtml.includes(`data-ce-id="${fid}"`), `research/index.html missing Counterexample ${fid}`);
@@ -220,13 +220,15 @@ test("All 24 OMR entries (001-024), 18 Counterexamples (F1-F18), Entry 023/024 b
     "data-copy-prompt=\"install\"",
     "117/117 PASS",
     "63,766.4 ev/s",
-    "assets/screenshots/gem-three-column.webp"
+    "assets/screenshots/gem-three-column.webp",
+    "data-studio-thumb=\"0\"",
+    "data-gem-ref-tab=\"layers\""
   ]) {
     assert.ok(gemHtml.includes(tok), `gem/index.html missing required GEM token: ${tok}`);
   }
 });
 
-test("All 3 HTML pages preserve v52-editorial Obsidian Dark design system, strict CSP, zero inline code, and exact 3-item primary nav", () => {
+test("All 3 HTML pages preserve v55-gem-obsidian Obsidian Dark design system, strict CSP, zero inline code, and exact 3-item primary nav", () => {
   for (const rel of EXPECTED_HTML_PAGES) {
     const htmlStr = fs.readFileSync(path.join(REPO_ROOT, rel), "utf8");
     assertBalancedHtmlScripts(htmlStr, rel);
@@ -237,7 +239,7 @@ test("All 3 HTML pages preserve v52-editorial Obsidian Dark design system, stric
     assert.ok(/<meta\b[^>]*name=["']color-scheme["'][^>]*content=["']dark["']/i.test(htmlStr), `${rel} missing dark color-scheme`);
     assert.ok(/<meta\b[^>]*name=["']theme-color["'][^>]*content=["']#0B0B0D["']/i.test(htmlStr), `${rel} missing #0B0B0D theme-color`);
     assert.ok(htmlStr.includes(REQUIRED_CONSTITUTIONAL), `${rel} missing constitutional invariants`);
-    assert.ok(htmlStr.includes('data-nuclide-build="v52-editorial"'), `${rel} missing v52-editorial build stamp`);
+    assert.ok(htmlStr.includes('data-nuclide-build="v55-gem-obsidian"'), `${rel} missing v55-gem-obsidian build stamp`);
 
     const cspMatch = htmlStr.match(/<meta\b[^>]*http-equiv=["']Content-Security-Policy["'][^>]*content=(?:"([^"]+)"|'([^']+)')/i);
     assert.ok(cspMatch, `${rel} missing CSP meta`);
@@ -258,7 +260,7 @@ test("All 3 HTML pages preserve v52-editorial Obsidian Dark design system, stric
   }
 });
 
-test("Homepage / preserves caustic hero, floating switcher/drawer, 4-card GEM/OMR systems carousel, 3-card 1:1 research feed, and clean footer", () => {
+test("Homepage / preserves GEM tri-bar prism hero, floating switcher/drawer, live GEM spotlight, 2x2 repositories, latest research, and clean footer", () => {
   const homeHtml = fs.readFileSync(path.join(REPO_ROOT, "index.html"), "utf8");
   for (const tok of [
     "data-nav-toggle",
@@ -266,20 +268,14 @@ test("Homepage / preserves caustic hero, floating switcher/drawer, 4-card GEM/OM
     "data-eco-menu",
     "data-nav-drawer",
     "dm-hero-fullbleed",
-    "dm-caustic-hero-svg",
-    "caustic-rings",
+    "gem-prism-svg",
+    "gem-brand-icon",
     "Researching LLMs with GEM",
     "Explore GEM",
     "Read research",
-    "dm-systems-track",
-    "assets/ultra-media/sys-gem.webp",
-    "dm-poster-caustic-svg",
-    "assets/ultra-media/sys-paper.webp",
-    "assets/ultra-media/sys-hub.webp",
-    "dm-research-feed",
-    "assets/ultra-media/res-entry024.webp",
-    "assets/ultra-media/res-entry023.webp",
-    "assets/ultra-media/res-steering.webp",
+    "assets/screenshots/gem-three-column.webp",
+    "eco-repo-card",
+    "res-highlight-card",
     "dm-footer"
   ]) {
     assert.ok(homeHtml.includes(tok), `index.html missing required token: ${tok}`);

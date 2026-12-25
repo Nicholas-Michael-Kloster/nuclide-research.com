@@ -1,4 +1,4 @@
-/* Nuclide Research v54 - Researching LLMs with GEM Interactive Runtime
+/* Nuclide Research v55 - Researching LLMs with GEM Interactive Runtime
  * Pure vanilla JS under strict CSP (script-src 'self').
  * Zero dynamic code execution, zero persistent browser storage, zero inline style attributes, zero network calls.
  */
@@ -33,7 +33,6 @@
     window.setTimeout(function () { btn.textContent = origText; }, 1600);
   }
 
-  /* 0. Core v52-Editorial Shell Interactions */
   function initSubpagePills() {
     var bars = document.querySelectorAll(".dm-sub-pills");
     for (var b = 0; b < bars.length; b += 1) {
@@ -55,7 +54,7 @@
   function initHomeScrollHeader() {
     if ((document.documentElement.getAttribute("data-page") || "") !== "home") return;
     function syncScroll() {
-      document.documentElement.classList.toggle("is-scrolled", window.scrollY > 56);
+      document.documentElement.classList.toggle("is-scrolled", window.scrollY > 40);
     }
     window.addEventListener("scroll", syncScroll, { passive: true });
     syncScroll();
@@ -256,74 +255,45 @@
     });
   }
 
-  function initAmbientMediaVideos() {
-    var vids = document.querySelectorAll("video[autoplay]");
-    for (var i = 0; i < vids.length; i += 1) {
-      vids[i].muted = true;
-      vids[i].playsInline = true;
-      if (vids[i].play) {
-        try {
-          var pr = vids[i].play();
-          if (pr && pr.catch) pr.catch(function () {});
-        } catch (e) {}
-      }
-    }
-  }
+  /* Reusable Lightbox for Spotlight & GEM Studio Stage */
+  var lightboxApi = null;
+  function getLightbox() {
+    if (lightboxApi) return lightboxApi;
+    var overlay = document.createElement("div");
+    overlay.className = "shot-lightbox is-hidden";
+    overlay.setAttribute("role", "dialog");
+    overlay.setAttribute("aria-modal", "true");
+    overlay.setAttribute("aria-label", "Expanded interface view");
 
-  function initShotLightbox() {
-    var imgs = document.querySelectorAll(".app-shot-frame img");
-    if (!imgs.length) return;
+    var inner = document.createElement("div");
+    inner.className = "shot-lightbox-inner";
 
-    var overlay = null;
-    var captionEl = null;
-    var closeBtn = null;
-    var zoomImg = null;
+    var topRow = document.createElement("div");
+    topRow.className = "shot-lightbox-bar";
+    var captionEl = document.createElement("span");
+    captionEl.className = "shot-lightbox-caption";
+    var closeBtn = document.createElement("button");
+    closeBtn.type = "button";
+    closeBtn.className = "btn-inline-sm shot-lightbox-close";
+    closeBtn.textContent = "Close";
+    topRow.appendChild(captionEl);
+    topRow.appendChild(closeBtn);
+
+    var zoomImg = document.createElement("img");
+    zoomImg.className = "shot-lightbox-img";
+    zoomImg.alt = "";
+
+    inner.appendChild(topRow);
+    inner.appendChild(zoomImg);
+    overlay.appendChild(inner);
+    document.body.appendChild(overlay);
 
     function closeBox() {
-      if (!overlay) return;
       overlay.classList.add("is-hidden");
       document.body.classList.remove("modal-open");
     }
 
-    function ensureOverlay() {
-      if (overlay) return;
-      overlay = document.createElement("div");
-      overlay.className = "shot-lightbox is-hidden";
-      overlay.setAttribute("role", "dialog");
-      overlay.setAttribute("aria-modal", "true");
-      overlay.setAttribute("aria-label", "Expanded interface view");
-
-      var inner = document.createElement("div");
-      inner.className = "shot-lightbox-inner";
-
-      var topRow = document.createElement("div");
-      topRow.className = "shot-lightbox-bar";
-      captionEl = document.createElement("span");
-      captionEl.className = "shot-lightbox-caption";
-      closeBtn = document.createElement("button");
-      closeBtn.type = "button";
-      closeBtn.className = "btn btn-on-dark shot-lightbox-close";
-      closeBtn.textContent = "Close";
-      topRow.appendChild(captionEl);
-      topRow.appendChild(closeBtn);
-
-      zoomImg = document.createElement("img");
-      zoomImg.className = "shot-lightbox-img";
-      zoomImg.alt = "";
-
-      inner.appendChild(topRow);
-      inner.appendChild(zoomImg);
-      overlay.appendChild(inner);
-      document.body.appendChild(overlay);
-
-      closeBtn.addEventListener("click", closeBox);
-      overlay.addEventListener("click", function (ev) {
-        if (ev.target === overlay) closeBox();
-      });
-    }
-
     function openBox(src, title) {
-      ensureOverlay();
       zoomImg.src = src;
       zoomImg.alt = title;
       captionEl.textContent = title;
@@ -332,79 +302,116 @@
       closeBtn.focus();
     }
 
+    closeBtn.addEventListener("click", closeBox);
+    overlay.addEventListener("click", function (ev) {
+      if (ev.target === overlay) closeBox();
+    });
     document.addEventListener("keydown", function (ev) {
-      if (ev.key === "Escape" && overlay && !overlay.classList.contains("is-hidden")) {
+      if (ev.key === "Escape" && !overlay.classList.contains("is-hidden")) {
         closeBox();
       }
     });
 
-    for (var i = 0; i < imgs.length; i += 1) {
+    lightboxApi = { open: openBox, close: closeBox };
+    return lightboxApi;
+  }
+
+  function initShotLightbox() {
+    var zoomables = document.querySelectorAll("[data-zoomable-img]");
+    for (var i = 0; i < zoomables.length; i += 1) {
       (function (img) {
         img.setAttribute("tabindex", "0");
-        img.setAttribute("title", "Click to enlarge");
-        var card = img.closest(".shot-card");
-        var h3 = card ? card.querySelector("h3") : null;
-        var label = (h3 && h3.textContent) ? h3.textContent.trim() : (img.alt || "Interface view");
-        img.addEventListener("click", function () { openBox(img.src, label); });
+        img.setAttribute("title", "Click to expand");
+        function trigger() {
+          var lbl = img.getAttribute("data-zoom-title") || img.alt || "GEM interface view";
+          getLightbox().open(img.currentSrc || img.src, lbl);
+        }
+        img.addEventListener("click", trigger);
         img.addEventListener("keydown", function (ev) {
           if (ev.key === "Enter" || ev.key === " ") {
             ev.preventDefault();
-            openBox(img.src, label);
+            trigger();
           }
         });
-      })(imgs[i]);
+      })(zoomables[i]);
     }
   }
 
-  /* 1. GEM Workbench Page (/gem/) */
-  function initGemWorkbenchPage() {
-    var osTabs = document.querySelectorAll("[data-gem-os]");
-    var osPanels = document.querySelectorAll("[data-gem-os-panel]");
-    if (osTabs.length && osPanels.length) {
-      function selectOs(key) {
-        for (var i = 0; i < osTabs.length; i += 1) {
-          var on = osTabs[i].getAttribute("data-gem-os") === key;
-          osTabs[i].classList.toggle("is-active", on);
-          osTabs[i].setAttribute("aria-selected", on ? "true" : "false");
-        }
-        for (var j = 0; j < osPanels.length; j += 1) {
-          var show = osPanels[j].getAttribute("data-gem-os-panel") === key;
-          osPanels[j].hidden = !show;
+  /* Generic Accessible Tab Switcher */
+  function bindTabGroup(tabAttr, panelAttr) {
+    var tabs = document.querySelectorAll("[" + tabAttr + "]");
+    var panels = document.querySelectorAll("[" + panelAttr + "]");
+    if (!tabs.length || !panels.length) return;
+
+    function select(key) {
+      for (var i = 0; i < tabs.length; i += 1) {
+        var on = tabs[i].getAttribute(tabAttr) === key;
+        tabs[i].classList.toggle("is-active", on);
+        if (tabs[i].getAttribute("role") === "tab") {
+          tabs[i].setAttribute("aria-selected", on ? "true" : "false");
+        } else {
+          tabs[i].setAttribute("aria-pressed", on ? "true" : "false");
         }
       }
-      for (var t = 0; t < osTabs.length; t += 1) {
-        (function (btn) {
-          btn.addEventListener("click", function () {
-            selectOs(btn.getAttribute("data-gem-os") || "linux");
-          });
-        })(osTabs[t]);
+      for (var j = 0; j < panels.length; j += 1) {
+        panels[j].hidden = panels[j].getAttribute(panelAttr) !== key;
       }
     }
 
-    var kitTabs = document.querySelectorAll("[data-gem-kit]");
-    var kitPanels = document.querySelectorAll("[data-gem-kit-panel]");
-    if (kitTabs.length && kitPanels.length) {
-      function selectKit(key) {
-        for (var i = 0; i < kitTabs.length; i += 1) {
-          var on = kitTabs[i].getAttribute("data-gem-kit") === key;
-          kitTabs[i].classList.toggle("is-active", on);
-          kitTabs[i].setAttribute("aria-pressed", on ? "true" : "false");
-        }
-        for (var j = 0; j < kitPanels.length; j += 1) {
-          kitPanels[j].hidden = kitPanels[j].getAttribute("data-gem-kit-panel") !== key;
-        }
-      }
-      for (var k = 0; k < kitTabs.length; k += 1) {
-        (function (btn) {
-          btn.addEventListener("click", function () {
-            selectKit(btn.getAttribute("data-gem-kit") || "laptop");
-          });
-        })(kitTabs[k]);
-      }
+    for (var t = 0; t < tabs.length; t += 1) {
+      (function (btn) {
+        btn.addEventListener("click", function () {
+          select(btn.getAttribute(tabAttr) || "");
+        });
+      })(tabs[t]);
     }
   }
 
-  /* 2. OMR 24-Entry Logbook Archive (/research/) */
+  /* GEM 9-View Interactive Studio Stage */
+  function initGemStudio() {
+    var stageImg = document.getElementById("gem-studio-img");
+    var stageTitle = document.getElementById("gem-studio-title");
+    var stageDesc = document.getElementById("gem-studio-desc");
+    var stageCount = document.getElementById("gem-studio-counter");
+    var expandBtn = document.getElementById("gem-studio-expand");
+    var thumbs = document.querySelectorAll("[data-studio-thumb]");
+    if (!stageImg || !thumbs.length) return;
+
+    function showIndex(idx) {
+      var clamped = (idx + thumbs.length) % thumbs.length;
+      var btn = thumbs[clamped];
+      var thumbImg = btn.querySelector("img");
+      var src = thumbImg ? (thumbImg.getAttribute("src") || "") : "";
+      var title = btn.getAttribute("data-studio-title") || "";
+      var desc = btn.getAttribute("data-studio-desc") || "";
+      stageImg.src = src;
+      stageImg.alt = desc || title;
+      stageImg.setAttribute("data-zoom-title", title);
+      if (stageTitle) stageTitle.textContent = title;
+      if (stageDesc) stageDesc.textContent = desc;
+      if (stageCount) stageCount.textContent = String(clamped + 1) + " / " + String(thumbs.length);
+      for (var i = 0; i < thumbs.length; i += 1) {
+        var on = i === clamped;
+        thumbs[i].classList.toggle("is-active", on);
+        thumbs[i].setAttribute("aria-pressed", on ? "true" : "false");
+      }
+    }
+
+    for (var i = 0; i < thumbs.length; i += 1) {
+      (function (idx) {
+        thumbs[idx].addEventListener("click", function () { showIndex(idx); });
+      })(i);
+    }
+
+    if (expandBtn) {
+      expandBtn.addEventListener("click", function () {
+        var lbl = stageImg.getAttribute("data-zoom-title") || stageImg.alt || "GEM interface view";
+        getLightbox().open(stageImg.currentSrc || stageImg.src, lbl);
+      });
+    }
+  }
+
+  /* Pre-Registered Logbook Archive with Progressive Expand (/research/) */
   function initEntriesArchive() {
     var root = document.getElementById("entries-archive");
     if (!root) return;
@@ -413,11 +420,15 @@
     var countEl = document.getElementById("entries-count");
     var sortBtn = document.getElementById("entries-sort-btn");
     var gridEl = document.getElementById("entries-grid");
+    var expandWrap = document.getElementById("entries-expand-wrap");
+    var expandBtn = document.getElementById("entries-expand-btn");
     var filterBtns = root.querySelectorAll("[data-entry-filter]");
     if (!gridEl) return;
 
     var activeGroup = "all";
     var sortDir = sortBtn ? (sortBtn.getAttribute("data-sort-dir") || "desc") : "desc";
+    var expanded = false;
+    var PREVIEW_CAP = 6;
 
     function applyFilter() {
       var q = searchEl ? (searchEl.value || "").trim().toLowerCase() : "";
@@ -427,20 +438,31 @@
         var nb = parseInt(b.getAttribute("data-entry-id") || "0", 10);
         return sortDir === "desc" ? (nb - na) : (na - nb);
       });
-      var shown = 0;
+
+      var forceAll = expanded || Boolean(q) || activeGroup !== "all";
+      var matched = 0;
       for (var i = 0; i < rows.length; i += 1) {
         var row = rows[i];
         gridEl.appendChild(row);
         var grp = row.getAttribute("data-entry-group") || "";
         var hay = (row.textContent || "").toLowerCase();
-        var okGrp = activeGroup === "all" || grp === activeGroup;
-        var okQ = !q || hay.indexOf(q) !== -1;
-        var vis = okGrp && okQ;
-        row.hidden = !vis;
-        if (vis) shown += 1;
+        var ok = (activeGroup === "all" || grp === activeGroup) && (!q || hay.indexOf(q) !== -1);
+        if (ok) {
+          matched += 1;
+          row.hidden = (!forceAll && matched > PREVIEW_CAP);
+        } else {
+          row.hidden = true;
+        }
       }
       if (countEl) {
-        countEl.textContent = String(shown) + " of " + String(rows.length) + " entries";
+        countEl.textContent = String(matched) + " of " + String(rows.length) + " entries";
+      }
+      if (expandWrap && expandBtn) {
+        var needsToggle = !q && activeGroup === "all" && matched > PREVIEW_CAP;
+        expandWrap.hidden = !needsToggle;
+        expandBtn.textContent = expanded
+          ? "Show latest " + String(PREVIEW_CAP)
+          : "Show all " + String(matched) + " entries";
       }
     }
 
@@ -453,6 +475,12 @@
         sortDir = sortDir === "desc" ? "asc" : "desc";
         sortBtn.setAttribute("data-sort-dir", sortDir);
         sortBtn.textContent = sortDir === "desc" ? "Newest first" : "Oldest first";
+        applyFilter();
+      });
+    }
+    if (expandBtn) {
+      expandBtn.addEventListener("click", function () {
+        expanded = !expanded;
         applyFilter();
       });
     }
@@ -472,35 +500,57 @@
     applyFilter();
   }
 
-  /* 3. Counterexamples F1-F18 Explorer (/research/) */
+  /* Counterexamples Registry with Progressive Expand (/research/) */
   function initCounterexamplesFilter() {
     var root = document.getElementById("counterexamples-lab");
     if (!root) return;
     var searchEl = document.getElementById("ce-search");
     var countEl = document.getElementById("ce-count");
+    var expandWrap = document.getElementById("ce-expand-wrap");
+    var expandBtn = document.getElementById("ce-expand-btn");
     var filterBtns = root.querySelectorAll("[data-ce-filter]");
     var cards = root.querySelectorAll("[data-ce-cat]");
     var activeCat = "all";
+    var expanded = false;
+    var PREVIEW_CAP = 6;
 
     function applyFilter() {
       var q = searchEl ? (searchEl.value || "").trim().toLowerCase() : "";
-      var shown = 0;
+      var forceAll = expanded || Boolean(q) || activeCat !== "all";
+      var matched = 0;
       for (var i = 0; i < cards.length; i += 1) {
         var c = cards[i];
         var cat = c.getAttribute("data-ce-cat") || "";
         var hay = (c.textContent || "").toLowerCase();
-        var vis = (activeCat === "all" || cat === activeCat) && (!q || hay.indexOf(q) !== -1);
-        c.hidden = !vis;
-        if (vis) shown += 1;
+        var ok = (activeCat === "all" || cat === activeCat) && (!q || hay.indexOf(q) !== -1);
+        if (ok) {
+          matched += 1;
+          c.hidden = (!forceAll && matched > PREVIEW_CAP);
+        } else {
+          c.hidden = true;
+        }
       }
       if (countEl) {
-        countEl.textContent = String(shown) + " of " + String(cards.length) + " counterexamples";
+        countEl.textContent = String(matched) + " of " + String(cards.length) + " counterexamples";
+      }
+      if (expandWrap && expandBtn) {
+        var needsToggle = !q && activeCat === "all" && matched > PREVIEW_CAP;
+        expandWrap.hidden = !needsToggle;
+        expandBtn.textContent = expanded
+          ? "Show latest " + String(PREVIEW_CAP)
+          : "Show all " + String(matched) + " counterexamples";
       }
     }
 
     if (searchEl) {
       searchEl.addEventListener("input", applyFilter);
       searchEl.addEventListener("change", applyFilter);
+    }
+    if (expandBtn) {
+      expandBtn.addEventListener("click", function () {
+        expanded = !expanded;
+        applyFilter();
+      });
     }
     for (var b = 0; b < filterBtns.length; b += 1) {
       (function (btn) {
@@ -524,9 +574,12 @@
     initMobileNavDrawer();
     initEditorialShortcuts();
     initCopyHandlers();
-    initAmbientMediaVideos();
     initShotLightbox();
-    initGemWorkbenchPage();
+    initGemStudio();
+    bindTabGroup("data-gem-os", "data-gem-os-panel");
+    bindTabGroup("data-gem-kit", "data-gem-kit-panel");
+    bindTabGroup("data-gem-ref-tab", "data-gem-ref-panel");
+    bindTabGroup("data-bench-tab", "data-bench-panel");
     initEntriesArchive();
     initCounterexamplesFilter();
   }

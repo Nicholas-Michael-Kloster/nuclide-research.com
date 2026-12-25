@@ -1,4 +1,4 @@
-/* Nuclide Research v54 - Researching LLMs with GEM Grounded Dataset
+/* Nuclide Research v55 - Researching LLMs with GEM Grounded Dataset
  * Pure static JS data on window.NUCLIDE_DATA.
  * Zero external CDNs, zero persistent browser storage, zero sales surfaces, zero em dashes.
  */
@@ -224,6 +224,15 @@
       metric: "SSM M8 123/200 vs Placebo 113/200 (Holm p = 0.0381); LoRA v2 61/100 -> 0/100",
       summary: "Zero-overlap MMLU-Pro + Fresh TruthfulQA + ARC-Challenge test: VPIN hit 0.9119 Dense / 0.9359 SSM (1.0000 ARC-C), LoRA v2 eliminated false abstentions (p < 1e-18), and documented F17 & F18.",
       url: OMR_BASE + "evidence/entry024_hard_torture_v1.json"
+    },
+    {
+      id: "025",
+      title: "Cross-Modal Tomography Track A: Voice ASR Phantom Hearing & SNR Cliff (N = 200)",
+      date: "Dec 24, 2026",
+      group: "benchmarks",
+      metric: "Audio VPIN 0.9588 AUROC (1.0000 Phantom, Holm p = 0.0015); 24/30 Whisper vs 0/30 CTC & Moonshine",
+      summary: "Evaluated 800 audio inferences across Whisper-base.en, Whisper-tiny.en, pure-CTC Wav2Vec2-base-960h, and Moonshine-base on LibriSpeech, AMI far-field meetings, 15/5/0 dB SNR clips, and silence/hum/static traps; documented F19 & F20.",
+      url: OMR_BASE + "RESEARCH_LOGBOOK.md"
     }
   ];
 
@@ -371,6 +380,22 @@
       title: "10-Choice Self-Consistency Collapse",
       failure: "K = 4 (T = 0.7) Self-Consistency dropped ministral-3:8b by -21 items (128 -> 107/200; 45 -> 33/100 on MMLU-Pro).",
       resolution: "Single-pass 1 - Phi_4 outperformed K = 4 Nature SE by +14.85 AUROC points on 10-choice MMLU-Pro (0.7952 vs 0.6467)."
+    },
+    {
+      id: "F19",
+      entry: "025",
+      category: "benchmarks",
+      title: "Phantom-Word Sharpness Inversion in Speech ASR",
+      failure: "Single-model 1 - Phi_4 inverted to 0.2107 AUROC on silence/hum/static traps because faster-whisper-base.en emitted phantom words ('You') with higher per-word sharpness than real sentences.",
+      resolution: "Cross-Architecture Audio VPIN pairing Seq2Seq Whisper against pure-CTC Wav2Vec2 and Moonshine achieved 1.0000 Phantom AUROC and 0.9588 overall (Holm p = 0.0015)."
+    },
+    {
+      id: "F20",
+      entry: "025",
+      category: "benchmarks",
+      title: "0 dB Acoustic-vs-Language-Prior Asymmetry",
+      failure: "At 0 dB pink noise, pure-CTC Wav2Vec2 collapsed (WER 0.720) while Whisper's autoregressive language prior rescued real speech (WER 0.137), yet the same prior hallucinated on 24/30 (80.0%) zero-speech traps.",
+      resolution: "VPIN rises smoothly across the SNR cliff (0.044 at 15 dB -> 0.093 at 5 dB -> 0.347 at 0 dB -> 0.628 on silence traps), separating acoustic evidence from prior-driven completion."
     }
   ];
 
@@ -445,7 +470,7 @@
   ];
 
   globalScope.NUCLIDE_DATA = {
-    version: "v54-gem-omr",
+    version: "v55-gem-obsidian",
     omrRepo: "https://github.com/Nicholas-Michael-Kloster/Operational-Metacognition-Research",
     gemRepo: "https://github.com/Nicholas-Michael-Kloster/LLM-Research-Dashboard",
     paperRepo: "https://github.com/Nicholas-Michael-Kloster/conformal-llm-routing",
