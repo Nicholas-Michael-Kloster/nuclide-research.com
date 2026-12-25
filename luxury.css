@@ -786,11 +786,6 @@ p {
   color: var(--gem-pink-ink);
 }
 
-.motto-attr {
-  color: var(--ink-muted);
-  font-weight: 400;
-}
-
 .dm-hero-actions {
   display: flex;
   flex-direction: row;

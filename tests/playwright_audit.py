@@ -108,6 +108,26 @@ def measure_rule_of_3_geometry(page) -> dict[str, object]:
                 });
             }
         }
+        const activePanel = [...document.querySelectorAll('[data-page-cat-panel]')].find(el => {
+            const r = el.getBoundingClientRect();
+            return !el.hidden && r.height > 0;
+        });
+        const bandHost = activePanel || document.querySelector('main');
+        const activeBands = bandHost
+            ? [...bandHost.children].filter(el => el.tagName === 'SECTION' && el.getBoundingClientRect().height > 0).length
+            : 0;
+        const cardSel = '.dm-option-card p, .dm-sys-card p, .dm-res-card p, .rule3-card p, .dm-feat-card p, .how-step-card p, .atlas-card p, .gem-why-card p, .gem-workflow-card p';
+        const visCardWords = [...document.querySelectorAll(cardSel)]
+            .filter(p => {
+                if (p.closest('details, footer, table, #entries-archive, #counterexamples-lab, #model-registry, #field-guide-lab')) return false;
+                const r = p.getBoundingClientRect();
+                return r.width > 0 && r.height > 0;
+            })
+            .map(p => (p.innerText || '').trim().split(/\\s+/).filter(Boolean).length);
+        const maxCardWords = visCardWords.length ? Math.max(...visCardWords) : 0;
+        const mottoNodes = [...document.querySelectorAll('.hero-motto, .dm-foot-mission')];
+        const mottoClean = mottoNodes.every(el => !/Nuclide\\s+Research/i.test(el.innerText || ''));
+
         const s3Score = Math.exp(-(deltaD1 + deltaPill + maxRowDelta) / 30.0);
         return {
             deltaD1: Math.round(deltaD1 * 100) / 100,
@@ -119,6 +139,9 @@ def measure_rule_of_3_geometry(page) -> dict[str, object]:
             triadsChecked,
             triadSamples,
             s3Score: Math.round(s3Score * 10000) / 10000,
+            activeBands,
+            maxCardWords,
+            mottoClean,
         };
     }""")
 
@@ -227,6 +250,9 @@ def run_interactive_desktop_checks(page, base_url: str) -> dict[str, dict[str, o
             and home_s3["maxRowDelta"] <= 4.0
             and home_s3["triadsChecked"] >= 2
             and home_s3["s3Score"] >= 0.95
+            and home_s3["activeBands"] <= 5
+            and home_s3["maxCardWords"] <= 30
+            and home_s3["mottoClean"]
         ),
         "state": home_state,
         "rule_of_3": home_s3,
@@ -263,7 +289,12 @@ def run_interactive_desktop_checks(page, base_url: str) -> dict[str, dict[str, o
             and res_overview_s3["pillCount"] == 3
             and res_overview_s3["deltaPill"] <= 2.0
             and res_overview_s3["s3Score"] >= 0.95
+            and res_overview_s3["activeBands"] <= 5
+            and res_overview_s3["maxCardWords"] <= 30
+            and res_overview_s3["mottoClean"]
             and res_ledger_s3["s3Score"] >= 0.95
+            and res_ledger_s3["activeBands"] <= 5
+            and res_ledger_s3["maxCardWords"] <= 30
             and "29 of 29" in init_count
             and "1 of 29" in mamba_count
             and bench_count != init_count
@@ -325,6 +356,8 @@ def run_interactive_desktop_checks(page, base_url: str) -> dict[str, dict[str, o
     checks["research_model_registry"] = {
         "passed": (
             res_bench_s3["s3Score"] >= 0.95
+            and res_bench_s3["activeBands"] <= 5
+            and res_bench_s3["maxCardWords"] <= 30
             and "60 of 60" in models_init
             and "1 of 60" in models_ssm
             and "4 of 60" in models_vision
@@ -608,8 +641,15 @@ def run_interactive_desktop_checks(page, base_url: str) -> dict[str, dict[str, o
             and gem_ws_s3["pillCount"] == 3
             and gem_ws_s3["deltaPill"] <= 2.0
             and gem_ws_s3["s3Score"] >= 0.95
+            and gem_ws_s3["activeBands"] <= 5
+            and gem_ws_s3["maxCardWords"] <= 30
+            and gem_ws_s3["mottoClean"]
             and gem_sec_s3["s3Score"] >= 0.95
+            and gem_sec_s3["activeBands"] <= 5
+            and gem_sec_s3["maxCardWords"] <= 30
             and gem_inst_s3["s3Score"] >= 0.95
+            and gem_inst_s3["activeBands"] <= 5
+            and gem_inst_s3["maxCardWords"] <= 30
             and col_black_vis
             and col_blue_hid
             and col_pink_vis
