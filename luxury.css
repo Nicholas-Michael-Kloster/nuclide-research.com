@@ -60,13 +60,6 @@
   --font-heading: var(--font-sans);
   --font-body: var(--font-sans);
 
-  --caustic-a: #FF5CAA;
-  --caustic-b: #FFF2F9;
-  --caustic-c: #D81B7A;
-  --caustic-glow: rgba(255, 110, 184, 0.56);
-  --caustic-bg-a: #68093B;
-  --caustic-bg-b: #1B020F;
-
   --radius: 20px;
   --radius-lg: 24px;
   --radius-md: 16px;
@@ -74,71 +67,6 @@
   --radius-pill: 9999px;
   color-scheme: dark;
 }
-
-/* Per-Page Living Caustic Chromatic Palettes */
-html[data-caustic-mood="home"] {
-  --caustic-a: #FF5DF9;
-  --caustic-b: #FFFFFF;
-  --caustic-c: #E02483;
-  --caustic-glow: rgba(255, 93, 249, 0.58);
-  --caustic-bg-a: #6C093D;
-  --caustic-bg-b: #1C0210;
-}
-
-html[data-caustic-mood="research"] {
-  --caustic-a: #60A5FA;
-  --caustic-b: #E0F2FE;
-  --caustic-c: #6366F1;
-  --caustic-glow: rgba(96, 165, 250, 0.52);
-  --caustic-bg-a: #102A63;
-  --caustic-bg-b: #070A14;
-}
-
-html[data-caustic-mood="gem"] {
-  --caustic-a: #60A5FA;
-  --caustic-b: #F9E8F3;
-  --caustic-c: #EC4899;
-  --caustic-glow: rgba(236, 72, 153, 0.48);
-  --caustic-bg-a: #2B103D;
-  --caustic-bg-b: #090B14;
-}
-
-/* Living 16-Ellipse Caustic Wave Animation */
-@keyframes causticRingFlow {
-  0%, 100% { stroke: var(--caustic-a); stroke-opacity: 0.94; }
-  33%      { stroke: var(--caustic-b); stroke-opacity: 0.72; }
-  66%      { stroke: var(--caustic-c); stroke-opacity: 0.96; }
-}
-
-@keyframes causticBreath {
-  0%, 100% { transform: scale(1) rotate(0deg); }
-  50%      { transform: scale(1.032) rotate(1.8deg); }
-}
-
-.dm-caustic-hero-svg .caustic-rings .cr,
-.dm-poster-caustic-svg .caustic-rings .cr {
-  stroke: var(--caustic-b);
-  stroke-width: 10.5;
-  animation: causticRingFlow 8.4s ease-in-out infinite;
-  transition: stroke 700ms ease;
-}
-
-.caustic-rings .cr-0  { animation-delay: 0.00s; }
-.caustic-rings .cr-1  { animation-delay: -0.45s; }
-.caustic-rings .cr-2  { animation-delay: -0.90s; }
-.caustic-rings .cr-3  { animation-delay: -1.35s; }
-.caustic-rings .cr-4  { animation-delay: -1.80s; }
-.caustic-rings .cr-5  { animation-delay: -2.25s; }
-.caustic-rings .cr-6  { animation-delay: -2.70s; }
-.caustic-rings .cr-7  { animation-delay: -3.15s; }
-.caustic-rings .cr-8  { animation-delay: -3.60s; }
-.caustic-rings .cr-9  { animation-delay: -4.05s; }
-.caustic-rings .cr-10 { animation-delay: -4.50s; }
-.caustic-rings .cr-11 { animation-delay: -4.95s; }
-.caustic-rings .cr-12 { animation-delay: -5.40s; }
-.caustic-rings .cr-13 { animation-delay: -5.85s; }
-.caustic-rings .cr-14 { animation-delay: -6.30s; }
-.caustic-rings .cr-15 { animation-delay: -6.75s; }
 
 html[data-surface="gemma-dark"],
 html[data-surface="gemma-dark"] body,
@@ -714,86 +642,100 @@ p {
 }
 
 /* =========================================================================
- * Homepage: Luminous Caustic Hero, Rule-of-3 Strip, GEM Spotlight, Systems & Feed
+ * Homepage: Frontier-Lab Obsidian Hero, Optical Specimen, Rule-of-3 Strip & Feed
  * ========================================================================= */
 .dm-hero-fullbleed {
   position: relative;
   width: 100%;
-  min-height: 100vh;
-  min-height: 100dvh;
+  min-height: clamp(580px, 82vh, 840px);
   display: flex;
   align-items: center;
   justify-content: center;
   overflow: hidden;
-  background-color: var(--caustic-bg-b);
+  background-color: #0B0B0D;
   background-image:
-    radial-gradient(ellipse 92% 92% at 50% 49%, var(--caustic-bg-a) 0%, rgba(46, 5, 26, 0.78) 54%, var(--caustic-bg-b) 88%, #0B0B0D 100%);
+    radial-gradient(circle at 22% 28%, rgba(29, 78, 216, 0.20) 0%, transparent 52%),
+    radial-gradient(circle at 78% 72%, rgba(236, 72, 153, 0.14) 0%, transparent 54%),
+    linear-gradient(rgba(255, 255, 255, 0.025) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255, 255, 255, 0.025) 1px, transparent 1px);
+  background-size: 100% 100%, 100% 100%, 64px 64px, 64px 64px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
   color: #FFFFFF;
-  transition: background-color 650ms ease;
-}
-
-.dm-hero-caustic-ring {
-  position: absolute;
-  inset: 0;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  pointer-events: none;
-  z-index: 1;
-}
-
-.dm-hero-caustic-ring::after {
-  content: "";
-  position: absolute;
-  width: clamp(280px, 56vw, 620px);
-  height: clamp(220px, 38vh, 380px);
-  border-radius: 50%;
-  background: radial-gradient(ellipse at center, rgba(16, 2, 10, 0.70) 0%, rgba(16, 2, 10, 0.30) 48%, transparent 74%);
-  pointer-events: none;
-}
-
-.dm-hero-caustic-ring .dm-caustic-luminous {
-  width: clamp(370px, min(96vw, 70vh), 640px);
-  max-height: 74vh;
-  height: auto;
-  filter:
-    drop-shadow(0 0 12px rgba(255, 255, 255, 0.50))
-    drop-shadow(0 0 36px var(--caustic-glow))
-    drop-shadow(0 0 88px var(--caustic-glow));
-  animation: causticBreath 12s ease-in-out infinite;
-  opacity: 0.94;
 }
 
 .dm-hero-inner {
   position: relative;
   z-index: 2;
+  width: 100%;
+  max-width: 1320px;
+  margin: 0 auto;
+  padding: clamp(92px, 11vw, 124px) clamp(20px, 4vw, 48px) clamp(48px, 6vw, 72px);
+  display: grid;
+  grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr);
+  gap: clamp(28px, 4vw, 56px);
+  align-items: center;
+}
+
+.dm-hero-copy {
   display: flex;
   flex-direction: column;
+  align-items: flex-start;
+  text-align: left;
+  gap: 18px;
+}
+
+.hero-emblem-badge {
+  display: inline-flex;
   align-items: center;
-  justify-content: center;
-  text-align: center;
-  padding: 88px 24px 72px;
-  max-width: 720px;
+  gap: 10px;
+  padding: 6px 14px;
+  border-radius: 9999px;
+  background: rgba(17, 24, 39, 0.85);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  font-family: var(--font-mono);
+  font-size: 0.78rem;
+  font-weight: 500;
+  color: #E5E7EB;
 }
 
 .dm-hero-title {
   color: #FFFFFF;
-  font-size: clamp(2.2rem, 5vw, 4.1rem);
+  font-size: clamp(2.35rem, 4.8vw, 4.1rem);
   font-weight: 500;
-  line-height: 1.06;
+  line-height: 1.05;
   letter-spacing: -0.028em;
   margin: 0;
   max-width: 14ch;
-  text-shadow: 0 4px 32px rgba(11, 11, 13, 0.64);
+}
+
+.dm-hero-sub {
+  font-size: clamp(1rem, 1.45vw, 1.15rem);
+  line-height: 1.55;
+  color: #C4C7CE;
+  max-width: 48ch;
 }
 
 .dm-hero-actions {
   display: flex;
-  flex-direction: column;
+  flex-direction: row;
+  flex-wrap: wrap;
   align-items: center;
-  justify-content: center;
+  justify-content: flex-start;
   gap: 12px;
-  margin-top: 28px;
+  margin-top: 6px;
+}
+
+.dm-hero-specimen {
+  border-radius: 24px;
+  background: #101219;
+  border: 1px solid rgba(255, 255, 255, 0.11);
+  padding: 18px;
+}
+
+.dm-hero-specimen-svg {
+  width: 100%;
+  height: auto;
+  display: block;
 }
 
 .dm-pill-white {
@@ -1043,69 +985,39 @@ p {
 .dm-sys-card {
   position: relative;
   flex: 0 0 82vw;
-  height: 460px;
-  border-radius: 28px;
+  min-height: 452px;
+  border-radius: 24px;
   overflow: hidden;
   scroll-snap-align: start;
   display: flex;
   flex-direction: column;
   justify-content: space-between;
-  padding: 26px 24px 24px;
-  background: #121216;
-  border: 1px solid rgba(255, 255, 255, 0.08);
-  isolation: isolate;
+  gap: 14px;
+  padding: 24px;
+  background: #11131A;
+  border: 1px solid rgba(255, 255, 255, 0.09);
+  border-top: 2px solid rgba(255, 255, 255, 0.14);
 }
+
+.dm-sys-card.accent-blue { border-top-color: var(--gem-blue-ink); }
+.dm-sys-card.accent-black { border-top-color: var(--gem-black-ink); }
+.dm-sys-card.accent-pink { border-top-color: var(--gem-pink-ink); }
 
 @media (min-width: 768px) {
-  .dm-sys-card { flex: 0 0 380px; }
+  .dm-sys-card { flex: 0 0 360px; }
 }
 
-.dm-sys-media {
-  position: absolute;
-  inset: 0;
+.dm-sys-svg-wrap {
+  border-radius: 14px;
+  background: #0A0C12;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  padding: 12px;
+}
+
+.dm-sys-svg {
   width: 100%;
-  height: 100%;
-  object-fit: cover;
-  z-index: -2;
-  transition: transform 420ms cubic-bezier(0.2, 0, 0, 1);
-}
-
-.dm-sys-card:hover .dm-sys-media { transform: scale(1.03); }
-
-.dm-sys-scrim {
-  position: absolute;
-  inset: 0;
-  z-index: -1;
-  background: linear-gradient(180deg, rgba(11, 11, 13, 0.62) 0%, rgba(11, 11, 13, 0.06) 44%, rgba(11, 11, 13, 0.62) 100%);
-  pointer-events: none;
-}
-
-.dm-poster-caustic {
-  background-color: #210313;
-  background-image: radial-gradient(ellipse 90% 82% at 50% 58%, var(--caustic-bg-a) 0%, #2D051B 52%, #18020E 100%);
-}
-
-.dm-poster-caustic-art {
-  position: absolute;
-  inset: 0;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  padding-top: 56px;
-  z-index: -1;
-  pointer-events: none;
-}
-
-.dm-poster-caustic-svg {
-  width: 118%;
-  max-width: none;
   height: auto;
-  filter:
-    drop-shadow(0 0 10px rgba(255, 255, 255, 0.56))
-    drop-shadow(0 0 28px var(--caustic-glow))
-    drop-shadow(0 0 68px var(--caustic-glow));
-  animation: causticBreath 12s ease-in-out infinite;
-  opacity: 0.98;
+  display: block;
 }
 
 .dm-sys-top {
@@ -1134,8 +1046,9 @@ p {
   position: relative;
   z-index: 2;
   display: flex;
-  flex-direction: column;
-  align-items: flex-start;
+  flex-direction: row;
+  flex-wrap: wrap;
+  align-items: center;
   gap: 8px;
 }
 
@@ -1238,23 +1151,24 @@ p {
 .dm-res-media {
   display: block;
   width: 100%;
-  aspect-ratio: 1 / 1;
-  border-radius: 24px;
+  border-radius: 20px;
   overflow: hidden;
-  background: #121216;
-  border: 1px solid rgba(255, 255, 255, 0.08);
+  background: #101219;
+  border: 1px solid rgba(255, 255, 255, 0.09);
+  padding: 16px;
   margin-top: auto;
+  transition: border-color 180ms ease;
 }
 
-.dm-res-img {
+.dm-res-media:hover {
+  border-color: rgba(96, 165, 250, 0.42);
+}
+
+.dm-res-svg {
   width: 100%;
-  height: 100%;
-  object-fit: cover;
+  height: auto;
   display: block;
-  transition: transform 360ms cubic-bezier(0.2, 0, 0, 1);
 }
-
-.dm-res-media:hover .dm-res-img { transform: scale(1.03); }
 
 /* Clean Dark Footer */
 .dm-footer {
@@ -1419,7 +1333,7 @@ p {
 .dm-foot-legal a:hover { color: #FFFFFF; }
 
 /* =========================================================================
- * Subpage Shell, Luminous Heroes & Sticky Navigation Pills (/gem/, /research/)
+ * Subpage Shell, Obsidian Heroes & Sticky Navigation Pills (/gem/, /research/)
  * ========================================================================= */
 .dm-subpage-shell {
   width: 100%;
@@ -1429,73 +1343,42 @@ p {
 .dm-gemma-hero {
   position: relative;
   overflow: hidden;
-  border-radius: 28px;
-  min-height: clamp(440px, 56vh, 590px);
+  border-radius: 24px;
+  min-height: clamp(320px, 40vh, 420px);
   display: flex;
   flex-direction: column;
   align-items: center;
   justify-content: center;
   text-align: center;
-  padding: clamp(32px, 4vw, 48px) clamp(20px, 4vw, 48px) clamp(28px, 3.6vw, 40px);
+  padding: clamp(36px, 5vw, 56px) clamp(20px, 4vw, 48px);
   margin: 8px 0 28px;
-  background-color: #090B10;
-  background-image: radial-gradient(ellipse 76% 78% at 50% 45%, var(--caustic-bg-a) 0%, #090B10 76%);
-  border: 1px solid rgba(255, 255, 255, 0.08);
-  isolation: isolate;
-}
-
-.dm-gemma-hero-caustic {
-  position: absolute;
-  inset: 0;
-  z-index: 1;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  padding-bottom: 52px;
-  pointer-events: none;
-}
-
-.dm-gemma-hero-caustic::after {
-  content: "";
-  position: absolute;
-  width: clamp(190px, 30vw, 330px);
-  height: clamp(120px, 18vh, 210px);
-  border-radius: 50%;
-  background: radial-gradient(ellipse at center, rgba(11, 11, 13, 0.72) 0%, rgba(11, 11, 13, 0.28) 52%, transparent 78%);
-  pointer-events: none;
-}
-
-.dm-gemma-hero-caustic .dm-caustic-hero-svg {
-  width: clamp(300px, 40vw, 450px);
-  max-height: 76%;
-  height: auto;
-  opacity: 0.90;
-  filter:
-    drop-shadow(0 0 10px rgba(255, 255, 255, 0.40))
-    drop-shadow(0 0 32px var(--caustic-glow))
-    drop-shadow(0 0 72px var(--caustic-glow));
-  animation: causticBreath 13s ease-in-out infinite;
+  background-color: #0B0B0D;
+  background-image:
+    radial-gradient(circle at 22% 28%, rgba(29, 78, 216, 0.20) 0%, transparent 56%),
+    radial-gradient(circle at 78% 72%, rgba(236, 72, 153, 0.14) 0%, transparent 58%),
+    linear-gradient(rgba(255, 255, 255, 0.025) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255, 255, 255, 0.025) 1px, transparent 1px);
+  background-size: 100% 100%, 100% 100%, 48px 48px, 48px 48px;
+  border: 1px solid rgba(255, 255, 255, 0.10);
 }
 
 .dm-gemma-hero-inner {
   position: relative;
   z-index: 2;
   width: 100%;
-  max-width: 720px;
-  min-height: clamp(360px, 46vh, 490px);
+  max-width: 740px;
   margin: 0 auto;
   display: flex;
   flex-direction: column;
   align-items: center;
-  justify-content: space-between;
+  gap: 18px;
 }
 
 .dm-gemma-hero-stage {
-  flex: 1 1 auto;
   display: flex;
+  flex-direction: column;
   align-items: center;
-  justify-content: center;
-  padding: 20px 0 32px;
+  gap: 12px;
 }
 
 .dm-gemma-hero h1 {
@@ -1506,7 +1389,6 @@ p {
   color: #FFFFFF;
   margin: 0;
   max-width: 14ch;
-  text-shadow: 0 4px 28px rgba(11, 11, 13, 0.76);
 }
 
 .dm-gemma-hero-actions {
@@ -1515,7 +1397,7 @@ p {
   align-items: center;
   justify-content: center;
   gap: 10px;
-  padding-top: 12px;
+  padding-top: 6px;
 }
 
 .dm-gemma-hero .dm-pill-white {
@@ -2118,49 +2000,21 @@ details.dm-drawer > summary:hover { color: var(--link); }
 .dm-ed-hero {
   position: relative;
   overflow: hidden;
-  min-height: clamp(460px, 60vh, 620px);
+  min-height: clamp(340px, 42vh, 440px);
   display: flex;
   flex-direction: column;
   align-items: center;
   justify-content: center;
-  padding: clamp(80px, 9vw, 108px) clamp(20px, 4vw, 48px) clamp(28px, 4vw, 44px);
+  padding: clamp(64px, 7vw, 92px) clamp(20px, 4vw, 48px) clamp(32px, 4vw, 48px);
   text-align: center;
   background-color: #0B0B0D;
-  background-image: radial-gradient(ellipse 72% 80% at 50% 45%, var(--caustic-bg-a) 0%, rgba(11, 11, 13, 0) 76%);
-}
-
-.dm-ed-hero-caustic {
-  position: absolute;
-  inset: 0;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  padding-top: 24px;
-  padding-bottom: 44px;
-  pointer-events: none;
-  z-index: 0;
-}
-
-.dm-ed-hero-caustic::after {
-  content: "";
-  position: absolute;
-  width: clamp(190px, 32vw, 340px);
-  height: clamp(120px, 18vh, 210px);
-  border-radius: 50%;
-  background: radial-gradient(ellipse at center, rgba(11, 11, 13, 0.72) 0%, rgba(11, 11, 13, 0.28) 52%, transparent 78%);
-  pointer-events: none;
-}
-
-.dm-ed-hero-caustic .dm-caustic-hero-svg {
-  width: clamp(300px, 42vw, 470px);
-  max-height: 76%;
-  height: auto;
-  opacity: 0.90;
-  filter:
-    drop-shadow(0 0 10px rgba(255, 255, 255, 0.40))
-    drop-shadow(0 0 32px var(--caustic-glow))
-    drop-shadow(0 0 76px var(--caustic-glow));
-  animation: causticBreath 13s ease-in-out infinite;
+  background-image:
+    radial-gradient(circle at 22% 28%, rgba(29, 78, 216, 0.20) 0%, transparent 56%),
+    radial-gradient(circle at 78% 72%, rgba(236, 72, 153, 0.14) 0%, transparent 58%),
+    linear-gradient(rgba(255, 255, 255, 0.025) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255, 255, 255, 0.025) 1px, transparent 1px);
+  background-size: 100% 100%, 100% 100%, 48px 48px, 48px 48px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
 }
 
 .dm-ed-hero-inner {
@@ -2168,20 +2022,18 @@ details.dm-drawer > summary:hover { color: var(--link); }
   z-index: 2;
   width: 100%;
   max-width: 760px;
-  min-height: clamp(340px, 44vh, 470px);
   margin: 0 auto;
   display: flex;
   flex-direction: column;
   align-items: center;
-  justify-content: space-between;
+  gap: 18px;
 }
 
 .dm-ed-hero-stage {
-  flex: 1 1 auto;
   display: flex;
+  flex-direction: column;
   align-items: center;
-  justify-content: center;
-  padding: 16px 0 36px;
+  gap: 12px;
 }
 
 .dm-ed-title {
@@ -2192,7 +2044,6 @@ details.dm-drawer > summary:hover { color: var(--link); }
   color: #FFFFFF;
   max-width: 14ch;
   margin: 0;
-  text-shadow: 0 4px 28px rgba(11, 11, 13, 0.76);
 }
 
 .dm-ed-jump-links {
@@ -2200,7 +2051,7 @@ details.dm-drawer > summary:hover { color: var(--link); }
   flex-wrap: wrap;
   justify-content: center;
   gap: 10px;
-  padding-top: 12px;
+  padding-top: 6px;
 }
 
 .dm-ed-band { padding-top: clamp(44px, 6vw, 72px); }
@@ -2854,9 +2705,17 @@ details.dm-drawer > summary:hover { color: var(--link); }
 }
 
 @media (max-width: 960px) {
+  .dm-hero-inner,
   .dm-lead-split,
   .gem-spotlight {
     grid-template-columns: 1fr;
+  }
+  .dm-hero-copy {
+    align-items: center;
+    text-align: center;
+  }
+  .dm-hero-actions {
+    justify-content: center;
   }
   .dm-feat-grid,
   .rule3-strip {
@@ -2916,22 +2775,12 @@ details.dm-drawer > summary:hover { color: var(--link); }
     align-items: center;
   }
   .dm-gemma-hero {
-    min-height: clamp(410px, 58svh, 520px);
-    padding: 28px 18px 24px;
-  }
-  .dm-gemma-hero-inner {
-    min-height: clamp(340px, 48svh, 450px);
-  }
-  .dm-gemma-hero-caustic .dm-caustic-hero-svg,
-  .dm-ed-hero-caustic .dm-caustic-hero-svg {
-    width: clamp(270px, 76vw, 360px);
+    min-height: 280px;
+    padding: 28px 18px;
   }
   .dm-ed-hero {
-    min-height: clamp(430px, 60svh, 540px);
-    padding: 76px 18px 24px;
-  }
-  .dm-ed-hero-inner {
-    min-height: clamp(330px, 46svh, 430px);
+    min-height: 300px;
+    padding: 56px 18px 28px;
   }
 }
 

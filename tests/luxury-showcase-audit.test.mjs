@@ -312,31 +312,27 @@ test("All 3 HTML pages preserve v52-editorial Obsidian Dark design system, stric
   }
 });
 
-test("Homepage / preserves caustic hero, floating switcher/drawer, 4-card GEM/OMR systems carousel, 3-card 1:1 research feed, and clean footer", () => {
+test("Homepage / preserves Obsidian Dark hero, floating switcher/drawer, 4-card GEM/OMR systems carousel, 3-card research feed, zero ellipses/ultra-media, and inline SVG visuals", () => {
   const homeHtml = fs.readFileSync(path.join(REPO_ROOT, "index.html"), "utf8");
+  const cssStr = fs.readFileSync(path.join(REPO_ROOT, "luxury.css"), "utf8");
   for (const tok of [
     "data-nav-toggle",
     "data-eco-toggle",
     "data-eco-menu",
     "data-nav-drawer",
     "dm-hero-fullbleed",
-    "dm-caustic-hero-svg",
-    "caustic-rings",
     "Researching LLMs with GEM",
     "Explore GEM",
     "Read research",
     "dm-systems-track",
-    "assets/ultra-media/sys-gem.webp",
-    "dm-poster-caustic-svg",
-    "assets/ultra-media/sys-paper.webp",
-    "assets/ultra-media/sys-hub.webp",
     "dm-research-feed",
-    "assets/ultra-media/res-entry024.webp",
-    "assets/ultra-media/res-entry023.webp",
-    "assets/ultra-media/res-steering.webp",
     "dm-footer"
   ]) {
     assert.ok(homeHtml.includes(tok), `index.html missing required token: ${tok}`);
+  }
+
+  for (const [label, txt] of [["luxury.css", cssStr]]) {
+    assert.equal(/hero-ring|ultra-media|caustic-rings/i.test(txt), false, `${label} contains forbidden elliptical/ultra-media reference`);
   }
 
   const forbiddenVisible = [
@@ -350,6 +346,9 @@ test("Homepage / preserves caustic hero, floating switcher/drawer, 4-card GEM/OM
   for (const rel of EXPECTED_HTML_PAGES) {
     const htmlStr = fs.readFileSync(path.join(REPO_ROOT, rel), "utf8");
     assert.equal(htmlStr.includes('class="dm-kpi-strip"'), false, `${rel} must not contain .dm-kpi-strip`);
+    assert.equal(/<ellipse\b/i.test(htmlStr), false, `${rel} must contain ZERO <ellipse> tags`);
+    assert.equal(/hero-ring|ultra-media|caustic-rings/i.test(htmlStr), false, `${rel} must contain ZERO hero-ring/ultra-media/caustic-rings references`);
+    assert.ok((htmlStr.match(/<svg\b/gi) || []).length >= 1, `${rel} must include inline <svg> visual/chart`);
     const visibleOnly = htmlStr
       .replace(/<script\b[^>]*>[\s\S]*?<\/script>/gi, " ")
       .replace(/<style\b[^>]*>[\s\S]*?<\/style>/gi, " ")

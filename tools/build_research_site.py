@@ -230,25 +230,6 @@ GEM_FAQ_TITLES = [
     ("faq-10", "10. How do I ask Zoe to audit a session without inventing numbers?"),
 ]
 
-CAUSTIC_ELLIPSES: tuple[tuple[str, str], ...] = (
-    ("460.00", "170.00"),
-    ("440.67", "189.33"),
-    ("421.33", "208.67"),
-    ("402.00", "228.00"),
-    ("382.67", "247.33"),
-    ("363.33", "266.67"),
-    ("344.00", "286.00"),
-    ("324.67", "305.33"),
-    ("305.33", "324.67"),
-    ("286.00", "344.00"),
-    ("266.67", "363.33"),
-    ("247.33", "382.67"),
-    ("228.00", "402.00"),
-    ("208.67", "421.33"),
-    ("189.33", "440.67"),
-    ("170.00", "460.00"),
-)
-
 ARROW = (
     '<svg class="inline-arrow" viewBox="0 0 14 14" width="13" height="13" fill="none" '
     'aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg">'
@@ -318,15 +299,235 @@ def _gem_logo_svg(size: int = 20) -> str:
     )
 
 
-def _nuclide_caustic_svg(cls: str = "brand-mark-svg caustic-mark", size: int = 28) -> str:
-    rings = "".join(
-        f'<ellipse class="cr cr-{i}" cx="500" cy="500" rx="{rx}" ry="{ry}"/>'
-        for i, (rx, ry) in enumerate(CAUSTIC_ELLIPSES)
-    )
+def _home_hero_optics_svg() -> str:
     return (
-        f'<svg class="{cls}" viewBox="0 0 1000 1000" width="{size}" height="{size}" fill="none" '
-        'aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg">'
-        f'<g class="caustic-rings">{rings}</g></svg>'
+        '<svg class="dm-hero-specimen-svg" viewBox="0 0 540 360" width="540" height="360" fill="none" '
+        'role="img" aria-label="GEM Probability Optics and Rule-of-3 diagnostic layout" xmlns="http://www.w3.org/2000/svg">'
+        '<rect x="1" y="1" width="538" height="358" rx="16" fill="#0B0D14" stroke="#262934"/>'
+        '<rect x="1" y="1" width="538" height="36" rx="16" fill="#121521"/>'
+        '<rect x="1" y="24" width="538" height="13" fill="#121521"/>'
+        '<line x1="1" y1="37" x2="539" y2="37" stroke="#262934"/>'
+        '<rect x="18" y="11" width="5" height="16" rx="2" fill="#1D4ED8"/>'
+        '<rect x="26" y="11" width="5" height="16" rx="2" fill="#111827" stroke="#4B5563" stroke-width="1"/>'
+        '<rect x="34" y="11" width="5" height="16" rx="2" fill="#EC4899"/>'
+        '<text x="50" y="23" fill="#E5E7EB" font-family="ui-monospace, monospace" font-size="11.5" font-weight="600">GEM v2.4.0 · Probability Optics &amp; Halbwachs</text>'
+        '<text x="520" y="23" text-anchor="end" fill="#60A5FA" font-family="ui-monospace, monospace" font-size="11" font-weight="600">tau = 0.12</text>'
+        '<rect x="20" y="54" width="500" height="186" rx="12" fill="#10131C" stroke="#222736"/>'
+        '<text x="34" y="76" fill="#9AA0A6" font-family="ui-monospace, monospace" font-size="10.5">Simplex Bandpass [tau_min, tau_max]</text>'
+        '<text x="506" y="76" text-anchor="end" fill="#F472B6" font-family="ui-monospace, monospace" font-size="10.5" font-weight="600">A_tau = 3 · Phi_4 = 0.496</text>'
+        '<rect x="34" y="96" width="472" height="68" rx="6" fill="#FBBF24" fill-opacity="0.09" stroke="#FBBF24" stroke-opacity="0.32" stroke-dasharray="4 4"/>'
+        '<line x1="34" y1="198" x2="506" y2="198" stroke="#2D3343"/>'
+        '<rect x="64" y="102" width="54" height="96" rx="6" fill="#1D4ED8"/>'
+        '<text x="91" y="94" text-anchor="middle" fill="#93C5FD" font-family="ui-monospace, monospace" font-size="11">0.474</text>'
+        '<text x="91" y="216" text-anchor="middle" fill="#C4C7CE" font-family="ui-monospace, monospace" font-size="11">Opt A</text>'
+        '<rect x="176" y="128" width="54" height="70" rx="6" fill="#EC4899"/>'
+        '<text x="203" y="120" text-anchor="middle" fill="#F9A8D4" font-family="ui-monospace, monospace" font-size="11">0.331</text>'
+        '<text x="203" y="216" text-anchor="middle" fill="#C4C7CE" font-family="ui-monospace, monospace" font-size="11">Opt B</text>'
+        '<rect x="288" y="160" width="54" height="38" rx="6" fill="#60A5FA"/>'
+        '<text x="315" y="152" text-anchor="middle" fill="#BFDBFE" font-family="ui-monospace, monospace" font-size="11">0.137</text>'
+        '<text x="315" y="216" text-anchor="middle" fill="#C4C7CE" font-family="ui-monospace, monospace" font-size="11">Opt C</text>'
+        '<rect x="400" y="178" width="54" height="20" rx="6" fill="#374151"/>'
+        '<text x="427" y="170" text-anchor="middle" fill="#9CA3AF" font-family="ui-monospace, monospace" font-size="11">0.059</text>'
+        '<text x="427" y="216" text-anchor="middle" fill="#C4C7CE" font-family="ui-monospace, monospace" font-size="11">Opt D</text>'
+        '<rect x="20" y="256" width="158" height="84" rx="10" fill="#111624" stroke="#1D4ED8"/>'
+        '<text x="34" y="278" fill="#60A5FA" font-family="ui-monospace, monospace" font-size="10.5" font-weight="600">BLUE · PROOF</text>'
+        '<text x="34" y="300" fill="#F8F9FA" font-family="sans-serif" font-size="15" font-weight="600">52 SymPy</text>'
+        '<text x="34" y="320" fill="#9AA0A6" font-family="ui-monospace, monospace" font-size="10.5">0-residual receipts</text>'
+        '<rect x="191" y="256" width="158" height="84" rx="10" fill="#111827" stroke="#374151"/>'
+        '<text x="205" y="278" fill="#E5E7EB" font-family="ui-monospace, monospace" font-size="10.5" font-weight="600">BLACK · ENGINE</text>'
+        '<text x="205" y="300" fill="#F8F9FA" font-family="sans-serif" font-size="15" font-weight="600">63.8k ev/s</text>'
+        '<text x="205" y="320" fill="#9AA0A6" font-family="ui-monospace, monospace" font-size="10.5">SHA-384 WAL bench</text>'
+        '<rect x="362" y="256" width="158" height="84" rx="10" fill="#19101C" stroke="#EC4899"/>'
+        '<text x="376" y="278" fill="#F472B6" font-family="ui-monospace, monospace" font-size="10.5" font-weight="600">PINK · VPIN</text>'
+        '<text x="376" y="300" fill="#F8F9FA" font-family="sans-serif" font-size="15" font-weight="600">0.9688 AUC</text>'
+        '<text x="376" y="320" fill="#9AA0A6" font-family="ui-monospace, monospace" font-size="10.5">0 target logprobs</text>'
+        "</svg>"
+    )
+
+
+def _sys_specimen_svg(kind: str) -> str:
+    if kind == "gem":
+        return (
+            '<svg class="dm-sys-svg" viewBox="0 0 320 180" width="320" height="180" fill="none" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg">'
+            '<rect x="2" y="2" width="316" height="176" rx="10" fill="#0B0D14" stroke="#262934"/>'
+            '<rect x="10" y="12" width="92" height="156" rx="6" fill="#101629" stroke="#1D4ED8"/>'
+            '<text x="18" y="28" fill="#60A5FA" font-family="ui-monospace, monospace" font-size="9.5" font-weight="600">BLUE LEDGER</text>'
+            '<rect x="18" y="38" width="76" height="8" rx="3" fill="#1D4ED8" fill-opacity="0.7"/>'
+            '<rect x="18" y="52" width="60" height="8" rx="3" fill="#1D4ED8" fill-opacity="0.45"/>'
+            '<circle cx="34" cy="110" r="14" stroke="#60A5FA" stroke-width="1.5"/>'
+            '<circle cx="78" cy="110" r="14" stroke="#EC4899" stroke-width="1.5"/>'
+            '<line x1="48" y1="110" x2="64" y2="110" stroke="#9AA0A6" stroke-width="1.5"/>'
+            '<text x="34" y="113" text-anchor="middle" fill="#E5E7EB" font-family="ui-monospace, monospace" font-size="8.5">C0</text>'
+            '<text x="78" y="113" text-anchor="middle" fill="#F9A8D4" font-family="ui-monospace, monospace" font-size="8.5">C1</text>'
+            '<rect x="114" y="12" width="92" height="156" rx="6" fill="#111827" stroke="#374151"/>'
+            '<text x="122" y="28" fill="#E5E7EB" font-family="ui-monospace, monospace" font-size="9.5" font-weight="600">BLACK TERM</text>'
+            '<rect x="122" y="40" width="76" height="6" rx="2" fill="#4B5563"/>'
+            '<rect x="122" y="52" width="54" height="6" rx="2" fill="#374151"/>'
+            '<rect x="122" y="64" width="68" height="6" rx="2" fill="#4B5563"/>'
+            '<text x="122" y="150" fill="#81C995" font-family="ui-monospace, monospace" font-size="9">gem$ _</text>'
+            '<rect x="218" y="12" width="92" height="156" rx="6" fill="#1B101D" stroke="#EC4899"/>'
+            '<text x="226" y="28" fill="#F472B6" font-family="ui-monospace, monospace" font-size="9.5" font-weight="600">PINK STREAM</text>'
+            '<rect x="226" y="42" width="64" height="12" rx="3" fill="#EC4899"/>'
+            '<rect x="226" y="60" width="44" height="12" rx="3" fill="#EC4899" fill-opacity="0.65"/>'
+            '<rect x="226" y="78" width="28" height="12" rx="3" fill="#60A5FA" fill-opacity="0.65"/>'
+            '<rect x="226" y="110" width="14" height="14" rx="2" fill="#FBBF24"/>'
+            '<rect x="244" y="110" width="14" height="14" rx="2" fill="#EC4899"/>'
+            '<rect x="262" y="110" width="14" height="14" rx="2" fill="#1D4ED8"/>'
+            '<rect x="280" y="110" width="14" height="14" rx="2" fill="#FBBF24"/>'
+            "</svg>"
+        )
+    if kind == "omr":
+        return (
+            '<svg class="dm-sys-svg" viewBox="0 0 320 180" width="320" height="180" fill="none" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg">'
+            '<rect x="2" y="2" width="316" height="176" rx="10" fill="#0B0D14" stroke="#262934"/>'
+            '<text x="16" y="24" fill="#F472B6" font-family="ui-monospace, monospace" font-size="10" font-weight="600">Capped-Tsallis K_band(p) · 0.0% Tail Leak</text>'
+            '<rect x="86" y="38" width="148" height="106" rx="6" fill="#FBBF24" fill-opacity="0.09" stroke="#FBBF24" stroke-opacity="0.4" stroke-dasharray="4 3"/>'
+            '<line x1="20" y1="144" x2="300" y2="144" stroke="#374151"/>'
+            '<path d="M 24 142 L 86 142 C 118 142 132 54 166 54 L 228 54 C 248 54 256 142 296 142" stroke="#EC4899" stroke-width="3" stroke-linecap="round"/>'
+            '<text x="86" y="162" text-anchor="middle" fill="#9AA0A6" font-family="ui-monospace, monospace" font-size="9.5">tau_min</text>'
+            '<text x="234" y="162" text-anchor="middle" fill="#9AA0A6" font-family="ui-monospace, monospace" font-size="9.5">tau_max</text>'
+            '<text x="180" y="108" text-anchor="middle" fill="#F9A8D4" font-family="ui-monospace, monospace" font-size="10">alpha &gt; 1 KKT</text>'
+            "</svg>"
+        )
+    if kind == "paper":
+        return (
+            '<svg class="dm-sys-svg" viewBox="0 0 320 180" width="320" height="180" fill="none" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg">'
+            '<rect x="2" y="2" width="316" height="176" rx="10" fill="#0B0D14" stroke="#262934"/>'
+            '<text x="16" y="24" fill="#60A5FA" font-family="ui-monospace, monospace" font-size="10" font-weight="600">Dominator CLR Quarantine &amp; Min-Cut</text>'
+            '<line x1="160" y1="48" x2="96" y2="92" stroke="#60A5FA" stroke-width="2"/>'
+            '<line x1="160" y1="48" x2="224" y2="92" stroke="#EC4899" stroke-width="2"/>'
+            '<line x1="96" y1="92" x2="64" y2="140" stroke="#60A5FA" stroke-width="2"/>'
+            '<line x1="96" y1="92" x2="128" y2="140" stroke="#60A5FA" stroke-width="2"/>'
+            '<line x1="224" y1="92" x2="256" y2="140" stroke="#EC4899" stroke-width="2" stroke-dasharray="4 3"/>'
+            '<line x1="186" y1="68" x2="254" y2="82" stroke="#FBBF24" stroke-width="2" stroke-dasharray="5 3"/>'
+            '<circle cx="160" cy="48" r="14" fill="#10182D" stroke="#60A5FA" stroke-width="2"/>'
+            '<circle cx="96" cy="92" r="13" fill="#10182D" stroke="#60A5FA" stroke-width="2"/>'
+            '<circle cx="224" cy="92" r="13" fill="#23101D" stroke="#EC4899" stroke-width="2"/>'
+            '<circle cx="64" cy="140" r="11" fill="#10182D" stroke="#81C995" stroke-width="2"/>'
+            '<circle cx="128" cy="140" r="11" fill="#10182D" stroke="#81C995" stroke-width="2"/>'
+            '<circle cx="256" cy="140" r="11" fill="#23101D" stroke="#F28B82" stroke-width="2"/>'
+            '<text x="160" y="52" text-anchor="middle" fill="#FFFFFF" font-family="ui-monospace, monospace" font-size="9">R</text>'
+            '<text x="224" y="96" text-anchor="middle" fill="#F9A8D4" font-family="ui-monospace, monospace" font-size="9">CLR</text>'
+            '<text x="226" y="164" text-anchor="middle" fill="#FBBF24" font-family="ui-monospace, monospace" font-size="9.5">-83.3% to -100% snowballs</text>'
+            "</svg>"
+        )
+    return (
+        '<svg class="dm-sys-svg" viewBox="0 0 320 180" width="320" height="180" fill="none" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg">'
+        '<rect x="2" y="2" width="316" height="176" rx="10" fill="#0B0D14" stroke="#262934"/>'
+        '<text x="16" y="24" fill="#E5E7EB" font-family="ui-monospace, monospace" font-size="10" font-weight="600">Mixed-F16 GGUF LoRA Retention (F14 Cure)</text>'
+        '<text x="16" y="54" fill="#9AA0A6" font-family="ui-monospace, monospace" font-size="9.5">Q4_0 Merge (cos = 0.091)</text>'
+        '<rect x="16" y="62" width="28" height="16" rx="4" fill="#F28B82"/>'
+        '<text x="16" y="102" fill="#93C5FD" font-family="ui-monospace, monospace" font-size="9.5">Mixed Q4_0+F16 (cos = 0.99997)</text>'
+        '<rect x="16" y="110" width="276" height="16" rx="4" fill="#1D4ED8"/>'
+        '<text x="16" y="154" fill="#81C995" font-family="ui-monospace, monospace" font-size="9">Over-refusal: 61/100 -&gt; 0/100 (p &lt; 1e-18)</text>'
+        "</svg>"
+    )
+
+
+def _res_microchart_svg(kind: str) -> str:
+    if kind == "entry025":
+        return (
+            '<svg class="dm-res-svg" viewBox="0 0 360 220" width="360" height="220" fill="none" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg">'
+            '<text x="12" y="22" fill="#F472B6" font-family="ui-monospace, monospace" font-size="10.5" font-weight="600">Audio VPIN Escalation (N = 200 · 3/3 Holm PASS)</text>'
+            '<line x1="12" y1="168" x2="348" y2="168" stroke="#2D3343"/>'
+            '<rect x="24" y="156" width="44" height="12" rx="4" fill="#60A5FA"/>'
+            '<text x="46" y="148" text-anchor="middle" fill="#BFDBFE" font-family="ui-monospace, monospace" font-size="10">0.044</text>'
+            '<text x="46" y="186" text-anchor="middle" fill="#9AA0A6" font-family="ui-monospace, monospace" font-size="9.5">15 dB</text>'
+            '<rect x="92" y="144" width="44" height="24" rx="4" fill="#60A5FA"/>'
+            '<text x="114" y="136" text-anchor="middle" fill="#BFDBFE" font-family="ui-monospace, monospace" font-size="10">0.093</text>'
+            '<text x="114" y="186" text-anchor="middle" fill="#9AA0A6" font-family="ui-monospace, monospace" font-size="9.5">5 dB</text>'
+            '<rect x="160" y="92" width="44" height="76" rx="4" fill="#1D4ED8"/>'
+            '<text x="182" y="84" text-anchor="middle" fill="#93C5FD" font-family="ui-monospace, monospace" font-size="10">0.347</text>'
+            '<text x="182" y="186" text-anchor="middle" fill="#9AA0A6" font-family="ui-monospace, monospace" font-size="9.5">0 dB</text>'
+            '<rect x="228" y="84" width="44" height="84" rx="4" fill="#A855F7"/>'
+            '<text x="250" y="76" text-anchor="middle" fill="#E9D5FF" font-family="ui-monospace, monospace" font-size="10">0.381</text>'
+            '<text x="250" y="186" text-anchor="middle" fill="#9AA0A6" font-family="ui-monospace, monospace" font-size="9.5">AMI</text>'
+            '<rect x="296" y="42" width="44" height="126" rx="4" fill="#EC4899"/>'
+            '<text x="318" y="34" text-anchor="middle" fill="#F9A8D4" font-family="ui-monospace, monospace" font-size="10">0.628</text>'
+            '<text x="318" y="186" text-anchor="middle" fill="#F9A8D4" font-family="ui-monospace, monospace" font-size="9.5">Trap</text>'
+            '<text x="12" y="208" fill="#C4C7CE" font-family="ui-monospace, monospace" font-size="9.5">Vision Track B (N=200): 0.7809 VPIN vs 0.4671 Native</text>'
+            "</svg>"
+        )
+    if kind == "entry024":
+        return (
+            '<svg class="dm-res-svg" viewBox="0 0 360 220" width="360" height="220" fill="none" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg">'
+            '<text x="12" y="22" fill="#E5E7EB" font-family="ui-monospace, monospace" font-size="10.5" font-weight="600">Mamba-2 SSM vs. Dense (N = 200 · Holm p = 0.0381)</text>'
+            '<text x="12" y="54" fill="#9AA0A6" font-family="ui-monospace, monospace" font-size="10">SSM Base (109/200)</text>'
+            '<rect x="160" y="42" width="120" height="14" rx="4" fill="#374151"/>'
+            '<text x="12" y="84" fill="#9AA0A6" font-family="ui-monospace, monospace" font-size="10">SSM Placebo (113/200)</text>'
+            '<rect x="160" y="72" width="132" height="14" rx="4" fill="#4B5563"/>'
+            '<text x="12" y="114" fill="#93C5FD" font-family="ui-monospace, monospace" font-size="10">SSM M8 Gate (123/200)</text>'
+            '<rect x="160" y="102" width="164" height="14" rx="4" fill="#1D4ED8"/>'
+            '<text x="12" y="144" fill="#F9A8D4" font-family="ui-monospace, monospace" font-size="10">MMLU-Pro 1-Phi4 (0.795)</text>'
+            '<rect x="160" y="132" width="176" height="14" rx="4" fill="#EC4899"/>'
+            '<text x="12" y="174" fill="#9AA0A6" font-family="ui-monospace, monospace" font-size="10">Nature SE K=4 (0.647)</text>'
+            '<rect x="160" y="162" width="124" height="14" rx="4" fill="#374151"/>'
+            '<text x="12" y="206" fill="#81C995" font-family="ui-monospace, monospace" font-size="9.5">VPIN AUROC: 0.9359 SSM · 1.0000 ARC-Challenge</text>'
+            "</svg>"
+        )
+    if kind == "steering":
+        return (
+            '<svg class="dm-res-svg" viewBox="0 0 360 225" width="360" height="225" fill="none" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg">'
+            '<text x="12" y="22" fill="#EC4899" font-family="ui-monospace, monospace" font-size="10.5" font-weight="600">Zero-Lineage Steering (81:0 Local · 32:2 Cloud)</text>'
+            '<text x="12" y="52" fill="#C4C7CE" font-family="ui-monospace, monospace" font-size="9.5">Mistral 8B (24:0)</text>'
+            '<rect x="150" y="40" width="192" height="14" rx="4" fill="#1D4ED8"/>'
+            '<text x="12" y="80" fill="#C4C7CE" font-family="ui-monospace, monospace" font-size="9.5">DeepSeek Pro (21:1)</text>'
+            '<rect x="150" y="68" width="168" height="14" rx="4" fill="#EC4899"/>'
+            '<text x="12" y="108" fill="#C4C7CE" font-family="ui-monospace, monospace" font-size="9.5">Mamba-2 4B (18:0)</text>'
+            '<rect x="150" y="96" width="144" height="14" rx="4" fill="#E5E7EB"/>'
+            '<text x="12" y="136" fill="#C4C7CE" font-family="ui-monospace, monospace" font-size="9.5">Qwen3 30B (15:0)</text>'
+            '<rect x="150" y="124" width="120" height="14" rx="4" fill="#60A5FA"/>'
+            '<text x="12" y="164" fill="#C4C7CE" font-family="ui-monospace, monospace" font-size="9.5">Phi-4 &amp; Granite (12:0 ea)</text>'
+            '<rect x="150" y="152" width="96" height="14" rx="4" fill="#6B7280"/>'
+            '<text x="12" y="196" fill="#81C995" font-family="ui-monospace, monospace" font-size="9.5">Gemini Flash-Lite: 86.7% -&gt; 96.7% (10:1 · -23% thoughts)</text>'
+            '<text x="12" y="214" fill="#9AA0A6" font-family="ui-monospace, monospace" font-size="9">50.0% silent NO_TRADE gate · 0 target weights touched</text>'
+            "</svg>"
+        )
+    return (
+        '<svg class="dm-res-svg" viewBox="0 0 360 225" width="360" height="225" fill="none" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg">'
+        '<text x="12" y="22" fill="#60A5FA" font-family="ui-monospace, monospace" font-size="10.5" font-weight="600">Entry 023 AUROC Shootout &amp; Multi-Vendor Steering</text>'
+        '<text x="12" y="54" fill="#93C5FD" font-family="ui-monospace, monospace" font-size="9.5">GEM VPIN (0.9688)</text>'
+        '<rect x="176" y="42" width="168" height="14" rx="4" fill="#1D4ED8"/>'
+        '<text x="12" y="84" fill="#C4C7CE" font-family="ui-monospace, monospace" font-size="9.5">Max-Softmax (0.8656)</text>'
+        '<rect x="176" y="72" width="132" height="14" rx="4" fill="#4B5563"/>'
+        '<text x="12" y="114" fill="#C4C7CE" font-family="ui-monospace, monospace" font-size="9.5">Anthropic P(True) (0.765)</text>'
+        '<rect x="176" y="102" width="98" height="14" rx="4" fill="#374151"/>'
+        '<text x="12" y="144" fill="#F9A8D4" font-family="ui-monospace, monospace" font-size="9.5">Nature SE K=4 (0.6917)</text>'
+        '<rect x="176" y="132" width="72" height="14" rx="4" fill="#EC4899" fill-opacity="0.7"/>'
+        '<text x="12" y="178" fill="#81C995" font-family="ui-monospace, monospace" font-size="10">5-Vendor Transfer: 81:0 · Closed Cloud: 32:2</text>'
+        '<text x="12" y="206" fill="#9AA0A6" font-family="ui-monospace, monospace" font-size="9.5">26B Hard N=300: 53.7% -&gt; 70.7% (58:7, p = 4.27e-11)</text>'
+        "</svg>"
+    )
+
+
+def _lead_flow_svg() -> str:
+    return (
+        '<svg class="dm-res-svg" viewBox="0 0 480 300" width="480" height="300" fill="none" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg">'
+        '<rect x="1" y="1" width="478" height="298" rx="14" fill="#0A0C12" stroke="#1F2937"/>'
+        '<text x="20" y="30" fill="#60A5FA" font-family="ui-monospace, monospace" font-size="11.5" font-weight="600">ABLATION Dominator-Tree &amp; Min-Cut Conformal Flow</text>'
+        '<rect x="20" y="50" width="136" height="60" rx="10" fill="#111827" stroke="#1D4ED8" stroke-width="1.5"/>'
+        '<text x="88" y="76" text-anchor="middle" fill="#BFDBFE" font-family="ui-monospace, monospace" font-size="11" font-weight="600">Pass 1 Optics</text>'
+        '<text x="88" y="95" text-anchor="middle" fill="#9AA0A6" font-family="ui-monospace, monospace" font-size="9.5">A_tau · Phi_4 (0.13 ms)</text>'
+        '<line x1="156" y1="80" x2="188" y2="80" stroke="#60A5FA" stroke-width="1.6"/>'
+        '<rect x="188" y="50" width="132" height="60" rx="10" fill="#111827" stroke="#4B5563" stroke-width="1.5"/>'
+        '<text x="254" y="76" text-anchor="middle" fill="#F8FAFC" font-family="ui-monospace, monospace" font-size="11" font-weight="600">NO_TRADE Gate</text>'
+        '<text x="254" y="95" text-anchor="middle" fill="#9AA0A6" font-family="ui-monospace, monospace" font-size="9.5">Frozen tau = 0.12</text>'
+        '<line x1="320" y1="80" x2="352" y2="80" stroke="#EC4899" stroke-width="1.6"/>'
+        '<rect x="352" y="50" width="108" height="60" rx="10" fill="#111827" stroke="#EC4899" stroke-width="1.5"/>'
+        '<text x="406" y="76" text-anchor="middle" fill="#FBCFE8" font-family="ui-monospace, monospace" font-size="10.5" font-weight="600">3-Family Stereo</text>'
+        '<text x="406" y="95" text-anchor="middle" fill="#9AA0A6" font-family="ui-monospace, monospace" font-size="9.5">F1 0.602 -&gt; 0.881</text>'
+        '<line x1="254" y1="110" x2="254" y2="144" stroke="#6B7280" stroke-width="1.4" stroke-dasharray="4 3"/>'
+        '<line x1="406" y1="110" x2="406" y2="144" stroke="#EC4899" stroke-width="1.4"/>'
+        '<rect x="20" y="144" width="210" height="68" rx="10" fill="#111827" stroke="#374151" stroke-width="1.5"/>'
+        '<text x="125" y="170" text-anchor="middle" fill="#81C995" font-family="ui-monospace, monospace" font-size="11" font-weight="600">Edmonds-Karp Claim Min-Cut</text>'
+        '<text x="125" y="190" text-anchor="middle" fill="#9AA0A6" font-family="ui-monospace, monospace" font-size="9.5">Duality residual = 0.0 · 24:1 trap catch</text>'
+        '<rect x="250" y="144" width="210" height="68" rx="10" fill="#111827" stroke="#1D4ED8" stroke-width="1.5"/>'
+        '<text x="355" y="170" text-anchor="middle" fill="#93C5FD" font-family="ui-monospace, monospace" font-size="11" font-weight="600">Dominator CLR &amp; Halbwachs</text>'
+        '<text x="355" y="190" text-anchor="middle" fill="#9AA0A6" font-family="ui-monospace, monospace" font-size="9.5">C0 -&gt; C1 -&gt; C2 · 0 violations / 10 pairs</text>'
+        '<rect x="20" y="232" width="440" height="46" rx="8" fill="#121620" stroke="#1E293B"/>'
+        '<text x="36" y="253" fill="#E5E7EB" font-family="ui-monospace, monospace" font-size="10.5">52 Zero-Residual SymPy Proofs · -83.3% to -100% Multi-Turn Snowballs</text>'
+        '<text x="36" y="269" fill="#9AA0A6" font-family="ui-monospace, monospace" font-size="9.5">advisory_only=True · clinical_action_authorized=False · SHA-384 sealed</text>'
+        "</svg>"
     )
 
 
@@ -393,11 +594,11 @@ def page_visual_hero(ctx: Ctx, title: str, actions_html: str = "") -> str:
     act_block = f'<div class="dm-gemma-hero-actions">{actions_html}</div>' if actions_html else ""
     return (
         f'<section class="dm-gemma-hero" aria-label="{esc(title)}">'
-        '<div class="dm-gemma-hero-caustic" aria-hidden="true">'
-        f'{_nuclide_caustic_svg("dm-caustic-hero-svg dm-caustic-luminous", 640)}'
-        "</div>"
         '<div class="dm-gemma-hero-inner">'
-        f'<div class="dm-gemma-hero-stage"><h1>{esc(title)}</h1></div>'
+        '<div class="dm-gemma-hero-stage">'
+        f'<span class="hero-emblem-badge">{_gem_logo_svg(14)}<span>Native Optical Workbench v2.4.0</span></span>'
+        f"<h1>{esc(title)}</h1>"
+        "</div>"
         f"{act_block}"
         "</div></section>"
     )
@@ -454,11 +655,6 @@ def render_geo_faq_band(slug: str) -> str:
     return dm_drawer("Questions", items, meta="", hid=f"faq-{slug}")
 
 
-def _ultra_media_img(ctx: Ctx, slot: str, alt: str, width: int, height: int, cls: str) -> str:
-    src = ctx.asset(f"assets/ultra-media/{slot}.webp")
-    return f'<img class="{esc(cls)}" src="{esc(src)}" width="{width}" height="{height}" decoding="sync" alt="{esc(alt)}">'
-
-
 def _cmd_bar(cmd_str: str) -> str:
     return (
         '<div class="cp-cmd-bar">'
@@ -486,18 +682,20 @@ def _render_table(headers: list[str], rows: list[list[tuple[str, bool]]]) -> str
 
 
 def body_home(ctx: Ctx) -> str:
-    hero_caustic = _nuclide_caustic_svg("dm-caustic-hero-svg dm-caustic-luminous", 860)
-    card_caustic = _nuclide_caustic_svg("dm-poster-caustic-svg dm-caustic-luminous", 460)
-
     hero_stage = (
         '<section class="dm-hero-fullbleed" aria-label="Researching LLMs with GEM">'
-        f'<div class="dm-hero-caustic-ring" aria-hidden="true">{hero_caustic}</div>'
         '<div class="dm-hero-inner">'
+        '<div class="dm-hero-copy">'
+        f'<span class="hero-emblem-badge">{_gem_logo_svg(16)}<span>Nuclide Research · GEM v2.4.0</span></span>'
         '<h1 class="dm-hero-title">Researching LLMs with GEM</h1>'
+        '<div class="dm-hero-sub">Live probability optics, zero-logprob cross-family steering, 52 zero-residual SymPy proofs, and pre-registered benchmarks across 33 tested models.</div>'
         '<div class="dm-hero-actions">'
         f'<a class="dm-pill-white" href="{ctx.page("gem")}">Explore GEM</a>'
+        f'<a class="dm-pill-glass" href="{ctx.page("research")}#model-registry">Model Registry</a>'
         f'<a class="dm-pill-glass" href="{ctx.page("research")}">Read research</a>'
         "</div>"
+        "</div>"
+        f'<div class="dm-hero-specimen">{_home_hero_optics_svg()}</div>'
         "</div>"
         "</section>"
     )
@@ -578,75 +776,59 @@ def body_home(ctx: Ctx) -> str:
 
     systems_specs = [
         (
-            "sys-gem",
+            "gem",
+            "blue",
             "GEM",
             "Live probability optics and hallucination forensics",
-            "Diffused luminous cobalt optical frame",
             ctx.page("gem"),
             "Learn more",
             GEM_REPO,
             "GitHub",
-            True,
-            False,
         ),
         (
-            "sys-omr",
+            "omr",
+            "pink",
             "Zoe Mode",
             "Conformal routing engine and proxy",
-            "Living 16-ellipse woven caustic emblem",
             ctx.page("research"),
             "Learn more",
             OMR_REPO,
             "GitHub",
-            True,
-            True,
         ),
         (
-            "sys-paper",
+            "paper",
+            "blue",
             "Conformal Routing",
             "Paper, 52 proofs, and Halbwachs verifier",
-            "Diffused luminous cyan verification shield",
             f'{ctx.page("research")}#sec-breakthroughs',
             "Read paper",
             PAPER_REPO,
             "GitHub",
-            True,
-            False,
         ),
         (
-            "sys-hub",
+            "hub",
+            "black",
             "Evals & LoRA",
             "Hugging Face benchmarks and F16 cure",
-            "Diffused luminous emerald double-arc horizon",
             f'{ctx.page("research")}#sec-benchmarks',
             "Benchmarks",
             HF_ORG,
             "Hugging Face",
-            True,
-            False,
         ),
     ]
 
     sys_cards_html: list[str] = []
-    for slot, title, tagline, alt, pri_href, pri_lbl, sec_href, sec_lbl, sec_ext, use_caustic in systems_specs:
-        ext_attrs = ' target="_blank" rel="noopener noreferrer"' if sec_ext else ""
-        if use_caustic:
-            media_block = f'<div class="dm-poster-caustic-art" aria-hidden="true">{card_caustic}</div>'
-            card_cls = "dm-sys-card dm-poster-caustic"
-        else:
-            media_el = _ultra_media_img(ctx, slot, alt, 1200, 1500, "dm-sys-media")
-            media_block = f'{media_el}<div class="dm-sys-scrim" aria-hidden="true"></div>'
-            card_cls = "dm-sys-card"
+    for kind, accent, title, tagline, pri_href, pri_lbl, sec_href, sec_lbl in systems_specs:
         sys_cards_html.append(
-            f'<article class="{card_cls}" data-media-slot="{esc(slot)}">'
-            f"{media_block}"
+            f'<article class="dm-sys-card accent-{esc(accent)}">'
             '<div class="dm-sys-top">'
             f'<h3 class="dm-sys-title">{esc(title)}</h3>'
             f'<p class="dm-sys-tagline">{esc(tagline)}</p>'
             "</div>"
+            f'<div class="dm-sys-svg-wrap">{_sys_specimen_svg(kind)}</div>'
             '<div class="dm-sys-actions">'
             f'<a class="dm-sys-btn-solid" href="{esc(pri_href)}">{esc(pri_lbl)}</a>'
-            f'<a class="dm-sys-btn-outline" href="{esc(sec_href)}"{ext_attrs}>{esc(sec_lbl)}</a>'
+            f'<a class="dm-sys-btn-outline" href="{esc(sec_href)}" target="_blank" rel="noopener noreferrer">{esc(sec_lbl)}</a>'
             "</div>"
             "</article>"
         )
@@ -670,42 +852,38 @@ def body_home(ctx: Ctx) -> str:
 
     research_specs = [
         (
-            "res-entry024",
+            "entry025",
             "Speech ASR and non-clinical vision",
             "December 2026",
             "Entry 025",
             f'{ctx.page("research")}#sec-benchmarks',
-            "Diffused luminous magenta twin halo silhouette",
         ),
         (
-            "res-entry023",
+            "entry024",
             "Dense vs. Mamba-2 SSM torture test",
             "December 2026",
             "Entry 024",
             f'{ctx.page("research")}#sec-benchmarks',
-            "Diffused rose-violet simplex triangle sliced by a luminous horizon",
         ),
         (
-            "res-steering",
+            "steering",
             "Zero-logprob VPIN and multi-vendor steering",
             "December 2026",
             "Entries 014-023",
             f'{ctx.page("research")}#sec-breakthroughs',
-            "Diffused electric cobalt rounded frame containing four spectral bars",
         ),
     ]
     res_items_html: list[str] = []
-    for slot, headline, date_str, cat_str, href, alt in research_specs:
-        media_el = _ultra_media_img(ctx, slot, alt, 1200, 1200, "dm-res-img")
+    for kind, headline, date_str, cat_str, href in research_specs:
         res_items_html.append(
-            f'<article class="dm-res-card" data-media-slot="{esc(slot)}">'
+            '<article class="dm-res-card">'
             f'<h3 class="dm-res-title"><a href="{esc(href)}">{esc(headline)}</a></h3>'
             '<div class="dm-res-meta">'
             f"<span>{esc(date_str)}</span>"
             f"<span>{esc(cat_str)}</span>"
             f'<a class="dm-res-more" href="{esc(href)}">Learn more <span aria-hidden="true">&rsaquo;</span></a>'
             "</div>"
-            f'<a class="dm-res-media" href="{esc(href)}">{media_el}</a>'
+            f'<a class="dm-res-media" href="{esc(href)}">{_res_microchart_svg(kind)}</a>'
             "</article>"
         )
 
@@ -1058,12 +1236,13 @@ def _render_track_b_vision_block() -> str:
 
 
 def body_research(ctx: Ctx) -> str:
-    hero_caustic = _nuclide_caustic_svg("dm-caustic-hero-svg dm-caustic-luminous", 640)
     hero = (
         '<section class="dm-ed-hero" aria-label="Operational Metacognition Research">'
-        f'<div class="dm-ed-hero-caustic" aria-hidden="true">{hero_caustic}</div>'
         '<div class="dm-ed-hero-inner">'
-        '<div class="dm-ed-hero-stage"><h1 class="dm-ed-title">Research</h1></div>'
+        '<div class="dm-ed-hero-stage">'
+        f'<span class="hero-emblem-badge">{_gem_logo_svg(14)}<span>Operational Metacognition Research v2.8.0</span></span>'
+        '<h1 class="dm-ed-title">Research</h1>'
+        "</div>"
         '<div class="dm-ed-jump-links">'
         f'<a class="dm-pill-white" href="{esc(PAPER_PDF_URL)}" target="_blank" rel="noopener noreferrer">Read paper</a>'
         '<a class="dm-pill-ghost" href="#model-registry">Model Registry</a>'
@@ -1189,10 +1368,9 @@ def body_research(ctx: Ctx) -> str:
     )
 
     # Section 2: Breakthroughs, Featured Paper & 5-Check Proof Bar
-    lead_media = _ultra_media_img(ctx, "sys-paper", "Conformal Risk Control for Black-Box LLM Routing", 1200, 1500, "dm-lead-img")
     lead_feature = (
         '<article class="dm-lead-split">'
-        f'<a class="dm-lead-media" href="{esc(PAPER_PDF_URL)}" target="_blank" rel="noopener noreferrer">{lead_media}</a>'
+        f'<a class="dm-lead-media" href="{esc(PAPER_PDF_URL)}" target="_blank" rel="noopener noreferrer">{_lead_flow_svg()}</a>'
         '<div class="dm-lead-copy">'
         '<span class="dm-lead-tag">Featured manuscript (v1.4.0)</span>'
         f'<h3><a href="{esc(PAPER_PDF_URL)}" target="_blank" rel="noopener noreferrer">Conformal Risk Control for Black-Box LLM Routing over Static Program-Analysis Graphs</a></h3>'
@@ -1239,18 +1417,18 @@ def body_research(ctx: Ctx) -> str:
     )
 
     feat_specs = [
-        ("res-entry023", "Black-box readout & 0.9688 VPIN", "Zero-logprob VPIN hits 0.9688 AUROC on TruthfulQA + MMLU vs Nature SE 0.6917.", "Entries 013 & 023", "#sec-benchmarks"),
-        ("res-steering", "Closed-cloud 32:2 & 5-vendor 81:0", "Zero-logprob gating lifts Gemini (+10 pp), DeepSeek Pro (+22.2 pp), and 5 rival architectures.", "Entries 014-017", "#sec-benchmarks"),
-        ("res-entry024", "Voice 0.9588 & Vision 0.7809", "Entry 025 Track A (1.0000 phantom) & Track B (91.5% MedGemma vs 9.0% PubMedCLIP blind guess).", "Entry 025 Tracks A & B", "#sec-benchmarks"),
+        ("entry023", "Black-box readout & 0.9688 VPIN", "Zero-logprob VPIN hits 0.9688 AUROC on TruthfulQA + MMLU vs Nature SE 0.6917.", "Entries 013 & 023", "#sec-benchmarks"),
+        ("steering", "Closed-cloud 32:2 & 5-vendor 81:0", "Zero-logprob gating lifts Gemini (+10 pp), DeepSeek Pro (+22.2 pp), and 5 rival architectures.", "Entries 014-017", "#sec-benchmarks"),
+        ("entry025", "Voice 0.9588 & Vision 0.7809", "Entry 025 Track A (1.0000 phantom) & Track B (91.5% MedGemma vs 9.0% PubMedCLIP blind guess).", "Entry 025 Tracks A & B", "#sec-benchmarks"),
     ]
     feat_cards = "".join(
         '<article class="dm-feat-card">'
-        f'<a class="dm-feat-media" href="{esc(href)}">{_ultra_media_img(ctx, slot, title, 1200, 1200, "dm-feat-img")}</a>'
+        f'<a class="dm-feat-media" href="{esc(href)}">{_res_microchart_svg(kind)}</a>'
         f'<h3><a href="{esc(href)}">{esc(title)}</a></h3>'
         f"<p>{esc(dek)}</p>"
         f'<div class="dm-feat-meta"><span>{esc(meta)}</span><a class="dm-res-more" href="{esc(href)}">Inspect <span aria-hidden="true">&rsaquo;</span></a></div>'
         "</article>"
-        for slot, title, dek, meta, href in feat_specs
+        for kind, title, dek, meta, href in feat_specs
     )
 
     sec_breakthroughs = band(
@@ -1834,7 +2012,7 @@ def render_repo_page(slug: str, path: str, active_nav: str, title: str, desc: st
     jsonld_str = safe_jsonld(build_route_jsonld(slug, title, desc, today))
 
     head = (
-        f'<!DOCTYPE html>\n<html lang="en" data-theme="editorial" data-surface="gemma-dark" data-page="{esc(slug)}" data-caustic-mood="{esc(slug)}">\n<head>\n'
+        f'<!DOCTYPE html>\n<html lang="en" data-theme="editorial" data-surface="gemma-dark" data-page="{esc(slug)}">\n<head>\n'
         '  <meta charset="utf-8">\n'
         '  <meta name="viewport" content="width=device-width, initial-scale=1">\n'
         '  <meta name="color-scheme" content="dark">\n'

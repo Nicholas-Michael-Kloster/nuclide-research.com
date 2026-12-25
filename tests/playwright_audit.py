@@ -58,8 +58,9 @@ def run_interactive_desktop_checks(page, base_url: str) -> dict[str, dict[str, o
             brandText: (document.querySelector('header .brand-mark')?.innerText || '').trim(),
             h1Text: (h1?.innerText || '').trim(),
             heroParas: document.querySelectorAll('.dm-hero-fullbleed p').length,
-            heroEllipses: document.querySelectorAll('.dm-hero-caustic-ring ellipse').length,
-            cardEllipses: document.querySelectorAll('.dm-poster-caustic ellipse').length,
+            ellipseCount: document.querySelectorAll('ellipse').length,
+            mainSvgCount: document.querySelectorAll('main svg').length,
+            legacyMediaCount: document.querySelectorAll('[src*="ultra-media"], [src*="hero-ring"]').length,
             systemsCount: document.querySelectorAll('.dm-systems-track .dm-sys-card').length,
             sysMaxWords: sysTaglines.length ? Math.max(...sysTaglines) : 99,
             researchCount: document.querySelectorAll('.dm-research-feed .dm-res-card').length,
@@ -91,8 +92,9 @@ def run_interactive_desktop_checks(page, base_url: str) -> dict[str, dict[str, o
             and home_state["brandText"] == "Nuclide Research"
             and home_state["h1Text"] == "Researching LLMs with GEM"
             and home_state["heroParas"] == 0
-            and home_state["heroEllipses"] == 16
-            and home_state["cardEllipses"] == 16
+            and home_state["ellipseCount"] == 0
+            and home_state["mainSvgCount"] >= 1
+            and home_state["legacyMediaCount"] == 0
             and home_state["systemsCount"] == 4
             and home_state["sysMaxWords"] <= 7
             and home_state["researchCount"] == 3
@@ -310,6 +312,11 @@ def main() -> int:
                         const asyncImgs = imgs.filter(i => (i.getAttribute('decoding') || '').toLowerCase() === 'async').map(i => i.getAttribute('src'));
                         const navLabels = [...document.querySelectorAll('header nav.site-nav a')].map(a => a.innerText.trim());
                         const brandText = (document.querySelector('header .brand-mark')?.innerText || '').trim();
+                        const ellipseCount = document.querySelectorAll('ellipse').length;
+                        const mainSvgCount = document.querySelectorAll('main svg').length;
+                        const legacyMediaCount = [...document.querySelectorAll('img, video, source')].filter(
+                            el => /ultra-media|hero-ring/i.test(el.getAttribute('src') || '')
+                        ).length;
                         return {
                             overflowX: doc.scrollWidth - doc.clientWidth,
                             bg: getComputedStyle(document.body).backgroundColor,
@@ -317,6 +324,9 @@ def main() -> int:
                             asyncImgs,
                             navLabels,
                             brandText,
+                            ellipseCount,
+                            mainSvgCount,
+                            legacyMediaCount,
                             h1Count: document.querySelectorAll('main h1').length,
                         };
                     }""")
@@ -328,6 +338,12 @@ def main() -> int:
                         failures.append(f"{vp_name} {route}: broken images {metrics['brokenImgs']}")
                     if metrics["asyncImgs"]:
                         failures.append(f"{vp_name} {route}: unexpected decoding=async images {metrics['asyncImgs']}")
+                    if metrics["ellipseCount"] != 0:
+                        failures.append(f"{vp_name} {route}: forbidden <ellipse> elements ({metrics['ellipseCount']})")
+                    if metrics["mainSvgCount"] < 1:
+                        failures.append(f"{vp_name} {route}: expected >= 1 inline <svg> in <main>")
+                    if metrics["legacyMediaCount"] != 0:
+                        failures.append(f"{vp_name} {route}: forbidden ultra-media/hero-ring media ({metrics['legacyMediaCount']})")
                     if vp_name == "desktop" and metrics["navLabels"] != EXPECTED_NAV:
                         failures.append(f"{vp_name} {route}: nav mismatch {metrics['navLabels']}")
                     if metrics["brandText"] != "Nuclide Research":
