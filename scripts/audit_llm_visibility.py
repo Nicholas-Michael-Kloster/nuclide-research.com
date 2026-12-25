@@ -277,7 +277,7 @@ def audit_local(repo_root: Path) -> dict[str, object]:
         if rel == "research/index.html":
             if int(info["figcaption_count"]) < 3:  # type: ignore[arg-type]
                 errors.append(f"{rel}: expected >= 3 <figcaption> elements backing SVG benchmark charts, got {info['figcaption_count']}")
-            for tok in ("Entry 026", "Entry 025", "Model Research Registry", "F1-F25", "0.9688", "0.9588", "0.7809", "0.9991", "0.9992", "91.5%", "9.0%", "2a6dd962", "9052b54e", "123/200", "nemotron-3-nano:4b", "Rostlab/prot_bert"):
+            for tok in ("Entry 028", "Entry 026", "Entry 025", "Model Research Registry", "F1-F27", "0.9688", "0.9588", "0.7809", "0.9991", "0.9992", "0.9475", "91.5%", "9.0%", "2a6dd962", "9052b54e", "123/200", "nemotron-3-nano:4b", "Rostlab/prot_bert", "TexasInstruments/YOLO26-Detection"):
                 if tok not in plain_text:
                     errors.append(f"{rel}: non-SVG/non-JS plain text missing {tok!r}")
         elif rel == "gem/index.html":

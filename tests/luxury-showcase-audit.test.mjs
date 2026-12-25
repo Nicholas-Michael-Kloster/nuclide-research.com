@@ -253,8 +253,9 @@ test("All 27 OMR entries (001-026, 028), 27 Counterexamples (F1-F27), Entry 023/
     "bench-chart-svg",
     "data-chart-metric",
     "data-bench-tab",
+    'id="sec-how-it-works"',
+    "bench-reading-key",
     'id="sec-field-guide"',
-    'id="sec-visual-atlas"',
     'data-fg-filter="texas-instruments"',
     'data-fg-filter="government"',
     'data-fg-filter="university"',
@@ -262,23 +263,24 @@ test("All 27 OMR entries (001-026, 028), 27 Counterexamples (F1-F27), Entry 023/
     'data-fg-filter="weather"',
     'data-fg-filter="audio"',
     'data-fg-filter="protein"',
-    "25 of 25 models",
-    "tomography-matrix-svg",
-    "architecture-taxonomy-svg",
-    "data-svg-zoom"
+    "25 of 25 models"
   ]) {
     assert.ok(researchHtml.includes(tok), `research/index.html missing required token: ${tok}`);
   }
   assert.equal(
-    fs.existsSync(path.join(REPO_ROOT, "assets/studio/entry026-infographic.webp")),
+    fs.existsSync(path.join(REPO_ROOT, "assets/studio")),
     false,
-    "Elementary watermarked NotebookLM raster infographic must not exist in assets/studio/"
+    "Chart-wall placeholder directory assets/studio/ must not exist"
   );
-  assert.equal(
-    fs.existsSync(path.join(REPO_ROOT, "assets/studio/omr-research-mindmap.svg")),
-    false,
-    "Raw white-background NotebookLM mindmap export must not exist in assets/studio/"
-  );
+  for (const [label, htmlStr] of [["index.html", homeHtml], ["research/index.html", researchHtml]]) {
+    for (const badCls of ["dm-hero-specimen-svg", "dm-sys-svg", "dm-res-svg", "sec-visual-atlas"]) {
+      assert.equal(
+        htmlStr.includes(badCls),
+        false,
+        `${label} must not contain context-free chart placeholder class or section: ${badCls}`
+      );
+    }
+  }
   assert.equal((researchHtml.match(/data-fg-id="/g) || []).length, 25, "research/index.html expected 25 Field Guide cards");
 
   for (const [label, htmlStr] of [

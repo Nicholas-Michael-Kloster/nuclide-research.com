@@ -69,6 +69,7 @@ def run_interactive_desktop_checks(page, base_url: str) -> dict[str, dict[str, o
             systemsCount: document.querySelectorAll('.dm-systems-track .dm-sys-card').length,
             systemsOverflowX: sysTrack ? (sysTrack.scrollWidth - sysTrack.clientWidth) : 99,
             railDeltaPx: Math.abs(hdrLeft - contLeft),
+            chartPlaceholderCount: document.querySelectorAll('.dm-hero-specimen-svg, .dm-sys-svg, .dm-res-svg').length,
             sysMaxWords: sysTaglines.length ? Math.max(...sysTaglines) : 99,
             researchCount: document.querySelectorAll('.dm-research-feed .dm-res-card').length,
             resMaxWords: resTitles.length ? Math.max(...resTitles) : 99,
@@ -105,6 +106,7 @@ def run_interactive_desktop_checks(page, base_url: str) -> dict[str, dict[str, o
             and home_state["systemsCount"] == 4
             and home_state["systemsOverflowX"] == 0
             and home_state["railDeltaPx"] <= 2
+            and home_state["chartPlaceholderCount"] == 0
             and home_state["sysMaxWords"] <= 7
             and home_state["researchCount"] == 3
             and home_state["resMaxWords"] <= 9
@@ -248,7 +250,7 @@ def run_interactive_desktop_checks(page, base_url: str) -> dict[str, dict[str, o
         "tab24_vis": tab24_vis,
     }
 
-    # 25-Model Real-World Field Guide (7 Domains incl. Texas Instruments) & Publication Visual Atlas
+    # 25-Model Real-World Field Guide (7 Domains incl. Texas Instruments) & Context-First Primer
     fg_init = page.locator("#fg-count").inner_text()
     page.locator('[data-fg-filter="texas-instruments"]').click()
     fg_ti = page.locator("#fg-count").inner_text()
@@ -267,11 +269,9 @@ def run_interactive_desktop_checks(page, base_url: str) -> dict[str, dict[str, o
     page.locator('[data-fg-filter="all"]').click()
     fg_all = page.locator("#fg-count").inner_text()
 
-    studio_state = page.evaluate("""() => {
-        const tm = document.querySelector('svg.tomography-matrix-svg');
-        const at = document.querySelector('svg.architecture-taxonomy-svg');
-        const tmRect = tm ? tm.getBoundingClientRect() : { width: 0, height: 0 };
-        const atRect = at ? at.getBoundingClientRect() : { width: 0, height: 0 };
+    primer_state = page.evaluate("""() => {
+        const howSec = document.getElementById('sec-how-it-works');
+        const benchSec = document.getElementById('sec-benchmarks');
         const bands = [...document.querySelectorAll('.band > .section-inner')].map(el => {
             const r = el.getBoundingClientRect();
             return { left: Math.round(r.left), right: Math.round(window.innerWidth - r.right) };
@@ -280,10 +280,10 @@ def run_interactive_desktop_checks(page, base_url: str) -> dict[str, dict[str, o
         const maxAsym = bands.length ? Math.max(...bands.map(b => Math.abs(b.left - b.right))) : 99;
         const visFg = document.querySelectorAll('#field-guide-lab .fg-card:not(.is-slice-hidden):not([hidden])').length;
         return {
-            tomographyW: Math.round(tmRect.width),
-            taxonomyW: Math.round(atRect.width),
-            heightDelta: Math.abs(Math.round(tmRect.height) - Math.round(atRect.height)),
-            taxonomyNodes: at ? at.querySelectorAll('text').length : 0,
+            howSteps: document.querySelectorAll('#sec-how-it-works .how-step-card').length,
+            readingKeyItems: document.querySelectorAll('#sec-benchmarks .bench-reading-key .bench-key-item').length,
+            howBeforeBench: Boolean(howSec && benchSec && (howSec.compareDocumentPosition(benchSec) & Node.DOCUMENT_POSITION_FOLLOWING)),
+            chartPlaceholders: document.querySelectorAll('.dm-hero-specimen-svg, .dm-sys-svg, .dm-res-svg, #sec-visual-atlas').length,
             whereUsedCount: document.querySelectorAll('.model-where-used').length,
             minBandMargin: minMargin,
             maxBandAsym: maxAsym,
@@ -300,14 +300,7 @@ def run_interactive_desktop_checks(page, base_url: str) -> dict[str, dict[str, o
     cat_cloud_count = page.locator("#models-count").inner_text()
     page.locator('[data-model-filter="all"]').click()
 
-    page.locator('.studio-visual-frame[data-svg-zoom]').first.click()
-    page.wait_for_timeout(120)
-    svg_lb_open = page.locator(".shot-lightbox:not(.is-hidden) .shot-lightbox-svg-stage svg").is_visible()
-    page.keyboard.press("Escape")
-    page.wait_for_timeout(120)
-    svg_lb_closed = not page.locator(".shot-lightbox").is_visible()
-
-    checks["research_field_guide_and_studio_atlas"] = {
+    checks["research_field_guide_and_context_primer"] = {
         "passed": (
             "25 of 25" in fg_init
             and "10 of 25" in fg_ti
@@ -318,21 +311,19 @@ def run_interactive_desktop_checks(page, base_url: str) -> dict[str, dict[str, o
             and "1 of 25" in fg_aud
             and "3 of 25" in fg_pro
             and "25 of 25" in fg_all
-            and studio_state["tomographyW"] >= 500
-            and studio_state["taxonomyW"] >= 500
-            and studio_state["heightDelta"] <= 2
-            and studio_state["taxonomyNodes"] >= 45
-            and studio_state["whereUsedCount"] == 60
-            and studio_state["minBandMargin"] >= 40
-            and studio_state["maxBandAsym"] <= 2
-            and studio_state["initialVisibleFg"] == 6
+            and primer_state["howSteps"] == 3
+            and primer_state["readingKeyItems"] == 3
+            and primer_state["howBeforeBench"]
+            and primer_state["chartPlaceholders"] == 0
+            and primer_state["whereUsedCount"] == 60
+            and primer_state["minBandMargin"] >= 40
+            and primer_state["maxBandAsym"] <= 2
+            and primer_state["initialVisibleFg"] == 6
             and fg_expanded_vis == 25
             and "4 of 60" in cat_cloud_count
-            and svg_lb_open
-            and svg_lb_closed
         ),
         "counts": [fg_init, fg_ti, fg_gov, fg_uni, fg_sat, fg_wx, fg_aud, fg_pro, fg_all, cat_cloud_count],
-        "studio": studio_state,
+        "primer": primer_state,
     }
 
     # 3. GEM (/gem/)

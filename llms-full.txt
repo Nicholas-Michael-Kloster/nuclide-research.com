@@ -1,5 +1,5 @@
 # Nuclide Research Knowledge Index (llms-full.txt)
-Generated: 2026-12-24
+Generated: 2026-12-25
 Portal: https://www.nuclide-research.com/
 Focus: Researching LLMs with GEM
 Principal Researcher: Nicholas Michael Kloster

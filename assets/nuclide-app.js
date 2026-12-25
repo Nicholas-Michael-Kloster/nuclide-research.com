@@ -214,39 +214,6 @@
       }
     });
 
-    var catCards = document.querySelectorAll("[data-cat-trigger]");
-    function activateCategoryFromCard(catKey) {
-      if (!catKey) return;
-      if (searchEl && searchEl.value) {
-        searchEl.value = "";
-      }
-      for (var i = 0; i < filterBtns.length; i += 1) {
-        if ((filterBtns[i].getAttribute("data-model-filter") || "") === catKey) {
-          filterBtns[i].click();
-          break;
-        }
-      }
-      var regEl = document.getElementById("model-registry");
-      if (regEl) {
-        regEl.scrollIntoView({ behavior: "smooth", block: "start" });
-      }
-    }
-    for (var cc = 0; cc < catCards.length; cc += 1) {
-      (function (cardEl) {
-        var catKey = cardEl.getAttribute("data-cat-trigger") || "";
-        cardEl.addEventListener("click", function (ev) {
-          if (ev.target && ev.target.closest && ev.target.closest("a, button")) return;
-          activateCategoryFromCard(catKey);
-        });
-        cardEl.addEventListener("keydown", function (ev) {
-          if (ev.key === "Enter" || ev.key === " ") {
-            ev.preventDefault();
-            activateCategoryFromCard(catKey);
-          }
-        });
-      })(catCards[cc]);
-    }
-
     document.addEventListener("click", function (ev) {
       if (headerEl.classList.contains("is-eco-open") && !headerEl.contains(ev.target)) {
         setEcoOpen(false);
@@ -276,39 +243,6 @@
       }
     });
 
-    var catCards = document.querySelectorAll("[data-cat-trigger]");
-    function activateCategoryFromCard(catKey) {
-      if (!catKey) return;
-      if (searchEl && searchEl.value) {
-        searchEl.value = "";
-      }
-      for (var i = 0; i < filterBtns.length; i += 1) {
-        if ((filterBtns[i].getAttribute("data-model-filter") || "") === catKey) {
-          filterBtns[i].click();
-          break;
-        }
-      }
-      var regEl = document.getElementById("model-registry");
-      if (regEl) {
-        regEl.scrollIntoView({ behavior: "smooth", block: "start" });
-      }
-    }
-    for (var cc = 0; cc < catCards.length; cc += 1) {
-      (function (cardEl) {
-        var catKey = cardEl.getAttribute("data-cat-trigger") || "";
-        cardEl.addEventListener("click", function (ev) {
-          if (ev.target && ev.target.closest && ev.target.closest("a, button")) return;
-          activateCategoryFromCard(catKey);
-        });
-        cardEl.addEventListener("keydown", function (ev) {
-          if (ev.key === "Enter" || ev.key === " ") {
-            ev.preventDefault();
-            activateCategoryFromCard(catKey);
-          }
-        });
-      })(catCards[cc]);
-    }
-
     document.addEventListener("click", function (ev) {
       var lnk = ev.target && ev.target.closest ? ev.target.closest('a[href^="#"]') : null;
       if (!lnk) return;
@@ -328,39 +262,6 @@
   }
 
   function initCopyHandlers() {
-    var catCards = document.querySelectorAll("[data-cat-trigger]");
-    function activateCategoryFromCard(catKey) {
-      if (!catKey) return;
-      if (searchEl && searchEl.value) {
-        searchEl.value = "";
-      }
-      for (var i = 0; i < filterBtns.length; i += 1) {
-        if ((filterBtns[i].getAttribute("data-model-filter") || "") === catKey) {
-          filterBtns[i].click();
-          break;
-        }
-      }
-      var regEl = document.getElementById("model-registry");
-      if (regEl) {
-        regEl.scrollIntoView({ behavior: "smooth", block: "start" });
-      }
-    }
-    for (var cc = 0; cc < catCards.length; cc += 1) {
-      (function (cardEl) {
-        var catKey = cardEl.getAttribute("data-cat-trigger") || "";
-        cardEl.addEventListener("click", function (ev) {
-          if (ev.target && ev.target.closest && ev.target.closest("a, button")) return;
-          activateCategoryFromCard(catKey);
-        });
-        cardEl.addEventListener("keydown", function (ev) {
-          if (ev.key === "Enter" || ev.key === " ") {
-            ev.preventDefault();
-            activateCategoryFromCard(catKey);
-          }
-        });
-      })(catCards[cc]);
-    }
-
     document.addEventListener("click", function (ev) {
       var btn = ev.target && ev.target.closest
         ? ev.target.closest("[data-copy-cmd], [data-copy-prompt], [data-copy-bib]")
@@ -439,21 +340,18 @@
   }
 
   function initShotLightbox() {
-    var imgs = document.querySelectorAll(".app-shot-frame img, .studio-visual-frame img");
-    var svgFrames = document.querySelectorAll(".studio-visual-frame[data-svg-zoom]");
-    if (!imgs.length && !svgFrames.length) return;
+    var imgs = document.querySelectorAll(".app-shot-frame img");
+    if (!imgs.length) return;
 
     var overlay = null;
     var captionEl = null;
     var closeBtn = null;
     var zoomImg = null;
-    var svgStage = null;
 
     function closeBox() {
       if (!overlay) return;
       overlay.classList.add("is-hidden");
       document.body.classList.remove("modal-open");
-      if (svgStage) svgStage.textContent = "";
     }
 
     function ensureOverlay() {
@@ -462,7 +360,7 @@
       overlay.className = "shot-lightbox is-hidden";
       overlay.setAttribute("role", "dialog");
       overlay.setAttribute("aria-modal", "true");
-      overlay.setAttribute("aria-label", "Expanded technical figure");
+      overlay.setAttribute("aria-label", "Expanded GEM interface view");
 
       var inner = document.createElement("div");
       inner.className = "shot-lightbox-inner";
@@ -482,12 +380,8 @@
       zoomImg.className = "shot-lightbox-img";
       zoomImg.alt = "";
 
-      svgStage = document.createElement("div");
-      svgStage.className = "shot-lightbox-svg-stage is-hidden";
-
       inner.appendChild(topRow);
       inner.appendChild(zoomImg);
-      inner.appendChild(svgStage);
       overlay.appendChild(inner);
       document.body.appendChild(overlay);
 
@@ -499,26 +393,8 @@
 
     function openImgBox(src, title) {
       ensureOverlay();
-      svgStage.classList.add("is-hidden");
-      svgStage.textContent = "";
-      zoomImg.classList.remove("is-hidden");
       zoomImg.src = src;
       zoomImg.alt = title;
-      captionEl.textContent = title;
-      overlay.classList.remove("is-hidden");
-      document.body.classList.add("modal-open");
-      closeBtn.focus();
-    }
-
-    function openSvgBox(svgEl, title) {
-      if (!svgEl) return;
-      ensureOverlay();
-      zoomImg.classList.add("is-hidden");
-      zoomImg.removeAttribute("src");
-      svgStage.textContent = "";
-      var clone = svgEl.cloneNode(true);
-      svgStage.appendChild(clone);
-      svgStage.classList.remove("is-hidden");
       captionEl.textContent = title;
       overlay.classList.remove("is-hidden");
       document.body.classList.add("modal-open");
@@ -535,7 +411,7 @@
       (function (img) {
         img.setAttribute("tabindex", "0");
         img.setAttribute("title", "Click to enlarge");
-        var card = img.closest(".shot-card, .studio-card");
+        var card = img.closest(".shot-card");
         var h3 = card ? card.querySelector("h3") : null;
         var label = (h3 && h3.textContent) ? h3.textContent.trim() : (img.alt || "Interface view");
         img.addEventListener("click", function () { openImgBox(img.src, label); });
@@ -546,20 +422,6 @@
           }
         });
       })(imgs[i]);
-    }
-
-    for (var s = 0; s < svgFrames.length; s += 1) {
-      (function (frame) {
-        var title = frame.getAttribute("data-svg-zoom") || "Technical figure";
-        var svgEl = frame.querySelector("svg");
-        frame.addEventListener("click", function () { openSvgBox(svgEl, title); });
-        frame.addEventListener("keydown", function (ev) {
-          if (ev.key === "Enter" || ev.key === " ") {
-            ev.preventDefault();
-            openSvgBox(svgEl, title);
-          }
-        });
-      })(svgFrames[s]);
     }
   }
 
@@ -627,10 +489,11 @@
     var sortDir = sortBtn ? (sortBtn.getAttribute("data-sort-dir") || "desc") : "desc";
     var isExpanded = false;
     var INITIAL_SLICE = 8;
+    var totalEntries = gridEl.querySelectorAll("[data-entry-id]").length;
     var discRow = createDisclosureRow(
       root,
       "entries-disclosure-row",
-      "Show all 26 pre-registered entries (+18)",
+      "Show all " + String(totalEntries) + " pre-registered entries (+" + String(Math.max(0, totalEntries - INITIAL_SLICE)) + ")",
       "Collapse to 8 most recent entries",
       function (nextExp) {
         isExpanded = nextExp;
@@ -714,12 +577,13 @@
     var isExpanded = false;
     var FEATURED_CE = {
       F1: true, F5: true, F8: true, F9: true, F14: true,
-      F16: true, F19: true, F21: true, F25: true
+      F16: true, F19: true, F25: true, F26: true
     };
+    var totalCe = cards.length;
     var discRow = createDisclosureRow(
       root,
       "ce-disclosure-row",
-      "Show all 25 counterexamples (+16)",
+      "Show all " + String(totalCe) + " counterexamples (+" + String(Math.max(0, totalCe - 9)) + ")",
       "Collapse to 9 landmark counterexamples",
       function (nextExp) {
         isExpanded = nextExp;
@@ -923,15 +787,16 @@
       "medgemma2-latest": true,
       "gem-tinyllama-f16lora-v2": true,
       "studentrnt-convnext-eurosat": true,
-      "amazon-chronos-t5-small": true,
-      "rostlab-prot-bert": true
+      "rostlab-prot-bert": true,
+      "ti-yolo26s": true
     };
     var discRow = null;
+    var totalModels = gridEl ? gridEl.querySelectorAll(".model-card[data-model-id]").length : 0;
     if (gridEl && gridEl.parentElement) {
       discRow = createDisclosureRow(
         gridEl.parentElement,
         "models-disclosure-row",
-        "Show all 48 tested checkpoints (+39)",
+        "Show all " + String(totalModels) + " tested checkpoints (+" + String(Math.max(0, totalModels - 9)) + ")",
         "Collapse to 9 flagship checkpoints",
         function (nextExp) {
           isExpanded = nextExp;
@@ -1194,17 +1059,18 @@
     var activeKey = "all";
     var isExpanded = false;
     var FEATURED_FG = {
+      "fg-ti-mobilenetv3": true,
       "fg-noaa-coral": true,
-      "fg-eth-climatebert": true,
       "fg-sat-convnext": true,
       "fg-weather-chronos-s": true,
       "fg-mit-ast": true,
       "fg-tum-protbert": true
     };
+    var totalFg = cards.length;
     var discRow = createDisclosureRow(
       root,
       "fg-disclosure-row",
-      "Show all 15 scientific models (+9)",
+      "Show all " + String(totalFg) + " scientific & edge models (+" + String(Math.max(0, totalFg - 6)) + ")",
       "Collapse to 6 flagship domain models",
       function (nextExp) {
         isExpanded = nextExp;

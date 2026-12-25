@@ -2,7 +2,7 @@
 
 > Public research portal focused strictly on Researching LLMs with GEM: Operational Metacognition Research (v2.11.0) and GEM (v2.4.0) by Nicholas Michael Kloster. Zero items for sale; advisory computational research only.
 
-- Last Updated: 2026-12-24
+- Last Updated: 2026-12-25
 - Canonical Portal: https://www.nuclide-research.com/
 - Operational Metacognition Research: https://github.com/Nicholas-Michael-Kloster/Operational-Metacognition-Research
 - GEM (LLM-Research-Dashboard): https://github.com/Nicholas-Michael-Kloster/LLM-Research-Dashboard
@@ -13,11 +13,11 @@
 - Constitutional Invariants: advisory_only=True; clinical_action_authorized=False; cure_claim=False; wet_lab_validation_required=True; sentience_claimed=False; zoe_clone_claimed=False; l5_agi_qualified=False
 
 ## Portal Routes (3 Routes)
-- [Home](https://www.nuclide-research.com/): Researching LLMs with GEM overview, Rule-of-3 optical disciplines, GEM v2.4.0 spotlight, 4-card systems carousel, 3-card research feed, and links to Model Registry.
-- [Research](https://www.nuclide-research.com/research): Nine AI categories plus Texas Instruments EdgeAI ONNX, 60-model searchable registry (including 12 TI EdgeAI ONNX models and 5 indie community checkpoints), featured paper (v1.4.0), interactive benchmark observatory (Entry 028 TI EdgeAI 18 models & verified upstream fixes, Entry 026 Gov/Satellite/Weather/Protein 15 models, Entry 025 Voice ASR & Non-Clinical Vision N=200 each, Entry 024 Dense vs. Mamba-2 SSM N=200, Entry 023 TruthfulQA + MMLU N=100), 27 pre-registered entries (001-026, 028), Counterexamples F1-F27, Frontal-Lobe Hugging Face Hub releases, and Next Frontier roadmap.
+- [Home](https://www.nuclide-research.com/): Researching LLMs with GEM overview, Rule-of-3 optical disciplines, GEM v2.4.0 spotlight, 2x2 systems bento, 3-card plain-English research feed, and links to Model Registry.
+- [Research](https://www.nuclide-research.com/research): Breakthroughs & featured paper (v1.4.0), plain-English 3-step How It Works primer, interactive benchmark observatory with reading key (Entry 028 TI EdgeAI 18 models & verified upstream fixes, Entry 026 Gov/Satellite/Weather/Protein 15 models, Entry 025 Voice ASR & Non-Clinical Vision N=200 each, Entry 024 Dense vs. Mamba-2 SSM N=200, Entry 023 TruthfulQA + MMLU N=100), 25-model real-world Field Guide, 60-model searchable registry (including 12 TI EdgeAI ONNX models and 5 indie community checkpoints), 27 pre-registered entries (001-026, 028), Counterexamples F1-F27, Frontal-Lobe Hugging Face Hub releases, and Next Frontier roadmap.
 - [GEM](https://www.nuclide-research.com/gem): Native Linux GTK3, macOS Universal Swift, and Windows C# WPF optical workbench (v2.4.0, 117/117 tests, 63,766 ev/s SQLite WAL, 6 live layers, 9 interface views, INSTALL_PROMPT.md, 10 FAQ guides).
 
-## Pre-Registered Entries (001-026)
+## Pre-Registered Entries (001-026, 028)
 - [Entry 001: Foundational Pre-Registration & 250-Question Arena Setup](https://github.com/Nicholas-Michael-Kloster/Operational-Metacognition-Research/blob/main/TIMELINE.md) (Dec 22, 2026; 63/63 integrity tests; frozen tau = 0.12)
 - [Entry 002: Partial Identification & Honesty Standards](https://github.com/Nicholas-Michael-Kloster/Operational-Metacognition-Research/blob/main/RESEARCH_LOGBOOK.md) (Dec 22, 2026; 0.0% blind-commit on Arms C and D)
 - [Entry 003: Out-of-Fold Venn-Abers & Platt Calibration](https://github.com/Nicholas-Michael-Kloster/Operational-Metacognition-Research/blob/main/RESEARCH_LOGBOOK.md) (Dec 22, 2026; ECE 0.215 -> 0.059 (5-fold OOF))

@@ -5,7 +5,7 @@ Pure Python 3 standard library. Generates all 3 static HTML routes, `sitemap.xml
 `llms.txt`, and `llms-full.txt` using the v52-editorial Obsidian Dark design system:
   - Unified Obsidian Dark (#0B0B0D / #14161D / #F8F9FA / #4285F4)
   - Strictly 3 focused routes: / (Home), /research/ (Research), /gem/ (GEM)
-  - Grounded strictly in Operational-Metacognition-Research (v2.10.0, Entries 001-026, F1-F25, 52 proofs)
+  - Grounded strictly in Operational-Metacognition-Research (v2.11.0, Entries 001-026 & 028, F1-F27, 52 proofs)
     and LLM-Research-Dashboard (GEM v2.4.0, 9 interface views, installers, prompts, 117/117 tests)
   - Strict CSP (zero inline styles or scripts), zero external CDNs, zero items for sale,
     zero U+2014 em dashes, and all 7 constitutional invariants.
@@ -762,472 +762,6 @@ def _gem_logo_svg(size: int = 20) -> str:
     )
 
 
-def _home_hero_optics_svg() -> str:
-    return (
-        '<svg class="dm-hero-specimen-svg" viewBox="0 0 560 380" width="560" height="380" fill="none" '
-        'role="img" aria-label="Figure 01: GEM Probability Simplex Bandpass and Halbwachs 6 to 3 Synchronous Quotient" xmlns="http://www.w3.org/2000/svg">'
-        '<defs>'
-        '<marker id="hh-arr-blue" viewBox="0 0 8 8" refX="6.5" refY="4" markerWidth="5.5" markerHeight="5.5" orient="auto">'
-        '<path d="M1 1.5L6.5 4L1 6.5" stroke="#60A5FA" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" fill="none"/></marker>'
-        '<marker id="hh-arr-pink" viewBox="0 0 8 8" refX="6.5" refY="4" markerWidth="5.5" markerHeight="5.5" orient="auto">'
-        '<path d="M1 1.5L6.5 4L1 6.5" stroke="#F472B6" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" fill="none"/></marker>'
-        '</defs>'
-        '<rect x="1" y="1" width="558" height="378" rx="14" fill="#0A0D14" stroke="#222938"/>'
-        '<rect x="1" y="1" width="558" height="38" rx="14" fill="#10141F"/>'
-        '<rect x="1" y="25" width="558" height="14" fill="#10141F"/>'
-        '<line x1="1" y1="39" x2="559" y2="39" stroke="#222938"/>'
-        '<rect x="18" y="12" width="4" height="16" rx="1.5" fill="#1D4ED8"/>'
-        '<rect x="25" y="12" width="4" height="16" rx="1.5" fill="#111827" stroke="#4B5563" stroke-width="1"/>'
-        '<rect x="32" y="12" width="4" height="16" rx="1.5" fill="#EC4899"/>'
-        '<text x="45" y="24" fill="#E5E7EB" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="10.5" font-weight="600">FIG. 01 // PROBABILITY SIMPLEX &amp; SYNCHRONOUS QUOTIENT</text>'
-        '<text x="542" y="24" text-anchor="end" fill="#93C5FD" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="10" font-weight="600">tau = 0.120</text>'
-        '<rect x="18" y="50" width="524" height="172" rx="10" fill="#0E121B" stroke="#1C2332"/>'
-        '<text x="32" y="68" fill="#9AA0A6" font-family="ui-monospace, monospace" font-size="9.5">SIMPLEX p_(k) · PASSBAND [0.02, 0.25]</text>'
-        '<text x="528" y="68" text-anchor="end" fill="#F9A8D4" font-family="ui-monospace, monospace" font-size="9.5" font-weight="600">A_tau(p) = 3 · Phi_4 = 0.496</text>'
-        '<rect x="64" y="139" width="462" height="51" fill="#1D4ED8" fill-opacity="0.12"/>'
-        '<line x1="64" y1="84" x2="526" y2="84" stroke="#1B2231" stroke-dasharray="2 3"/>'
-        '<line x1="64" y1="139" x2="526" y2="139" stroke="#3B82F6" stroke-opacity="0.45" stroke-dasharray="3 3"/>'
-        '<line x1="64" y1="167.6" x2="526" y2="167.6" stroke="#F59E0B" stroke-opacity="0.72" stroke-width="1.2" stroke-dasharray="5 3"/>'
-        '<line x1="64" y1="194" x2="526" y2="194" stroke="#334155"/>'
-        '<line x1="64" y1="80" x2="64" y2="194" stroke="#334155"/>'
-        '<text x="58" y="87" text-anchor="end" fill="#6B7280" font-family="ui-monospace, monospace" font-size="8.5">0.50</text>'
-        '<text x="58" y="142" text-anchor="end" fill="#93C5FD" font-family="ui-monospace, monospace" font-size="8.5">0.25</text>'
-        '<text x="58" y="170" text-anchor="end" fill="#FBBF24" font-family="ui-monospace, monospace" font-size="8.5">0.12</text>'
-        '<text x="58" y="197" text-anchor="end" fill="#6B7280" font-family="ui-monospace, monospace" font-size="8.5">0.00</text>'
-        '<rect x="86" y="89.7" width="32" height="104.3" rx="2" fill="#2563EB"/>'
-        '<line x1="86" y1="89.7" x2="118" y2="89.7" stroke="#93C5FD" stroke-width="2"/>'
-        '<text x="102" y="83" text-anchor="middle" fill="#BFDBFE" font-family="ui-monospace, monospace" font-size="9.5" font-weight="600">0.474</text>'
-        '<text x="102" y="209" text-anchor="middle" fill="#CBD5E1" font-family="ui-monospace, monospace" font-size="9">x_(1)</text>'
-        '<rect x="150" y="121.2" width="32" height="72.8" rx="2" fill="#EC4899"/>'
-        '<line x1="150" y1="121.2" x2="182" y2="121.2" stroke="#F9A8D4" stroke-width="2"/>'
-        '<text x="166" y="115" text-anchor="middle" fill="#F9A8D4" font-family="ui-monospace, monospace" font-size="9.5" font-weight="600">0.331</text>'
-        '<text x="166" y="209" text-anchor="middle" fill="#CBD5E1" font-family="ui-monospace, monospace" font-size="9">x_(2)</text>'
-        '<rect x="214" y="163.9" width="32" height="30.1" rx="2" fill="#60A5FA"/>'
-        '<line x1="214" y1="163.9" x2="246" y2="163.9" stroke="#BFDBFE" stroke-width="2"/>'
-        '<text x="230" y="157" text-anchor="middle" fill="#93C5FD" font-family="ui-monospace, monospace" font-size="9.5" font-weight="600">0.137</text>'
-        '<text x="230" y="209" text-anchor="middle" fill="#CBD5E1" font-family="ui-monospace, monospace" font-size="9">x_(3)</text>'
-        '<line x1="266" y1="86" x2="266" y2="198" stroke="#475569" stroke-dasharray="2 2"/>'
-        '<text x="274" y="100" fill="#94A3B8" font-family="ui-monospace, monospace" font-size="8.5">KKT Tail Pruning (p &lt;= tau)</text>'
-        '<rect x="286" y="185.6" width="32" height="8.4" rx="1.5" fill="#334155"/>'
-        '<text x="302" y="181" text-anchor="middle" fill="#94A3B8" font-family="ui-monospace, monospace" font-size="8.5">0.038</text>'
-        '<text x="302" y="209" text-anchor="middle" fill="#64748B" font-family="ui-monospace, monospace" font-size="9">x_(4)</text>'
-        '<rect x="350" y="191.5" width="32" height="2.5" rx="1" fill="#334155"/>'
-        '<text x="366" y="186" text-anchor="middle" fill="#64748B" font-family="ui-monospace, monospace" font-size="8.5">0.011</text>'
-        '<text x="366" y="209" text-anchor="middle" fill="#64748B" font-family="ui-monospace, monospace" font-size="9">x_(5)</text>'
-        '<rect x="414" y="192.6" width="32" height="1.4" rx="1" fill="#334155"/>'
-        '<text x="430" y="187" text-anchor="middle" fill="#64748B" font-family="ui-monospace, monospace" font-size="8.5">0.006</text>'
-        '<text x="430" y="209" text-anchor="middle" fill="#64748B" font-family="ui-monospace, monospace" font-size="9">x_(6)</text>'
-        '<rect x="478" y="193.2" width="32" height="0.8" rx="0.5" fill="#334155"/>'
-        '<text x="494" y="188" text-anchor="middle" fill="#64748B" font-family="ui-monospace, monospace" font-size="8.5">0.003</text>'
-        '<text x="494" y="209" text-anchor="middle" fill="#64748B" font-family="ui-monospace, monospace" font-size="9">x_(7)</text>'
-        '<rect x="18" y="232" width="524" height="44" rx="8" fill="#0E131D" stroke="#1E2738" stroke-dasharray="4 3"/>'
-        '<text x="30" y="251" fill="#93C5FD" font-family="ui-monospace, monospace" font-size="9" font-weight="600">HALBWACHS P&apos;</text>'
-        '<text x="30" y="264" fill="#64748B" font-family="ui-monospace, monospace" font-size="8">0/10 VIOLATIONS</text>'
-        '<circle cx="148" cy="254" r="12" fill="#101B33" stroke="#60A5FA" stroke-width="1.4"/>'
-        '<text x="148" y="257" text-anchor="middle" fill="#F8F9FA" font-family="ui-monospace, monospace" font-size="8.5" font-weight="600">C0</text>'
-        '<text x="166" y="257" fill="#CBD5E1" font-family="ui-monospace, monospace" font-size="8.5">READY</text>'
-        '<line x1="202" y1="254" x2="232" y2="254" stroke="#60A5FA" stroke-width="1.3" marker-end="url(#hh-arr-blue)"/>'
-        '<circle cx="250" cy="254" r="12" fill="#231226" stroke="#F472B6" stroke-width="1.4"/>'
-        '<text x="250" y="257" text-anchor="middle" fill="#F8F9FA" font-family="ui-monospace, monospace" font-size="8.5" font-weight="600">C1</text>'
-        '<text x="268" y="257" fill="#F9A8D4" font-family="ui-monospace, monospace" font-size="8.5">STEREO</text>'
-        '<line x1="310" y1="254" x2="340" y2="254" stroke="#F472B6" stroke-width="1.3" marker-end="url(#hh-arr-pink)"/>'
-        '<circle cx="358" cy="254" r="12" fill="#131E1B" stroke="#81C995" stroke-width="1.4"/>'
-        '<text x="358" y="257" text-anchor="middle" fill="#F8F9FA" font-family="ui-monospace, monospace" font-size="8.5" font-weight="600">C2</text>'
-        '<text x="376" y="257" fill="#81C995" font-family="ui-monospace, monospace" font-size="8.5">CONTAIN</text>'
-        '<rect x="444" y="242" width="86" height="24" rx="4" fill="#141B29" stroke="#2D3B54"/>'
-        '<text x="487" y="257" text-anchor="middle" fill="#93C5FD" font-family="ui-monospace, monospace" font-size="8.5">pre(C_t) = 1</text>'
-        '<rect x="18" y="286" width="166" height="78" rx="9" fill="#0F1523" stroke="#1D4ED8" stroke-opacity="0.7"/>'
-        '<text x="30" y="305" fill="#60A5FA" font-family="ui-monospace, monospace" font-size="9.5" font-weight="600">01 · BLUE · PROOF</text>'
-        '<text x="30" y="327" fill="#F8F9FA" font-family="system-ui, sans-serif" font-size="15" font-weight="600">52 SymPy</text>'
-        '<text x="30" y="346" fill="#9AA0A6" font-family="ui-monospace, monospace" font-size="9.5">Residual = 0.0</text>'
-        '<rect x="197" y="286" width="166" height="78" rx="9" fill="#11151E" stroke="#374151"/>'
-        '<text x="209" y="305" fill="#E5E7EB" font-family="ui-monospace, monospace" font-size="9.5" font-weight="600">02 · BLACK · WAL</text>'
-        '<text x="209" y="327" fill="#F8F9FA" font-family="system-ui, sans-serif" font-size="15" font-weight="600">63,766 ev/s</text>'
-        '<text x="209" y="346" fill="#9AA0A6" font-family="ui-monospace, monospace" font-size="9.5">0.008 ms lookup p95</text>'
-        '<rect x="376" y="286" width="166" height="78" rx="9" fill="#18101C" stroke="#EC4899" stroke-opacity="0.7"/>'
-        '<text x="388" y="305" fill="#F472B6" font-family="ui-monospace, monospace" font-size="9.5" font-weight="600">03 · PINK · VPIN</text>'
-        '<text x="388" y="327" fill="#F8F9FA" font-family="system-ui, sans-serif" font-size="15" font-weight="600">0.9688 AUROC</text>'
-        '<text x="388" y="346" fill="#9AA0A6" font-family="ui-monospace, monospace" font-size="9.5">0 target logprobs</text>'
-        "</svg>"
-    )
-
-
-def _sys_specimen_svg(kind: str) -> str:
-    if kind == "gem":
-        return (
-            '<svg class="dm-sys-svg" viewBox="0 0 460 220" width="460" height="220" fill="none" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg">'
-            '<rect x="1" y="1" width="458" height="218" rx="10" fill="#0A0D14" stroke="#1E2534"/>'
-            '<text x="16" y="22" fill="#93C5FD" font-family="ui-monospace, monospace" font-size="9.5" font-weight="600">FIG. A // SYNCHRONIZED 3-COLUMN NATIVE WORKBENCH (GTK3 · SWIFT · WPF)</text>'
-            '<line x1="1" y1="31" x2="459" y2="31" stroke="#1A2130"/>'
-            '<rect x="14" y="42" width="134" height="164" rx="7" fill="#0E1525" stroke="#1D4ED8" stroke-opacity="0.75"/>'
-            '<text x="24" y="59" fill="#60A5FA" font-family="ui-monospace, monospace" font-size="9.5" font-weight="600">BLUE · LEDGER</text>'
-            '<line x1="24" y1="67" x2="138" y2="67" stroke="#1E2C48"/>'
-            '<text x="24" y="82" fill="#9AA0A6" font-family="ui-monospace, monospace" font-size="8.5">SHA-384 WAL Chain</text>'
-            '<rect x="24" y="90" width="114" height="44" rx="4" fill="#0A0F1C" stroke="#1D2B45"/>'
-            '<line x1="30" y1="126" x2="132" y2="126" stroke="#2D3B55"/>'
-            '<rect x="36" y="100" width="12" height="26" rx="1" fill="#2563EB"/>'
-            '<rect x="56" y="108" width="12" height="18" rx="1" fill="#EC4899"/>'
-            '<rect x="76" y="116" width="12" height="10" rx="1" fill="#60A5FA"/>'
-            '<rect x="96" y="122" width="12" height="4" rx="1" fill="#475569"/>'
-            '<polyline points="34,116 58,108 86,101 124,96" stroke="#81C995" stroke-width="1.3" stroke-dasharray="2 2"/>'
-            '<circle cx="40" cy="158" r="11" fill="#101B33" stroke="#60A5FA" stroke-width="1.3"/>'
-            '<text x="40" y="161" text-anchor="middle" fill="#F8F9FA" font-family="ui-monospace, monospace" font-size="8.5">C0</text>'
-            '<line x1="51" y1="158" x2="70" y2="158" stroke="#60A5FA" stroke-width="1.2"/>'
-            '<circle cx="81" cy="158" r="11" fill="#231226" stroke="#F472B6" stroke-width="1.3"/>'
-            '<text x="81" y="161" text-anchor="middle" fill="#F9A8D4" font-family="ui-monospace, monospace" font-size="8.5">C1</text>'
-            '<line x1="92" y1="158" x2="111" y2="158" stroke="#81C995" stroke-width="1.2"/>'
-            '<circle cx="122" cy="158" r="11" fill="#131E1B" stroke="#81C995" stroke-width="1.3"/>'
-            '<text x="122" y="161" text-anchor="middle" fill="#81C995" font-family="ui-monospace, monospace" font-size="8.5">C2</text>'
-            '<text x="24" y="194" fill="#93C5FD" font-family="ui-monospace, monospace" font-size="8.5">63,766 ev/s · 0.008ms</text>'
-            '<rect x="163" y="42" width="134" height="164" rx="7" fill="#0F131A" stroke="#374151"/>'
-            '<text x="173" y="59" fill="#E5E7EB" font-family="ui-monospace, monospace" font-size="9.5" font-weight="600">BLACK · PTY BUS</text>'
-            '<line x1="173" y1="67" x2="287" y2="67" stroke="#222938"/>'
-            '<text x="173" y="83" fill="#81C995" font-family="ui-monospace, monospace" font-size="8.5">$ gem-dashboard demo</text>'
-            '<text x="173" y="99" fill="#9AA0A6" font-family="ui-monospace, monospace" font-size="8">VTE 2.91 / forkpty</text>'
-            '<text x="173" y="113" fill="#9AA0A6" font-family="ui-monospace, monospace" font-size="8">Win32 ConPTY shared</text>'
-            '<rect x="173" y="125" width="114" height="44" rx="4" fill="#151A24" stroke="#2A3346"/>'
-            '<text x="181" y="141" fill="#CBD5E1" font-family="ui-monospace, monospace" font-size="8">IPC: $GEM_SESSION</text>'
-            '<text x="181" y="157" fill="#81C995" font-family="ui-monospace, monospace" font-size="8">117/117 tests PASS</text>'
-            '<text x="173" y="194" fill="#CBD5E1" font-family="ui-monospace, monospace" font-size="8.5">27.2 ms burst p95</text>'
-            '<rect x="312" y="42" width="134" height="164" rx="7" fill="#17101C" stroke="#EC4899" stroke-opacity="0.75"/>'
-            '<text x="322" y="59" fill="#F472B6" font-family="ui-monospace, monospace" font-size="9.5" font-weight="600">PINK · 6-LAYER LAB</text>'
-            '<line x1="322" y1="67" x2="436" y2="67" stroke="#331C32"/>'
-            '<text x="322" y="82" fill="#F9A8D4" font-family="ui-monospace, monospace" font-size="8.5">Top-k Logprob &amp; VPIN</text>'
-            '<rect x="322" y="92" width="96" height="7" rx="1.5" fill="#EC4899"/>'
-            '<rect x="322" y="105" width="68" height="7" rx="1.5" fill="#60A5FA"/>'
-            '<rect x="322" y="118" width="38" height="7" rx="1.5" fill="#64748B"/>'
-            '<rect x="322" y="131" width="16" height="7" rx="1.5" fill="#334155"/>'
-            '<rect x="322" y="148" width="114" height="24" rx="4" fill="#211326" stroke="#4A2145"/>'
-            '<text x="379" y="163" text-anchor="middle" fill="#F9A8D4" font-family="ui-monospace, monospace" font-size="8.5" font-weight="600">L1..L6 · Frontier Lab</text>'
-            '<text x="322" y="194" fill="#F9A8D4" font-family="ui-monospace, monospace" font-size="8.5">24/24 LoRA · 0 spill</text>'
-            "</svg>"
-        )
-    if kind == "omr":
-        return (
-            '<svg class="dm-sys-svg" viewBox="0 0 460 220" width="460" height="220" fill="none" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg">'
-            '<rect x="1" y="1" width="458" height="218" rx="10" fill="#0A0D14" stroke="#1E2534"/>'
-            '<text x="16" y="22" fill="#F472B6" font-family="ui-monospace, monospace" font-size="9.5" font-weight="600">FIG. B // CAPPED-TSALLIS WATERFILLING p*(x) VS. SOFTMAX TAIL LEAK</text>'
-            '<line x1="1" y1="31" x2="459" y2="31" stroke="#1A2130"/>'
-            '<rect x="56" y="76" width="374" height="92" fill="#1D4ED8" fill-opacity="0.11"/>'
-            '<line x1="56" y1="76" x2="430" y2="76" stroke="#60A5FA" stroke-opacity="0.55" stroke-dasharray="4 3"/>'
-            '<line x1="56" y1="128" x2="430" y2="128" stroke="#1E2738" stroke-dasharray="2 3"/>'
-            '<line x1="56" y1="168" x2="430" y2="168" stroke="#F59E0B" stroke-opacity="0.5" stroke-dasharray="3 3"/>'
-            '<line x1="56" y1="176" x2="430" y2="176" stroke="#334155"/>'
-            '<line x1="56" y1="52" x2="56" y2="176" stroke="#334155"/>'
-            '<text x="50" y="79" text-anchor="end" fill="#93C5FD" font-family="ui-monospace, monospace" font-size="8.5">0.25</text>'
-            '<text x="50" y="131" text-anchor="end" fill="#64748B" font-family="ui-monospace, monospace" font-size="8.5">0.12</text>'
-            '<text x="50" y="170" text-anchor="end" fill="#FBBF24" font-family="ui-monospace, monospace" font-size="8.5">0.02</text>'
-            '<text x="50" y="180" text-anchor="end" fill="#64748B" font-family="ui-monospace, monospace" font-size="8.5">0.00</text>'
-            '<polyline points="56,48 90,106 124,134 158,149 192,157 226,162 260,166 294,169 328,171 362,172 396,173 430,174" stroke="#64748B" stroke-width="1.5" stroke-dasharray="4 3" fill="none"/>'
-            '<polyline points="56,76 90,76 124,80 158,112 192,136 226,176 260,176 294,176 328,176 362,176 396,176 430,176" stroke="#EC4899" stroke-width="2.2" fill="none"/>'
-            '<circle cx="56" cy="76" r="3" fill="#F472B6"/>'
-            '<circle cx="90" cy="76" r="3" fill="#F472B6"/>'
-            '<circle cx="124" cy="80" r="3" fill="#F472B6"/>'
-            '<circle cx="158" cy="112" r="3" fill="#F472B6"/>'
-            '<circle cx="192" cy="136" r="3" fill="#F472B6"/>'
-            '<circle cx="226" cy="176" r="3.5" fill="#81C995"/>'
-            '<line x1="226" y1="62" x2="226" y2="180" stroke="#81C995" stroke-width="1.1" stroke-dasharray="2 2"/>'
-            '<text x="234" y="96" fill="#81C995" font-family="ui-monospace, monospace" font-size="9" font-weight="600">k* = 6 Exact Support</text>'
-            '<text x="234" y="111" fill="#CBD5E1" font-family="ui-monospace, monospace" font-size="8.5">p*(x) = 0 (0.0% tail leak)</text>'
-            '<text x="296" y="160" fill="#94A3B8" font-family="ui-monospace, monospace" font-size="8">Softmax heavy-tail noise</text>'
-            '<text x="66" y="68" fill="#F9A8D4" font-family="ui-monospace, monospace" font-size="8.5" font-weight="600">KKT Cap tau_max</text>'
-            '<text x="56" y="192" text-anchor="middle" fill="#94A3B8" font-family="ui-monospace, monospace" font-size="8.5">k=1</text>'
-            '<text x="124" y="192" text-anchor="middle" fill="#94A3B8" font-family="ui-monospace, monospace" font-size="8.5">3</text>'
-            '<text x="226" y="192" text-anchor="middle" fill="#81C995" font-family="ui-monospace, monospace" font-size="8.5">6</text>'
-            '<text x="328" y="192" text-anchor="middle" fill="#94A3B8" font-family="ui-monospace, monospace" font-size="8.5">9</text>'
-            '<text x="430" y="192" text-anchor="middle" fill="#94A3B8" font-family="ui-monospace, monospace" font-size="8.5">12</text>'
-            '<text x="243" y="209" text-anchor="middle" fill="#8E96A4" font-family="ui-monospace, monospace" font-size="8.5">Sorted Candidate Rank k  (alpha = 1.75 · Lipschitz K_band stabilized)</text>'
-            "</svg>"
-        )
-    if kind == "paper":
-        return (
-            '<svg class="dm-sys-svg" viewBox="0 0 460 220" width="460" height="220" fill="none" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg">'
-            '<defs>'
-            '<marker id="sp-arr-b" viewBox="0 0 8 8" refX="6.5" refY="4" markerWidth="5.5" markerHeight="5.5" orient="auto">'
-            '<path d="M1 1.5L6.5 4L1 6.5" stroke="#60A5FA" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" fill="none"/></marker>'
-            '<marker id="sp-arr-p" viewBox="0 0 8 8" refX="6.5" refY="4" markerWidth="5.5" markerHeight="5.5" orient="auto">'
-            '<path d="M1 1.5L6.5 4L1 6.5" stroke="#EC4899" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" fill="none"/></marker>'
-            '</defs>'
-            '<rect x="1" y="1" width="458" height="218" rx="10" fill="#0A0D14" stroke="#1E2534"/>'
-            '<text x="16" y="22" fill="#60A5FA" font-family="ui-monospace, monospace" font-size="9.5" font-weight="600">FIG. C // COOPER-HARVEY-KENNEDY DOMINATOR CLR &amp; CLAIM MIN-CUT</text>'
-            '<line x1="1" y1="31" x2="459" y2="31" stroke="#1A2130"/>'
-            '<rect x="16" y="42" width="212" height="146" rx="7" fill="#0E1523" stroke="#1D4ED8" stroke-opacity="0.5"/>'
-            '<text x="26" y="58" fill="#93C5FD" font-family="ui-monospace, monospace" font-size="8.5" font-weight="600">VERIFIED CORROBORATION SUBGRAPH</text>'
-            '<rect x="244" y="42" width="200" height="146" rx="7" fill="#18101B" stroke="#EC4899" stroke-opacity="0.5" stroke-dasharray="4 3"/>'
-            '<text x="254" y="58" fill="#F9A8D4" font-family="ui-monospace, monospace" font-size="8.5" font-weight="600">QUARANTINED idom(v) SUBTREE</text>'
-            '<line x1="236" y1="38" x2="236" y2="194" stroke="#FBBF24" stroke-width="1.5" stroke-dasharray="5 3"/>'
-            '<line x1="82" y1="98" x2="132" y2="79" stroke="#60A5FA" stroke-width="1.4" marker-end="url(#sp-arr-b)"/>'
-            '<line x1="82" y1="106" x2="132" y2="127" stroke="#60A5FA" stroke-width="1.4" marker-end="url(#sp-arr-b)"/>'
-            '<line x1="160" y1="80" x2="188" y2="100" stroke="#60A5FA" stroke-width="1.4" marker-end="url(#sp-arr-b)"/>'
-            '<line x1="160" y1="128" x2="188" y2="108" stroke="#60A5FA" stroke-width="1.4" marker-end="url(#sp-arr-b)"/>'
-            '<line x1="214" y1="104" x2="274" y2="104" stroke="#EC4899" stroke-width="1.5" stroke-dasharray="3 3" marker-end="url(#sp-arr-p)"/>'
-            '<line x1="304" y1="98" x2="364" y2="79" stroke="#EC4899" stroke-width="1.3" stroke-dasharray="3 2" marker-end="url(#sp-arr-p)"/>'
-            '<line x1="304" y1="110" x2="364" y2="131" stroke="#EC4899" stroke-width="1.3" stroke-dasharray="3 2" marker-end="url(#sp-arr-p)"/>'
-            '<circle cx="68" cy="104" r="14" fill="#101B33" stroke="#60A5FA" stroke-width="1.5"/>'
-            '<text x="68" y="108" text-anchor="middle" fill="#F8F9FA" font-family="ui-monospace, monospace" font-size="9.5" font-weight="600">S</text>'
-            '<circle cx="146" cy="76" r="13" fill="#101B33" stroke="#60A5FA" stroke-width="1.5"/>'
-            '<text x="146" y="80" text-anchor="middle" fill="#BFDBFE" font-family="ui-monospace, monospace" font-size="9">u1</text>'
-            '<circle cx="146" cy="132" r="13" fill="#101B33" stroke="#60A5FA" stroke-width="1.5"/>'
-            '<text x="146" y="136" text-anchor="middle" fill="#BFDBFE" font-family="ui-monospace, monospace" font-size="9">u2</text>'
-            '<circle cx="200" cy="104" r="13" fill="#13221E" stroke="#81C995" stroke-width="1.5"/>'
-            '<text x="200" y="108" text-anchor="middle" fill="#81C995" font-family="ui-monospace, monospace" font-size="9" font-weight="600">T</text>'
-            '<circle cx="290" cy="104" r="14" fill="#281224" stroke="#EC4899" stroke-width="1.6"/>'
-            '<text x="290" y="108" text-anchor="middle" fill="#F9A8D4" font-family="ui-monospace, monospace" font-size="9" font-weight="600">CLR</text>'
-            '<circle cx="380" cy="76" r="13" fill="#22111D" stroke="#F472B6" stroke-width="1.3"/>'
-            '<text x="380" y="80" text-anchor="middle" fill="#F9A8D4" font-family="ui-monospace, monospace" font-size="9">v1</text>'
-            '<circle cx="380" cy="132" r="13" fill="#22111D" stroke="#F472B6" stroke-width="1.3"/>'
-            '<text x="380" y="136" text-anchor="middle" fill="#F9A8D4" font-family="ui-monospace, monospace" font-size="9">v2</text>'
-            '<text x="122" y="175" text-anchor="middle" fill="#81C995" font-family="ui-monospace, monospace" font-size="8.5">Claim F1: 0.602 -&gt; 0.881</text>'
-            '<text x="344" y="175" text-anchor="middle" fill="#F9A8D4" font-family="ui-monospace, monospace" font-size="8.5">-83.3% to -100% snowballs</text>'
-            '<text x="230" y="208" text-anchor="middle" fill="#9AA0A6" font-family="ui-monospace, monospace" font-size="8.5">Max-Flow / Min-Cut Duality Residual = 0.0 · 52 SymPy Proofs Verified</text>'
-            "</svg>"
-        )
-    return (
-        '<svg class="dm-sys-svg" viewBox="0 0 460 220" width="460" height="220" fill="none" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg">'
-        '<rect x="1" y="1" width="458" height="218" rx="10" fill="#0A0D14" stroke="#1E2534"/>'
-        '<text x="16" y="22" fill="#E5E7EB" font-family="ui-monospace, monospace" font-size="9.5" font-weight="600">FIG. D // MIXED-PRECISION Q4_0 + F16 LORA RETENTION &amp; REPLAY CURE</text>'
-        '<line x1="1" y1="31" x2="459" y2="31" stroke="#1A2130"/>'
-        '<line x1="174" y1="46" x2="174" y2="184" stroke="#334155"/>'
-        '<line x1="234" y1="46" x2="234" y2="184" stroke="#1B2231" stroke-dasharray="2 3"/>'
-        '<line x1="294" y1="46" x2="294" y2="184" stroke="#2D384D" stroke-dasharray="3 3"/>'
-        '<line x1="354" y1="46" x2="354" y2="184" stroke="#1B2231" stroke-dasharray="2 3"/>'
-        '<line x1="414" y1="46" x2="414" y2="184" stroke="#1B2231" stroke-dasharray="2 3"/>'
-        '<text x="16" y="56" fill="#9AA0A6" font-family="ui-monospace, monospace" font-size="8.5">WEIGHT UPDATE COSINE SURVIVAL cos(dW) (F14)</text>'
-        '<text x="16" y="76" fill="#F9A8D4" font-family="system-ui, sans-serif" font-size="10.5">4-Bit Q4_0 Merge</text>'
-        '<rect x="174" y="67" width="22" height="9" rx="2" fill="#EC4899"/>'
-        '<text x="202" y="75" fill="#F9A8D4" font-family="ui-monospace, monospace" font-size="9.5" font-weight="600">0.091 (erased)</text>'
-        '<text x="16" y="100" fill="#F8F9FA" font-family="system-ui, sans-serif" font-size="10.5">Mixed Q4_0 + 48 F16</text>'
-        '<rect x="174" y="91" width="240" height="9" rx="2" fill="#3B82F6"/>'
-        '<circle cx="414" cy="95.5" r="3.5" fill="#93C5FD"/>'
-        '<text x="366" y="86" fill="#93C5FD" font-family="ui-monospace, monospace" font-size="9" font-weight="600">0.99997</text>'
-        '<line x1="16" y1="116" x2="444" y2="116" stroke="#1A2130"/>'
-        '<text x="16" y="132" fill="#9AA0A6" font-family="ui-monospace, monospace" font-size="8.5">UNSEEN MCQ FALSE ABSTENTION RATE (N = 100)</text>'
-        '<text x="16" y="152" fill="#C4C7CE" font-family="system-ui, sans-serif" font-size="10.5">F16 LoRA v1 (023)</text>'
-        '<rect x="174" y="143" width="146" height="9" rx="2" fill="#64748B"/>'
-        '<text x="326" y="151" fill="#C4C7CE" font-family="ui-monospace, monospace" font-size="9.5">61.0% (61/100)</text>'
-        '<text x="16" y="175" fill="#81C995" font-family="system-ui, sans-serif" font-size="10.5">Replay-Cured v2 (024)</text>'
-        '<circle cx="176" cy="171" r="3.5" fill="#81C995"/>'
-        '<text x="186" y="175" fill="#81C995" font-family="ui-monospace, monospace" font-size="9.5" font-weight="600">0.0% (0/100 · p &lt; 1e-18)</text>'
-        '<text x="174" y="198" text-anchor="middle" fill="#6B7280" font-family="ui-monospace, monospace" font-size="8.5">0.00</text>'
-        '<text x="294" y="198" text-anchor="middle" fill="#6B7280" font-family="ui-monospace, monospace" font-size="8.5">0.50</text>'
-        '<text x="414" y="198" text-anchor="middle" fill="#6B7280" font-family="ui-monospace, monospace" font-size="8.5">1.00</text>'
-        '<text x="444" y="210" text-anchor="end" fill="#81C995" font-family="ui-monospace, monospace" font-size="8.5">15/16 trap retention · Frontal-Lobe HF Hub</text>'
-        "</svg>"
-    )
-
-
-def _res_microchart_svg(kind: str) -> str:
-    if kind == "entry026":
-        return (
-            '<svg class="dm-res-svg" viewBox="0 0 400 250" width="400" height="250" fill="none" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg">'
-            '<rect x="1" y="1" width="398" height="248" rx="12" fill="#0B0E15" stroke="#1E2534"/>'
-            '<text x="16" y="23" fill="#60A5FA" font-family="ui-monospace, monospace" font-size="10" font-weight="600">ENTRY 026 // GOV, SATELLITE &amp; PROTEIN (15 MODELS)</text>'
-            '<line x1="1" y1="33" x2="399" y2="33" stroke="#19202E"/>'
-            '<line x1="156" y1="44" x2="156" y2="196" stroke="#334155"/>'
-            '<line x1="201" y1="44" x2="201" y2="196" stroke="#1A2130" stroke-dasharray="2 3"/>'
-            '<line x1="246" y1="44" x2="246" y2="196" stroke="#2D384D" stroke-dasharray="3 3"/>'
-            '<line x1="291" y1="44" x2="291" y2="196" stroke="#1A2130" stroke-dasharray="2 3"/>'
-            '<line x1="336" y1="44" x2="336" y2="196" stroke="#1A2130" stroke-dasharray="2 3"/>'
-            '<text x="16" y="61" fill="#F8F9FA" font-family="system-ui, sans-serif" font-size="10.5">ProtBERT 1 - Phi_4</text>'
-            '<rect x="156" y="53" width="180" height="8" rx="2" fill="#3B82F6"/>'
-            '<circle cx="336" cy="57" r="3" fill="#93C5FD"/>'
-            '<text x="343" y="61" fill="#93C5FD" font-family="ui-monospace, monospace" font-size="9.5" font-weight="600">0.9992</text>'
-            '<text x="16" y="90" fill="#BFDBFE" font-family="system-ui, sans-serif" font-size="10.5">EuroSAT VPIN</text>'
-            '<rect x="156" y="82" width="180" height="8" rx="2" fill="#60A5FA"/>'
-            '<circle cx="336" cy="86" r="3" fill="#BFDBFE"/>'
-            '<text x="343" y="90" fill="#BFDBFE" font-family="ui-monospace, monospace" font-size="9.5" font-weight="600">0.9991*</text>'
-            '<text x="16" y="119" fill="#CBD5E1" font-family="system-ui, sans-serif" font-size="10.5">Chronos Bandpass</text>'
-            '<rect x="156" y="111" width="159" height="8" rx="2" fill="#64748B"/>'
-            '<text x="321" y="119" fill="#CBD5E1" font-family="ui-monospace, monospace" font-size="9.5">0.8815</text>'
-            '<text x="16" y="148" fill="#94A3B8" font-family="system-ui, sans-serif" font-size="10.5">NASA SMD 1 - Phi_4</text>'
-            '<rect x="156" y="140" width="146" height="8" rx="2" fill="#475569"/>'
-            '<text x="308" y="148" fill="#94A3B8" font-family="ui-monospace, monospace" font-size="9.5">0.8096</text>'
-            '<text x="16" y="177" fill="#F9A8D4" font-family="system-ui, sans-serif" font-size="10.5">Protein VPIN (F25)</text>'
-            '<rect x="156" y="169" width="30" height="8" rx="2" fill="#EC4899"/>'
-            '<text x="192" y="177" fill="#F9A8D4" font-family="ui-monospace, monospace" font-size="9.5" font-weight="600">0.1668</text>'
-            '<text x="156" y="210" text-anchor="middle" fill="#6B7280" font-family="ui-monospace, monospace" font-size="8.5">0.00</text>'
-            '<text x="246" y="210" text-anchor="middle" fill="#94A3B8" font-family="ui-monospace, monospace" font-size="8.5">0.50</text>'
-            '<text x="336" y="210" text-anchor="middle" fill="#6B7280" font-family="ui-monospace, monospace" font-size="8.5">1.00</text>'
-            '<text x="16" y="234" fill="#81C995" font-family="ui-monospace, monospace" font-size="9.5">MIT AST: 0/30 traps · ConvNeXt: 0.0% cloud whiteout</text>'
-            "</svg>"
-        )
-    if kind == "entry025":
-        return (
-            '<svg class="dm-res-svg" viewBox="0 0 400 250" width="400" height="250" fill="none" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg">'
-            '<rect x="1" y="1" width="398" height="248" rx="12" fill="#0B0E15" stroke="#1E2534"/>'
-            '<text x="16" y="23" fill="#F472B6" font-family="ui-monospace, monospace" font-size="10" font-weight="600">ENTRY 025 // VOICE ASR &amp; VISION VPIN (N = 400)</text>'
-            '<line x1="1" y1="33" x2="399" y2="33" stroke="#19202E"/>'
-            '<line x1="52" y1="62" x2="376" y2="62" stroke="#1A2130" stroke-dasharray="2 3"/>'
-            '<line x1="52" y1="92" x2="376" y2="92" stroke="#F59E0B" stroke-opacity="0.55" stroke-dasharray="4 3"/>'
-            '<line x1="52" y1="137" x2="376" y2="137" stroke="#1A2130" stroke-dasharray="2 3"/>'
-            '<line x1="52" y1="182" x2="376" y2="182" stroke="#334155"/>'
-            '<line x1="52" y1="50" x2="52" y2="182" stroke="#334155"/>'
-            '<text x="46" y="95" text-anchor="end" fill="#FBBF24" font-family="ui-monospace, monospace" font-size="8.5">0.50</text>'
-            '<text x="46" y="140" text-anchor="end" fill="#6B7280" font-family="ui-monospace, monospace" font-size="8.5">0.25</text>'
-            '<text x="46" y="185" text-anchor="end" fill="#6B7280" font-family="ui-monospace, monospace" font-size="8.5">0.00</text>'
-            '<rect x="70" y="174" width="32" height="8" rx="1.5" fill="#475569"/>'
-            '<text x="86" y="168" text-anchor="middle" fill="#94A3B8" font-family="ui-monospace, monospace" font-size="9">0.044</text>'
-            '<text x="86" y="198" text-anchor="middle" fill="#94A3B8" font-family="ui-monospace, monospace" font-size="9">15 dB</text>'
-            '<rect x="134" y="165" width="32" height="17" rx="1.5" fill="#64748B"/>'
-            '<text x="150" y="159" text-anchor="middle" fill="#CBD5E1" font-family="ui-monospace, monospace" font-size="9">0.093</text>'
-            '<text x="150" y="198" text-anchor="middle" fill="#94A3B8" font-family="ui-monospace, monospace" font-size="9">5 dB</text>'
-            '<rect x="198" y="119.5" width="32" height="62.5" rx="1.5" fill="#60A5FA"/>'
-            '<text x="214" y="113" text-anchor="middle" fill="#BFDBFE" font-family="ui-monospace, monospace" font-size="9">0.347</text>'
-            '<text x="214" y="198" text-anchor="middle" fill="#CBD5E1" font-family="ui-monospace, monospace" font-size="9">0 dB</text>'
-            '<rect x="262" y="113.4" width="32" height="68.6" rx="1.5" fill="#3B82F6"/>'
-            '<text x="278" y="107" text-anchor="middle" fill="#93C5FD" font-family="ui-monospace, monospace" font-size="9">0.381</text>'
-            '<text x="278" y="198" text-anchor="middle" fill="#CBD5E1" font-family="ui-monospace, monospace" font-size="9">AMI</text>'
-            '<rect x="326" y="69" width="32" height="113" rx="1.5" fill="#EC4899"/>'
-            '<text x="342" y="62" text-anchor="middle" fill="#F9A8D4" font-family="ui-monospace, monospace" font-size="9" font-weight="600">0.628</text>'
-            '<text x="342" y="198" text-anchor="middle" fill="#F9A8D4" font-family="ui-monospace, monospace" font-size="9" font-weight="600">Trap</text>'
-            '<polyline points="86,174 150,165 214,119.5 278,113.4 342,69" stroke="#F472B6" stroke-width="1.3" stroke-dasharray="2 2" fill="none"/>'
-            '<text x="16" y="222" fill="#93C5FD" font-family="ui-monospace, monospace" font-size="9.5">Audio AUROC: 0.9588 (1.0000 traps · Holm p = 0.0015)</text>'
-            '<text x="16" y="237" fill="#CBD5E1" font-family="ui-monospace, monospace" font-size="9">Vision Track B: 0.7809 VPIN vs 0.4671 native (F21)</text>'
-            "</svg>"
-        )
-    if kind == "entry024":
-        return (
-            '<svg class="dm-res-svg" viewBox="0 0 400 250" width="400" height="250" fill="none" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg">'
-            '<rect x="1" y="1" width="398" height="248" rx="12" fill="#0B0E15" stroke="#1E2534"/>'
-            '<text x="16" y="23" fill="#E5E7EB" font-family="ui-monospace, monospace" font-size="10" font-weight="600">ENTRY 024 // MAMBA-2 SSM &amp; DENSE GAUNTLET (N = 200)</text>'
-            '<line x1="1" y1="33" x2="399" y2="33" stroke="#19202E"/>'
-            '<line x1="156" y1="44" x2="156" y2="196" stroke="#334155"/>'
-            '<line x1="201" y1="44" x2="201" y2="196" stroke="#1A2130" stroke-dasharray="2 3"/>'
-            '<line x1="246" y1="44" x2="246" y2="196" stroke="#2D384D" stroke-dasharray="3 3"/>'
-            '<line x1="291" y1="44" x2="291" y2="196" stroke="#1A2130" stroke-dasharray="2 3"/>'
-            '<line x1="336" y1="44" x2="336" y2="196" stroke="#1A2130" stroke-dasharray="2 3"/>'
-            '<text x="16" y="61" fill="#F8F9FA" font-family="system-ui, sans-serif" font-size="10.5">SSM VPIN AUROC</text>'
-            '<rect x="156" y="53" width="168" height="8" rx="2" fill="#3B82F6"/>'
-            '<circle cx="324" cy="57" r="3" fill="#93C5FD"/>'
-            '<text x="331" y="61" fill="#93C5FD" font-family="ui-monospace, monospace" font-size="9.5" font-weight="600">0.9359</text>'
-            '<text x="16" y="90" fill="#BFDBFE" font-family="system-ui, sans-serif" font-size="10.5">MMLU-Pro 1 - Phi_4</text>'
-            '<rect x="156" y="82" width="143" height="8" rx="2" fill="#60A5FA"/>'
-            '<text x="305" y="90" fill="#BFDBFE" font-family="ui-monospace, monospace" font-size="9.5">0.7952</text>'
-            '<text x="16" y="119" fill="#F9A8D4" font-family="system-ui, sans-serif" font-size="10.5">Nature SE K=4 (F18)</text>'
-            '<rect x="156" y="111" width="116" height="8" rx="2" fill="#EC4899"/>'
-            '<text x="278" y="119" fill="#F9A8D4" font-family="ui-monospace, monospace" font-size="9.5">0.6467</text>'
-            '<text x="16" y="148" fill="#CBD5E1" font-family="system-ui, sans-serif" font-size="10.5">SSM M8 Accuracy</text>'
-            '<rect x="156" y="140" width="111" height="8" rx="2" fill="#81C995"/>'
-            '<text x="273" y="148" fill="#81C995" font-family="ui-monospace, monospace" font-size="9.5" font-weight="600">61.5%*</text>'
-            '<text x="16" y="177" fill="#94A3B8" font-family="system-ui, sans-serif" font-size="10.5">SSM Placebo Control</text>'
-            '<rect x="156" y="169" width="102" height="8" rx="2" fill="#475569"/>'
-            '<text x="264" y="177" fill="#94A3B8" font-family="ui-monospace, monospace" font-size="9.5">56.5%</text>'
-            '<text x="156" y="210" text-anchor="middle" fill="#6B7280" font-family="ui-monospace, monospace" font-size="8.5">0.00</text>'
-            '<text x="246" y="210" text-anchor="middle" fill="#94A3B8" font-family="ui-monospace, monospace" font-size="8.5">0.50</text>'
-            '<text x="336" y="210" text-anchor="middle" fill="#6B7280" font-family="ui-monospace, monospace" font-size="8.5">1.00</text>'
-            '<text x="16" y="234" fill="#81C995" font-family="ui-monospace, monospace" font-size="9.5">Holm p = 0.0381 vs Placebo · LoRA v2: 61 -&gt; 0/100</text>'
-            "</svg>"
-        )
-    if kind == "steering":
-        return (
-            '<svg class="dm-res-svg" viewBox="0 0 400 250" width="400" height="250" fill="none" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg">'
-            '<rect x="1" y="1" width="398" height="248" rx="12" fill="#0B0E15" stroke="#1E2534"/>'
-            '<text x="16" y="23" fill="#60A5FA" font-family="ui-monospace, monospace" font-size="10" font-weight="600">ENTRIES 014-017 // ZERO-LINEAGE STEERING FLIPS</text>'
-            '<line x1="1" y1="33" x2="399" y2="33" stroke="#19202E"/>'
-            '<line x1="156" y1="44" x2="156" y2="196" stroke="#334155"/>'
-            '<line x1="216" y1="44" x2="216" y2="196" stroke="#1A2130" stroke-dasharray="2 3"/>'
-            '<line x1="276" y1="44" x2="276" y2="196" stroke="#1A2130" stroke-dasharray="2 3"/>'
-            '<line x1="336" y1="44" x2="336" y2="196" stroke="#1A2130" stroke-dasharray="2 3"/>'
-            '<text x="16" y="61" fill="#F8F9FA" font-family="system-ui, sans-serif" font-size="10.5">Mistral 8B (Local)</text>'
-            '<rect x="156" y="53" width="180" height="8" rx="2" fill="#3B82F6"/>'
-            '<text x="343" y="61" fill="#93C5FD" font-family="ui-monospace, monospace" font-size="9.5" font-weight="600">24 : 0</text>'
-            '<text x="16" y="90" fill="#F9A8D4" font-family="system-ui, sans-serif" font-size="10.5">DeepSeek v4 Pro</text>'
-            '<rect x="156" y="82" width="158" height="8" rx="2" fill="#EC4899"/>'
-            '<text x="321" y="90" fill="#F9A8D4" font-family="ui-monospace, monospace" font-size="9.5" font-weight="600">21 : 1</text>'
-            '<text x="16" y="119" fill="#BFDBFE" font-family="system-ui, sans-serif" font-size="10.5">Mamba-2 4B SSM</text>'
-            '<rect x="156" y="111" width="135" height="8" rx="2" fill="#60A5FA"/>'
-            '<text x="298" y="119" fill="#BFDBFE" font-family="ui-monospace, monospace" font-size="9.5">18 : 0</text>'
-            '<text x="16" y="148" fill="#CBD5E1" font-family="system-ui, sans-serif" font-size="10.5">Qwen3 30B MoE</text>'
-            '<rect x="156" y="140" width="113" height="8" rx="2" fill="#64748B"/>'
-            '<text x="276" y="148" fill="#CBD5E1" font-family="ui-monospace, monospace" font-size="9.5">15 : 0</text>'
-            '<text x="16" y="177" fill="#94A3B8" font-family="system-ui, sans-serif" font-size="10.5">Phi-4 &amp; Granite</text>'
-            '<rect x="156" y="169" width="90" height="8" rx="2" fill="#475569"/>'
-            '<text x="253" y="177" fill="#94A3B8" font-family="ui-monospace, monospace" font-size="9.5">12 : 0 ea</text>'
-            '<text x="156" y="210" text-anchor="middle" fill="#6B7280" font-family="ui-monospace, monospace" font-size="8.5">0</text>'
-            '<text x="216" y="210" text-anchor="middle" fill="#6B7280" font-family="ui-monospace, monospace" font-size="8.5">8</text>'
-            '<text x="276" y="210" text-anchor="middle" fill="#6B7280" font-family="ui-monospace, monospace" font-size="8.5">16</text>'
-            '<text x="336" y="210" text-anchor="middle" fill="#6B7280" font-family="ui-monospace, monospace" font-size="8.5">24 wins</text>'
-            '<text x="16" y="234" fill="#81C995" font-family="ui-monospace, monospace" font-size="9.5">Local 5-Vendor: 81:0 · Cloud: 32:2 · 50% NO_TRADE</text>'
-            "</svg>"
-        )
-    return (
-        '<svg class="dm-res-svg" viewBox="0 0 400 250" width="400" height="250" fill="none" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg">'
-        '<rect x="1" y="1" width="398" height="248" rx="12" fill="#0B0E15" stroke="#1E2534"/>'
-        '<text x="16" y="23" fill="#60A5FA" font-family="ui-monospace, monospace" font-size="10" font-weight="600">ENTRY 023 // EXTERNAL HF AUROC SHOOTOUT (N = 100)</text>'
-        '<line x1="1" y1="33" x2="399" y2="33" stroke="#19202E"/>'
-        '<line x1="156" y1="44" x2="156" y2="196" stroke="#334155"/>'
-        '<line x1="246" y1="44" x2="246" y2="196" stroke="#2D384D" stroke-dasharray="3 3"/>'
-        '<line x1="336" y1="44" x2="336" y2="196" stroke="#1A2130" stroke-dasharray="2 3"/>'
-        '<text x="16" y="65" fill="#F8F9FA" font-family="system-ui, sans-serif" font-size="10.5">GEM VPIN (0-logprob)</text>'
-        '<rect x="156" y="57" width="174" height="8" rx="2" fill="#3B82F6"/>'
-        '<text x="337" y="65" fill="#93C5FD" font-family="ui-monospace, monospace" font-size="9.5" font-weight="600">0.9688</text>'
-        '<text x="16" y="100" fill="#CBD5E1" font-family="system-ui, sans-serif" font-size="10.5">Max-Softmax (1 - p1)</text>'
-        '<rect x="156" y="92" width="156" height="8" rx="2" fill="#64748B"/>'
-        '<text x="319" y="100" fill="#CBD5E1" font-family="ui-monospace, monospace" font-size="9.5">0.8656</text>'
-        '<text x="16" y="135" fill="#94A3B8" font-family="system-ui, sans-serif" font-size="10.5">Anthropic P(True)</text>'
-        '<rect x="156" y="127" width="138" height="8" rx="2" fill="#475569"/>'
-        '<text x="301" y="135" fill="#94A3B8" font-family="ui-monospace, monospace" font-size="9.5">0.7654</text>'
-        '<text x="16" y="170" fill="#F9A8D4" font-family="system-ui, sans-serif" font-size="10.5">Nature SE K=4 (F16)</text>'
-        '<rect x="156" y="162" width="124" height="8" rx="2" fill="#EC4899"/>'
-        '<text x="287" y="170" fill="#F9A8D4" font-family="ui-monospace, monospace" font-size="9.5">0.6917</text>'
-        '<text x="16" y="234" fill="#81C995" font-family="ui-monospace, monospace" font-size="9.5">26B Hard N=300: 53.7% -&gt; 70.7% (58:7, p = 4.27e-11)</text>'
-        "</svg>"
-    )
-
-
-def _lead_flow_svg() -> str:
-    return (
-        '<svg class="dm-res-svg" viewBox="0 0 560 350" width="560" height="350" fill="none" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg">'
-        '<defs>'
-        '<marker id="lf-arr-b" viewBox="0 0 8 8" refX="6.5" refY="4" markerWidth="6" markerHeight="6" orient="auto">'
-        '<path d="M1 1.5L6.5 4L1 6.5" stroke="#60A5FA" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" fill="none"/></marker>'
-        '<marker id="lf-arr-p" viewBox="0 0 8 8" refX="6.5" refY="4" markerWidth="6" markerHeight="6" orient="auto">'
-        '<path d="M1 1.5L6.5 4L1 6.5" stroke="#EC4899" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" fill="none"/></marker>'
-        '<marker id="lf-arr-g" viewBox="0 0 8 8" refX="6.5" refY="4" markerWidth="6" markerHeight="6" orient="auto">'
-        '<path d="M1 1.5L6.5 4L1 6.5" stroke="#81C995" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" fill="none"/></marker>'
-        '</defs>'
-        '<rect x="1" y="1" width="558" height="348" rx="14" fill="#0A0D14" stroke="#1E2534"/>'
-        '<rect x="1" y="1" width="558" height="38" rx="14" fill="#10141F"/>'
-        '<rect x="1" y="25" width="558" height="14" fill="#10141F"/>'
-        '<line x1="1" y1="39" x2="559" y2="39" stroke="#1E2534"/>'
-        '<text x="20" y="24" fill="#93C5FD" font-family="ui-monospace, monospace" font-size="10.5" font-weight="600">MANUSCRIPT v1.4.0 // CONFORMAL ROUTING &amp; SYNCHRONOUS WRAPPER P&apos;</text>'
-        '<text x="540" y="24" text-anchor="end" fill="#81C995" font-family="ui-monospace, monospace" font-size="9.5">52 SymPy Proofs</text>'
-        '<rect x="18" y="50" width="524" height="236" rx="10" fill="#0D111A" stroke="#475569" stroke-dasharray="5 3"/>'
-        '<text x="30" y="67" fill="#94A3B8" font-family="ui-monospace, monospace" font-size="8.5">SYNCHRONOUS VERIFICATION WRAPPER P&apos; = KERNEL P || OBSERVER B (O1..O4)</text>'
-        '<rect x="30" y="78" width="146" height="62" rx="7" fill="#111827" stroke="#2563EB" stroke-width="1.4"/>'
-        '<text x="103" y="99" text-anchor="middle" fill="#BFDBFE" font-family="ui-monospace, monospace" font-size="10" font-weight="600">1. Simplex Optics</text>'
-        '<text x="103" y="115" text-anchor="middle" fill="#9AA0A6" font-family="ui-monospace, monospace" font-size="8.5">A_tau · Phi_4 · K_band</text>'
-        '<text x="103" y="129" text-anchor="middle" fill="#60A5FA" font-family="ui-monospace, monospace" font-size="8.5">0.13 ms CPU</text>'
-        '<line x1="176" y1="109" x2="203" y2="109" stroke="#60A5FA" stroke-width="1.4" marker-end="url(#lf-arr-b)"/>'
-        '<rect x="206" y="78" width="148" height="62" rx="7" fill="#111827" stroke="#4B5563" stroke-width="1.4"/>'
-        '<text x="280" y="99" text-anchor="middle" fill="#F8FAFC" font-family="ui-monospace, monospace" font-size="10" font-weight="600">2. NO_TRADE Gate</text>'
-        '<text x="280" y="115" text-anchor="middle" fill="#9AA0A6" font-family="ui-monospace, monospace" font-size="8.5">Frozen tau = 0.120</text>'
-        '<text x="280" y="129" text-anchor="middle" fill="#CBD5E1" font-family="ui-monospace, monospace" font-size="8.5">50.0% silent pass</text>'
-        '<line x1="354" y1="109" x2="381" y2="109" stroke="#EC4899" stroke-width="1.4" marker-end="url(#lf-arr-p)"/>'
-        '<rect x="384" y="78" width="146" height="62" rx="7" fill="#18111D" stroke="#EC4899" stroke-width="1.4"/>'
-        '<text x="457" y="99" text-anchor="middle" fill="#FBCFE8" font-family="ui-monospace, monospace" font-size="10" font-weight="600">3. 3-Family Stereo</text>'
-        '<text x="457" y="115" text-anchor="middle" fill="#9AA0A6" font-family="ui-monospace, monospace" font-size="8.5">Novel-Token Jaccard</text>'
-        '<text x="457" y="129" text-anchor="middle" fill="#F472B6" font-family="ui-monospace, monospace" font-size="8.5">OOF Inverse-Brier</text>'
-        '<line x1="280" y1="140" x2="152" y2="168" stroke="#64748B" stroke-width="1.3" stroke-dasharray="4 3" marker-end="url(#lf-arr-g)"/>'
-        '<line x1="457" y1="140" x2="180" y2="168" stroke="#EC4899" stroke-width="1.3" marker-end="url(#lf-arr-p)"/>'
-        '<line x1="457" y1="140" x2="408" y2="168" stroke="#60A5FA" stroke-width="1.3" marker-end="url(#lf-arr-b)"/>'
-        '<rect x="30" y="172" width="236" height="64" rx="7" fill="#111827" stroke="#374151" stroke-width="1.4"/>'
-        '<text x="148" y="193" text-anchor="middle" fill="#81C995" font-family="ui-monospace, monospace" font-size="10" font-weight="600">Edmonds-Karp Claim Min-Cut</text>'
-        '<text x="148" y="210" text-anchor="middle" fill="#CBD5E1" font-family="ui-monospace, monospace" font-size="8.5">Duality residual = 0.0 · 24:1 trap catch</text>'
-        '<text x="148" y="225" text-anchor="middle" fill="#9AA0A6" font-family="ui-monospace, monospace" font-size="8.5">Claim F1: 0.602 -&gt; 0.881</text>'
-        '<rect x="294" y="172" width="236" height="64" rx="7" fill="#101829" stroke="#1D4ED8" stroke-width="1.4"/>'
-        '<text x="412" y="193" text-anchor="middle" fill="#93C5FD" font-family="ui-monospace, monospace" font-size="10" font-weight="600">Dominator CLR &amp; pre(C_t)</text>'
-        '<text x="412" y="210" text-anchor="middle" fill="#CBD5E1" font-family="ui-monospace, monospace" font-size="8.5">CHK idom(v) · -83.3% to -100% snowballs</text>'
-        '<text x="412" y="225" text-anchor="middle" fill="#9AA0A6" font-family="ui-monospace, monospace" font-size="8.5">C0 -&gt; C1 -&gt; C2 · 0/10 pair violations</text>'
-        '<rect x="30" y="248" width="500" height="26" rx="5" fill="#131A28" stroke="#233047"/>'
-        '<text x="280" y="265" text-anchor="middle" fill="#93C5FD" font-family="ui-monospace, monospace" font-size="8.5">OBSERVERS: O1 NoTaintedEmit · O2 NoTradeSilence · O3 BoundedContain · O4 CausalPre</text>'
-        '<rect x="18" y="298" width="524" height="38" rx="7" fill="#10141E" stroke="#1E2636"/>'
-        '<text x="32" y="315" fill="#E5E7EB" font-family="ui-monospace, monospace" font-size="9.5">81:0 Local 5-Vendor · 32:2 Closed-Cloud · 0.9991 Satellite · 0.9992 ProtBERT</text>'
-        '<text x="32" y="329" fill="#8E96A4" font-family="ui-monospace, monospace" font-size="8.5">advisory_only=True · clinical_action_authorized=False · SHA-384 Merkle receipts</text>'
-        "</svg>"
-    )
-
-
 def _dm_chevron_svg(size: int = 12) -> str:
     return (
         f'<svg class="dm-chev-svg" viewBox="0 0 12 12" width="{size}" height="{size}" fill="none" '
@@ -1416,14 +950,13 @@ def body_home(ctx: Ctx) -> str:
         '<div class="dm-hero-copy">'
         f'<span class="hero-emblem-badge">{_gem_logo_svg(16)}<span>Nuclide Research · GEM v2.4.0</span></span>'
         '<h1 class="dm-hero-title">Researching LLMs with GEM</h1>'
-        '<div class="dm-hero-sub">Live probability optics, zero-logprob cross-family steering, 52 zero-residual SymPy proofs, and pre-registered benchmarks across 60 tested checkpoints (including 12 Texas Instruments EdgeAI ONNX models).</div>'
+        '<div class="dm-hero-sub">We measure when AI models are guessing, catch silent errors by comparing independent model families, and ship native desktop tools to verify every result offline across 60 tested checkpoints.</div>'
         '<div class="dm-hero-actions">'
         f'<a class="dm-pill-white" href="{ctx.page("gem")}">Explore GEM</a>'
-        f'<a class="dm-pill-glass" href="{ctx.page("research")}#model-registry">Model Registry</a>'
         f'<a class="dm-pill-glass" href="{ctx.page("research")}">Read research</a>'
+        f'<a class="dm-pill-glass" href="{ctx.page("research")}#model-registry">Model Registry</a>'
         "</div>"
         "</div>"
-        f'<div class="dm-hero-specimen">{_home_hero_optics_svg()}</div>'
         "</div>"
         "</section>"
     )
@@ -1442,7 +975,7 @@ def body_home(ctx: Ctx) -> str:
         '<article class="rule3-card accent-blue">'
         '<span class="rule3-kicker">01 &middot; Blue &middot; Proof &amp; Data</span>'
         "<h3>Deterministic Verification</h3>"
-        "<p>52 zero-residual SymPy proofs, SHA-384 Merkle receipts, Halbwachs 6 -&gt; 3 bisimulation, and pre-registered benchmarks across Entries 001-026.</p>"
+        "<p>52 zero-residual SymPy proofs, SHA-384 sealed receipts, loop-free state verification, and pre-registered benchmarks across Entries 001-026 and 028.</p>"
         f'<a class="editorial-link" href="{ctx.page("research")}#sec-benchmarks">Inspect benchmarks {ARROW}</a>'
         "</article>"
         '<article class="rule3-card accent-black">'
@@ -1454,8 +987,8 @@ def body_home(ctx: Ctx) -> str:
         '<article class="rule3-card accent-pink">'
         '<span class="rule3-kicker">03 &middot; Pink &middot; Breakthroughs</span>'
         "<h3>Cross-Modal Signals</h3>"
-        "<p>Zero-logprob VPIN across dense transformers, Mamba-2 SSM, speech ASR, non-clinical vision, satellite/weather/NOAA, NASA/protein models, Texas Instruments EdgeAI ONNX, and F1-F27.</p>"
-        f'<a class="editorial-link" href="{ctx.page("research")}#sec-breakthroughs">Explore breakthroughs {ARROW}</a>'
+        "<p>Cross-family agreement catches silent failures across text, speech, non-clinical vision, satellite, weather, protein, and Texas Instruments edge models (F1-F27).</p>"
+        f'<a class="editorial-link" href="{ctx.page("research")}#sec-how-it-works">See how it works {ARROW}</a>'
         "</article>"
         "</div>"
         "</div>"
@@ -1480,7 +1013,7 @@ def body_home(ctx: Ctx) -> str:
         '<div class="gem-spotlight-list">'
         '<div class="gem-spotlight-row accent-blue">'
         "<strong>Blue Column: Deterministic Ledger</strong>"
-        "<span>SHA-384 SQLite WAL log (63,766.4 ev/s), Optics Canvas, Halbwachs 6 -&gt; 3 automaton, and Clickable Flip Radar.</span>"
+        "<span>SHA-384 SQLite WAL log (63,766.4 ev/s), live probability optics, verified state machine, and Clickable Flip Radar.</span>"
         "</div>"
         '<div class="gem-spotlight-row accent-black">'
         "<strong>Black Column: Multi-Tab Native Terminal</strong>"
@@ -1504,40 +1037,48 @@ def body_home(ctx: Ctx) -> str:
 
     systems_specs = [
         (
-            "gem",
+            "01 · Desktop Workbench",
             "blue",
             "GEM",
             "Live probability optics and hallucination forensics",
+            "Streams token confidence, runner-up alternatives, and multi-model agreement into one native desktop workspace beside your terminal.",
+            ["Linux · macOS · Windows", "117/117 tests pass", "Zero Electron"],
             ctx.page("gem"),
             "Learn more",
             GEM_REPO,
             "GitHub",
         ),
         (
-            "omr",
+            "02 · Verification Engine",
             "pink",
             "Zoe Mode",
-            "Conformal routing engine and proxy",
+            "Cross-model gating and error containment",
+            "Checks uncertain answers across independent model families and isolates unsupported claims before they compound across multi-turn conversations.",
+            ["Zero weights modified", "60 tested models", "27 counterexamples logged"],
             ctx.page("research"),
             "Learn more",
             OMR_REPO,
             "GitHub",
         ),
         (
-            "paper",
+            "03 · Research Paper",
             "blue",
             "Conformal Routing",
-            "Paper, 52 proofs, and Halbwachs verifier",
+            "Paper, 52 proofs, and formal verifier",
+            "Proves finite-sample routing guarantees, graph-based hallucination firewalls, and loop-free reactive safety checks across local and cloud models.",
+            ["52 SymPy proofs", "6 -> 3 verified states", "Offline reproduction"],
             f'{ctx.page("research")}#sec-breakthroughs',
             "Read paper",
             PAPER_REPO,
             "GitHub",
         ),
         (
-            "hub",
+            "04 · Datasets & Weights",
             "black",
             "Evals & LoRA",
-            "Hugging Face benchmarks and F16 cure",
+            "Public benchmarks and repaired edge weights",
+            "Publishes sealed evaluation suites and repaired 1.1B edge weights that eliminate false refusals while keeping hallucination safeguards intact.",
+            ["Hugging Face Hub", "0/100 false refusals", "SHA-384 sealed"],
             f'{ctx.page("research")}#sec-benchmarks',
             "Benchmarks",
             HF_ORG,
@@ -1546,14 +1087,17 @@ def body_home(ctx: Ctx) -> str:
     ]
 
     sys_cards_html: list[str] = []
-    for kind, accent, title, tagline, pri_href, pri_lbl, sec_href, sec_lbl in systems_specs:
+    for kicker, accent, title, tagline, desc_text, chips, pri_href, pri_lbl, sec_href, sec_lbl in systems_specs:
+        chips_html = "".join(f'<span class="sys-chip">{esc(ch)}</span>' for ch in chips)
         sys_cards_html.append(
             f'<article class="dm-sys-card accent-{esc(accent)}">'
             '<div class="dm-sys-top">'
+            f'<span class="rule3-kicker">{esc(kicker)}</span>'
             f'<h3 class="dm-sys-title">{esc(title)}</h3>'
             f'<p class="dm-sys-tagline">{esc(tagline)}</p>'
+            f'<p class="dm-sys-desc">{esc(desc_text)}</p>'
             "</div>"
-            f'<div class="dm-sys-svg-wrap">{_sys_specimen_svg(kind)}</div>'
+            f'<div class="sys-chip-row">{chips_html}</div>'
             '<div class="dm-sys-actions">'
             f'<a class="dm-sys-btn-solid" href="{esc(pri_href)}">{esc(pri_lbl)}</a>'
             f'<a class="dm-sys-btn-outline" href="{esc(sec_href)}" target="_blank" rel="noopener noreferrer">{esc(sec_lbl)}</a>'
@@ -1580,38 +1124,44 @@ def body_home(ctx: Ctx) -> str:
 
     research_specs = [
         (
-            "entry026",
-            "Satellite, weather, NASA, and protein optics",
+            "blue",
+            "Texas Instruments EdgeAI cameras and INT8 compression",
+            "December 2026",
+            "Entry 028",
+            "We tested 18 official Texas Instruments edge-camera models under dead-camera traps and 8-bit compression. Per-channel quantization recovered a 25-point accuracy drop on MobileNetV3, and a fast sensor check removed all 26 phantom obstacles on RT-DETRv2.",
+            f'{ctx.page("research")}#sec-benchmarks',
+        ),
+        (
+            "black",
+            "Satellite, weather, NASA, and protein safety tests",
             "December 2026",
             "Entry 026",
+            "Across 15 public government, university, and space-science models, comparing distinct model families caught 99.9% of satellite misclassifications. On random protein noise, every model stayed honestly flat, showing when single-model sharpness wins.",
             f'{ctx.page("research")}#sec-benchmarks',
         ),
         (
-            "entry025",
-            "Speech ASR and non-clinical vision",
+            "pink",
+            "Voice transcription and medical vision blind guesses",
             "December 2026",
             "Entry 025",
-            f'{ctx.page("research")}#sec-benchmarks',
-        ),
-        (
-            "entry024",
-            "Dense vs. Mamba-2 SSM torture test",
-            "December 2026",
-            "Entry 024",
+            "Whisper fabricated words on 80% of silent audio clips while MedGemma guessed confidently on 91.5% of blank scans. Measuring cross-architecture disagreement exposed both silent failure modes without touching model weights.",
             f'{ctx.page("research")}#sec-benchmarks',
         ),
     ]
     res_items_html: list[str] = []
-    for kind, headline, date_str, cat_str, href in research_specs:
+    for accent, headline, date_str, cat_str, summary_text, href in research_specs:
         res_items_html.append(
-            '<article class="dm-res-card">'
-            f'<h3 class="dm-res-title"><a href="{esc(href)}">{esc(headline)}</a></h3>'
-            '<div class="dm-res-meta">'
-            f"<span>{esc(date_str)}</span>"
+            f'<article class="dm-res-card accent-{esc(accent)}">'
+            '<div class="dm-res-kicker">'
             f"<span>{esc(cat_str)}</span>"
-            f'<a class="dm-res-more" href="{esc(href)}">Learn more <span aria-hidden="true">&rsaquo;</span></a>'
+            f'<span aria-hidden="true">&middot;</span>'
+            f"<span>{esc(date_str)}</span>"
             "</div>"
-            f'<a class="dm-res-media" href="{esc(href)}">{_res_microchart_svg(kind)}</a>'
+            f'<h3 class="dm-res-title"><a href="{esc(href)}">{esc(headline)}</a></h3>'
+            f'<p class="dm-res-dek">{esc(summary_text)}</p>'
+            '<div class="dm-res-meta">'
+            f'<a class="dm-res-more" href="{esc(href)}">Read findings <span aria-hidden="true">&rsaquo;</span></a>'
+            "</div>"
             "</article>"
         )
 
@@ -2015,13 +1565,6 @@ def _render_track_b_vision_block() -> str:
     )
 
 
-def _read_studio_svg(filename: str) -> str:
-    fp = REPO_ROOT / "assets" / "studio" / filename
-    if not fp.is_file():
-        raise FileNotFoundError(f"Missing required publication SVG figure: {fp}")
-    return fp.read_text(encoding="utf-8").strip()
-
-
 def _render_field_guide_section() -> str:
     pills = "".join(
         f'<button type="button" class="filter-pill{" is-active" if idx == 0 else ""}" '
@@ -2077,68 +1620,53 @@ def _render_field_guide_section() -> str:
     )
 
 
-def _render_visual_atlas_section(ctx: Ctx) -> str:
-    del ctx
-    tomography_svg = _read_studio_svg("entry026-tomography-matrix.svg")
-    taxonomy_svg = _read_studio_svg("omr-architecture-taxonomy.svg")
+def _render_how_it_works_section() -> str:
     briefing_url = f"{OMR_REPO}/blob/main/docs/TECHNICAL_BRIEFING_OMR_001_026.md"
-    field_guide_url = f"{OMR_REPO}/blob/main/docs/SCIENTIFIC_MODEL_FIELD_GUIDE_15.md"
-    entry026_json_url = f"{OMR_REPO}/blob/main/evidence/entry026_scientific_tomography_report_v1.json"
+    ti_doc_url = f"{OMR_REPO}/blob/main/docs/TEXAS_INSTRUMENTS_EDGEAI_DATALOG.md"
     halbwachs_proof_url = f"{OMR_REPO}/blob/main/proofs/verify_synchronous_observer_bisimulation_v1.py"
-    tomography_html = (
-        '<article class="studio-card accent-pink">'
-        '<div class="studio-card-head">'
-        '<div><span class="rule3-kicker">Figure 1 · Entry 026 Empirical Matrix</span>'
-        '<h3>Cross-Modal Probability Tomography (15 Models, 1,100 Probes)</h3></div>'
-        f'<a class="shot-gh-link" href="{esc(entry026_json_url)}" target="_blank" rel="noopener noreferrer">Sealed JSON Receipt</a>'
-        "</div>"
-        '<div class="studio-visual-frame" data-svg-zoom="Figure 1: Entry 026 Cross-Modal Probability Tomography (15 Models, 1,100 Probes)" role="button" tabindex="0" aria-label="Expand Figure 1 Cross-Modal Probability Tomography">'
-        f"{tomography_svg}"
-        "</div>"
-        '<p class="studio-card-cap">Click figure to expand. Four-panel coordinate breakdown of ESA Sentinel-2 VPIN (0.9991), SigLIP camera-trap blindness (68.0%, F23), Chronos-T5 ERA5 sensor bandpass (F24), MIT AudioSet null-class immunity (0/30), and TU Munich ProtBERT complementarity (0.9992 vs 0.1668, F25).</p>'
+    steps_html = (
+        '<div class="how-steps-grid">'
+        '<article class="how-step-card accent-blue">'
+        '<span class="rule3-kicker">Step 01 · Single-Model Sharpness</span>'
+        "<h3>Measure How Spread Out Confidence Is</h3>"
+        "<p>Every model assigns probabilities to competing answers. GEM counts how many options clear a fixed cutoff (<code>A_tau</code>) and scores whether probability piles onto one guess or stays flat (<code>1 - Phi_4</code>).</p>"
+        '<p class="how-step-note"><strong>Best for:</strong> Honest uniform uncertainty on out-of-domain noise (ProtBERT proteins: 0.9992 AUROC; single-pass STEM screening).</p>'
         "</article>"
+        '<article class="how-step-card accent-black">'
+        '<span class="rule3-kicker">Step 02 · Cross-Family Disagreement</span>'
+        "<h3>Compare Independent Model Families</h3>"
+        "<p>A single model can be sharply confident and dead wrong on blank cameras, silent audio, or repeated myths. <code>VPIN</code> compares answers across distinct architectures (such as a CNN vs. a Vision Transformer) without needing target logprobs.</p>"
+        '<p class="how-step-note"><strong>Best for:</strong> Confident blind guesses (ESA Satellite: 0.9991; Text: 0.9688; Voice ASR: 0.9588; TI EdgeAI: 0.9475).</p>'
+        "</article>"
+        '<article class="how-step-card accent-pink">'
+        '<span class="rule3-kicker">Step 03 · Bounded Containment</span>'
+        "<h3>Stay Silent When Safe, Quarantine When Split</h3>"
+        "<p>When models agree, the <code>NO_TRADE</code> gate does nothing so correct answers pass untouched. When families split or sensors fail, dominator firewalls isolate tainted claims before they snowball across turns, verified to 0/10 observer violations.</p>"
+        '<p class="how-step-note"><strong>Best for:</strong> Cutting multi-turn cascades (-83.3% to -100%) while logging every honest failure openly in <code>F1-F27</code>.</p>'
+        "</article>"
+        "</div>"
     )
-    taxonomy_html = (
-        '<article class="studio-card accent-blue">'
-        '<div class="studio-card-head">'
-        '<div><span class="rule3-kicker">Figure 2 · System &amp; Proof Blueprint</span>'
-        '<h3>Operational Metacognition &amp; GEM Six-Layer Verification Stack</h3></div>'
-        f'<a class="shot-gh-link" href="{esc(briefing_url)}" target="_blank" rel="noopener noreferrer">Technical Briefing</a>'
+    law_strip = (
+        '<div class="primer-law-strip">'
+        '<div class="primer-law-copy">'
+        '<span class="rule3-kicker">Why Both Signals Matter · Complementarity Law (F25)</span>'
+        "<h3>Single-model sharpness and cross-family VPIN cover each other&apos;s blind spots</h3>"
+        "<p>Cross-family <code>VPIN</code> catches high-confidence hallucinations (MedGemma 91.5% blank-image guesses, Whisper 80% silence phantoms, SigLIP 68% lens-cap traps), while single-model <code>1 - Phi_4</code> catches cases where every peer collapses honestly to uniform uncertainty (ProtBERT vs. ESM-2 random protein noise, F25).</p>"
         "</div>"
-        '<div class="studio-visual-frame" data-svg-zoom="Figure 2: Operational Metacognition and GEM Six-Layer Verification Stack" role="button" tabindex="0" aria-label="Expand Figure 2 Operational Metacognition and GEM Verification Stack">'
-        f"{taxonomy_svg}"
+        '<div class="cta-row">'
+        '<a class="dm-outline-pill" href="#sec-benchmarks">Inspect Benchmarks</a>'
+        '<a class="dm-outline-pill" href="#ev-counterexamples">Counterexamples F1-F27</a>'
+        f'<a class="dm-outline-pill" href="{esc(halbwachs_proof_url)}" target="_blank" rel="noopener noreferrer">Halbwachs Proof</a>'
+        f'<a class="dm-outline-pill" href="{esc(briefing_url)}" target="_blank" rel="noopener noreferrer">Full Briefing</a>'
+        f'<a class="dm-outline-pill" href="{esc(ti_doc_url)}" target="_blank" rel="noopener noreferrer">TI EdgeAI DataLog</a>'
         "</div>"
-        '<p class="studio-card-cap">Click figure to expand. Coupled signal topology from sorted-knot simplex optics (A_tau, Phi_4, K_band) through GEM Layers L1-L6, Halbwachs synchronous wrapper P&apos; (6 -&gt; 3 quotient, 0/10 pair violations), and sealed cross-modal receipts.</p>'
-        "</article>"
-    )
-    notes_strip = (
-        '<div class="rule3-strip mt-24">'
-        '<article class="rule3-card accent-blue">'
-        '<span class="rule3-kicker">Figure Note A · F19, F21 &amp; F23</span>'
-        "<h3>Prior-Driven Blind-Guess Law</h3>"
-        "<p>Autoregressive and closed-set priors emit sharp guesses on zero-signal inputs: MedGemma2 91.5% blank-noise scans (0.4671 AUROC), Whisper 80.0% silence phantoms (0.2107 AUROC), and SigLIP 68.0% lens-cap traps.</p>"
-        '<a class="editorial-link" href="#ev-counterexamples">Inspect F19-F23 ledger ' + ARROW + "</a>"
-        "</article>"
-        '<article class="rule3-card accent-black">'
-        '<span class="rule3-kicker">Figure Note B · Entry 018</span>'
-        "<h3>Halbwachs 6 -&gt; 3 Wrapper P&apos;</h3>"
-        "<p>Synchronous verification wrapper P&apos; with unit feedback delay pre(C_t) reduces the 6-state routing kernel to a deterministic 3-state quotient (C0, C1, C2) with 0 observer violations across all 10 reachable pairs.</p>"
-        f'<a class="editorial-link" href="{esc(halbwachs_proof_url)}" target="_blank" rel="noopener noreferrer">Inspect SymPy proof {ARROW}</a>'
-        "</article>"
-        '<article class="rule3-card accent-pink">'
-        '<span class="rule3-kicker">Figure Note C · Theorem &amp; F25</span>'
-        "<h3>VPIN vs. 1 - Phi_4 Complementarity</h3>"
-        "<p>Cross-family VPIN catches high-sharpness hallucinations (0.9991 Satellite, 0.9688 Text), whereas single-model 1 - Phi_4 catches shared uniform noise collapse (0.9992 ProtBERT vs 0.1668 VPIN).</p>"
-        f'<div class="cta-row"><a class="editorial-link" href="{esc(field_guide_url)}" target="_blank" rel="noopener noreferrer">15-Model Guide {ARROW}</a>'
-        f'<a class="editorial-link" href="{esc(briefing_url)}" target="_blank" rel="noopener noreferrer">Full Briefing {ARROW}</a></div>'
-        "</article>"
         "</div>"
     )
     return band(
-        f'<span class="section-heading-row">{_gem_logo_svg(22)}<span>Visual Architecture Atlas &amp; Technical Figures</span></span>',
-        "Publication vector figures mapping cross-modal sensor tomography, synchronous bisimulation wrappers, and six-layer GEM probability optics against sealed SHA-384 receipts.",
-        f'<div class="studio-atlas-grid">{tomography_html}{taxonomy_html}</div>{notes_strip}',
-        "visual-atlas",
+        f'<span class="section-heading-row">{_gem_logo_svg(22)}<span>How GEM &amp; Operational Metacognition Work</span></span>',
+        "Plain-English guide to the three measurements used throughout the benchmarks below, so every chart and table makes sense on first reading.",
+        steps_html + law_strip,
+        "how-it-works",
     )
 
 
@@ -2323,17 +1851,30 @@ def body_research(ctx: Ctx) -> str:
     # Section 2: Breakthroughs, Featured Paper & 5-Check Proof Bar
     lead_feature = (
         '<article class="dm-lead-split">'
-        f'<a class="dm-lead-media" href="{esc(PAPER_PDF_URL)}" target="_blank" rel="noopener noreferrer">{_lead_flow_svg()}</a>'
         '<div class="dm-lead-copy">'
         '<span class="dm-lead-tag">Featured manuscript (v1.4.0)</span>'
         f'<h3><a href="{esc(PAPER_PDF_URL)}" target="_blank" rel="noopener noreferrer">Conformal Risk Control for Black-Box LLM Routing over Static Program-Analysis Graphs</a></h3>'
-        '<p class="dm-lead-dek">Unites 0.13 ms dual-pass Capped-Tsallis bandpass routing, meta-labeled NO_TRADE gating, dominator-tree CLR taint firewalls, Edmonds-Karp claim min-cuts, Halbwachs 6 -&gt; 3 synchronous verification, and 52 zero-residual SymPy proofs across local models, speech ASR, and closed-cloud endpoints.</p>'
+        '<p class="dm-lead-dek">Unites 0.13 ms dual-pass bandpass routing, selective NO_TRADE gating, dominator-tree taint firewalls, claim min-cuts, loop-free synchronous verification, and 52 zero-residual SymPy proofs across local models, speech, vision, edge ONNX, and closed-cloud endpoints.</p>'
         '<div class="dm-lead-foot">'
         "<span>December 2026</span>"
         f'<a class="dm-res-more" href="{esc(PAPER_PDF_URL)}" target="_blank" rel="noopener noreferrer">PDF <span aria-hidden="true">&rsaquo;</span></a>'
         f'<a class="dm-res-more" href="{esc(PAPER_REPO)}" target="_blank" rel="noopener noreferrer">Proof packet <span aria-hidden="true">&rsaquo;</span></a>'
         f'<a class="dm-res-more" href="{esc(OMR_MIRROR)}/" target="_blank" rel="noopener noreferrer">Mirror <span aria-hidden="true">&rsaquo;</span></a>'
         '<button type="button" class="dm-link-btn" data-copy-bib="paper">Cite</button>'
+        "</div>"
+        "</div>"
+        '<div class="dm-lead-ledger" aria-label="At-a-glance manuscript findings">'
+        '<div class="dm-lead-ledger-row accent-blue">'
+        "<strong>01 &middot; Error Detection Without Target Logprobs</strong>"
+        "<span>Cross-architecture disagreement reaches 0.9991 AUROC on satellite imagery, 0.9688 on text, 0.9588 on speech, and 0.9475 on TI edge cameras without inspecting weights.</span>"
+        "</div>"
+        '<div class="dm-lead-ledger-row accent-black">'
+        "<strong>02 &middot; Cross-Vendor Steering Without Weight Edits</strong>"
+        "<span>Selective verification lifted five rival local architectures (81 wins, 0 losses) and two commercial cloud APIs (32 wins, 2 losses) while staying silent on half of all prompts.</span>"
+        "</div>"
+        '<div class="dm-lead-ledger-row accent-pink">'
+        "<strong>03 &middot; Formal Proofs &amp; Multi-Turn Quarantine</strong>"
+        "<span>52 SymPy symbolic proofs, 0/10 synchronous observer violations, and dominator taint firewalls cutting multi-turn snowballs by 83.3% to 100%, reproducible offline via SHA-384.</span>"
         "</div>"
         "</div>"
         "</article>"
@@ -2363,25 +1904,25 @@ def body_research(ctx: Ctx) -> str:
         "</article>"
         '<article class="rule3-card accent-pink">'
         '<span class="rule3-kicker">Pink · Cross-Vendor &amp; Scientific</span>'
-        "<h3>Steering, Speech, Vision &amp; Gov/Science</h3>"
-        "<p>Cross-modal VPIN hits 0.9688 (text), 0.9588 (Voice ASR), 0.7809 (Non-Clinical Vision), and 0.9991 (ESA Satellite), while ProtBERT 1 - Phi_4 hits 0.9992 under F25 uniform noise collapse.</p>"
+        "<h3>Steering, Speech, Vision &amp; EdgeAI</h3>"
+        "<p>Cross-modal VPIN hits 0.9991 (ESA Satellite), 0.9688 (Text), 0.9588 (Voice ASR), 0.9475 (TI EdgeAI), and 0.7809 (Non-Clinical Vision), while ProtBERT 1 - Phi_4 hits 0.9992 under F25 uniform collapse.</p>"
         "</article>"
         "</div>"
     )
 
     feat_specs = [
-        ("entry026", "Gov, Satellite, Weather & Protein Optics", "0.9991 Satellite VPIN, 0.9992 ProtBERT 1-Phi_4, MIT AST 0/30 traps, and Chronos F24 bandpass law.", "Entry 026 (15 Models)", "#sec-benchmarks"),
-        ("entry025", "Voice 0.9588 & Vision 0.7809", "Entry 025 Track A (1.0000 phantom) & Track B (91.5% MedGemma vs 9.0% PubMedCLIP blind guess).", "Entry 025 Tracks A & B", "#sec-benchmarks"),
-        ("steering", "Closed-cloud 32:2 & 5-vendor 81:0", "Zero-logprob gating lifts Gemini (+10 pp), DeepSeek Pro (+22.2 pp), and 5 rival architectures.", "Entries 014-017", "#sec-benchmarks"),
+        ("blue", "Entry 028 · TI EdgeAI ONNX (18 Models)", "Edge Camera Traps & INT8 Recovery", "Cross-architecture VPIN beat native confidence on all 6 TI classifiers (0.9475 AUROC), per-channel INT8 lifted MobileNetV3 +25.0 points, and a sensor check cut RT-DETRv2 dead-camera phantoms from 26/50 to 0/50.", "#sec-benchmarks"),
+        ("black", "Entry 026 · Gov, Satellite & Science (15 Models)", "Earth, Space & Protein Complementarity", "ESA Sentinel-2 VPIN reached 0.9991 AUROC, MIT AudioSet achieved 0/30 dead-mic traps via explicit Static/Silence classes, and ProtBERT 1 - Phi_4 hit 0.9992 where cross-model VPIN inverted (F25).", "#sec-benchmarks"),
+        ("pink", "Entry 025 · Speech & Vision (N = 400)", "Catching Silent Audio & Vision Guesses", "Exposed Whisper fabricating words on 80% of silent audio clips and MedGemma guessing confidently on 91.5% of blank scans; cross-architecture agreement reached 0.9588 (audio) and 0.7809 (vision).", "#sec-benchmarks"),
     ]
     feat_cards = "".join(
-        '<article class="dm-feat-card">'
-        f'<a class="dm-feat-media" href="{esc(href)}">{_res_microchart_svg(kind)}</a>'
+        f'<article class="dm-feat-card accent-{esc(accent)}">'
+        f'<span class="rule3-kicker">{esc(meta)}</span>'
         f'<h3><a href="{esc(href)}">{esc(title)}</a></h3>'
         f"<p>{esc(dek)}</p>"
-        f'<div class="dm-feat-meta"><span>{esc(meta)}</span><a class="dm-res-more" href="{esc(href)}">Inspect <span aria-hidden="true">&rsaquo;</span></a></div>'
+        f'<div class="dm-feat-meta"><a class="dm-res-more" href="{esc(href)}">Inspect benchmarks <span aria-hidden="true">&rsaquo;</span></a></div>'
         "</article>"
-        for kind, title, dek, meta, href in feat_specs
+        for accent, meta, title, dek, href in feat_specs
     )
 
     sec_breakthroughs = band(
@@ -2530,14 +2071,22 @@ def body_research(ctx: Ctx) -> str:
         "</div>"
     )
 
+    bench_reading_key = (
+        '<div class="bench-reading-key" role="note" aria-label="How to read these benchmark scores">'
+        '<div class="bench-key-item"><strong>AUROC (0.50 to 1.00)</strong><span>How reliably a detector separates model errors from correct answers. <code>1.00</code> is ideal separation; <code>0.50</code> is a random coin flip; below <code>0.50</code> means the signal inverted.</span></div>'
+        '<div class="bench-key-item"><strong>Blind-Guess Rate (0% ideal)</strong><span>How often a model outputs a high-confidence answer on blank cameras, dead-lane static, or silent audio traps. Lower is safer; <code>0%</code> means zero phantom triggers.</span></div>'
+        '<div class="bench-key-item"><strong>Verified Asterisk (*)</strong><span>Marks gains that pass strict Holm-Bonferroni multiple-testing control (<code>p &lt; 0.05</code>) against matched baselines. Every chart below links directly to its full sealed table.</span></div>'
+        "</div>"
+    )
+
     sec_benchmarks = band(
         "Benchmarks & Interactive Observatory",
-        "Zero-overlap Hugging Face evaluations, dense vs. Mamba-2 SSM torture tests, Entry 025 Cross-Modal Tomography (Voice ASR + Non-Clinical Vision), and Entry 026 Scientific & Government Tomography. Every chart is backed by sealed HTML tables.",
-        chart_deck + tabbed_scorecards + _render_track_b_vision_block(),
+        "Zero-overlap Hugging Face evaluations, dense vs. Mamba-2 SSM torture tests, Entry 025 Speech & Non-Clinical Vision, Entry 026 Gov & Science, and Entry 028 Texas Instruments EdgeAI ONNX. Every chart is preceded by its score key and backed by full sealed HTML tables.",
+        bench_reading_key + chart_deck + tabbed_scorecards + _render_track_b_vision_block(),
         "benchmarks",
     )
 
-    # Section 4: Logs (Pre-Registered Logbook 001-026 + Counterexample Ledger F1-F25)
+    # Section 4: Logs (Pre-Registered Logbook 001-026, 028 + Counterexample Ledger F1-F27)
     rows = []
     for eid, title, date_str, grp, metric, rel_path in reversed(ENTRIES):
         gh_url = f"{OMR_REPO}/blob/main/{rel_path}"
@@ -2630,8 +2179,8 @@ def body_research(ctx: Ctx) -> str:
         "</article>"
         '<article class="rule3-card accent-pink">'
         '<span class="rule3-kicker">Next Frontier · 03</span>'
-        "<h3>Entry 028: Closed-Cloud Tomography</h3>"
-        "<p>Zero-logprob steering, silent-dropout monitors, and cross-provider blind verification across commercial API endpoints.</p>"
+        "<h3>Entry 029: Multi-Agent &amp; Cloud Tomography</h3>"
+        "<p>Extending zero-logprob steering, silent-dropout monitors, and cross-provider blind verification across multi-agent and commercial API workflows.</p>"
         "</article>"
         "</div>"
     )
@@ -2675,13 +2224,13 @@ def body_research(ctx: Ctx) -> str:
     )
 
     sec_field_guide = _render_field_guide_section()
-    sec_visual_atlas = _render_visual_atlas_section(ctx)
+    sec_how_it_works = _render_how_it_works_section()
 
     inner_html = "\n".join([
         hero,
         sec_breakthroughs,
+        sec_how_it_works,
         sec_benchmarks,
-        sec_visual_atlas,
         sec_field_guide,
         sec_categories,
         sec_logs,
@@ -2691,8 +2240,8 @@ def body_research(ctx: Ctx) -> str:
         "Research",
         [
             ("sec-breakthroughs", "Breakthroughs"),
+            ("sec-how-it-works", "How It Works"),
             ("sec-benchmarks", "Benchmarks"),
-            ("sec-visual-atlas", "Visual Atlas"),
             ("sec-field-guide", "Field Guide (25)"),
             ("sec-categories", "Models (60)"),
             ("sec-logs", "Logs & F1-F27"),
@@ -2728,7 +2277,7 @@ def header(ctx: Ctx, active_nav: str) -> str:
         ("Nuclide Research", "Researching LLMs with GEM", ctx.page("home"), False),
         ("Research", "Model registry, benchmarks, Entries 001-028 & F1-F27", ctx.page("research"), False),
         ("GEM", "Native optical LLM research workbench", ctx.page("gem"), False),
-        ("OMR GitHub", "Entries 001-026, 52 proofs & zoe-mode", OMR_REPO, True),
+        ("OMR GitHub", "Entries 001-028, 52 proofs & zoe-mode", OMR_REPO, True),
         ("GEM GitHub", "Linux, macOS & Windows releases", GEM_REPO, True),
         ("OMR Static Mirror", "omr.nuclide-research.com", f"{OMR_MIRROR}/", True),
     ]
@@ -2745,10 +2294,10 @@ def header(ctx: Ctx, active_nav: str) -> str:
             "Research",
             [
                 ("Breakthroughs & Paper", f'{ctx.page("research")}#sec-breakthroughs', False),
-                ("Benchmarks (023-026)", f'{ctx.page("research")}#sec-benchmarks', False),
-                ("Visual Architecture Atlas", f'{ctx.page("research")}#sec-visual-atlas', False),
-                ("15-Model Scientific Field Guide", f'{ctx.page("research")}#sec-field-guide', False),
-                ("AI Categories & 48-Model Registry", f'{ctx.page("research")}#model-registry', False),
+                ("How GEM Optics Work", f'{ctx.page("research")}#sec-how-it-works', False),
+                ("Benchmarks (023-028)", f'{ctx.page("research")}#sec-benchmarks', False),
+                ("25-Model Scientific & TI Field Guide", f'{ctx.page("research")}#sec-field-guide', False),
+                ("AI Categories & 60-Model Registry", f'{ctx.page("research")}#model-registry', False),
                 ("Logbook (001-028) & F1-F27", f'{ctx.page("research")}#sec-logs', False),
                 ("OMR GitHub", OMR_REPO, True),
                 ("Hugging Face Hub", HF_ORG, True),
@@ -2822,8 +2371,8 @@ def footer(ctx: Ctx) -> str:
     ]
     res_links = [
         ("doc", "Model Registry", f'{ctx.page("research")}#model-registry', False),
-        ("bars", "Benchmarks (023-026)", f'{ctx.page("research")}#sec-benchmarks', False),
-        ("ring", "Logbook (001-026)", f'{ctx.page("research")}#sec-logs', False),
+        ("bars", "Benchmarks (023-028)", f'{ctx.page("research")}#sec-benchmarks', False),
+        ("ring", "Logbook (001-028)", f'{ctx.page("research")}#sec-logs', False),
         ("alert", "Counterexamples F1-F27", f'{ctx.page("research")}#ev-counterexamples', False),
     ]
     learn_links = [
@@ -3063,11 +2612,11 @@ def _build_llms_txt(today: str) -> str:
         f"- Constitutional Invariants: {CONSTITUTIONAL}",
         "",
         "## Portal Routes (3 Routes)",
-        f"- [Home]({CANON_WWW}/): Researching LLMs with GEM overview, Rule-of-3 optical disciplines, GEM v2.4.0 spotlight, 4-card systems carousel, 3-card research feed, and links to Model Registry.",
-        f"- [Research]({CANON_WWW}/research): Nine AI categories plus Texas Instruments EdgeAI ONNX, 60-model searchable registry (including 12 TI EdgeAI ONNX models and 5 indie community checkpoints), featured paper (v1.4.0), interactive benchmark observatory (Entry 028 TI EdgeAI 18 models & verified upstream fixes, Entry 026 Gov/Satellite/Weather/Protein 15 models, Entry 025 Voice ASR & Non-Clinical Vision N=200 each, Entry 024 Dense vs. Mamba-2 SSM N=200, Entry 023 TruthfulQA + MMLU N=100), 27 pre-registered entries (001-026, 028), Counterexamples F1-F27, Frontal-Lobe Hugging Face Hub releases, and Next Frontier roadmap.",
+        f"- [Home]({CANON_WWW}/): Researching LLMs with GEM overview, Rule-of-3 optical disciplines, GEM v2.4.0 spotlight, 2x2 systems bento, 3-card plain-English research feed, and links to Model Registry.",
+        f"- [Research]({CANON_WWW}/research): Breakthroughs & featured paper (v1.4.0), plain-English 3-step How It Works primer, interactive benchmark observatory with reading key (Entry 028 TI EdgeAI 18 models & verified upstream fixes, Entry 026 Gov/Satellite/Weather/Protein 15 models, Entry 025 Voice ASR & Non-Clinical Vision N=200 each, Entry 024 Dense vs. Mamba-2 SSM N=200, Entry 023 TruthfulQA + MMLU N=100), 25-model real-world Field Guide, 60-model searchable registry (including 12 TI EdgeAI ONNX models and 5 indie community checkpoints), 27 pre-registered entries (001-026, 028), Counterexamples F1-F27, Frontal-Lobe Hugging Face Hub releases, and Next Frontier roadmap.",
         f"- [GEM]({CANON_WWW}/gem): Native Linux GTK3, macOS Universal Swift, and Windows C# WPF optical workbench (v2.4.0, 117/117 tests, 63,766 ev/s SQLite WAL, 6 live layers, 9 interface views, INSTALL_PROMPT.md, 10 FAQ guides).",
         "",
-        "## Pre-Registered Entries (001-026)",
+        "## Pre-Registered Entries (001-026, 028)",
         *entry_lines,
         "",
     ]
