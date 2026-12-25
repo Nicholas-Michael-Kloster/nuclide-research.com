@@ -1,14 +1,14 @@
 # nuclide-research.com
 
-Zero-CDN static research portal (`v55-gem-obsidian`, permanent Obsidian Dark `#0B0B0D`, unified `1120px` structural grid, architectural GEM tri-bar emblem, interactive 9-view GEM Studio, tabbed Benchmark Observatory, and zero items for sale) focused strictly on **Researching LLMs with GEM** (**Operational Metacognition Research**, Entries `001-025`, `F1-F20`, and **GEM `v2.4.0`**), hosted on **New Google Sites** at **[www.nuclide-research.com](https://www.nuclide-research.com/)**.
+Zero-CDN static research portal (`v52-editorial`, permanent Obsidian Dark `#0B0B0D`, 16-ellipse luminous caustic hero, floating top-left header with ecosystem switcher and full-screen drawer, swipeable systems carousel, `1:1` research feed, and zero items for sale) focused strictly on **Researching LLMs with GEM** (**Operational Metacognition Research `v2.8.0`** and **GEM `v2.4.0`**), hosted on **New Google Sites** at **[www.nuclide-research.com](https://www.nuclide-research.com/)**.
 
 ## 3 Focused Routes
 
 | Route | Title | Focus |
 | :--- | :--- | :--- |
-| `/` | Home | Luminous GEM tri-bar prism hero (`Researching LLMs with GEM`), 4-tile Measured Record strip, live GEM `v2.4.0` three-column spotlight, balanced `2x2` core repositories grid, 3-up latest verified entries (`Entry 025`, `Entry 024`, `Entries 014-017 & 023`), and Obsidian Dark footer. |
-| `/research/` | Research | Featured manuscript (`Conformal Risk Control for Black-Box LLM Routing over Static Program-Analysis Graphs`, `v1.4.0`) paired with the Five-Check Proof Bar, tabbed Benchmark Observatory (`Entry 025` Voice ASR, `Entry 024` Dense vs. Mamba-2 SSM, `Entry 023` HF, `Entries 014-022`), searchable Logbook (`Entries 001-025`), filterable Counterexamples (`F1-F20`), `Frontal-Lobe` Hugging Face Hub links, and 1-command SHA-384 reproduction. |
-| `/gem/` | GEM | Interactive 9-view GEM Studio Stage with lightbox zoom, Blue / Black / Pink three-column anatomy, OS installers (`Linux GTK3`, `macOS Swift`, `Windows WPF`, `Python CLI`), hardware-matched starter kits, collapsible `INSTALL_PROMPT.md`, 4-tile Stress KPI strip, tabbed Technical Reference (`6 Live Layers`, `Optics & Halbwachs`, `CLI`, `Metrics`), and 2-column Prompt-Powered FAQ (10 guides). |
+| `/` | Home | 16-ellipse luminous caustic hero (`Researching LLMs with GEM`), 4-card swipeable systems carousel (`GEM`, `Zoe Mode`, `Conformal Routing`, `Evals & LoRA`), `1:1` 3-card research feed (`Entry 024`, `Entry 023`, `Entries 014-017`), and dark footer. |
+| `/research/` | Research | Featured manuscript (`Conformal Risk Control for Black-Box LLM Routing over Static Program-Analysis Graphs`, `v1.4.0`), Entry `024` (`N = 200` Dense vs. Mamba-2 SSM, Holm `p = 0.0381` vs. placebo, LoRA v2 `61/100 -> 0/100`) & Entry `023` (`0.9688` VPIN AUROC vs. *Nature* SE `0.6917`) & steering benchmark tables, searchable 24-entry logbook (`Entry 001`-`Entry 024`), filterable Counterexamples Registry (`F1`-`F18`), `Frontal-Lobe` Hugging Face Hub links, `52` SymPy proofs reproduction, and research scope/contact. |
+| `/gem/` | GEM | Native Linux GTK3, Apple macOS Universal Swift, and Windows C# WPF workbench (`v2.4.0`, `117/117` tests, `63,766 ev/s` SQLite WAL), OS installers, 3 hardware-matched starter kits, copyable 6-phase `INSTALL_PROMPT.md`, 10 FAQ prompts, 6 live layers, Blue Optics & Halbwachs guide, and 9 lightbox interface views. |
 
 ## Build, Seal, Audit, and Publish Commands
 

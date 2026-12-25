@@ -49,18 +49,21 @@ def run_interactive_desktop_checks(page, base_url: str) -> dict[str, dict[str, o
     home_state = page.evaluate("""() => {
         const cs = getComputedStyle(document.body);
         const h1 = document.querySelector('main h1');
+        const sysTaglines = [...document.querySelectorAll('.dm-sys-tagline')].map(p => (p.innerText || '').trim().split(/\\s+/).length);
+        const resTitles = [...document.querySelectorAll('.dm-res-title')].map(h => (h.innerText || '').trim().split(/\\s+/).length);
         return {
             theme: document.documentElement.getAttribute('data-theme'),
             surface: document.documentElement.getAttribute('data-surface'),
             bodyBg: cs.backgroundColor,
             brandText: (document.querySelector('header .brand-mark')?.innerText || '').trim(),
             h1Text: (h1?.innerText || '').trim(),
-            heroPrism: Boolean(document.querySelector('.gem-prism-svg')),
-            brandIcon: Boolean(document.querySelector('header .gem-brand-icon')),
-            metricTiles: document.querySelectorAll('#sec-home-metrics .metric-tile').length,
-            repoCards: document.querySelectorAll('#sec-home-systems .eco-repo-card').length,
-            researchCards: document.querySelectorAll('#sec-home-research .res-highlight-card').length,
-            spotlightImg: Boolean(document.querySelector('#sec-home-gem img')),
+            heroParas: document.querySelectorAll('.dm-hero-fullbleed p').length,
+            heroEllipses: document.querySelectorAll('.dm-hero-caustic-ring ellipse').length,
+            cardEllipses: document.querySelectorAll('.dm-poster-caustic ellipse').length,
+            systemsCount: document.querySelectorAll('.dm-systems-track .dm-sys-card').length,
+            sysMaxWords: sysTaglines.length ? Math.max(...sysTaglines) : 99,
+            researchCount: document.querySelectorAll('.dm-research-feed .dm-res-card').length,
+            resMaxWords: resTitles.length ? Math.max(...resTitles) : 99,
             footerVisible: Boolean(document.querySelector('footer.dm-footer')),
         };
     }""")
@@ -79,19 +82,20 @@ def run_interactive_desktop_checks(page, base_url: str) -> dict[str, dict[str, o
     page.locator("[data-nav-toggle]").click()
     drawer_closed = not page.locator("[data-nav-drawer]").is_visible()
 
-    checks["home_v55_gem_obsidian"] = {
+    checks["home_v52_editorial"] = {
         "passed": (
             home_state["theme"] == "editorial"
             and home_state["surface"] == "gemma-dark"
             and home_state["bodyBg"] == "rgb(11, 11, 13)"
             and home_state["brandText"] == "Nuclide Research"
             and home_state["h1Text"] == "Researching LLMs with GEM"
-            and home_state["heroPrism"]
-            and home_state["brandIcon"]
-            and home_state["metricTiles"] == 4
-            and home_state["repoCards"] == 4
-            and home_state["researchCards"] == 3
-            and home_state["spotlightImg"]
+            and home_state["heroParas"] == 0
+            and home_state["heroEllipses"] == 16
+            and home_state["cardEllipses"] == 16
+            and home_state["systemsCount"] == 4
+            and home_state["sysMaxWords"] <= 7
+            and home_state["researchCount"] == 3
+            and home_state["resMaxWords"] <= 9
             and home_state["footerVisible"]
             and eco_open and eco_items == 6 and eco_closed
             and drawer_open and drawer_rows == 2 and drawer_sub and drawer_closed
@@ -99,13 +103,9 @@ def run_interactive_desktop_checks(page, base_url: str) -> dict[str, dict[str, o
         "state": home_state,
     }
 
-    # 2. Research (/research/) - Benchmark Observatory + 25 entries + F1-F20 counterexamples
+    # 2. Research (/research/) - 24 entries + F1-F18 counterexamples
     page.goto(f"{base_url}/research/", wait_until="networkidle")
     page.wait_for_timeout(250)
-    page.locator('[data-bench-tab="entry024"]').click()
-    bench024_vis = page.locator('[data-bench-panel="entry024"]').is_visible()
-    bench025_hid = not page.locator('[data-bench-panel="entry025"]').is_visible()
-
     init_count = page.locator("#entries-count").inner_text()
     page.locator('[data-entry-filter="benchmarks"]').click()
     bench_count = page.locator("#entries-count").inner_text()
@@ -121,47 +121,34 @@ def run_interactive_desktop_checks(page, base_url: str) -> dict[str, dict[str, o
 
     checks["research_entries_and_counterexamples"] = {
         "passed": (
-            bench024_vis and bench025_hid
-            and "25 of 25" in init_count
-            and "1 of 25" in mamba_count
+            "24 of 24" in init_count
+            and "1 of 24" in mamba_count
             and bench_count != init_count
-            and "20 of 20" in ce_init
-            and "1 of 20" in ce_cloud
-            and "1 of 20" in ce_search
+            and "18 of 18" in ce_init
+            and "1 of 18" in ce_cloud
+            and "1 of 18" in ce_search
         ),
         "counts": [init_count, bench_count, mamba_count, ce_init, ce_cloud, ce_search],
     }
 
-    # 3. GEM (/gem/) - 9-View Interactive Studio Stage + Install + Technical Reference Tabs
+    # 3. GEM (/gem/)
     page.goto(f"{base_url}/gem/", wait_until="networkidle")
     page.wait_for_timeout(300)
-    thumb_count = page.locator("[data-studio-thumb]").count()
-    page.locator('[data-studio-thumb="2"]').click()
-    studio_title_2 = page.locator("#gem-studio-title").inner_text()
-    page.locator("#gem-studio-expand").click()
-    page.wait_for_timeout(150)
-    lb_open = page.locator(".shot-lightbox").is_visible()
-    page.keyboard.press("Escape")
-    page.wait_for_timeout(150)
-    lb_closed = not page.locator(".shot-lightbox").is_visible()
-
     page.locator('[data-gem-os="macos"]').click()
     macos_visible = page.locator('[data-gem-os-panel="macos"]').is_visible()
     linux_hidden = not page.locator('[data-gem-os-panel="linux"]').is_visible()
     page.locator('[data-gem-kit="full"]').click()
     full_kit_vis = page.locator('[data-gem-kit-panel="full"]').is_visible()
-    page.locator('[data-gem-ref-tab="cli"]').click()
-    cli_vis = page.locator('[data-gem-ref-panel="cli"]').is_visible()
+    shot_count = page.locator(".app-shot-frame img").count()
+    page.locator(".app-shot-frame img").first.click()
+    page.wait_for_timeout(150)
+    lb_open = page.locator(".shot-lightbox").is_visible()
+    page.keyboard.press("Escape")
+    page.wait_for_timeout(150)
+    lb_closed = not page.locator(".shot-lightbox").is_visible()
     checks["gem_workbench_interactive"] = {
-        "passed": (
-            thumb_count == 9
-            and "Optics" in studio_title_2
-            and lb_open and lb_closed
-            and macos_visible and linux_hidden
-            and full_kit_vis and cli_vis
-        ),
-        "thumb_count": thumb_count,
-        "studio_title_2": studio_title_2,
+        "passed": macos_visible and linux_hidden and full_kit_vis and shot_count == 9 and lb_open and lb_closed,
+        "shot_count": shot_count,
     }
 
     return checks
