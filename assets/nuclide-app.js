@@ -54,20 +54,77 @@
     }
   }
 
+  function createDisclosureRow(parentEl, id, collapsedText, expandedText, onToggle) {
+    var row = document.getElementById(id);
+    if (row) return row;
+    row = document.createElement("div");
+    row.className = "disclosure-row";
+    row.id = id;
+    var btn = document.createElement("button");
+    btn.type = "button";
+    btn.className = "disclosure-btn";
+    btn.setAttribute("aria-expanded", "false");
+    btn.textContent = collapsedText;
+    btn.addEventListener("click", function () {
+      var nextState = btn.getAttribute("aria-expanded") !== "true";
+      btn.setAttribute("aria-expanded", nextState ? "true" : "false");
+      btn.textContent = nextState ? expandedText : collapsedText;
+      onToggle(nextState);
+    });
+    row.appendChild(btn);
+    row._btn = btn;
+    row._setExpandedUI = function (isExp) {
+      btn.setAttribute("aria-expanded", isExp ? "true" : "false");
+      btn.textContent = isExp ? expandedText : collapsedText;
+    };
+    parentEl.appendChild(row);
+    return row;
+  }
+
   /* 0. Core v52-Editorial Shell Interactions */
   function initSubpagePills() {
     var bars = document.querySelectorAll(".dm-sub-pills");
     for (var b = 0; b < bars.length; b += 1) {
       (function (bar) {
         var links = bar.querySelectorAll("a");
+        var targets = [];
+        function setActiveHref(href) {
+          for (var j = 0; j < links.length; j += 1) {
+            links[j].classList.toggle("is-active", links[j].getAttribute("href") === href);
+          }
+        }
         for (var i = 0; i < links.length; i += 1) {
           (function (lnk) {
+            var h = lnk.getAttribute("href") || "";
+            if (h.charAt(0) === "#" && h.length > 1) {
+              var sec = document.getElementById(h.slice(1));
+              if (sec) targets.push({ id: h, el: sec });
+            }
             lnk.addEventListener("click", function () {
-              for (var j = 0; j < links.length; j += 1) {
-                links[j].classList.toggle("is-active", links[j] === lnk);
-              }
+              setActiveHref(lnk.getAttribute("href") || "");
             });
           })(links[i]);
+        }
+        if (targets.length && typeof IntersectionObserver !== "undefined") {
+          var obs = new IntersectionObserver(
+            function (entries) {
+              var best = null;
+              for (var k = 0; k < entries.length; k += 1) {
+                if (entries[k].isIntersecting) {
+                  if (!best || entries[k].intersectionRatio > best.intersectionRatio) {
+                    best = entries[k];
+                  }
+                }
+              }
+              if (best && best.target && best.target.id) {
+                setActiveHref("#" + best.target.id);
+              }
+            },
+            { rootMargin: "-18% 0px -62% 0px", threshold: [0.05, 0.2, 0.5] }
+          );
+          for (var t = 0; t < targets.length; t += 1) {
+            obs.observe(targets[t].el);
+          }
         }
       })(bars[b]);
     }
@@ -157,6 +214,39 @@
       }
     });
 
+    var catCards = document.querySelectorAll("[data-cat-trigger]");
+    function activateCategoryFromCard(catKey) {
+      if (!catKey) return;
+      if (searchEl && searchEl.value) {
+        searchEl.value = "";
+      }
+      for (var i = 0; i < filterBtns.length; i += 1) {
+        if ((filterBtns[i].getAttribute("data-model-filter") || "") === catKey) {
+          filterBtns[i].click();
+          break;
+        }
+      }
+      var regEl = document.getElementById("model-registry");
+      if (regEl) {
+        regEl.scrollIntoView({ behavior: "smooth", block: "start" });
+      }
+    }
+    for (var cc = 0; cc < catCards.length; cc += 1) {
+      (function (cardEl) {
+        var catKey = cardEl.getAttribute("data-cat-trigger") || "";
+        cardEl.addEventListener("click", function (ev) {
+          if (ev.target && ev.target.closest && ev.target.closest("a, button")) return;
+          activateCategoryFromCard(catKey);
+        });
+        cardEl.addEventListener("keydown", function (ev) {
+          if (ev.key === "Enter" || ev.key === " ") {
+            ev.preventDefault();
+            activateCategoryFromCard(catKey);
+          }
+        });
+      })(catCards[cc]);
+    }
+
     document.addEventListener("click", function (ev) {
       if (headerEl.classList.contains("is-eco-open") && !headerEl.contains(ev.target)) {
         setEcoOpen(false);
@@ -186,6 +276,39 @@
       }
     });
 
+    var catCards = document.querySelectorAll("[data-cat-trigger]");
+    function activateCategoryFromCard(catKey) {
+      if (!catKey) return;
+      if (searchEl && searchEl.value) {
+        searchEl.value = "";
+      }
+      for (var i = 0; i < filterBtns.length; i += 1) {
+        if ((filterBtns[i].getAttribute("data-model-filter") || "") === catKey) {
+          filterBtns[i].click();
+          break;
+        }
+      }
+      var regEl = document.getElementById("model-registry");
+      if (regEl) {
+        regEl.scrollIntoView({ behavior: "smooth", block: "start" });
+      }
+    }
+    for (var cc = 0; cc < catCards.length; cc += 1) {
+      (function (cardEl) {
+        var catKey = cardEl.getAttribute("data-cat-trigger") || "";
+        cardEl.addEventListener("click", function (ev) {
+          if (ev.target && ev.target.closest && ev.target.closest("a, button")) return;
+          activateCategoryFromCard(catKey);
+        });
+        cardEl.addEventListener("keydown", function (ev) {
+          if (ev.key === "Enter" || ev.key === " ") {
+            ev.preventDefault();
+            activateCategoryFromCard(catKey);
+          }
+        });
+      })(catCards[cc]);
+    }
+
     document.addEventListener("click", function (ev) {
       var lnk = ev.target && ev.target.closest ? ev.target.closest('a[href^="#"]') : null;
       if (!lnk) return;
@@ -205,6 +328,39 @@
   }
 
   function initCopyHandlers() {
+    var catCards = document.querySelectorAll("[data-cat-trigger]");
+    function activateCategoryFromCard(catKey) {
+      if (!catKey) return;
+      if (searchEl && searchEl.value) {
+        searchEl.value = "";
+      }
+      for (var i = 0; i < filterBtns.length; i += 1) {
+        if ((filterBtns[i].getAttribute("data-model-filter") || "") === catKey) {
+          filterBtns[i].click();
+          break;
+        }
+      }
+      var regEl = document.getElementById("model-registry");
+      if (regEl) {
+        regEl.scrollIntoView({ behavior: "smooth", block: "start" });
+      }
+    }
+    for (var cc = 0; cc < catCards.length; cc += 1) {
+      (function (cardEl) {
+        var catKey = cardEl.getAttribute("data-cat-trigger") || "";
+        cardEl.addEventListener("click", function (ev) {
+          if (ev.target && ev.target.closest && ev.target.closest("a, button")) return;
+          activateCategoryFromCard(catKey);
+        });
+        cardEl.addEventListener("keydown", function (ev) {
+          if (ev.key === "Enter" || ev.key === " ") {
+            ev.preventDefault();
+            activateCategoryFromCard(catKey);
+          }
+        });
+      })(catCards[cc]);
+    }
+
     document.addEventListener("click", function (ev) {
       var btn = ev.target && ev.target.closest
         ? ev.target.closest("[data-copy-cmd], [data-copy-prompt], [data-copy-bib]")
@@ -284,17 +440,20 @@
 
   function initShotLightbox() {
     var imgs = document.querySelectorAll(".app-shot-frame img, .studio-visual-frame img");
-    if (!imgs.length) return;
+    var svgFrames = document.querySelectorAll(".studio-visual-frame[data-svg-zoom]");
+    if (!imgs.length && !svgFrames.length) return;
 
     var overlay = null;
     var captionEl = null;
     var closeBtn = null;
     var zoomImg = null;
+    var svgStage = null;
 
     function closeBox() {
       if (!overlay) return;
       overlay.classList.add("is-hidden");
       document.body.classList.remove("modal-open");
+      if (svgStage) svgStage.textContent = "";
     }
 
     function ensureOverlay() {
@@ -303,7 +462,7 @@
       overlay.className = "shot-lightbox is-hidden";
       overlay.setAttribute("role", "dialog");
       overlay.setAttribute("aria-modal", "true");
-      overlay.setAttribute("aria-label", "Expanded interface view");
+      overlay.setAttribute("aria-label", "Expanded technical figure");
 
       var inner = document.createElement("div");
       inner.className = "shot-lightbox-inner";
@@ -323,8 +482,12 @@
       zoomImg.className = "shot-lightbox-img";
       zoomImg.alt = "";
 
+      svgStage = document.createElement("div");
+      svgStage.className = "shot-lightbox-svg-stage is-hidden";
+
       inner.appendChild(topRow);
       inner.appendChild(zoomImg);
+      inner.appendChild(svgStage);
       overlay.appendChild(inner);
       document.body.appendChild(overlay);
 
@@ -334,10 +497,28 @@
       });
     }
 
-    function openBox(src, title) {
+    function openImgBox(src, title) {
       ensureOverlay();
+      svgStage.classList.add("is-hidden");
+      svgStage.textContent = "";
+      zoomImg.classList.remove("is-hidden");
       zoomImg.src = src;
       zoomImg.alt = title;
+      captionEl.textContent = title;
+      overlay.classList.remove("is-hidden");
+      document.body.classList.add("modal-open");
+      closeBtn.focus();
+    }
+
+    function openSvgBox(svgEl, title) {
+      if (!svgEl) return;
+      ensureOverlay();
+      zoomImg.classList.add("is-hidden");
+      zoomImg.removeAttribute("src");
+      svgStage.textContent = "";
+      var clone = svgEl.cloneNode(true);
+      svgStage.appendChild(clone);
+      svgStage.classList.remove("is-hidden");
       captionEl.textContent = title;
       overlay.classList.remove("is-hidden");
       document.body.classList.add("modal-open");
@@ -354,17 +535,31 @@
       (function (img) {
         img.setAttribute("tabindex", "0");
         img.setAttribute("title", "Click to enlarge");
-        var card = img.closest(".shot-card");
+        var card = img.closest(".shot-card, .studio-card");
         var h3 = card ? card.querySelector("h3") : null;
         var label = (h3 && h3.textContent) ? h3.textContent.trim() : (img.alt || "Interface view");
-        img.addEventListener("click", function () { openBox(img.src, label); });
+        img.addEventListener("click", function () { openImgBox(img.src, label); });
         img.addEventListener("keydown", function (ev) {
           if (ev.key === "Enter" || ev.key === " ") {
             ev.preventDefault();
-            openBox(img.src, label);
+            openImgBox(img.src, label);
           }
         });
       })(imgs[i]);
+    }
+
+    for (var s = 0; s < svgFrames.length; s += 1) {
+      (function (frame) {
+        var title = frame.getAttribute("data-svg-zoom") || "Technical figure";
+        var svgEl = frame.querySelector("svg");
+        frame.addEventListener("click", function () { openSvgBox(svgEl, title); });
+        frame.addEventListener("keydown", function (ev) {
+          if (ev.key === "Enter" || ev.key === " ") {
+            ev.preventDefault();
+            openSvgBox(svgEl, title);
+          }
+        });
+      })(svgFrames[s]);
     }
   }
 
@@ -430,6 +625,18 @@
 
     var activeGroup = "all";
     var sortDir = sortBtn ? (sortBtn.getAttribute("data-sort-dir") || "desc") : "desc";
+    var isExpanded = false;
+    var INITIAL_SLICE = 8;
+    var discRow = createDisclosureRow(
+      root,
+      "entries-disclosure-row",
+      "Show all 26 pre-registered entries (+18)",
+      "Collapse to 8 most recent entries",
+      function (nextExp) {
+        isExpanded = nextExp;
+        applyFilter();
+      }
+    );
 
     function applyFilter() {
       var q = searchEl ? (searchEl.value || "").trim().toLowerCase() : "";
@@ -439,6 +646,7 @@
         var nb = parseInt(b.getAttribute("data-entry-id") || "0", 10);
         return sortDir === "desc" ? (nb - na) : (na - nb);
       });
+      var canSlice = activeGroup === "all" && !q && sortDir === "desc";
       var shown = 0;
       for (var i = 0; i < rows.length; i += 1) {
         var row = rows[i];
@@ -450,7 +658,16 @@
         var okQ = !q || hay.indexOf(q) !== -1;
         var vis = okGrp && okQ;
         row.hidden = !vis;
-        if (vis) shown += 1;
+        if (vis) {
+          shown += 1;
+          var sliceHide = canSlice && !isExpanded && shown > INITIAL_SLICE;
+          row.classList.toggle("is-slice-hidden", sliceHide);
+        } else {
+          row.classList.remove("is-slice-hidden");
+        }
+      }
+      if (discRow) {
+        discRow.hidden = !canSlice || rows.length <= INITIAL_SLICE;
       }
       if (countEl) {
         countEl.textContent = String(shown) + " of " + String(rows.length) + " entries";
@@ -494,18 +711,44 @@
     var filterBtns = root.querySelectorAll("[data-ce-filter]");
     var cards = root.querySelectorAll("[data-ce-cat]");
     var activeCat = "all";
+    var isExpanded = false;
+    var FEATURED_CE = {
+      F1: true, F5: true, F8: true, F9: true, F14: true,
+      F16: true, F19: true, F21: true, F25: true
+    };
+    var discRow = createDisclosureRow(
+      root,
+      "ce-disclosure-row",
+      "Show all 25 counterexamples (+16)",
+      "Collapse to 9 landmark counterexamples",
+      function (nextExp) {
+        isExpanded = nextExp;
+        applyFilter();
+      }
+    );
 
     function applyFilter() {
       var q = searchEl ? (searchEl.value || "").trim().toLowerCase() : "";
+      var canSlice = activeCat === "all" && !q;
       var shown = 0;
       for (var i = 0; i < cards.length; i += 1) {
         var c = cards[i];
         var cat = c.getAttribute("data-ce-cat") || "";
-        var cid = (c.getAttribute("data-ce-id") || "").toLowerCase();
+        var rawCid = c.getAttribute("data-ce-id") || "";
+        var cid = rawCid.toLowerCase();
         var hay = ((c.textContent || "") + " " + cid).toLowerCase();
         var vis = (activeCat === "all" || cat === activeCat) && (!q || hay.indexOf(q) !== -1);
         c.hidden = !vis;
-        if (vis) shown += 1;
+        if (vis) {
+          shown += 1;
+          var sliceHide = canSlice && !isExpanded && !FEATURED_CE[rawCid];
+          c.classList.toggle("is-slice-hidden", sliceHide);
+        } else {
+          c.classList.remove("is-slice-hidden");
+        }
+      }
+      if (discRow) {
+        discRow.hidden = !canSlice || cards.length <= 9;
       }
       if (countEl) {
         countEl.textContent = String(shown) + " of " + String(cards.length) + " counterexamples";
@@ -671,6 +914,35 @@
     }
 
     var activeCat = "all";
+    var isExpanded = false;
+    var FEATURED_MODELS = {
+      "gemma4-26b": true,
+      "nemotron-3-nano-4b": true,
+      "deepseek-v4-pro": true,
+      "faster-whisper-base-en": true,
+      "medgemma2-latest": true,
+      "gem-tinyllama-f16lora-v2": true,
+      "studentrnt-convnext-eurosat": true,
+      "amazon-chronos-t5-small": true,
+      "rostlab-prot-bert": true
+    };
+    var discRow = null;
+    if (gridEl && gridEl.parentElement) {
+      discRow = createDisclosureRow(
+        gridEl.parentElement,
+        "models-disclosure-row",
+        "Show all 48 tested checkpoints (+39)",
+        "Collapse to 9 flagship checkpoints",
+        function (nextExp) {
+          isExpanded = nextExp;
+          applyFilter();
+        }
+      );
+      var commEl = document.getElementById("sec-community");
+      if (commEl && commEl.parentElement === gridEl.parentElement) {
+        gridEl.parentElement.insertBefore(discRow, commEl);
+      }
+    }
 
     function updateNotice(shown, cat) {
       if (!noticeEl) return;
@@ -709,18 +981,29 @@
     function applyFilter() {
       var q = searchEl ? (searchEl.value || "").trim().toLowerCase() : "";
       var cards = gridEl ? gridEl.querySelectorAll(".model-card[data-model-id]") : [];
+      var canSlice = activeCat === "all" && !q;
       var shown = 0;
       for (var i = 0; i < cards.length; i += 1) {
         var card = cards[i];
         var catRaw = card.getAttribute("data-model-cat") || "";
         var catTokens = catRaw ? catRaw.split(/\s+/) : [];
-        var mid = (card.getAttribute("data-model-id") || "").toLowerCase();
+        var rawMid = card.getAttribute("data-model-id") || "";
+        var mid = rawMid.toLowerCase();
         var hay = ((card.textContent || "") + " " + mid).toLowerCase();
         var okCat = activeCat === "all" || catTokens.indexOf(activeCat) !== -1;
         var okQ = !q || hay.indexOf(q) !== -1;
         var vis = okCat && okQ;
         card.hidden = !vis;
-        if (vis) shown += 1;
+        if (vis) {
+          shown += 1;
+          var sliceHide = canSlice && !isExpanded && !FEATURED_MODELS[rawMid];
+          card.classList.toggle("is-slice-hidden", sliceHide);
+        } else {
+          card.classList.remove("is-slice-hidden");
+        }
+      }
+      if (discRow) {
+        discRow.hidden = !canSlice || cards.length <= 9;
       }
       if (countEl) {
         countEl.textContent = String(shown) + " of " + String(cards.length) + " models";
@@ -746,6 +1029,39 @@
       })(filterBtns[b]);
     }
     applyFilter();
+
+    var catCards = document.querySelectorAll("[data-cat-trigger]");
+    function activateCategoryFromCard(catKey) {
+      if (!catKey) return;
+      if (searchEl && searchEl.value) {
+        searchEl.value = "";
+      }
+      for (var i = 0; i < filterBtns.length; i += 1) {
+        if ((filterBtns[i].getAttribute("data-model-filter") || "") === catKey) {
+          filterBtns[i].click();
+          break;
+        }
+      }
+      var regEl = document.getElementById("model-registry");
+      if (regEl) {
+        regEl.scrollIntoView({ behavior: "smooth", block: "start" });
+      }
+    }
+    for (var cc = 0; cc < catCards.length; cc += 1) {
+      (function (cardEl) {
+        var catKey = cardEl.getAttribute("data-cat-trigger") || "";
+        cardEl.addEventListener("click", function (ev) {
+          if (ev.target && ev.target.closest && ev.target.closest("a, button")) return;
+          activateCategoryFromCard(catKey);
+        });
+        cardEl.addEventListener("keydown", function (ev) {
+          if (ev.key === "Enter" || ev.key === " ") {
+            ev.preventDefault();
+            activateCategoryFromCard(catKey);
+          }
+        });
+      })(catCards[cc]);
+    }
 
     document.addEventListener("click", function (ev) {
       var entryBtn = ev.target && ev.target.closest ? ev.target.closest("[data-jump-entry]") : null;
@@ -869,18 +1185,55 @@
     var root = document.getElementById("field-guide-lab");
     if (!root) return;
     var filterBtns = root.querySelectorAll("[data-fg-filter]");
+    var gridEl = root.querySelector(".fg-grid");
     var cards = root.querySelectorAll(".fg-card[data-fg-domains]");
     var countEl = document.getElementById("fg-count");
     var noteEl = document.getElementById("fg-domain-note");
     if (!filterBtns.length || !cards.length) return;
 
+    var activeKey = "all";
+    var isExpanded = false;
+    var FEATURED_FG = {
+      "fg-noaa-coral": true,
+      "fg-eth-climatebert": true,
+      "fg-sat-convnext": true,
+      "fg-weather-chronos-s": true,
+      "fg-mit-ast": true,
+      "fg-tum-protbert": true
+    };
+    var discRow = createDisclosureRow(
+      root,
+      "fg-disclosure-row",
+      "Show all 15 scientific models (+9)",
+      "Collapse to 6 flagship domain models",
+      function (nextExp) {
+        isExpanded = nextExp;
+        applyFilter(activeKey, "");
+      }
+    );
+    if (gridEl && gridEl.nextSibling) {
+      root.insertBefore(discRow, gridEl.nextSibling);
+    }
+
     function applyFilter(key, summary) {
+      activeKey = key;
+      var canSlice = key === "all";
       var shown = 0;
       for (var i = 0; i < cards.length; i += 1) {
         var doms = (cards[i].getAttribute("data-fg-domains") || "").split(/\s+/);
+        var fid = cards[i].getAttribute("data-fg-id") || "";
         var vis = key === "all" || doms.indexOf(key) !== -1;
         cards[i].hidden = !vis;
-        if (vis) shown += 1;
+        if (vis) {
+          shown += 1;
+          var sliceHide = canSlice && !isExpanded && !FEATURED_FG[fid];
+          cards[i].classList.toggle("is-slice-hidden", sliceHide);
+        } else {
+          cards[i].classList.remove("is-slice-hidden");
+        }
+      }
+      if (discRow) {
+        discRow.hidden = !canSlice || cards.length <= 6;
       }
       if (countEl) {
         countEl.textContent = String(shown) + " of " + String(cards.length) + " models";

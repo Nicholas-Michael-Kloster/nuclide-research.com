@@ -51,6 +51,11 @@ def run_interactive_desktop_checks(page, base_url: str) -> dict[str, dict[str, o
         const h1 = document.querySelector('main h1');
         const sysTaglines = [...document.querySelectorAll('.dm-sys-tagline')].map(p => (p.innerText || '').trim().split(/\\s+/).length);
         const resTitles = [...document.querySelectorAll('.dm-res-title')].map(h => (h.innerText || '').trim().split(/\\s+/).length);
+        const sysTrack = document.querySelector('.dm-systems-track');
+        const hdrInner = document.querySelector('header .header-inner');
+        const firstCont = document.querySelector('main .dm-container');
+        const hdrLeft = hdrInner ? Math.round(hdrInner.getBoundingClientRect().left) : -1;
+        const contLeft = firstCont ? Math.round(firstCont.getBoundingClientRect().left) : -99;
         return {
             theme: document.documentElement.getAttribute('data-theme'),
             surface: document.documentElement.getAttribute('data-surface'),
@@ -62,6 +67,8 @@ def run_interactive_desktop_checks(page, base_url: str) -> dict[str, dict[str, o
             mainSvgCount: document.querySelectorAll('main svg').length,
             legacyMediaCount: document.querySelectorAll('[src*="ultra-media"], [src*="hero-ring"]').length,
             systemsCount: document.querySelectorAll('.dm-systems-track .dm-sys-card').length,
+            systemsOverflowX: sysTrack ? (sysTrack.scrollWidth - sysTrack.clientWidth) : 99,
+            railDeltaPx: Math.abs(hdrLeft - contLeft),
             sysMaxWords: sysTaglines.length ? Math.max(...sysTaglines) : 99,
             researchCount: document.querySelectorAll('.dm-research-feed .dm-res-card').length,
             resMaxWords: resTitles.length ? Math.max(...resTitles) : 99,
@@ -96,6 +103,8 @@ def run_interactive_desktop_checks(page, base_url: str) -> dict[str, dict[str, o
             and home_state["mainSvgCount"] >= 1
             and home_state["legacyMediaCount"] == 0
             and home_state["systemsCount"] == 4
+            and home_state["systemsOverflowX"] == 0
+            and home_state["railDeltaPx"] <= 2
             and home_state["sysMaxWords"] <= 7
             and home_state["researchCount"] == 3
             and home_state["resMaxWords"] <= 9
@@ -247,16 +256,45 @@ def run_interactive_desktop_checks(page, base_url: str) -> dict[str, dict[str, o
     fg_all = page.locator("#fg-count").inner_text()
 
     studio_state = page.evaluate("""() => {
-        const img = document.querySelector('.studio-visual-frame img');
-        const mm = document.querySelector('svg.mindmap-svg');
-        const mmRect = mm ? mm.getBoundingClientRect() : { width: 0, height: 0 };
+        const tm = document.querySelector('svg.tomography-matrix-svg');
+        const at = document.querySelector('svg.architecture-taxonomy-svg');
+        const tmRect = tm ? tm.getBoundingClientRect() : { width: 0, height: 0 };
+        const atRect = at ? at.getBoundingClientRect() : { width: 0, height: 0 };
+        const bands = [...document.querySelectorAll('.band > .section-inner')].map(el => {
+            const r = el.getBoundingClientRect();
+            return { left: Math.round(r.left), right: Math.round(window.innerWidth - r.right) };
+        });
+        const minMargin = bands.length ? Math.min(...bands.map(b => Math.min(b.left, b.right))) : 0;
+        const maxAsym = bands.length ? Math.max(...bands.map(b => Math.abs(b.left - b.right))) : 99;
+        const visFg = document.querySelectorAll('#field-guide-lab .fg-card:not(.is-slice-hidden):not([hidden])').length;
         return {
-            infographicW: img ? img.naturalWidth : 0,
-            mindmapW: Math.round(mmRect.width),
-            mindmapNodes: mm ? mm.querySelectorAll('text').length : 0,
+            tomographyW: Math.round(tmRect.width),
+            taxonomyW: Math.round(atRect.width),
+            heightDelta: Math.abs(Math.round(tmRect.height) - Math.round(atRect.height)),
+            taxonomyNodes: at ? at.querySelectorAll('text').length : 0,
             whereUsedCount: document.querySelectorAll('.model-where-used').length,
+            minBandMargin: minMargin,
+            maxBandAsym: maxAsym,
+            initialVisibleFg: visFg,
         };
     }""")
+    page.locator("#fg-disclosure-row button").click()
+    fg_expanded_vis = page.evaluate(
+        "() => document.querySelectorAll('#field-guide-lab .fg-card:not(.is-slice-hidden):not([hidden])').length"
+    )
+    page.locator("#fg-disclosure-row button").click()
+
+    page.locator('[data-cat-trigger="cloud"]').click()
+    cat_cloud_count = page.locator("#models-count").inner_text()
+    page.locator('[data-model-filter="all"]').click()
+
+    page.locator('.studio-visual-frame[data-svg-zoom]').first.click()
+    page.wait_for_timeout(120)
+    svg_lb_open = page.locator(".shot-lightbox:not(.is-hidden) .shot-lightbox-svg-stage svg").is_visible()
+    page.keyboard.press("Escape")
+    page.wait_for_timeout(120)
+    svg_lb_closed = not page.locator(".shot-lightbox").is_visible()
+
     checks["research_field_guide_and_studio_atlas"] = {
         "passed": (
             "15 of 15" in fg_init
@@ -267,12 +305,20 @@ def run_interactive_desktop_checks(page, base_url: str) -> dict[str, dict[str, o
             and "1 of 15" in fg_aud
             and "3 of 15" in fg_pro
             and "15 of 15" in fg_all
-            and studio_state["infographicW"] >= 1100
-            and studio_state["mindmapW"] >= 400
-            and studio_state["mindmapNodes"] >= 60
+            and studio_state["tomographyW"] >= 500
+            and studio_state["taxonomyW"] >= 500
+            and studio_state["heightDelta"] <= 2
+            and studio_state["taxonomyNodes"] >= 45
             and studio_state["whereUsedCount"] == 48
+            and studio_state["minBandMargin"] >= 40
+            and studio_state["maxBandAsym"] <= 2
+            and studio_state["initialVisibleFg"] == 6
+            and fg_expanded_vis == 15
+            and "4 of 48" in cat_cloud_count
+            and svg_lb_open
+            and svg_lb_closed
         ),
-        "counts": [fg_init, fg_gov, fg_uni, fg_sat, fg_wx, fg_aud, fg_pro, fg_all],
+        "counts": [fg_init, fg_gov, fg_uni, fg_sat, fg_wx, fg_aud, fg_pro, fg_all, cat_cloud_count],
         "studio": studio_state,
     }
 

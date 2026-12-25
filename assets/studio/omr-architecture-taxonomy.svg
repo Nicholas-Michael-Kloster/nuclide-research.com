@@ -1,0 +1,167 @@
+<svg class="architecture-taxonomy-svg" viewBox="0 0 800 500" width="800" height="500" fill="none" role="img" aria-label="Figure 2: Operational Metacognition Research and GEM Six-Layer Verification Architecture across Entries 001 to 026" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <marker id="at-arr-blue" viewBox="0 0 8 8" refX="6.5" refY="4" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M1 1.5L6.5 4L1 6.5" stroke="#60A5FA" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+    </marker>
+    <marker id="at-arr-slate" viewBox="0 0 8 8" refX="6.5" refY="4" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M1 1.5L6.5 4L1 6.5" stroke="#64748B" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+    </marker>
+    <marker id="at-arr-pink" viewBox="0 0 8 8" refX="6.5" refY="4" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M1 1.5L6.5 4L1 6.5" stroke="#F472B6" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+    </marker>
+  </defs>
+
+  <rect x="1" y="1" width="798" height="498" rx="14" fill="#0B0D13" stroke="#1E2534"/>
+  <rect x="1" y="1" width="798" height="46" rx="14" fill="#10141E"/>
+  <rect x="1" y="32" width="798" height="15" fill="#10141E"/>
+  <line x1="1" y1="47" x2="799" y2="47" stroke="#1E2534"/>
+
+  <rect x="20" y="15" width="4" height="18" rx="1.5" fill="#1D4ED8"/>
+  <rect x="27" y="15" width="4" height="18" rx="1.5" fill="#111827" stroke="#4B5563" stroke-width="1"/>
+  <rect x="34" y="15" width="4" height="18" rx="1.5" fill="#EC4899"/>
+  <text x="48" y="24" fill="#93C5FD" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="9.5" font-weight="600">FIGURE 2 // SYSTEM ARCHITECTURE &amp; FORMAL TAXONOMY</text>
+  <text x="48" y="38" fill="#F8F9FA" font-family="system-ui, -apple-system, sans-serif" font-size="12" font-weight="600">Operational Metacognition Research (v2.10.0) &amp; GEM Six-Layer Verification Stack</text>
+  <text x="780" y="29" text-anchor="end" fill="#8E96A4" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="9.5">52 SymPy Proofs</text>
+
+  <!-- Column 1: Probability Simplex Optics (x=18..194) -->
+  <rect x="18" y="60" width="176" height="404" rx="10" fill="#0F131C" stroke="#1D4ED8" stroke-opacity="0.55"/>
+  <text x="30" y="80" fill="#60A5FA" font-family="ui-monospace, monospace" font-size="9.5" font-weight="600">01 · SIMPLEX OPTICS</text>
+  <line x1="30" y1="89" x2="182" y2="89" stroke="#1D2638"/>
+
+  <rect x="28" y="100" width="156" height="68" rx="7" fill="#131927" stroke="#24314A"/>
+  <text x="38" y="118" fill="#F8F9FA" font-family="ui-monospace, monospace" font-size="10" font-weight="600">A_tau(p) Volume</text>
+  <text x="38" y="134" fill="#9AA0A6" font-family="system-ui, sans-serif" font-size="9.5">Exact sorted-knot support</text>
+  <text x="38" y="150" fill="#93C5FD" font-family="ui-monospace, monospace" font-size="9">Frozen tau = 0.120</text>
+
+  <rect x="28" y="180" width="156" height="68" rx="7" fill="#131927" stroke="#24314A"/>
+  <text x="38" y="198" fill="#F8F9FA" font-family="ui-monospace, monospace" font-size="10" font-weight="600">Phi_4(p) Sharpness</text>
+  <text x="38" y="214" fill="#9AA0A6" font-family="system-ui, sans-serif" font-size="9.5">Quartic M_4^(1/4) norm</text>
+  <text x="38" y="230" fill="#93C5FD" font-family="ui-monospace, monospace" font-size="9">Tail-dust immune (F4)</text>
+
+  <rect x="28" y="260" width="156" height="68" rx="7" fill="#131927" stroke="#24314A"/>
+  <text x="38" y="278" fill="#F8F9FA" font-family="ui-monospace, monospace" font-size="10" font-weight="600">K_band(p) Capped KKT</text>
+  <text x="38" y="294" fill="#9AA0A6" font-family="system-ui, sans-serif" font-size="9.5">Tsallis waterfilling p*(x)</text>
+  <text x="38" y="310" fill="#81C995" font-family="ui-monospace, monospace" font-size="9">0.0% tail leak (F1)</text>
+
+  <rect x="28" y="340" width="156" height="110" rx="7" fill="#131927" stroke="#24314A"/>
+  <text x="38" y="358" fill="#F8F9FA" font-family="ui-monospace, monospace" font-size="10" font-weight="600">Gustafson Bound</text>
+  <text x="38" y="374" fill="#9AA0A6" font-family="system-ui, sans-serif" font-size="9.5">Theorem 1: gamma_ID = 0</text>
+  <text x="38" y="390" fill="#9AA0A6" font-family="system-ui, sans-serif" font-size="9.5">API weights stay private;</text>
+  <text x="38" y="405" fill="#9AA0A6" font-family="system-ui, sans-serif" font-size="9.5">error readout reaches</text>
+  <text x="38" y="423" fill="#93C5FD" font-family="ui-monospace, monospace" font-size="9" font-weight="600">0.9917 blind AUROC</text>
+  <text x="38" y="439" fill="#6B7280" font-family="ui-monospace, monospace" font-size="8.5">Entries 001-008 · F3, F5</text>
+
+  <!-- Column 2: Six-Layer GEM Diagnostic Stack (x=214..402) -->
+  <rect x="214" y="60" width="188" height="404" rx="10" fill="#0F131C" stroke="#4B5563" stroke-opacity="0.75"/>
+  <text x="226" y="80" fill="#E5E7EB" font-family="ui-monospace, monospace" font-size="9.5" font-weight="600">02 · GEM 6-LAYER BENCH</text>
+  <line x1="226" y1="89" x2="390" y2="89" stroke="#1D2638"/>
+
+  <rect x="224" y="100" width="168" height="50" rx="6" fill="#141822" stroke="#2D3748"/>
+  <text x="234" y="118" fill="#93C5FD" font-family="ui-monospace, monospace" font-size="9.5" font-weight="600">L6 · Mixed Q4_0 + F16</text>
+  <text x="234" y="135" fill="#C4C7CE" font-family="ui-monospace, monospace" font-size="8.5">cos = 0.99997 (cures F14)</text>
+
+  <rect x="224" y="158" width="168" height="50" rx="6" fill="#141822" stroke="#2D3748"/>
+  <text x="234" y="176" fill="#93C5FD" font-family="ui-monospace, monospace" font-size="9.5" font-weight="600">L5 · 22-Layer Logit Lens</text>
+  <text x="234" y="193" fill="#C4C7CE" font-family="ui-monospace, monospace" font-size="8.5">Internal slot A_tau = 0</text>
+
+  <rect x="224" y="216" width="168" height="50" rx="6" fill="#141822" stroke="#2D3748"/>
+  <text x="234" y="234" fill="#F9A8D4" font-family="ui-monospace, monospace" font-size="9.5" font-weight="600">L4 · Pink Top-k Logprobs</text>
+  <text x="234" y="251" fill="#C4C7CE" font-family="ui-monospace, monospace" font-size="8.5">1-Phi_4 +14.85 pts vs SE</text>
+
+  <rect x="224" y="274" width="168" height="50" rx="6" fill="#141822" stroke="#2D3748"/>
+  <text x="234" y="292" fill="#E5E7EB" font-family="ui-monospace, monospace" font-size="9.5" font-weight="600">L3 · 0-Peer Seismograph</text>
+  <text x="234" y="309" fill="#C4C7CE" font-family="ui-monospace, monospace" font-size="8.5">4x T=0.7 fracture (10/12)</text>
+
+  <rect x="224" y="332" width="168" height="56" rx="6" fill="#1A1221" stroke="#EC4899" stroke-opacity="0.6"/>
+  <text x="234" y="350" fill="#F472B6" font-family="ui-monospace, monospace" font-size="9.5" font-weight="600">L2 · 3-Family Stereo VPIN</text>
+  <text x="234" y="366" fill="#F8F9FA" font-family="ui-monospace, monospace" font-size="8.5">Novel-Token Jaccard (F13)</text>
+  <text x="234" y="380" fill="#9AA0A6" font-family="ui-monospace, monospace" font-size="8">OOF Inverse-Brier (F8)</text>
+
+  <rect x="224" y="396" width="168" height="54" rx="6" fill="#121826" stroke="#3B82F6" stroke-opacity="0.6"/>
+  <text x="234" y="414" fill="#60A5FA" font-family="ui-monospace, monospace" font-size="9.5" font-weight="600">L1 · Dominator Taint CLR</text>
+  <text x="234" y="430" fill="#C4C7CE" font-family="ui-monospace, monospace" font-size="8.5">CHK idom(v) · -100% snow</text>
+  <text x="234" y="443" fill="#6B7280" font-family="ui-monospace, monospace" font-size="8">63,766 ev/s SHA-384 WAL</text>
+
+  <!-- Column 3: Synchronous Verification Wrapper P' (x=422..600) -->
+  <rect x="422" y="60" width="178" height="404" rx="10" fill="#0F131C" stroke="#3B82F6" stroke-opacity="0.55"/>
+  <text x="434" y="80" fill="#93C5FD" font-family="ui-monospace, monospace" font-size="9.5" font-weight="600">03 · HALBWACHS KERNEL</text>
+  <line x1="434" y1="89" x2="588" y2="89" stroke="#1D2638"/>
+
+  <!-- Dashed Halbwachs P' Wrapper -->
+  <rect x="432" y="100" width="158" height="214" rx="8" fill="#0B0E16" stroke="#64748B" stroke-dasharray="4 3"/>
+  <text x="442" y="116" fill="#94A3B8" font-family="ui-monospace, monospace" font-size="8.5">WRAPPER P&apos; (6 -&gt; 3 QUOTIENT)</text>
+
+  <circle cx="470" cy="152" r="18" fill="#111A2E" stroke="#60A5FA" stroke-width="1.5"/>
+  <text x="470" y="150" text-anchor="middle" fill="#F8F9FA" font-family="ui-monospace, monospace" font-size="9.5" font-weight="600">C0</text>
+  <text x="470" y="162" text-anchor="middle" fill="#93C5FD" font-family="ui-monospace, monospace" font-size="7.5">READY</text>
+
+  <circle cx="552" cy="152" r="18" fill="#211224" stroke="#F472B6" stroke-width="1.5"/>
+  <text x="552" y="150" text-anchor="middle" fill="#F8F9FA" font-family="ui-monospace, monospace" font-size="9.5" font-weight="600">C1</text>
+  <text x="552" y="162" text-anchor="middle" fill="#F9A8D4" font-family="ui-monospace, monospace" font-size="7.5">STEREO</text>
+
+  <line x1="488" y1="152" x2="531" y2="152" stroke="#60A5FA" stroke-width="1.3" marker-end="url(#at-arr-blue)"/>
+
+  <circle cx="511" cy="222" r="18" fill="#141822" stroke="#81C995" stroke-width="1.5"/>
+  <text x="511" y="220" text-anchor="middle" fill="#F8F9FA" font-family="ui-monospace, monospace" font-size="9.5" font-weight="600">C2</text>
+  <text x="511" y="232" text-anchor="middle" fill="#81C995" font-family="ui-monospace, monospace" font-size="7.5">CONTAIN</text>
+
+  <line x1="543" y1="168" x2="522" y2="204" stroke="#F472B6" stroke-width="1.3" marker-end="url(#at-arr-pink)"/>
+  <line x1="499" y1="206" x2="479" y2="170" stroke="#64748B" stroke-width="1.2" stroke-dasharray="3 2" marker-end="url(#at-arr-slate)"/>
+
+  <rect x="442" y="254" width="138" height="48" rx="5" fill="#131927" stroke="#26334D"/>
+  <text x="511" y="272" text-anchor="middle" fill="#E5E7EB" font-family="ui-monospace, monospace" font-size="9" font-weight="600">pre(C_t) Delay Register</text>
+  <text x="511" y="289" text-anchor="middle" fill="#81C995" font-family="ui-monospace, monospace" font-size="8.5">O1..O4: 0/10 Violations</text>
+
+  <rect x="432" y="326" width="158" height="124" rx="7" fill="#131927" stroke="#24314A"/>
+  <text x="442" y="344" fill="#F8F9FA" font-family="ui-monospace, monospace" font-size="9.5" font-weight="600">Edmonds-Karp Min-Cut</text>
+  <text x="442" y="361" fill="#9AA0A6" font-family="system-ui, sans-serif" font-size="9.5">Max-flow / min-cut claim</text>
+  <text x="442" y="376" fill="#9AA0A6" font-family="system-ui, sans-serif" font-size="9.5">corroboration graph:</text>
+  <text x="442" y="394" fill="#81C995" font-family="ui-monospace, monospace" font-size="9" font-weight="600">Duality residual = 0.0</text>
+  <text x="442" y="411" fill="#93C5FD" font-family="ui-monospace, monospace" font-size="9">Claim F1: 0.602 -&gt; 0.881</text>
+  <text x="442" y="428" fill="#C4C7CE" font-family="ui-monospace, monospace" font-size="8.5">NO_TRADE silence: 50.0%</text>
+  <text x="442" y="442" fill="#6B7280" font-family="ui-monospace, monospace" font-size="8">Entries 010, 013, 018</text>
+
+  <!-- Column 4: Cross-Modal & Multi-Vendor Receipts (x=620..782) -->
+  <rect x="620" y="60" width="162" height="404" rx="10" fill="#0F131C" stroke="#EC4899" stroke-opacity="0.55"/>
+  <text x="632" y="80" fill="#F472B6" font-family="ui-monospace, monospace" font-size="9.5" font-weight="600">04 · SEALED RECEIPTS</text>
+  <line x1="632" y1="89" x2="770" y2="89" stroke="#1D2638"/>
+
+  <rect x="630" y="100" width="142" height="64" rx="6" fill="#18121E" stroke="#3B2037"/>
+  <text x="640" y="117" fill="#F9A8D4" font-family="ui-monospace, monospace" font-size="9" font-weight="600">Text &amp; SSM (023-024)</text>
+  <text x="640" y="134" fill="#F8F9FA" font-family="ui-monospace, monospace" font-size="9.5" font-weight="600">0.9688 VPIN AUC</text>
+  <text x="640" y="150" fill="#C4C7CE" font-family="ui-monospace, monospace" font-size="8.5">Mamba-2 p = 0.0381</text>
+
+  <rect x="630" y="174" width="142" height="64" rx="6" fill="#131927" stroke="#24314A"/>
+  <text x="640" y="191" fill="#93C5FD" font-family="ui-monospace, monospace" font-size="9" font-weight="600">Zero-Lineage (014-17)</text>
+  <text x="640" y="208" fill="#F8F9FA" font-family="ui-monospace, monospace" font-size="9.5" font-weight="600">81:0 · 5 Vendors</text>
+  <text x="640" y="224" fill="#C4C7CE" font-family="ui-monospace, monospace" font-size="8.5">Cloud 32:2 · 26B 58:7</text>
+
+  <rect x="630" y="248" width="142" height="64" rx="6" fill="#18121E" stroke="#3B2037"/>
+  <text x="640" y="265" fill="#F9A8D4" font-family="ui-monospace, monospace" font-size="9" font-weight="600">Audio &amp; Vision (025)</text>
+  <text x="640" y="282" fill="#F8F9FA" font-family="ui-monospace, monospace" font-size="9.5" font-weight="600">0.9588 / 0.7809</text>
+  <text x="640" y="298" fill="#C4C7CE" font-family="ui-monospace, monospace" font-size="8.5">1.0000 phantom trap</text>
+
+  <rect x="630" y="322" width="142" height="64" rx="6" fill="#131927" stroke="#24314A"/>
+  <text x="640" y="339" fill="#93C5FD" font-family="ui-monospace, monospace" font-size="9" font-weight="600">Gov &amp; Science (026)</text>
+  <text x="640" y="356" fill="#F8F9FA" font-family="ui-monospace, monospace" font-size="9.5" font-weight="600">0.9991 / 0.9992</text>
+  <text x="640" y="372" fill="#81C995" font-family="ui-monospace, monospace" font-size="8.5">MIT AST 0/30 traps</text>
+
+  <rect x="630" y="396" width="142" height="54" rx="6" fill="#141822" stroke="#2D3748"/>
+  <text x="640" y="414" fill="#E5E7EB" font-family="ui-monospace, monospace" font-size="9" font-weight="600">48 Models · F1-F25</text>
+  <text x="640" y="431" fill="#9AA0A6" font-family="ui-monospace, monospace" font-size="8.5">26 Entries · 286 Tests</text>
+
+  <!-- Inter-Column Directed Signal Buses -->
+  <line x1="194" y1="134" x2="211" y2="134" stroke="#60A5FA" stroke-width="1.4" marker-end="url(#at-arr-blue)"/>
+  <line x1="194" y1="214" x2="211" y2="214" stroke="#60A5FA" stroke-width="1.4" marker-end="url(#at-arr-blue)"/>
+  <line x1="194" y1="294" x2="211" y2="294" stroke="#60A5FA" stroke-width="1.4" marker-end="url(#at-arr-blue)"/>
+
+  <line x1="402" y1="240" x2="419" y2="240" stroke="#64748B" stroke-width="1.4" marker-end="url(#at-arr-slate)"/>
+  <line x1="402" y1="360" x2="419" y2="360" stroke="#F472B6" stroke-width="1.4" marker-end="url(#at-arr-pink)"/>
+  <line x1="402" y1="422" x2="419" y2="422" stroke="#60A5FA" stroke-width="1.4" marker-end="url(#at-arr-blue)"/>
+
+  <line x1="600" y1="152" x2="617" y2="152" stroke="#F472B6" stroke-width="1.4" marker-end="url(#at-arr-pink)"/>
+  <line x1="600" y1="280" x2="617" y2="280" stroke="#60A5FA" stroke-width="1.4" marker-end="url(#at-arr-blue)"/>
+  <line x1="600" y1="388" x2="617" y2="388" stroke="#60A5FA" stroke-width="1.4" marker-end="url(#at-arr-blue)"/>
+
+  <text x="20" y="486" fill="#8E96A4" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="9">Invariant: measurement != evidence != belief update != action · advisory_only=True · clinical_action_authorized=False · SHA-384 sealed.</text>
+</svg>
