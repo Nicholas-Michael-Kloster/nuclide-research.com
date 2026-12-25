@@ -50,6 +50,14 @@ REQUIRED_OMR_TOKENS = (
     "LLM-Research-Dashboard",
     "conformal-llm-routing",
     "0.9688",
+    "0.9588",
+    "0.7809",
+    "nemotron-3-nano:4b",
+    "faster-whisper-base.en",
+    "medgemma2:latest",
+    "gem-tinyllama-f16lora-v2:latest",
+    "2.4.0",
+    "F22",
     "Frontal-Lobe",
 )
 
@@ -216,6 +224,7 @@ def inspect_html(html_text: str, label: str) -> dict[str, object]:
         "h1_first": ext.h1_list[0] if ext.h1_list else "",
         "main_count": ext.tag_counts.get("main", 0),
         "details_count": ext.tag_counts.get("details", 0),
+        "figcaption_count": ext.tag_counts.get("figcaption", 0),
         "script_balanced": script_balanced,
         "jsonld_count": len(jsonld_blocks),
         "jsonld_types": sorted(found_types),
@@ -224,6 +233,7 @@ def inspect_html(html_text: str, label: str) -> dict[str, object]:
         "anti_cloaking_hits": ext.cloaking_hits,
         "suspicious_long_comments": len(ext.comments),
         "naming_errors": naming_errors,
+        "_plain_text": plain,
     }
 
 
@@ -237,6 +247,7 @@ def audit_local(repo_root: Path) -> dict[str, object]:
             errors.append(f"Missing route: {rel}")
             continue
         info = inspect_html(fp.read_text(encoding="utf-8"), rel)
+        plain_text = str(info.pop("_plain_text", ""))
         routes.append(info)
         if not info["script_balanced"]:
             errors.append(f"{rel}: unbalanced <script> tags")
@@ -257,6 +268,16 @@ def audit_local(repo_root: Path) -> dict[str, object]:
         for cid in REQUIRED_CANONICAL_IDS:
             if cid not in info["jsonld_ids"]:  # type: ignore[operator]
                 errors.append(f"{rel}: missing canonical @id {cid}")
+        if rel == "research/index.html":
+            if int(info["figcaption_count"]) < 3:  # type: ignore[arg-type]
+                errors.append(f"{rel}: expected >= 3 <figcaption> elements backing SVG benchmark charts, got {info['figcaption_count']}")
+            for tok in ("Entry 025", "Model Research Registry", "F1-F22", "0.9688", "0.9588", "0.7809", "91.5%", "9.0%", "2a6dd962", "123/200", "nemotron-3-nano:4b"):
+                if tok not in plain_text:
+                    errors.append(f"{rel}: non-SVG/non-JS plain text missing {tok!r}")
+        elif rel == "gem/index.html":
+            for tok in ("v2.4.0", "63,766.4"):
+                if tok not in plain_text:
+                    errors.append(f"{rel}: non-SVG/non-JS plain text missing {tok!r}")
 
     discovery: dict[str, object] = {}
     for rel in ("robots.txt", "sitemap.xml", "llms.txt", "llms-full.txt", "nuclide-indexnow-2026-4a9c7e1b8f0d.txt"):

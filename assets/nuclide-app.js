@@ -1,4 +1,4 @@
-/* Nuclide Research v54 - Researching LLMs with GEM Interactive Runtime
+/* Nuclide Research v56 - Researching LLMs with GEM Interactive Runtime
  * Pure vanilla JS under strict CSP (script-src 'self').
  * Zero dynamic code execution, zero persistent browser storage, zero inline style attributes, zero network calls.
  */
@@ -31,6 +31,27 @@
   function flashButtonLabel(btn, okText, origText) {
     btn.textContent = okText;
     window.setTimeout(function () { btn.textContent = origText; }, 1600);
+  }
+
+  function openAncestorDetails(targetEl) {
+    var cur = targetEl;
+    while (cur && cur !== document.body) {
+      if (cur.tagName && cur.tagName.toUpperCase() === "DETAILS") {
+        cur.open = true;
+      }
+      cur = cur.parentElement;
+    }
+  }
+
+  function triggerInputEvent(el) {
+    if (!el) return;
+    try {
+      el.dispatchEvent(new Event("input", { bubbles: true }));
+    } catch (e) {
+      var ev = document.createEvent("Event");
+      ev.initEvent("input", true, true);
+      el.dispatchEvent(ev);
+    }
   }
 
   /* 0. Core v52-Editorial Shell Interactions */
@@ -150,21 +171,12 @@
       return t === "INPUT" || t === "TEXTAREA" || t === "SELECT" || el.isContentEditable;
     }
 
-    function openDetailsForTarget(targetEl) {
-      var cur = targetEl;
-      while (cur && cur !== document.body) {
-        if (cur.tagName && cur.tagName.toUpperCase() === "DETAILS") {
-          cur.open = true;
-        }
-        cur = cur.parentElement;
-      }
-    }
-
     document.addEventListener("keydown", function (ev) {
       if (ev.ctrlKey || ev.metaKey || ev.altKey || isEditableTarget(ev.target)) return;
       if (ev.key === "/") {
         var searchEl =
           document.getElementById("entries-search") ||
+          document.getElementById("models-search") ||
           document.getElementById("ce-search");
         if (searchEl) {
           ev.preventDefault();
@@ -182,13 +194,13 @@
       var el = document.getElementById(raw.slice(1));
       if (!el) return;
       ev.preventDefault();
-      openDetailsForTarget(el);
+      openAncestorDetails(el);
       el.scrollIntoView({ behavior: "smooth", block: "start" });
     });
 
     if (window.location.hash && window.location.hash.length > 1) {
       var initEl = document.getElementById(window.location.hash.slice(1));
-      if (initEl) openDetailsForTarget(initEl);
+      if (initEl) openAncestorDetails(initEl);
     }
   }
 
@@ -404,7 +416,7 @@
     }
   }
 
-  /* 2. OMR 24-Entry Logbook Archive (/research/) */
+  /* 2. OMR Logbook Archive (/research/) */
   function initEntriesArchive() {
     var root = document.getElementById("entries-archive");
     if (!root) return;
@@ -432,7 +444,8 @@
         var row = rows[i];
         gridEl.appendChild(row);
         var grp = row.getAttribute("data-entry-group") || "";
-        var hay = (row.textContent || "").toLowerCase();
+        var eid = (row.getAttribute("data-entry-id") || "").toLowerCase();
+        var hay = ((row.textContent || "") + " " + eid).toLowerCase();
         var okGrp = activeGroup === "all" || grp === activeGroup;
         var okQ = !q || hay.indexOf(q) !== -1;
         var vis = okGrp && okQ;
@@ -472,7 +485,7 @@
     applyFilter();
   }
 
-  /* 3. Counterexamples F1-F18 Explorer (/research/) */
+  /* 3. Counterexamples F1-F20 Explorer (/research/) */
   function initCounterexamplesFilter() {
     var root = document.getElementById("counterexamples-lab");
     if (!root) return;
@@ -488,7 +501,8 @@
       for (var i = 0; i < cards.length; i += 1) {
         var c = cards[i];
         var cat = c.getAttribute("data-ce-cat") || "";
-        var hay = (c.textContent || "").toLowerCase();
+        var cid = (c.getAttribute("data-ce-id") || "").toLowerCase();
+        var hay = ((c.textContent || "") + " " + cid).toLowerCase();
         var vis = (activeCat === "all" || cat === activeCat) && (!q || hay.indexOf(q) !== -1);
         c.hidden = !vis;
         if (vis) shown += 1;
@@ -518,6 +532,338 @@
     applyFilter();
   }
 
+  /* 4. Hugging Face-Style Model Research Registry (/research/) */
+  function buildModelCardElement(m) {
+    var accent = m.accent || "blue";
+    var card = document.createElement("article");
+    card.className = "model-card gem-col-" + accent;
+    var catList = Array.isArray(m.categories) ? m.categories.join(" ") : (m.category || "dense");
+    card.setAttribute("data-model-cat", catList);
+    card.setAttribute("data-model-id", m.id || "");
+
+    var head = document.createElement("div");
+    head.className = "model-card-head";
+    var vendor = document.createElement("span");
+    vendor.className = "model-vendor";
+    vendor.textContent = m.vendor || "";
+    var badge = document.createElement("span");
+    badge.className = "model-cat-badge gem-badge-" + accent;
+    badge.textContent = m.categoryLabel || m.category || "";
+    head.appendChild(vendor);
+    head.appendChild(badge);
+    card.appendChild(head);
+
+    var title = document.createElement("h3");
+    title.className = "model-name";
+    title.textContent = m.name || "";
+    card.appendChild(title);
+
+    var mod = document.createElement("p");
+    mod.className = "model-modality";
+    mod.textContent = m.modality || "";
+    card.appendChild(mod);
+
+    if (m.role) {
+      var role = document.createElement("p");
+      role.className = "model-role";
+      role.textContent = m.role;
+      card.appendChild(role);
+    }
+
+    var findings = document.createElement("p");
+    findings.className = "model-findings";
+    findings.textContent = m.findings || "";
+    card.appendChild(findings);
+
+    var links = document.createElement("div");
+    links.className = "model-card-links";
+    var entries = m.entries || [];
+    for (var i = 0; i < entries.length; i += 1) {
+      var eb = document.createElement("button");
+      eb.type = "button";
+      eb.className = "model-jump-btn";
+      eb.setAttribute("data-jump-entry", entries[i]);
+      eb.textContent = "Entry " + entries[i];
+      links.appendChild(eb);
+    }
+    var ces = m.counterexamples || [];
+    for (var j = 0; j < ces.length; j += 1) {
+      var cb = document.createElement("button");
+      cb.type = "button";
+      cb.className = "model-jump-btn is-ce";
+      cb.setAttribute("data-jump-ce", ces[j]);
+      cb.textContent = ces[j];
+      links.appendChild(cb);
+    }
+    card.appendChild(links);
+    return card;
+  }
+
+  function buildSpecialRegistryNotice() {
+    var box = document.createElement("article");
+    box.className = "model-notice-card gem-col-pink";
+    box.id = "models-special-notice";
+    box.hidden = true;
+
+    var head = document.createElement("div");
+    head.className = "model-card-head";
+    var kkr = document.createElement("span");
+    kkr.className = "model-vendor";
+    var bdg = document.createElement("span");
+    bdg.className = "model-cat-badge gem-badge-pink";
+    head.appendChild(kkr);
+    head.appendChild(bdg);
+    box.appendChild(head);
+
+    var h3 = document.createElement("h3");
+    h3.className = "model-name";
+    var desc = document.createElement("p");
+    desc.className = "model-findings";
+    var acts = document.createElement("div");
+    acts.className = "model-card-links";
+
+    var ghLink = document.createElement("a");
+    ghLink.className = "model-jump-btn";
+    ghLink.href = (DATA.omrRepo || "https://github.com/Nicholas-Michael-Kloster/Operational-Metacognition-Research") + "/issues";
+    ghLink.target = "_blank";
+    ghLink.rel = "noopener noreferrer";
+    ghLink.textContent = "Submit Checkpoint Issue";
+
+    var hfLink = document.createElement("a");
+    hfLink.className = "model-jump-btn";
+    hfLink.href = DATA.hfOrg || "https://huggingface.co/Frontal-Lobe";
+    hfLink.target = "_blank";
+    hfLink.rel = "noopener noreferrer";
+    hfLink.textContent = "Frontal-Lobe HF Hub";
+
+    acts.appendChild(ghLink);
+    acts.appendChild(hfLink);
+    box.appendChild(h3);
+    box.appendChild(desc);
+    box.appendChild(acts);
+
+    box._kickerEl = kkr;
+    box._badgeEl = bdg;
+    box._titleEl = h3;
+    box._descEl = desc;
+    box._actsEl = acts;
+    return box;
+  }
+
+  function initModelsRegistry() {
+    var root = document.getElementById("model-registry") || document;
+    var gridEl = root.querySelector(".model-registry-grid");
+    var searchEl = document.getElementById("models-search");
+    var countEl = document.getElementById("models-count");
+    var filterBtns = root.querySelectorAll("[data-model-filter]");
+    if (!gridEl && !searchEl && !filterBtns.length) return;
+
+    if (gridEl && !gridEl.querySelector(".model-card[data-model-id]") && Array.isArray(DATA.models)) {
+      for (var i = 0; i < DATA.models.length; i += 1) {
+        gridEl.appendChild(buildModelCardElement(DATA.models[i]));
+      }
+    }
+
+    var noticeEl = document.getElementById("models-special-notice");
+    if (!noticeEl && gridEl) {
+      noticeEl = buildSpecialRegistryNotice();
+      gridEl.appendChild(noticeEl);
+    }
+
+    var activeCat = "all";
+
+    function updateNotice(shown, cat) {
+      if (!noticeEl) return;
+      if (shown > 0) {
+        noticeEl.hidden = true;
+        return;
+      }
+      noticeEl.hidden = false;
+      if (noticeEl._actsEl) noticeEl._actsEl.hidden = cat !== "community";
+      if (cat === "community") {
+        if (noticeEl._kickerEl) noticeEl._kickerEl.textContent = "Community Registry";
+        if (noticeEl._badgeEl) noticeEl._badgeEl.textContent = "0 Sealed Yet";
+        if (noticeEl._titleEl) noticeEl._titleEl.textContent = "Open Model Tomography / Community Registry";
+        if (noticeEl._descEl) {
+          noticeEl._descEl.textContent =
+            "Independent Hugging Face builders can submit open-weight checkpoints for GEM probability-optics testing and a reproducible SHA-384 verification dossier.";
+        }
+      } else if (cat === "vision") {
+        if (noticeEl._kickerEl) noticeEl._kickerEl.textContent = "Non-Clinical Vision";
+        if (noticeEl._badgeEl) noticeEl._badgeEl.textContent = "0 Matches";
+        if (noticeEl._titleEl) noticeEl._titleEl.textContent = "No Non-Clinical Vision models matched your search";
+        if (noticeEl._descEl) {
+          noticeEl._descEl.textContent =
+            "Clear the search query to inspect all four Track B non-clinical vision architectures (clinical_action_authorized=False).";
+        }
+      } else {
+        if (noticeEl._kickerEl) noticeEl._kickerEl.textContent = "Registry Filter";
+        if (noticeEl._badgeEl) noticeEl._badgeEl.textContent = "0 Matches";
+        if (noticeEl._titleEl) noticeEl._titleEl.textContent = "No Tested Models Match";
+        if (noticeEl._descEl) {
+          noticeEl._descEl.textContent = "Clear the search query or select All to inspect all tested models.";
+        }
+      }
+    }
+
+    function applyFilter() {
+      var q = searchEl ? (searchEl.value || "").trim().toLowerCase() : "";
+      var cards = gridEl ? gridEl.querySelectorAll(".model-card[data-model-id]") : [];
+      var shown = 0;
+      for (var i = 0; i < cards.length; i += 1) {
+        var card = cards[i];
+        var catRaw = card.getAttribute("data-model-cat") || "";
+        var catTokens = catRaw ? catRaw.split(/\s+/) : [];
+        var mid = (card.getAttribute("data-model-id") || "").toLowerCase();
+        var hay = ((card.textContent || "") + " " + mid).toLowerCase();
+        var okCat = activeCat === "all" || catTokens.indexOf(activeCat) !== -1;
+        var okQ = !q || hay.indexOf(q) !== -1;
+        var vis = okCat && okQ;
+        card.hidden = !vis;
+        if (vis) shown += 1;
+      }
+      if (countEl) {
+        countEl.textContent = String(shown) + " of " + String(cards.length) + " models";
+      }
+      updateNotice(shown, activeCat);
+    }
+
+    if (searchEl) {
+      searchEl.addEventListener("input", applyFilter);
+      searchEl.addEventListener("change", applyFilter);
+    }
+    for (var b = 0; b < filterBtns.length; b += 1) {
+      (function (btn) {
+        btn.addEventListener("click", function () {
+          activeCat = btn.getAttribute("data-model-filter") || "all";
+          for (var j = 0; j < filterBtns.length; j += 1) {
+            var on = filterBtns[j] === btn;
+            filterBtns[j].classList.toggle("is-active", on);
+            filterBtns[j].setAttribute("aria-pressed", on ? "true" : "false");
+          }
+          applyFilter();
+        });
+      })(filterBtns[b]);
+    }
+    applyFilter();
+
+    document.addEventListener("click", function (ev) {
+      var entryBtn = ev.target && ev.target.closest ? ev.target.closest("[data-jump-entry]") : null;
+      if (entryBtn) {
+        var eid = entryBtn.getAttribute("data-jump-entry") || "";
+        var entriesRoot = document.getElementById("entries-archive");
+        var allBtn = entriesRoot ? entriesRoot.querySelector('[data-entry-filter="all"]') : null;
+        if (allBtn) allBtn.click();
+        var eSearch = document.getElementById("entries-search");
+        if (eSearch) {
+          eSearch.value = eid;
+          triggerInputEvent(eSearch);
+        }
+        var eTarget = document.getElementById("sec-logs") || entriesRoot || eSearch;
+        if (eTarget) {
+          openAncestorDetails(eTarget);
+          eTarget.scrollIntoView({ behavior: "smooth", block: "start" });
+        }
+        return;
+      }
+
+      var ceBtn = ev.target && ev.target.closest ? ev.target.closest("[data-jump-ce]") : null;
+      if (ceBtn) {
+        var cid = ceBtn.getAttribute("data-jump-ce") || "";
+        var ceRoot = document.getElementById("counterexamples-lab");
+        var ceAllBtn = ceRoot ? ceRoot.querySelector('[data-ce-filter="all"]') : null;
+        if (ceAllBtn) ceAllBtn.click();
+        var cSearch = document.getElementById("ce-search");
+        if (cSearch) {
+          cSearch.value = cid;
+          triggerInputEvent(cSearch);
+        }
+        var cTarget = document.getElementById("ev-counterexamples") || ceRoot || cSearch;
+        if (cTarget) {
+          openAncestorDetails(cTarget);
+          cTarget.scrollIntoView({ behavior: "smooth", block: "start" });
+        }
+      }
+    });
+  }
+
+  /* 5. Benchmark Tabbed Observatory & Interactive SVG Chart Switcher (/research/) */
+  function initBenchmarksObservatory() {
+    var benchTabs = document.querySelectorAll("[data-bench-tab]");
+    var benchPanels = document.querySelectorAll("[data-bench-panel]");
+    if (benchTabs.length && benchPanels.length) {
+      function selectBenchTab(key, scope) {
+        var tabs = scope ? scope.querySelectorAll("[data-bench-tab]") : benchTabs;
+        var panels = scope ? scope.querySelectorAll("[data-bench-panel]") : benchPanels;
+        for (var i = 0; i < tabs.length; i += 1) {
+          var on = tabs[i].getAttribute("data-bench-tab") === key;
+          tabs[i].classList.toggle("is-active", on);
+          tabs[i].setAttribute("aria-selected", on ? "true" : "false");
+        }
+        for (var j = 0; j < panels.length; j += 1) {
+          panels[j].hidden = panels[j].getAttribute("data-bench-panel") !== key;
+        }
+      }
+      for (var t = 0; t < benchTabs.length; t += 1) {
+        (function (btn) {
+          btn.addEventListener("click", function () {
+            var scope = btn.closest("[data-bench-tabs]") || null;
+            selectBenchTab(btn.getAttribute("data-bench-tab") || "", scope);
+          });
+        })(benchTabs[t]);
+      }
+    }
+
+    var chartBtns = document.querySelectorAll("[data-chart-metric]");
+    if (chartBtns.length) {
+      function applyChartMetric(btn) {
+        var metric = btn.getAttribute("data-chart-metric") || "";
+        if (!metric) return;
+        var card = btn.closest(".bench-chart-card") || btn.closest("[data-chart-container]") || document;
+        var siblingBtns = card.querySelectorAll("[data-chart-metric]");
+        for (var i = 0; i < siblingBtns.length; i += 1) {
+          var on = siblingBtns[i] === btn;
+          siblingBtns[i].classList.toggle("is-active", on);
+          siblingBtns[i].setAttribute("aria-pressed", on ? "true" : "false");
+        }
+        var wAttr = "data-w-" + metric;
+        var xAttr = "data-x-" + metric;
+        var yAttr = "data-y-" + metric;
+        var hAttr = "data-h-" + metric;
+        var tAttr = "data-t-" + metric;
+
+        var wNodes = card.querySelectorAll("[" + wAttr + "]");
+        for (var w = 0; w < wNodes.length; w += 1) {
+          wNodes[w].setAttribute("width", wNodes[w].getAttribute(wAttr) || "0");
+        }
+        var xNodes = card.querySelectorAll("[" + xAttr + "]");
+        for (var x = 0; x < xNodes.length; x += 1) {
+          xNodes[x].setAttribute("x", xNodes[x].getAttribute(xAttr) || "0");
+        }
+        var yNodes = card.querySelectorAll("[" + yAttr + "]");
+        for (var y = 0; y < yNodes.length; y += 1) {
+          yNodes[y].setAttribute("y", yNodes[y].getAttribute(yAttr) || "0");
+        }
+        var hNodes = card.querySelectorAll("[" + hAttr + "]");
+        for (var h = 0; h < hNodes.length; h += 1) {
+          hNodes[h].setAttribute("height", hNodes[h].getAttribute(hAttr) || "0");
+        }
+        var tNodes = card.querySelectorAll("[" + tAttr + "]");
+        for (var k = 0; k < tNodes.length; k += 1) {
+          tNodes[k].textContent = tNodes[k].getAttribute(tAttr) || "";
+        }
+      }
+
+      for (var c = 0; c < chartBtns.length; c += 1) {
+        (function (btn) {
+          btn.addEventListener("click", function () {
+            applyChartMetric(btn);
+          });
+        })(chartBtns[c]);
+      }
+    }
+  }
+
   function bootAll() {
     initSubpagePills();
     initHomeScrollHeader();
@@ -529,6 +875,8 @@
     initGemWorkbenchPage();
     initEntriesArchive();
     initCounterexamplesFilter();
+    initModelsRegistry();
+    initBenchmarksObservatory();
   }
 
   if (document.readyState === "loading") {

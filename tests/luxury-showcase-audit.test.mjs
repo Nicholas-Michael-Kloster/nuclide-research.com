@@ -197,21 +197,75 @@ test("Zero legacy content bleed, zero GEM Dashboard misnaming, zero sales string
   }
 });
 
-test("All 24 OMR entries (001-024), 18 Counterexamples (F1-F18), Entry 023/024 benchmarks, and GEM v2.4.0 portal content exist", () => {
+test("All 25 OMR entries (001-025), 22 Counterexamples (F1-F22), Entry 023/024/025 (Track A & B) benchmarks, HF Model Registry (33 models), Blue/Black/Pink GEM emblem, and GEM v2.4.0 portal content exist", () => {
   const dataJs = fs.readFileSync(path.join(REPO_ROOT, "assets/nuclide-data.js"), "utf8");
+  const homeHtml = fs.readFileSync(path.join(REPO_ROOT, "index.html"), "utf8");
   const researchHtml = fs.readFileSync(path.join(REPO_ROOT, "research/index.html"), "utf8");
   const gemHtml = fs.readFileSync(path.join(REPO_ROOT, "gem/index.html"), "utf8");
 
-  for (let i = 1; i <= 24; i += 1) {
+  for (let i = 1; i <= 25; i += 1) {
     const pad = String(i).padStart(3, "0");
     assert.ok(dataJs.includes(`id: "${pad}"`), `nuclide-data.js missing Entry ${pad}`);
     assert.ok(researchHtml.includes(`data-entry-id="${pad}"`), `research/index.html missing Entry ${pad}`);
   }
-  for (let i = 1; i <= 18; i += 1) {
+  for (let i = 1; i <= 22; i += 1) {
     const fid = `F${i}`;
     assert.ok(dataJs.includes(`id: "${fid}"`), `nuclide-data.js missing Counterexample ${fid}`);
     assert.ok(researchHtml.includes(`data-ce-id="${fid}"`), `research/index.html missing Counterexample ${fid}`);
   }
+
+  assert.ok(dataJs.includes("OMR_MODELS"), "nuclide-data.js missing OMR_MODELS");
+  assert.equal((researchHtml.match(/data-model-id="/g) || []).length, 33, "research/index.html expected 33 tested model cards");
+  for (const tok of [
+    'id="model-registry"',
+    'id="models-search"',
+    'id="models-count"',
+    "33 of 33 models",
+    'id="sec-community"',
+    "Open Model Tomography / Community Registry",
+    "Entry 025 Track A",
+    "0.9588",
+    "faster-whisper-base.en",
+    "facebook/wav2vec2-base-960h",
+    "UsefulSensors/moonshine-base",
+    "0.7809",
+    "91.5%",
+    "9.0%",
+    "2a6dd962",
+    "F1-F22",
+    "medgemma2:latest",
+    "flaviagiammarino/pubmed-clip-vit-base-patch32",
+    'data-bench-tab="entry025b"',
+    "bench-chart-svg",
+    "data-chart-metric",
+    "data-bench-tab"
+  ]) {
+    assert.ok(researchHtml.includes(tok), `research/index.html missing required token: ${tok}`);
+  }
+
+  for (const [label, htmlStr] of [
+    ["index.html", homeHtml],
+    ["research/index.html", researchHtml],
+    ["gem/index.html", gemHtml]
+  ]) {
+    for (const hex of ["#1D4ED8", "#111827", "#EC4899", "gem-tri-emblem"]) {
+      assert.ok(htmlStr.includes(hex), `${label} missing authentic 3-bar GEM emblem token: ${hex}`);
+    }
+    const imgSrcs = [...htmlStr.matchAll(/<img\b[^>]*?\bsrc="([^"]+)"/gi)].map((m) => m[1]);
+    assert.equal(imgSrcs.length, new Set(imgSrcs).size, `${label} contains duplicate <img src> values`);
+    assert.equal(/decoding=["']async["']/i.test(htmlStr), false, `${label} must not contain decoding="async" on <img>`);
+  }
+  const appJs = fs.readFileSync(path.join(REPO_ROOT, "assets/nuclide-app.js"), "utf8");
+  for (const [label, txt] of [
+    ["assets/nuclide-app.js", appJs],
+    ["research/index.html", researchHtml]
+  ]) {
+    assert.equal(txt.includes("Pending N=200 Seal"), false, `${label} must not contain stale 'Pending N=200 Seal'`);
+    assert.equal(txt.includes("Awaiting SHA-384 Seal"), false, `${label} must not contain stale 'Awaiting SHA-384 Seal'`);
+  }
+  assert.ok(homeHtml.includes("assets/screenshots/gem-three-column.webp"), "index.html missing Meet GEM spotlight view");
+  assert.ok(homeHtml.includes("Browse Model Registry"), "index.html missing Browse Model Registry link");
+
   for (const tok of [
     "Everyone uses AI. Now everyone can shape AI.",
     "data-gem-os=\"linux\"",

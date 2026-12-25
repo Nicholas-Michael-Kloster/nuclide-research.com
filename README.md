@@ -1,14 +1,14 @@
 # nuclide-research.com
 
-Zero-CDN static research portal (`v52-editorial`, permanent Obsidian Dark `#0B0B0D`, 16-ellipse luminous caustic hero, floating top-left header with ecosystem switcher and full-screen drawer, swipeable systems carousel, `1:1` research feed, and zero items for sale) focused strictly on **Researching LLMs with GEM** (**Operational Metacognition Research `v2.8.0`** and **GEM `v2.4.0`**), hosted on **New Google Sites** at **[www.nuclide-research.com](https://www.nuclide-research.com/)**.
+Zero-CDN static research portal (`v56-gem-omr` / `v52-editorial` Obsidian Dark `#0B0B0D`, 16-ellipse luminous caustic hero, authentic Blue/Black/Pink 3-bar GEM emblem, floating top-left header with ecosystem switcher and full-screen drawer, Rule-of-3 narrative, and zero items for sale) focused strictly on **Researching LLMs with GEM** (**Operational Metacognition Research `v2.9.0`** and **GEM `v2.4.0`**), hosted on **New Google Sites** at **[www.nuclide-research.com](https://www.nuclide-research.com/)**.
 
 ## 3 Focused Routes
 
 | Route | Title | Focus |
 | :--- | :--- | :--- |
-| `/` | Home | 16-ellipse luminous caustic hero (`Researching LLMs with GEM`), 4-card swipeable systems carousel (`GEM`, `Zoe Mode`, `Conformal Routing`, `Evals & LoRA`), `1:1` 3-card research feed (`Entry 024`, `Entry 023`, `Entries 014-017`), and dark footer. |
-| `/research/` | Research | Featured manuscript (`Conformal Risk Control for Black-Box LLM Routing over Static Program-Analysis Graphs`, `v1.4.0`), Entry `024` (`N = 200` Dense vs. Mamba-2 SSM, Holm `p = 0.0381` vs. placebo, LoRA v2 `61/100 -> 0/100`) & Entry `023` (`0.9688` VPIN AUROC vs. *Nature* SE `0.6917`) & steering benchmark tables, searchable 24-entry logbook (`Entry 001`-`Entry 024`), filterable Counterexamples Registry (`F1`-`F18`), `Frontal-Lobe` Hugging Face Hub links, `52` SymPy proofs reproduction, and research scope/contact. |
-| `/gem/` | GEM | Native Linux GTK3, Apple macOS Universal Swift, and Windows C# WPF workbench (`v2.4.0`, `117/117` tests, `63,766 ev/s` SQLite WAL), OS installers, 3 hardware-matched starter kits, copyable 6-phase `INSTALL_PROMPT.md`, 10 FAQ prompts, 6 live layers, Blue Optics & Halbwachs guide, and 9 lightbox interface views. |
+| `/` | Home | 16-ellipse luminous caustic hero (`Researching LLMs with GEM`), Rule-of-3 optical disciplines (`Blue` Proof & Data, `Black` GEM Workbench, `Pink` Cross-Modal Signals), crisp `1240x782` Meet GEM (`v2.4.0`) spotlight, 4-card swipeable systems carousel (`GEM`, `Zoe Mode`, `Conformal Routing`, `Evals & LoRA`), `1:1` 3-card research feed (`Entry 025`, `Entry 024`, `Entries 014-023`), and dark footer. |
+| `/research/` | Research | Organized into four sections plus Next Frontier roadmap: (1) Six AI categories in balanced Blue/Black/Pink rows plus searchable 33-model Research Registry (`dense`, `ssm`, `cloud`, `voice`, `embeddings`, `vision`, `lora`, `community`) with cross-jumps to entries/counterexamples and `"Open Model Tomography"` submission callout; (2) Featured manuscript (`Conformal Risk Control for Black-Box LLM Routing over Static Program-Analysis Graphs`, `v1.4.0`), 5-Check Proof Bar, and Rule-of-3 pillars (`52` SymPy proofs, ABLATION graphs, cross-modal VPIN); (3) Three interactive inline SVG benchmark charts (Entry `023` AUROC shootout, Entry `024` Dense vs. Mamba-2 SSM `N = 200` + LoRA v2 cure, Entry `025` Track A Voice ASR `N = 200` & Track B Non-Clinical Vision `N = 200` with `0.7809` Vision VPIN vs. `0.4671` native) with tabbed scorecards; (4) Pre-registered Logbook (`Entry 001`-`Entry 025`), Counterexamples Ledger (`F1`-`F22`), Next Frontier roadmap, `Frontal-Lobe` Hugging Face Hub links, and offline reproduction. |
+| `/gem/` | GEM | Native Linux GTK3, Apple macOS Universal Swift, and Windows C# WPF workbench (`v2.4.0`, `117/117` tests, `63,766.4 ev/s` SQLite WAL, `27.185 ms` burst p95, `14/14` proofs), OS installers, 3 hardware-matched starter kits, copyable 6-phase `INSTALL_PROMPT.md`, 10 FAQ prompts, 6 live layers, Blue Optics & Halbwachs guide, and 9 lightbox interface views. |
 
 ## Build, Seal, Audit, and Publish Commands
 
@@ -23,13 +23,14 @@ sha256sum -c SHA256SUMS.site
 node --test tests/*.test.mjs
 /home/cowboy/security-tools/bin/python3 tests/playwright_audit.py
 /home/cowboy/security-tools/bin/python3 scripts/audit_llm_visibility.py --fail-on-error
+/home/cowboy/bin/zoe-doc-audit --fail-under 95
 
 # 3. Compile < 485 KB Google Sites single-file embeds and verify SHA-256 sums
 /home/cowboy/security-tools/bin/python3 /home/cowboy/teamwork_projects/google_sites_workspace/scripts/build_v51_google_sites_embeds.py
 cd /home/cowboy/teamwork_projects/google_sites_workspace/nuclide_google_sites_portals && sha256sum -c SHA256SUMS.portals
 
-# 4. Clean-slate publish all 3 routes to New Google Sites (Site ID 1ugiLYf_CPclccSTCIcjBy00cU6Ouwc_1)
-/home/cowboy/security-tools/bin/python3 /home/cowboy/teamwork_projects/google_sites_workspace/scripts/publish_nuclide_google_sites.py --launch-chrome-cdp
+# 4. Publish updated single-embed pages to New Google Sites (Site ID 1ugiLYf_CPclccSTCIcjBy00cU6Ouwc_1)
+/home/cowboy/security-tools/bin/python3 /home/cowboy/teamwork_projects/google_sites_workspace/scripts/update_single_embed_google_sites.py --slugs home,research,gem --cdp-url http://127.0.0.1:9222
 ```
 
 ## Constitutional Boundaries

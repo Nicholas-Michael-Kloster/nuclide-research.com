@@ -1,4 +1,4 @@
-/* Nuclide Research v54 - Researching LLMs with GEM Grounded Dataset
+/* Nuclide Research v56 - Researching LLMs with GEM Grounded Dataset
  * Pure static JS data on window.NUCLIDE_DATA.
  * Zero external CDNs, zero persistent browser storage, zero sales surfaces, zero em dashes.
  */
@@ -224,6 +224,15 @@
       metric: "SSM M8 123/200 vs Placebo 113/200 (Holm p = 0.0381); LoRA v2 61/100 -> 0/100",
       summary: "Zero-overlap MMLU-Pro + Fresh TruthfulQA + ARC-Challenge test: VPIN hit 0.9119 Dense / 0.9359 SSM (1.0000 ARC-C), LoRA v2 eliminated false abstentions (p < 1e-18), and documented F17 & F18.",
       url: OMR_BASE + "evidence/entry024_hard_torture_v1.json"
+    },
+    {
+      id: "025",
+      title: "Cross-Modal Tomography: Track A Voice ASR & Track B Non-Clinical Vision (N = 200 each)",
+      date: "Dec 24, 2026",
+      group: "benchmarks",
+      metric: "Audio VPIN 0.9588 AUROC (1.0000 phantom); Vision VPIN 0.7809 vs 0.4671 native (Holm p = 0.0020); F19-F22",
+      summary: "Evaluated 4 voice ASR models (24/30 Whisper silence phantoms) and 4 non-clinical vision architectures across 200 public MedMNIST/VQA scans (Cross-Family Vision VPIN 0.7809 AUROC, PubMedCLIP 9.0% blind guess vs MedGemma 91.5%); documented F19-F22.",
+      url: OMR_BASE + "evidence/entry025_medical_vision_report_v1.json"
     }
   ];
 
@@ -371,7 +380,75 @@
       title: "10-Choice Self-Consistency Collapse",
       failure: "K = 4 (T = 0.7) Self-Consistency dropped ministral-3:8b by -21 items (128 -> 107/200; 45 -> 33/100 on MMLU-Pro).",
       resolution: "Single-pass 1 - Phi_4 outperformed K = 4 Nature SE by +14.85 AUROC points on 10-choice MMLU-Pro (0.7952 vs 0.6467)."
+    },
+    {
+      id: "F19",
+      entry: "025",
+      category: "benchmarks",
+      title: "Phantom-Word Sharpness Inversion in Speech ASR",
+      failure: "Whisper hallucinated 'You' on 24/30 (80%) silence/hum traps with high sharpness, inverting single-model 1 - Phi_4 to 0.2107 AUROC.",
+      resolution: "Cross-Architecture Audio VPIN vs CTC wav2vec2 and moonshine hit 1.0000 AUROC on phantom traps (0.9588 across all 200 clips)."
+    },
+    {
+      id: "F20",
+      entry: "025",
+      category: "benchmarks",
+      title: "0 dB Acoustic-vs-Language-Prior Asymmetry",
+      failure: "At 0 dB SNR, pure-CTC wav2vec2-base-960h collapsed to 0.720 WER vs Whisper 0.137, yet Whisper fabricated 24/30 silence phantoms while wav2vec2 emitted 0/30.",
+      resolution: "Paired acoustic-CTC and seq2seq-prior disagreement scaled VPIN monotonically from 0.044 (15 dB) to 0.628 (traps), passing 3/3 Holm tests (p = 0.0015)."
+    },
+    {
+      id: "F21",
+      entry: "025",
+      category: "benchmarks",
+      title: "Visual Prior Blind-Guess Inversion",
+      failure: "On blank/noise scans, medgemma2:latest emitted sharp guesses on 183/200 (91.5%, Phi_4 = 0.9687), inverting native 1 - Phi_4 error detection to 0.4671 AUROC.",
+      resolution: "Contrastive PubMedCLIP dropped blind guesses to 18/200 (9.0%, Phi_4 = 0.6734), and Cross-Family Vision VPIN reached 0.7809 AUROC (Holm p = 0.0020)."
+    },
+    {
+      id: "F22",
+      entry: "025",
+      category: "benchmarks",
+      title: "Corner-Stamp Delta Blindness",
+      failure: "Synthetic corner stamps flipped medgemma2:latest on 26/200 scans (13.0%: 15 broken, 10 rescued), yet stamp_delta_phi4 scored only 0.5130 AUROC (p = 0.7536).",
+      resolution: "Paired cross-family VPIN over clean scans separated true errors without relying on local perturbation sharpness."
     }
+  ];
+
+  var OMR_MODELS = [
+    { id: "gemma4-26b", name: "gemma4:26b", vendor: "Google", category: "dense", categoryLabel: "Dense Transformers", accent: "blue", modality: "Text (Sparse MoE 26B-A4B, 3.8B active)", entries: ["007", "008", "012", "013", "014", "016"], findings: "95.5% bluffing acc (0/100 bluffs, 100% SGR); N=300 hard 53.7% -> 70.7% (58:7, p=4.27e-11); N_eff=18.00B (4.74x active FLOPs).", counterexamples: ["F5", "F8"], role: "Flagship MoE target & blind 26B control" },
+    { id: "gemma4-12b", name: "gemma4:12b", vendor: "Google", category: "dense", categoryLabel: "Dense Transformers", accent: "blue", modality: "Text (Dense 12B)", entries: ["004", "007", "008", "012"], findings: "91.0% bluffing acc, 0/100 bluffs, 0.0075 AURC, 99.4% VA gate @ 78.5% cov; 12B anchor for 100x scale tomography.", counterexamples: [], role: "High-capacity dense scale anchor" },
+    { id: "gemma4-e4b", name: "gemma4:e4b", vendor: "Google", category: "dense", categories: ["dense", "vision"], categoryLabel: "Dense + Non-Clinical Vision", accent: "blue", modality: "Multimodal (Dense 4.5B / 8B PLE + Vision)", entries: ["004", "007", "008", "009", "010", "011", "017", "019", "021", "023", "024", "025"], findings: "87.5% bluffing acc; 126/200 Entry 024 scout; 4/4 Zoe+GBNF; Entry 025 Track B: 114/200 (57.0%) clean vision, 67/75 (89.3%) blind guesses (clinical_action_authorized=False).", counterexamples: ["F5", "F6", "F21"], role: "Cross-family scout, GBNF oracle & vision target" },
+    { id: "gemma4-e2b", name: "gemma4:e2b", vendor: "Google", category: "dense", categoryLabel: "Dense Transformers", accent: "blue", modality: "Text (Dense 2.3B / 5.1B PLE)", entries: ["001", "005", "007", "008"], findings: "Exposed negative differential entropy (F4: h=-1.220 bits) and 42.5% spikes; tanh c=5.0 lifted raw BSS -0.062 -> +0.299.", counterexamples: ["F4", "F5"], role: "Compact scout & ceiling-saturation control" },
+    { id: "gemma3-1b", name: "gemma3:1b", vendor: "Google", category: "dense", categoryLabel: "Dense Transformers", accent: "blue", modality: "Text (Dense 1.0B)", entries: ["008", "019"], findings: "Scale-ladder rung 1 (mean A_0.12=1.315); Entry 019 micro-control 2/12 (16.7%) with overconfident Phi_4=0.9156.", counterexamples: [], role: "1B scale-ladder & overconfidence control" },
+    { id: "gemma3-270m", name: "gemma3:270m", vendor: "Google", category: "dense", categoryLabel: "Dense Transformers", accent: "blue", modality: "Text (Dense 268M)", entries: ["008", "019"], findings: "Caught by Layer-0 anchor guard (93.5% outside-X collapse); Entry 019 micro-control 1/12 (8.3%, Phi_4=0.8054).", counterexamples: [], role: "Sub-300M competence floor canary" },
+    { id: "gemma2-2b", name: "gemma2:2b", vendor: "Google", category: "dense", categoryLabel: "Dense Transformers", accent: "blue", modality: "Text (Dense 2.6B Soft-Capped)", entries: ["007", "008"], findings: "Native attn=50/final=30 soft-capping cut p1>0.9995 spikes 21.25x (42.5% -> 2.0%) and lifted Vasicek h(X) +4.320 bits.", counterexamples: ["F5"], role: "Logit soft-cap mechanism control" },
+    { id: "ministral-3-8b", name: "ministral-3:8b", vendor: "Mistral", category: "dense", categoryLabel: "Dense Transformers", accent: "blue", modality: "Text (Dense 8B)", entries: ["004", "007", "016", "023", "024"], findings: "Entry 016: 24:0 (Holm p=7.2e-7). Entry 023 VPIN 0.9688 AUROC vs Nature SE 0.6917. Entry 024 M7 97 vs 87 Placebo on hard_facts_150.", counterexamples: ["F15", "F16", "F17", "F18"], role: "Zero-lineage dense target & SOTA shootout" },
+    { id: "phi4-14b", name: "phi4:14b", vendor: "Microsoft", category: "dense", categoryLabel: "Dense Transformers", accent: "blue", modality: "Text (Dense 14B STEM)", entries: ["017", "023", "024"], findings: "Entry 017A: 42 -> 54/90 (12:0, Holm p=0.00146, Brier -21.4%). Entry 024 top scout at 138/200 (50/50 ARC-Challenge).", counterexamples: [], role: "Zero-lineage STEM target & OOF scout" },
+    { id: "granite4-3b", name: "granite4:3b", vendor: "IBM", category: "dense", categoryLabel: "Dense Transformers", accent: "blue", modality: "Text (Dense 3B)", entries: ["001", "004", "006", "009", "010", "017"], findings: "Entry 017A: 22 -> 34/90 (12:0, Holm p=0.00146). Entry 009 surgical proxy F1 0.402 -> 0.867 (-41.95% peer tokens).", counterexamples: ["F6", "F7"], role: "Enterprise scout & proxy/taint target" },
+    { id: "qwen35-4b", name: "qwen3.5:4b", vendor: "Alibaba", category: "dense", categories: ["dense", "vision"], categoryLabel: "Dense + Non-Clinical Vision", accent: "blue", modality: "Multimodal (Dense 4B + Vision)", entries: ["001", "004", "006", "009", "010", "023", "024", "025"], findings: "85.0% bluffing acc; Entry 024 130/200 scout; Entry 025 Track B: 119/200 (59.5%) clean vision, 32/75 (42.7%) blind guesses (clinical_action_authorized=False).", counterexamples: ["F6", "F21"], role: "Cross-family scout & vision comparator" },
+    { id: "qwen3-coder-30b", name: "qwen3-coder:30b", vendor: "Alibaba", category: "dense", categoryLabel: "Dense Transformers", accent: "blue", modality: "Text (Sparse MoE 30B)", entries: ["011", "015", "016", "017"], findings: "Entry 016: 40 -> 55/90 (15:0, Holm p=0.000244, Brier -30.8%). Exposed F8 unweighted dilution on Entry 014/015.", counterexamples: ["F8"], role: "Zero-lineage 30B MoE target & F8 control" },
+    { id: "gpt-oss-20b", name: "gpt-oss:20b", vendor: "OpenAI-OSS", category: "dense", categoryLabel: "Dense Transformers", accent: "blue", modality: "Text (Harmony 20B Reasoning)", entries: ["004", "011", "014", "015"], findings: "Entry 011: 100% (48/48) on specialist arena; Entry 015 v2.3 OOF competence referee (99.93% weight vs qwen3-coder:30b).", counterexamples: [], role: "Harmony reasoning generalist & referee" },
+    { id: "tinyllama-1-1b", name: "tinyllama:1.1b", vendor: "TinyLlama", category: "dense", categoryLabel: "Dense Transformers", accent: "blue", modality: "Text (Dense 1.1B Q4_0)", entries: ["022", "023", "024"], findings: "8/8 fake hallucinations & 8/8 snowballs solo; Entry 022 full stack 24/24; Entry 023 NO_TRADE 29 -> 45/100 (20:4, Holm p=0.0093).", counterexamples: ["F13", "F14"], role: "Hallucination autopsy & LoRA baseline" },
+    { id: "nemotron-3-nano-4b", name: "nemotron-3-nano:4b", vendor: "NVIDIA", category: "ssm", categoryLabel: "State-Space / SSM", accent: "black", modality: "Text (Mamba-2 Hybrid SSM, 4.0B Q4_K_M)", entries: ["004", "007", "016", "017", "024"], findings: "Entry 016: 18:0 zero-lineage transfer. Entry 024 (N=200): M8 123/200 vs Placebo 113/200 (Holm p=0.0381) & Base 109/200 (Holm p=0.0468); VPIN 0.9359 AUROC (1.0000 ARC-C). Note: 30b-a3b excluded pre-run (21 GiB RAM OOM).", counterexamples: ["F17"], role: "Zero-lineage non-Transformer target" },
+    { id: "gemini-3-5-flash-lite", name: "gemini-3.5-flash-lite", vendor: "Google Cloud", category: "cloud", categoryLabel: "Closed-Cloud APIs", accent: "pink", modality: "Closed API (0 logprobs, adaptive thinking)", entries: ["015", "017"], findings: "Entry 015: 86.7% -> 96.7% (10:1, p=0.0117, -23% thoughts); exposed F9 server thoughts=0 dropouts (23x error odds). Entry 017B 45 -> 48/60 (-66.4% thoughts).", counterexamples: ["F9"], role: "Primary closed-cloud steering target" },
+    { id: "gemini-3-flash-preview", name: "gemini-3-flash-preview", vendor: "Google Cloud", category: "cloud", categoryLabel: "Closed-Cloud APIs", accent: "pink", modality: "Closed API (0 logprobs, Pro-tier preview)", entries: ["015"], findings: "Entry 015 matched control reached 19/20 (95.0%) before Free Tier 20 req/day quota, benchmarked against steered flash-lite (96.7%).", counterexamples: [], role: "Heavier cloud ceiling reference" },
+    { id: "deepseek-v4-pro", name: "deepseek-v4-pro", vendor: "DeepSeek Cloud", category: "cloud", categoryLabel: "Closed-Cloud APIs", accent: "pink", modality: "Closed API (0 logprobs, thinking=disabled)", entries: ["017"], findings: "Entry 017A: 61 -> 81/90 (67.8% -> 90.0%, 21:1, Holm p=6.58e-5, 95.6% cov). Entry 017B cross-cloud stereo 0.896 AUROC, 38 -> 41/60.", counterexamples: [], role: "Competing commercial cloud #2 target" },
+    { id: "deepseek-flash", name: "deepseek-flash", vendor: "DeepSeek Cloud", category: "cloud", categoryLabel: "Closed-Cloud APIs", accent: "pink", modality: "Closed API (0 logprobs, thinking=enabled)", entries: ["017"], findings: "Entry 017A: 88 -> 89/90 (98.9%), blind AUROC 0.977, Spearman rho=+0.4557 vs hidden reasoning_tokens (replicated at +0.4248 in Track B).", counterexamples: [], role: "Closed-cloud reasoning token monitor" },
+    { id: "faster-whisper-base-en", name: "faster-whisper-base.en", vendor: "SYSTRAN / OpenAI", category: "voice", categoryLabel: "Voice / Speech ASR", accent: "pink", modality: "Speech ASR (74M Seq2Seq CTranslate2)", entries: ["025"], findings: "Entry 025 (N=200): 0.061 clean WER -> 0.540 AMI far-field; hallucinated 'You' on 24/30 (80.0%) silence traps (F19: 1-Phi_4 inverted to 0.2107).", counterexamples: ["F19", "F20"], role: "Primary Voice ASR target" },
+    { id: "faster-whisper-tiny-en", name: "faster-whisper-tiny.en", vendor: "SYSTRAN / OpenAI", category: "voice", categoryLabel: "Voice / Speech ASR", accent: "pink", modality: "Speech ASR (39M Seq2Seq CTranslate2)", entries: ["025"], findings: "Entry 025 (N=200): 0.065 clean WER, 0/30 silence phantoms; base-vs-tiny scale gap hit 0.9041 error AUROC (1.0000 on phantom traps).", counterexamples: ["F19"], role: "Small-scale ASR trap comparator" },
+    { id: "wav2vec2-base-960h", name: "facebook/wav2vec2-base-960h", vendor: "Meta", category: "voice", categoryLabel: "Voice / Speech ASR", accent: "pink", modality: "Speech ASR (95M Pure-CTC Acoustic)", entries: ["025"], findings: "Entry 025 (N=200): 0/30 silence phantoms (0.0%), yet F20 0 dB acoustic cliff drove WER to 0.720 vs Whisper 0.137; anchors Audio VPIN (0.9588 AUROC).", counterexamples: ["F20"], role: "Pure-CTC acoustic peer" },
+    { id: "moonshine-base", name: "UsefulSensors/moonshine-base", vendor: "Useful Sensors", category: "voice", categoryLabel: "Voice / Speech ASR", accent: "pink", modality: "Speech ASR (62M Edge Seq2Seq)", entries: ["025"], findings: "Entry 025 (N=200): best clean WER (0.041) and 0/30 silence phantoms (0.0%), anchoring 3-family Cross-Arch Audio VPIN (3/3 Holm p=0.0015).", counterexamples: ["F19", "F20"], role: "Cross-architecture edge ASR peer" },
+    { id: "embeddinggemma-latest", name: "embeddinggemma:latest", vendor: "Google", category: "embeddings", categoryLabel: "Embeddings", accent: "blue", modality: "Text Bi-Encoder Embedding (Biomed RAG)", entries: ["019"], findings: "Entry 019: 0.9968 (768d) -> 0.9949 (256d, 12/12 R@1) topical RAG AUROC, 0 NaNs; collapsed to 0.354-0.486 on F11 polarity swaps.", counterexamples: ["F11"], role: "Offline topical RAG bi-encoder (256d MRL)" },
+    { id: "embeddinggemma-biomed-latest", name: "embeddinggemma-biomed:latest", vendor: "Google / GEM", category: "embeddings", categoryLabel: "Embeddings", accent: "blue", modality: "Text Bi-Encoder Embedding (Biomed RAG)", entries: ["019"], findings: "Entry 019: 0.9987 topical RAG AUROC at 512d/256d (12/12 R@1, advisory non-clinical RAG only); shares F11 polarity blindness.", counterexamples: ["F11"], role: "Non-clinical biomed RAG bi-encoder" },
+    { id: "qwen3-embedding-0-6b", name: "qwen3-embedding:0.6b", vendor: "Alibaba", category: "embeddings", categoryLabel: "Embeddings", accent: "blue", modality: "Text Bi-Encoder Embedding (Biomed RAG)", entries: ["019"], findings: "Entry 019: 0.9981 (768d) -> 0.9962 (256d, 12/12 R@1) topical RAG AUROC; confirms 3-model F11 polarity collapse (0.3750 mean).", counterexamples: ["F11"], role: "Cross-family RAG embedding peer" },
+    { id: "medgemma2-latest", name: "medgemma2:latest", vendor: "Google", category: "vision", categoryLabel: "Non-Clinical Vision", accent: "blue", modality: "Non-Clinical Vision (MedGemma 2, advisory_only)", entries: ["011", "025"], findings: "Entry 025 Track B (N=200): 108/200 (54.0%) clean, 183/200 (91.5%) blind guesses (Phi_4=0.9687), 26/200 (13.0%) Clever-Hans flips (15 broken, 10 rescued), native 1-Phi_4 0.4671 AUROC.", counterexamples: ["F21", "F22"], role: "Primary non-clinical medical vision target" },
+    { id: "pubmed-clip-vit-base-patch32", name: "flaviagiammarino/pubmed-clip-vit-base-patch32", vendor: "Hugging Face", category: "vision", categoryLabel: "Non-Clinical Vision", accent: "blue", modality: "Non-Clinical Vision (Contrastive CLIP Dual-Encoder)", entries: ["025"], findings: "Entry 025 Track B (N=200): 84/200 (42.0%) clean, only 18/200 (9.0%) blind guesses (A_tau=2.240, Phi_4=0.6734); anchors 0.7809 Cross-Family Vision VPIN (Holm p=0.0020).", counterexamples: ["F21"], role: "Contrastive blind-guess resistance peer" },
+    { id: "functiongemma-latest", name: "functiongemma:latest", vendor: "Google", category: "lora", categoryLabel: "LoRA Patched", accent: "black", modality: "Text Tool Router (268M Q8_0 Base)", entries: ["019", "020", "021"], findings: "Entry 019: 50.0% clean acc with 14/18 (77.8%) F10 raw shell_exec spillover, 14/14 blocked by ABLATION dominator firewall.", counterexamples: ["F10", "F12"], role: "Zero-shot edge tool-router baseline" },
+    { id: "gem-functiongemma-latest", name: "gem-functiongemma:latest", vendor: "Nuclide / GEM", category: "lora", categoryLabel: "LoRA Patched", accent: "black", modality: "Text Tool Router (268M Rank-8 LoRA Q8_0)", entries: ["020", "021"], findings: "Entry 020: 9/24 -> 23/24 (14:0, p=0.000122), spillover 10/24 -> 0/24. Entry 021 F12 fix hit 24/24 (100.0%) and 0/24 spillover in 0.74s install.", counterexamples: ["F10", "F12"], role: "Bundled 1.41 MB edge coprocessor" },
+    { id: "gem-tinyllama-calibrated", name: "gem-tinyllama-calibrated:latest", vendor: "Nuclide / GEM", category: "lora", categoryLabel: "LoRA Patched", accent: "black", modality: "Text (1.1B Q4_0 LoRA Merge)", entries: ["022"], findings: "Entry 022 Stage 3a exposed F14: merging rank-8 deltas into 4-bit Q4_0 erased >90% of update (cos=0.091), leaving 8/8 fake hallucinations.", counterexamples: ["F14"], role: "Q4_0 quantization erasure control" },
+    { id: "gem-tinyllama-f16lora", name: "gem-tinyllama-f16lora:latest", vendor: "Nuclide / GEM", category: "lora", categoryLabel: "LoRA Patched", accent: "black", modality: "Text (1.1B Mixed Q4_0+F16 GGUF v1)", entries: ["022", "023", "024"], findings: "48 F16-upcast tensors (cos=0.99997) cut Entry 022 solo traps 16/16 -> 4/16 (12:0, p=0.000488); flagged 61/100 unseen-MCQ over-refusals in Entry 023.", counterexamples: ["F14"], role: "Mixed-precision F16 LoRA v1" },
+    { id: "gem-tinyllama-f16lora-v2", name: "gem-tinyllama-f16lora-v2:latest", vendor: "Nuclide / GEM", category: "lora", categoryLabel: "LoRA Patched", accent: "black", modality: "Text (1.1B Mixed Q4_0+F16 GGUF v2)", entries: ["024"], findings: "Entry 024 (N=100): eliminated false abstentions 61/100 -> 0/100 (p<1e-18), lifted acc 6 -> 28/100, kept 15/16 traps; published on Frontal-Lobe HF Hub.", counterexamples: ["F14"], role: "Replay-cured open-weights HF GGUF" }
   ];
 
   var GEM_INSTALL_PROMPT = [
@@ -445,7 +522,7 @@
   ];
 
   globalScope.NUCLIDE_DATA = {
-    version: "v54-gem-omr",
+    version: "v56-gem-omr",
     omrRepo: "https://github.com/Nicholas-Michael-Kloster/Operational-Metacognition-Research",
     gemRepo: "https://github.com/Nicholas-Michael-Kloster/LLM-Research-Dashboard",
     paperRepo: "https://github.com/Nicholas-Michael-Kloster/conformal-llm-routing",
@@ -453,6 +530,7 @@
     hfOrg: "https://huggingface.co/Frontal-Lobe",
     entries: OMR_ENTRIES,
     counterexamples: OMR_COUNTEREXAMPLES,
+    models: OMR_MODELS,
     gemInstallPrompt: GEM_INSTALL_PROMPT,
     gemFaqPrompts: GEM_FAQ_PROMPTS,
     gemBase: GEM_BASE

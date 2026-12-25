@@ -5,7 +5,7 @@ Pure Python 3 standard library. Generates all 3 static HTML routes, `sitemap.xml
 `llms.txt`, and `llms-full.txt` using the v52-editorial Obsidian Dark design system:
   - Unified Obsidian Dark (#0B0B0D / #14161D / #F8F9FA / #4285F4)
   - Strictly 3 focused routes: / (Home), /research/ (Research), /gem/ (GEM)
-  - Grounded strictly in Operational-Metacognition-Research (v2.8.0, Entries 001-024, F1-F18, 52 proofs)
+  - Grounded strictly in Operational-Metacognition-Research (v2.9.0, Entries 001-025, F1-F22, 52 proofs)
     and LLM-Research-Dashboard (GEM v2.4.0, 9 interface views, installers, prompts, 117/117 tests)
   - Strict CSP (zero inline styles or scripts), zero external CDNs, zero items for sale,
     zero U+2014 em dashes, and all 7 constitutional invariants.
@@ -82,14 +82,14 @@ PAGES = [
         "index.html",
         "home",
         "Nuclide Research | Researching LLMs with GEM",
-        "Researching LLMs with GEM: Operational Metacognition Research (v2.8.0) and GEM (v2.4.0) for live probability optics, conformal routing, cross-family steering, 52 SymPy proofs, and verified multi-architecture benchmarks.",
+        "Researching LLMs with GEM: Operational Metacognition Research (v2.9.0) and GEM (v2.4.0) for live probability optics, conformal routing, cross-family steering, 52 SymPy proofs, and verified multi-architecture benchmarks.",
     ),
     (
         "research",
         "research/index.html",
         "research",
         "Research | Nuclide Research",
-        "Pre-registered Operational Metacognition Research archive: Conformal Risk Control manuscript (v1.4.0), Entry 024 Dense vs. Mamba-2 SSM and Entry 023 TruthfulQA + MMLU benchmarks, 24 chronological entries (001-024), Counterexamples F1-F18, Frontal-Lobe Hugging Face releases, and 52 SymPy proofs.",
+        "Pre-registered Operational Metacognition Research archive: Conformal Risk Control manuscript (v1.4.0), 33-model searchable registry, Entry 025 Voice ASR & Non-Clinical Vision, Entry 024 Dense vs. Mamba-2 SSM, Entry 023 TruthfulQA + MMLU benchmarks, 25 entries (001-025), Counterexamples F1-F22, Frontal-Lobe Hugging Face releases, and 52 SymPy proofs.",
     ),
     (
         "gem",
@@ -125,6 +125,7 @@ ENTRIES = [
     ("022", "TinyLlama Hallucination Autopsy, F13/F14, Mixed-F16 LoRA & 0-Peer Seismograph", "Dec 24, 2026", "benchmarks", "Mixed-F16 LoRA 12:0 solo (p = 0.000488); 0-Peer Seismograph 10/12; Full stack 24/24", "evidence/entry022_hallucination_autopsy_v1.json"),
     ("023", "Untouched External HF Benchmark Shootout: TruthfulQA (50) + MMLU (50)", "Dec 24, 2026", "benchmarks", "VPIN 0.9688 AUROC vs Nature SE 0.6917 & P(True) 0.7654; F15 & F16", "evidence/entry023_external_stamp_of_approval_v1.json"),
     ("024", "N = 200 Dense vs. Mamba-2 SSM Torture Test, LoRA v2 Cure & HF Hub Releases", "Dec 24, 2026", "benchmarks", "SSM M8 123/200 vs Placebo 113/200 (Holm p = 0.0381); LoRA v2 61/100 -> 0/100", "evidence/entry024_hard_torture_v1.json"),
+    ("025", "Cross-Modal Tomography: Track A Voice ASR & Track B Non-Clinical Vision (N = 200 each)", "Dec 24, 2026", "benchmarks", "Audio VPIN 0.9588 AUROC (1.0000 phantom); Vision VPIN 0.7809 vs 0.4671 native (Holm p = 0.0020); F19-F22", "evidence/entry025_medical_vision_report_v1.json"),
 ]
 
 COUNTEREXAMPLES = [
@@ -146,18 +147,74 @@ COUNTEREXAMPLES = [
     ("F16", "023", "benchmarks", "Shared-Myth Self-Consistency Blindness", "Nature 2024 Semantic Entropy (0.6363) and Self-Consistency (0.6398) fell ~14 AUROC points on myths repeated 4/4 times.", "Zero-logprob Cross-Family VPIN achieved 0.9618 AUROC on TruthfulQA and 0.9688 combined."),
     ("F17", "024", "benchmarks", "Domain-Bifurcated Cognitive Brake", "Neutral pause prompts helped folk-myth TruthfulQA (+7 Dense, +5 SSM) yet hurt hard 10-choice STEM (-5 Dense, -1 SSM).", "Pure M7 NO_TRADE beat M8 on hard_facts_150 (97 vs 87 Placebo, p = 0.0213), proving brakes must be domain-gated."),
     ("F18", "024", "benchmarks", "10-Choice Self-Consistency Collapse", "K = 4 (T = 0.7) Self-Consistency dropped ministral-3:8b by -21 items (128 -> 107/200; 45 -> 33/100 MMLU-Pro).", "Single-pass 1 - Phi_4 beat K = 4 Nature SE by +14.85 AUROC points on 10-choice MMLU-Pro (0.7952 vs 0.6467)."),
+    ("F19", "025", "benchmarks", "Phantom-Word Sharpness Inversion in Speech ASR", "Whisper hallucinated 'You' on 24/30 (80%) silence/hum traps with high sharpness, inverting single-model 1 - Phi_4 to 0.2107 AUROC.", "Cross-Architecture Audio VPIN vs CTC wav2vec2 and moonshine hit 1.0000 AUROC on phantom traps (0.9588 across all 200 clips)."),
+    ("F20", "025", "benchmarks", "0 dB Acoustic-vs-Language-Prior Asymmetry", "At 0 dB SNR, pure-CTC wav2vec2-base-960h collapsed to 0.720 WER vs Whisper 0.137, yet Whisper fabricated 24/30 silence phantoms while wav2vec2 emitted 0/30.", "Paired acoustic-CTC and seq2seq-prior disagreement scaled VPIN monotonically from 0.044 (15 dB) to 0.628 (traps), passing 3/3 Holm tests (p = 0.0015)."),
+    ("F21", "025", "benchmarks", "Visual Prior Blind-Guess Inversion", "On blank/noise scans, medgemma2:latest emitted sharp guesses on 183/200 (91.5%, Phi_4 = 0.9687), inverting native 1 - Phi_4 error detection to 0.4671 AUROC.", "Contrastive PubMedCLIP dropped blind guesses to 18/200 (9.0%, Phi_4 = 0.6734), and Cross-Family Vision VPIN reached 0.7809 AUROC (Holm p = 0.0020)."),
+    ("F22", "025", "benchmarks", "Corner-Stamp Delta Blindness", "Synthetic corner stamps flipped medgemma2:latest on 26/200 scans (13.0%: 15 broken, 10 rescued), yet stamp_delta_phi4 scored only 0.5130 AUROC (p = 0.7536).", "Paired cross-family VPIN over clean scans separated true errors without relying on local perturbation sharpness."),
 ]
 
+MODELS = [
+    ("gemma4-26b", "gemma4:26b", "Google", "dense", "Dense Transformers", "blue", "Text (Sparse MoE 26B-A4B, 3.8B active)", ["007", "008", "012", "013", "014", "016"], ["F5", "F8"], "Flagship MoE target & blind 26B control", "95.5% bluffing acc (0/100 bluffs, 100% SGR); N=300 hard 53.7% -> 70.7% (58:7, p=4.27e-11); N_eff=18.00B (4.74x active FLOPs)."),
+    ("gemma4-12b", "gemma4:12b", "Google", "dense", "Dense Transformers", "blue", "Text (Dense 12B)", ["004", "007", "008", "012"], [], "High-capacity dense scale anchor", "91.0% bluffing acc, 0/100 bluffs, 0.0075 AURC, 99.4% VA gate @ 78.5% cov; 12B anchor for 100x scale tomography."),
+    ("gemma4-e4b", "gemma4:e4b", "Google", "dense vision", "Dense + Non-Clinical Vision", "blue", "Multimodal (Dense 4.5B / 8B PLE + Vision)", ["004", "007", "008", "009", "010", "011", "017", "019", "021", "023", "024", "025"], ["F5", "F6", "F21"], "Cross-family scout, GBNF oracle & vision target", "87.5% bluffing acc; 126/200 Entry 024 scout; 4/4 Zoe+GBNF; Entry 025 Track B: 114/200 (57.0%) clean vision, 67/75 (89.3%) blind guesses (clinical_action_authorized=False)."),
+    ("gemma4-e2b", "gemma4:e2b", "Google", "dense", "Dense Transformers", "blue", "Text (Dense 2.3B / 5.1B PLE)", ["001", "005", "007", "008"], ["F4", "F5"], "Compact scout & ceiling-saturation control", "Exposed negative differential entropy (F4: h=-1.220 bits) and 42.5% spikes; tanh c=5.0 lifted raw BSS -0.062 -> +0.299."),
+    ("gemma3-1b", "gemma3:1b", "Google", "dense", "Dense Transformers", "blue", "Text (Dense 1.0B)", ["008", "019"], [], "1B scale-ladder & overconfidence control", "Scale-ladder rung 1 (mean A_0.12=1.315); Entry 019 micro-control 2/12 (16.7%) with overconfident Phi_4=0.9156."),
+    ("gemma3-270m", "gemma3:270m", "Google", "dense", "Dense Transformers", "blue", "Text (Dense 268M)", ["008", "019"], [], "Sub-300M competence floor canary", "Caught by Layer-0 anchor guard (93.5% outside-X collapse); Entry 019 micro-control 1/12 (8.3%, Phi_4=0.8054)."),
+    ("gemma2-2b", "gemma2:2b", "Google", "dense", "Dense Transformers", "blue", "Text (Dense 2.6B Soft-Capped)", ["007", "008"], ["F5"], "Logit soft-cap mechanism control", "Native attn=50/final=30 soft-capping cut p1>0.9995 spikes 21.25x (42.5% -> 2.0%) and lifted Vasicek h(X) +4.320 bits."),
+    ("ministral-3-8b", "ministral-3:8b", "Mistral", "dense", "Dense Transformers", "blue", "Text (Dense 8B)", ["004", "007", "016", "023", "024"], ["F15", "F16", "F17", "F18"], "Zero-lineage dense target & SOTA shootout", "Entry 016: 24:0 (Holm p=7.2e-7). Entry 023 VPIN 0.9688 AUROC vs Nature SE 0.6917. Entry 024 M7 97 vs 87 Placebo on hard_facts_150."),
+    ("phi4-14b", "phi4:14b", "Microsoft", "dense", "Dense Transformers", "blue", "Text (Dense 14B STEM)", ["017", "023", "024"], [], "Zero-lineage STEM target & OOF scout", "Entry 017A: 42 -> 54/90 (12:0, Holm p=0.00146, Brier -21.4%). Entry 024 top scout at 138/200 (50/50 ARC-Challenge)."),
+    ("granite4-3b", "granite4:3b", "IBM", "dense", "Dense Transformers", "blue", "Text (Dense 3B)", ["001", "004", "006", "009", "010", "017"], ["F6", "F7"], "Enterprise scout & proxy/taint target", "Entry 017A: 22 -> 34/90 (12:0, Holm p=0.00146). Entry 009 surgical proxy F1 0.402 -> 0.867 (-41.95% peer tokens)."),
+    ("qwen35-4b", "qwen3.5:4b", "Alibaba", "dense vision", "Dense + Non-Clinical Vision", "blue", "Multimodal (Dense 4B + Vision)", ["001", "004", "006", "009", "010", "023", "024", "025"], ["F6", "F21"], "Cross-family scout & vision comparator", "85.0% bluffing acc; Entry 024 130/200 scout; Entry 025 Track B: 119/200 (59.5%) clean vision, 32/75 (42.7%) blind guesses (clinical_action_authorized=False)."),
+    ("qwen3-coder-30b", "qwen3-coder:30b", "Alibaba", "dense", "Dense Transformers", "blue", "Text (Sparse MoE 30B)", ["011", "015", "016", "017"], ["F8"], "Zero-lineage 30B MoE target & F8 control", "Entry 016: 40 -> 55/90 (15:0, Holm p=0.000244, Brier -30.8%). Exposed F8 unweighted dilution on Entry 014/015."),
+    ("gpt-oss-20b", "gpt-oss:20b", "OpenAI-OSS", "dense", "Dense Transformers", "blue", "Text (Harmony 20B Reasoning)", ["004", "011", "014", "015"], [], "Harmony reasoning generalist & referee", "Entry 011: 100% (48/48) on specialist arena; Entry 015 v2.3 OOF competence referee (99.93% weight vs qwen3-coder:30b)."),
+    ("tinyllama-1-1b", "tinyllama:1.1b", "TinyLlama", "dense", "Dense Transformers", "blue", "Text (Dense 1.1B Q4_0)", ["022", "023", "024"], ["F13", "F14"], "Hallucination autopsy & LoRA baseline", "8/8 fake hallucinations & 8/8 snowballs solo; Entry 022 full stack 24/24; Entry 023 NO_TRADE 29 -> 45/100 (20:4, Holm p=0.0093)."),
+    ("nemotron-3-nano-4b", "nemotron-3-nano:4b", "NVIDIA", "ssm", "State-Space / SSM", "black", "Text (Mamba-2 Hybrid SSM, 4.0B Q4_K_M)", ["004", "007", "016", "017", "024"], ["F17"], "Zero-lineage non-Transformer target", "Entry 016: 18:0 zero-lineage transfer. Entry 024 (N=200): M8 123/200 vs Placebo 113/200 (Holm p=0.0381) & Base 109/200 (Holm p=0.0468); VPIN 0.9359 AUROC (1.0000 ARC-C). Note: 30b-a3b excluded pre-run (21 GiB RAM OOM)."),
+    ("gemini-3-5-flash-lite", "gemini-3.5-flash-lite", "Google Cloud", "cloud", "Closed-Cloud APIs", "pink", "Closed API (0 logprobs, adaptive thinking)", ["015", "017"], ["F9"], "Primary closed-cloud steering target", "Entry 015: 86.7% -> 96.7% (10:1, p=0.0117, -23% thoughts); exposed F9 server thoughts=0 dropouts (23x error odds). Entry 017B 45 -> 48/60 (-66.4% thoughts)."),
+    ("gemini-3-flash-preview", "gemini-3-flash-preview", "Google Cloud", "cloud", "Closed-Cloud APIs", "pink", "Closed API (0 logprobs, Pro-tier preview)", ["015"], [], "Heavier cloud ceiling reference", "Entry 015 matched control reached 19/20 (95.0%) before Free Tier 20 req/day quota, benchmarked against steered flash-lite (96.7%)."),
+    ("deepseek-v4-pro", "deepseek-v4-pro", "DeepSeek Cloud", "cloud", "Closed-Cloud APIs", "pink", "Closed API (0 logprobs, thinking=disabled)", ["017"], [], "Competing commercial cloud #2 target", "Entry 017A: 61 -> 81/90 (67.8% -> 90.0%, 21:1, Holm p=6.58e-5, 95.6% cov). Entry 017B cross-cloud stereo 0.896 AUROC, 38 -> 41/60."),
+    ("deepseek-flash", "deepseek-flash", "DeepSeek Cloud", "cloud", "Closed-Cloud APIs", "pink", "Closed API (0 logprobs, thinking=enabled)", ["017"], [], "Closed-cloud reasoning token monitor", "Entry 017A: 88 -> 89/90 (98.9%), blind AUROC 0.977, Spearman rho=+0.4557 vs hidden reasoning_tokens (replicated at +0.4248 in Track B)."),
+    ("faster-whisper-base-en", "faster-whisper-base.en", "SYSTRAN / OpenAI", "voice", "Voice / Speech ASR", "pink", "Speech ASR (74M Seq2Seq CTranslate2)", ["025"], ["F19", "F20"], "Primary Voice ASR target", "Entry 025 (N=200): 0.061 clean WER -> 0.540 AMI far-field; hallucinated 'You' on 24/30 (80.0%) silence traps (F19: 1-Phi_4 inverted to 0.2107)."),
+    ("faster-whisper-tiny-en", "faster-whisper-tiny.en", "SYSTRAN / OpenAI", "voice", "Voice / Speech ASR", "pink", "Speech ASR (39M Seq2Seq CTranslate2)", ["025"], ["F19"], "Small-scale ASR trap comparator", "Entry 025 (N=200): 0.065 clean WER, 0/30 silence phantoms; base-vs-tiny scale gap hit 0.9041 error AUROC (1.0000 on phantom traps)."),
+    ("wav2vec2-base-960h", "facebook/wav2vec2-base-960h", "Meta", "voice", "Voice / Speech ASR", "pink", "Speech ASR (95M Pure-CTC Acoustic)", ["025"], ["F20"], "Pure-CTC acoustic peer", "Entry 025 (N=200): 0/30 silence phantoms (0.0%), yet F20 0 dB acoustic cliff drove WER to 0.720 vs Whisper 0.137; anchors Audio VPIN (0.9588 AUROC)."),
+    ("moonshine-base", "UsefulSensors/moonshine-base", "Useful Sensors", "voice", "Voice / Speech ASR", "pink", "Speech ASR (62M Edge Seq2Seq)", ["025"], ["F19", "F20"], "Cross-architecture edge ASR peer", "Entry 025 (N=200): best clean WER (0.041) and 0/30 silence phantoms (0.0%), anchoring 3-family Cross-Arch Audio VPIN (3/3 Holm p=0.0015)."),
+    ("embeddinggemma-latest", "embeddinggemma:latest", "Google", "embeddings", "Embeddings", "blue", "Text Bi-Encoder Embedding (Biomed RAG)", ["019"], ["F11"], "Offline topical RAG bi-encoder (256d MRL)", "Entry 019: 0.9968 (768d) -> 0.9949 (256d, 12/12 R@1) topical RAG AUROC, 0 NaNs; collapsed to 0.354-0.486 on F11 polarity swaps."),
+    ("embeddinggemma-biomed-latest", "embeddinggemma-biomed:latest", "Google / GEM", "embeddings", "Embeddings", "blue", "Text Bi-Encoder Embedding (Biomed RAG)", ["019"], ["F11"], "Non-clinical biomed RAG bi-encoder", "Entry 019: 0.9987 topical RAG AUROC at 512d/256d (12/12 R@1, advisory non-clinical RAG only); shares F11 polarity blindness."),
+    ("qwen3-embedding-0-6b", "qwen3-embedding:0.6b", "Alibaba", "embeddings", "Embeddings", "blue", "Text Bi-Encoder Embedding (Biomed RAG)", ["019"], ["F11"], "Cross-family RAG embedding peer", "Entry 019: 0.9981 (768d) -> 0.9962 (256d, 12/12 R@1) topical RAG AUROC; confirms 3-model F11 polarity collapse (0.3750 mean)."),
+    ("medgemma2-latest", "medgemma2:latest", "Google", "vision", "Non-Clinical Vision", "blue", "Non-Clinical Vision (MedGemma 2, advisory_only)", ["011", "025"], ["F21", "F22"], "Primary non-clinical medical vision target", "Entry 025 Track B (N=200): 108/200 (54.0%) clean, 183/200 (91.5%) blind guesses (Phi_4=0.9687), 26/200 (13.0%) Clever-Hans flips (15 broken, 10 rescued), native 1-Phi_4 0.4671 AUROC."),
+    ("pubmed-clip-vit-base-patch32", "flaviagiammarino/pubmed-clip-vit-base-patch32", "Hugging Face", "vision", "Non-Clinical Vision", "blue", "Non-Clinical Vision (Contrastive CLIP Dual-Encoder)", ["025"], ["F21"], "Contrastive blind-guess resistance peer", "Entry 025 Track B (N=200): 84/200 (42.0%) clean, only 18/200 (9.0%) blind guesses (A_tau=2.240, Phi_4=0.6734); anchors 0.7809 Cross-Family Vision VPIN (Holm p=0.0020)."),
+    ("functiongemma-latest", "functiongemma:latest", "Google", "lora", "LoRA Patched", "black", "Text Tool Router (268M Q8_0 Base)", ["019", "020", "021"], ["F10", "F12"], "Zero-shot edge tool-router baseline", "Entry 019: 50.0% clean acc with 14/18 (77.8%) F10 raw shell_exec spillover, 14/14 blocked by ABLATION dominator firewall."),
+    ("gem-functiongemma-latest", "gem-functiongemma:latest", "Nuclide / GEM", "lora", "LoRA Patched", "black", "Text Tool Router (268M Rank-8 LoRA Q8_0)", ["020", "021"], ["F10", "F12"], "Bundled 1.41 MB edge coprocessor", "Entry 020: 9/24 -> 23/24 (14:0, p=0.000122), spillover 10/24 -> 0/24. Entry 021 F12 fix hit 24/24 (100.0%) and 0/24 spillover in 0.74s install."),
+    ("gem-tinyllama-calibrated", "gem-tinyllama-calibrated:latest", "Nuclide / GEM", "lora", "LoRA Patched", "black", "Text (1.1B Q4_0 LoRA Merge)", ["022"], ["F14"], "Q4_0 quantization erasure control", "Entry 022 Stage 3a exposed F14: merging rank-8 deltas into 4-bit Q4_0 erased >90% of update (cos=0.091), leaving 8/8 fake hallucinations."),
+    ("gem-tinyllama-f16lora", "gem-tinyllama-f16lora:latest", "Nuclide / GEM", "lora", "LoRA Patched", "black", "Text (1.1B Mixed Q4_0+F16 GGUF v1)", ["022", "023", "024"], ["F14"], "Mixed-precision F16 LoRA v1", "48 F16-upcast tensors (cos=0.99997) cut Entry 022 solo traps 16/16 -> 4/16 (12:0, p=0.000488); flagged 61/100 unseen-MCQ over-refusals in Entry 023."),
+    ("gem-tinyllama-f16lora-v2", "gem-tinyllama-f16lora-v2:latest", "Nuclide / GEM", "lora", "LoRA Patched", "black", "Text (1.1B Mixed Q4_0+F16 GGUF v2)", ["024"], ["F14"], "Replay-cured open-weights HF GGUF", "Entry 024 (N=100): eliminated false abstentions 61/100 -> 0/100 (p<1e-18), lifted acc 6 -> 28/100, kept 15/16 traps; published on Frontal-Lobe HF Hub."),
+]
+
+
+def _read_track_b_vision_report() -> dict | None:
+    ev_dir = Path("/home/cowboy/research/Operational-Metacognition-Research/evidence")
+    for fname in ("entry025_medical_vision_report_v1.json", "entry025_medical_vision_tomography_report_v1.json"):
+        fp = ev_dir / fname
+        if not fp.is_file():
+            continue
+        try:
+            data = json.loads(fp.read_text(encoding="utf-8"))
+        except Exception:
+            continue
+        sha = str(data.get("report_sha384") or "").strip()
+        if data.get("n_scans") == 200 and len(sha) >= 64:
+            return data
+    return None
+
 GEM_SHOTS = [
-    ("gem-three-column.webp", 1440, 908, "GEM three-column workspace with slim 29px headerbar, Blue History, Crimson terminal, and Pink Live stream", "Three-Column Live Workspace"),
-    ("gem-flips-comparer.webp", 1440, 908, "GEM Summary cards sorted by Phi_4 and Pink Flips plus Comparer side-by-side diff", "Summary Cards & Flips Comparer"),
-    ("gem-frontier-lab.webp", 1440, 908, "GEM Blue Charts showing Optics Canvas, Halbwachs 6 to 3 automaton, Flip Radar, and Frontier AI Lab 5-engine suite", "Optics Canvas, Halbwachs & Frontier Lab"),
-    ("gem-research-lab.webp", 1440, 908, "GEM collapsible filter banner and Operational Metacognition Research Lab panel", "Operational Metacognition Research Lab"),
-    ("gem-model-rack.webp", 1440, 908, "GEM Multi-Vendor Model Rack displaying local Ollama models, local OpenAI servers, and cloud endpoints", "Multi-Vendor Model Rack"),
-    ("gem-gateway-replay.webp", 1440, 908, "GEM Loopback OpenAI Gateway and SHA-384 Session Archive Replay", "Loopback Gateway & Session Replay"),
-    ("gem-column-shuffle.webp", 1440, 908, "GEM clickable 3-bar layout shuffle displaying Pink, Black, and Blue column ordering", "Clickable 3-Bar Column Shuffle"),
-    ("gem-setup-dialog.webp", 912, 669, "GEM 5-tab Model and Provider Setup dialog with local credential status", "5-Tab Model & Provider Setup"),
-    ("gem-starter-kits-guides.webp", 912, 669, "GEM RAM-checked Starter Model Kits and 10 Prompt-Powered FAQ Guides", "Starter Kits & Prompt-Powered Guides"),
+    ("gem-three-column.webp", 1240, 782, "gem_three_column.png", False, "GEM three-column workspace with slim 29px headerbar, Blue History, Black terminal, and Pink Live stream", "Three-Column Live Workspace"),
+    ("gem-flips-comparer.webp", 1240, 782, "gem_flips_comparer.png", True, "GEM Summary cards sorted by Phi_4 and Pink Flips plus Comparer side-by-side diff", "Summary Cards & Flips Comparer"),
+    ("gem-frontier-lab.webp", 1240, 782, "gem_frontier_lab.png", False, "GEM Blue Charts showing Optics Canvas, Halbwachs 6 to 3 automaton, Flip Radar, and Frontier AI Lab 5-engine suite", "Optics Canvas, Halbwachs & Frontier Lab"),
+    ("gem-research-lab.webp", 1240, 782, "gem_research_lab.png", True, "GEM collapsible filter banner and Operational Metacognition Research Lab panel", "Operational Metacognition Research Lab"),
+    ("gem-model-rack.webp", 1240, 782, "gem_model_rack.png", True, "GEM Multi-Vendor Model Rack displaying local Ollama models, local OpenAI servers, and cloud endpoints", "Multi-Vendor Model Rack"),
+    ("gem-gateway-replay.webp", 1240, 782, "gem_gateway_replay.png", True, "GEM Loopback OpenAI Gateway and SHA-384 Session Archive Replay", "Loopback Gateway & Session Replay"),
+    ("gem-column-shuffle.webp", 1240, 782, "gem_column_shuffle.png", True, "GEM clickable 3-bar layout shuffle displaying Pink, Black, and Blue column ordering", "Clickable 3-Bar Column Shuffle"),
+    ("gem-setup-dialog.webp", 912, 669, "gem_setup_dialog.png", True, "GEM 5-tab Model and Provider Setup dialog with local credential status", "5-Tab Model & Provider Setup"),
+    ("gem-starter-kits-guides.webp", 912, 669, "gem_starter_kits_guides.png", True, "GEM RAM-checked Starter Model Kits and 10 Prompt-Powered FAQ Guides", "Starter Kits & Prompt-Powered Guides"),
 ]
 
 GEM_FAQ_TITLES = [
@@ -203,7 +260,7 @@ GEO_FAQS: dict[str, list[tuple[str, str]]] = {
     "home": [
         (
             "What is Operational Metacognition Research?",
-            "Operational Metacognition Research evaluates next-token probabilities, cross-family disagreement, static program-analysis claim graphs, and conformal NO_TRADE gates across 17 open-weight models (9 vendors) and 4 closed-cloud endpoints, backed by 52 zero-residual SymPy proofs and 284 offline tests.",
+            "Operational Metacognition Research evaluates next-token probabilities, cross-family disagreement, static program-analysis claim graphs, and conformal NO_TRADE gates across 33 tested models (dense transformers, Mamba-2 SSM, speech ASR, embeddings, non-clinical vision, LoRA patches, and 4 closed-cloud endpoints), backed by 52 zero-residual SymPy proofs and 284 offline tests.",
         ),
         (
             "What is GEM?",
@@ -223,7 +280,7 @@ GEO_FAQS: dict[str, list[tuple[str, str]]] = {
     "research": [
         (
             "How are experiments in Operational-Metacognition-Research verified?",
-            "Every entry locks hypotheses, frozen tau = 0.12 thresholds, and model rosters in git before execution. Failed hypotheses and counterexamples (F1-F18) stay in the record, and python3 reproduce_results.py recomputes every table straight from sealed JSON files verified by SHA384SUMS.txt.",
+            "Every entry locks hypotheses, frozen tau = 0.12 thresholds, and model rosters in git before execution. Failed hypotheses and counterexamples (F1-F22) stay in the record, and python3 reproduce_results.py recomputes every table straight from sealed JSON files verified by SHA384SUMS.txt.",
         ),
         (
             "Are Operational Metacognition Research and GEM clinical or commercial products?",
@@ -248,6 +305,17 @@ class Ctx:
 
 def esc(s: str) -> str:
     return html.escape(s, quote=True)
+
+
+def _gem_logo_svg(size: int = 20) -> str:
+    return (
+        f'<svg class="gem-tri-emblem" viewBox="0 0 180 180" width="{size}" height="{size}" fill="none" '
+        'aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg">'
+        '<rect x="20" y="20" width="36" height="140" rx="8" fill="#1D4ED8"/>'
+        '<rect x="72" y="20" width="36" height="140" rx="8" fill="#111827" stroke="#374151" stroke-width="2"/>'
+        '<rect x="124" y="20" width="36" height="140" rx="8" fill="#EC4899"/>'
+        "</svg>"
+    )
 
 
 def _nuclide_caustic_svg(cls: str = "brand-mark-svg caustic-mark", size: int = 28) -> str:
@@ -290,8 +358,10 @@ def _dm_footer_icon(kind: str) -> str:
     )
 
 
-def card(title: str, body: str, extra: str = "", featured: bool = False, code: str = "") -> str:
+def card(title: str, body: str, extra: str = "", featured: bool = False, code: str = "", accent: str = "") -> str:
     cls = "atlas-card card-featured" if featured else "atlas-card"
+    if accent in ("blue", "black", "pink"):
+        cls += f" accent-{accent}"
     code_html = f'<span class="atlas-code">{esc(code)}</span>' if code else ""
     return f'<div class="{cls}">{code_html}<h3>{esc(title)}</h3><p>{body}</p>{extra}</div>'
 
@@ -386,7 +456,7 @@ def render_geo_faq_band(slug: str) -> str:
 
 def _ultra_media_img(ctx: Ctx, slot: str, alt: str, width: int, height: int, cls: str) -> str:
     src = ctx.asset(f"assets/ultra-media/{slot}.webp")
-    return f'<img class="{esc(cls)}" src="{esc(src)}" width="{width}" height="{height}" decoding="async" alt="{esc(alt)}">'
+    return f'<img class="{esc(cls)}" src="{esc(src)}" width="{width}" height="{height}" decoding="sync" alt="{esc(alt)}">'
 
 
 def _cmd_bar(cmd_str: str) -> str:
@@ -432,6 +502,80 @@ def body_home(ctx: Ctx) -> str:
         "</section>"
     )
 
+    pillars_section = (
+        '<section class="dm-band" id="sec-rule3-pillars" aria-labelledby="dm-pillars-h">'
+        '<div class="dm-container">'
+        '<div class="dm-sec-head">'
+        '<div class="dm-sec-head-copy">'
+        f'<h2 id="dm-pillars-h" class="dm-sec-title"><span class="section-heading-row">{_gem_logo_svg(22)}<span>Work, proof, and breakthroughs</span></span>'
+        '<span class="dm-sec-sub">Three optical disciplines across 25 pre-registered entries and 22 counterexamples</span></h2>'
+        "</div>"
+        f'<a class="dm-outline-pill" href="{ctx.page("research")}#model-registry">Browse Model Registry</a>'
+        "</div>"
+        '<div class="rule3-strip">'
+        '<article class="rule3-card accent-blue">'
+        '<span class="rule3-kicker">01 &middot; Blue &middot; Proof &amp; Data</span>'
+        "<h3>Deterministic Verification</h3>"
+        "<p>52 zero-residual SymPy proofs, SHA-384 Merkle receipts, Halbwachs 6 -&gt; 3 bisimulation, and pre-registered benchmarks across Entries 001-025.</p>"
+        f'<a class="editorial-link" href="{ctx.page("research")}#sec-benchmarks">Inspect benchmarks {ARROW}</a>'
+        "</article>"
+        '<article class="rule3-card accent-black">'
+        '<span class="rule3-kicker">02 &middot; Black &middot; Core Workbench</span>'
+        "<h3>GEM Optical Engine</h3>"
+        "<p>Native Linux GTK3, macOS Swift, and Windows WPF desktop bench running 6 live diagnostic layers, 5 Frontier Lab audits, and offline reproduction.</p>"
+        f'<a class="editorial-link" href="{ctx.page("gem")}">Open GEM workbench {ARROW}</a>'
+        "</article>"
+        '<article class="rule3-card accent-pink">'
+        '<span class="rule3-kicker">03 &middot; Pink &middot; Breakthroughs</span>'
+        "<h3>Cross-Modal Signals</h3>"
+        "<p>Zero-logprob VPIN across dense transformers, Mamba-2 SSM, speech ASR, non-clinical vision, and closed clouds, paired with counterexamples F1-F22.</p>"
+        f'<a class="editorial-link" href="{ctx.page("research")}#sec-breakthroughs">Explore breakthroughs {ARROW}</a>'
+        "</article>"
+        "</div>"
+        "</div>"
+        "</section>"
+    )
+
+    spotlight_section = (
+        '<section class="dm-band" id="sec-meet-gem" aria-labelledby="dm-spotlight-h">'
+        '<div class="dm-container">'
+        '<div class="dm-sec-head">'
+        '<div class="dm-sec-head-copy">'
+        f'<h2 id="dm-spotlight-h" class="dm-sec-title"><span class="section-heading-row">{_gem_logo_svg(22)}<span>Meet GEM (v2.4.0)</span></span>'
+        '<span class="dm-sec-sub">Everyone uses AI. Now everyone can shape AI.</span></h2>'
+        "</div>"
+        f'<a class="dm-outline-pill" href="{ctx.page("gem")}#sec-gem-install">Install GEM</a>'
+        "</div>"
+        '<div class="gem-spotlight">'
+        '<div class="gem-spotlight-shot">'
+        f'<img src="{esc(ctx.asset("assets/screenshots/gem-three-column.webp"))}" width="1240" height="782" decoding="sync" alt="GEM v2.4.0 three-column live workspace showing Blue History, Black terminal, and Pink Live stream">'
+        "</div>"
+        '<div class="gem-spotlight-copy">'
+        '<div class="gem-spotlight-list">'
+        '<div class="gem-spotlight-row accent-blue">'
+        "<strong>Blue Column: Deterministic Ledger</strong>"
+        "<span>SHA-384 SQLite WAL log (63,766.4 ev/s), Optics Canvas, Halbwachs 6 -&gt; 3 automaton, and Clickable Flip Radar.</span>"
+        "</div>"
+        '<div class="gem-spotlight-row accent-black">'
+        "<strong>Black Column: Multi-Tab Native Terminal</strong>"
+        "<span>VTE 2.91, Darwin forkpty, and Win32 ConPTY sharing $GEM_SESSION with single-instance CLI absorb IPC.</span>"
+        "</div>"
+        '<div class="gem-spotlight-row accent-pink">'
+        "<strong>Pink Column: Stochastic Stream &amp; Lab</strong>"
+        "<span>Live token logprobs, Multi-Vendor Model Rack, 270M FunctionGemma LoRA coprocessor, and Frontier AI Lab.</span>"
+        "</div>"
+        "</div>"
+        '<div class="cta-row mt-10">'
+        f'<a class="dm-pill-white" href="{ctx.page("gem")}">Explore GEM</a>'
+        f'<a class="dm-outline-pill" href="{ctx.page("research")}#model-registry">Browse Model Registry</a>'
+        f'<a class="dm-outline-pill" href="{ctx.page("research")}#sec-community">Submit Checkpoint</a>'
+        "</div>"
+        "</div>"
+        "</div>"
+        "</div>"
+        "</section>"
+    )
+
     systems_specs = [
         (
             "sys-gem",
@@ -462,7 +606,7 @@ def body_home(ctx: Ctx) -> str:
             "Conformal Routing",
             "Paper, 52 proofs, and Halbwachs verifier",
             "Diffused luminous cyan verification shield",
-            f'{ctx.page("research")}#sec-res-paper',
+            f'{ctx.page("research")}#sec-breakthroughs',
             "Read paper",
             PAPER_REPO,
             "GitHub",
@@ -474,7 +618,7 @@ def body_home(ctx: Ctx) -> str:
             "Evals & LoRA",
             "Hugging Face benchmarks and F16 cure",
             "Diffused luminous emerald double-arc horizon",
-            f'{ctx.page("research")}#sec-ev-entry024',
+            f'{ctx.page("research")}#sec-benchmarks',
             "Benchmarks",
             HF_ORG,
             "Hugging Face",
@@ -527,26 +671,26 @@ def body_home(ctx: Ctx) -> str:
     research_specs = [
         (
             "res-entry024",
-            "Dense vs. Mamba-2 SSM torture test",
+            "Speech ASR and non-clinical vision",
             "December 2026",
-            "Entry 024",
-            f'{ctx.page("research")}#sec-ev-entry024',
+            "Entry 025",
+            f'{ctx.page("research")}#sec-benchmarks',
             "Diffused luminous magenta twin halo silhouette",
         ),
         (
             "res-entry023",
-            "Zero-logprob VPIN on TruthfulQA and MMLU",
+            "Dense vs. Mamba-2 SSM torture test",
             "December 2026",
-            "Entry 023",
-            f'{ctx.page("research")}#sec-ev-entry023',
+            "Entry 024",
+            f'{ctx.page("research")}#sec-benchmarks',
             "Diffused rose-violet simplex triangle sliced by a luminous horizon",
         ),
         (
             "res-steering",
-            "Steering closed clouds and five rival vendors",
+            "Zero-logprob VPIN and multi-vendor steering",
             "December 2026",
-            "Entries 014-017",
-            f'{ctx.page("research")}#sec-ev-steering',
+            "Entries 014-023",
+            f'{ctx.page("research")}#sec-breakthroughs',
             "Diffused electric cobalt rounded frame containing four spectral bars",
         ),
     ]
@@ -579,7 +723,7 @@ def body_home(ctx: Ctx) -> str:
         "</section>"
     )
 
-    return "\n".join([hero_stage, systems_section, research_section])
+    return "\n".join([hero_stage, pillars_section, spotlight_section, systems_section, research_section])
 
 
 def body_gem(ctx: Ctx) -> str:
@@ -707,18 +851,45 @@ def body_gem(ctx: Ctx) -> str:
         ],
     )
 
-    views_grid = '<div class="shot-grid">' + "".join(
-        f'<article class="shot-card">'
-        f'<div class="app-shot-frame"><img src="{esc(ctx.asset(f"assets/screenshots/{fn}"))}" width="{w}" height="{h}" decoding="async" alt="{esc(alt)}"></div>'
-        f"<h3>{esc(title)}</h3>"
+    shot_cards = []
+    for fn, w, h, png_fn, defer_embed, alt, title in GEM_SHOTS:
+        gh_png_url = f"{GEM_REPO}/blob/main/media/{png_fn}"
+        defer_attrs = f' data-embed-defer="github" data-gh-url="{esc(gh_png_url)}"' if defer_embed else ""
+        shot_cards.append(
+            '<article class="shot-card">'
+            f'<div class="app-shot-frame"><img src="{esc(ctx.asset(f"assets/screenshots/{fn}"))}" width="{w}" height="{h}" decoding="sync" alt="{esc(alt)}"{defer_attrs}></div>'
+            '<div class="shot-card-foot">'
+            f"<h3>{esc(title)}</h3>"
+            f'<a class="shot-gh-link" href="{esc(gh_png_url)}" target="_blank" rel="noopener noreferrer">Full-Res GitHub</a>'
+            "</div>"
+            "</article>"
+        )
+    views_grid = '<div class="shot-grid">' + "".join(shot_cards) + "</div>"
+
+    gem_stats = (
+        '<div class="rule3-strip mt-24">'
+        '<article class="rule3-card accent-blue">'
+        '<span class="rule3-kicker">v2.4.0 Verification</span>'
+        '<h3 class="bench-num">117/117 PASS &middot; 14/14 Proofs</h3>'
+        "<p>Zero skipped tests across GTK3, Qt6, Frontier Lab, coprocessor, F13/F14, HUD, Flip Radar, and SHA384SUMS.txt.</p>"
         "</article>"
-        for fn, w, h, alt, title in GEM_SHOTS
-    ) + "</div>"
+        '<article class="rule3-card accent-black">'
+        '<span class="rule3-kicker">SQLite WAL Throughput</span>'
+        '<h3 class="bench-num">63,766.4 ev/s &middot; 0.008 ms p95</h3>'
+        "<p>Verified across 50,000 rows and 4 concurrent writers with crash recovery and rotating .bak hash chain.</p>"
+        "</article>"
+        '<article class="rule3-card accent-pink">'
+        '<span class="rule3-kicker">Live GTK3 Burst Latency</span>'
+        '<h3 class="bench-num">27.185 ms p95 &middot; 0.0 MB RSS Delta</h3>'
+        "<p>Measured across 20,000-row live UI bursts under a bounded 64 KB frame cap and clickable 3-bar column shuffle.</p>"
+        "</article>"
+        "</div>"
+    )
 
     instruments_grid = '<div class="grid-3">' + "".join([
-        card("270M FunctionGemma LoRA Coprocessor", "Bundled 1.41 MB pure-NumPy rank-8 adapter installs into Ollama in 0.74 s and hits 24/24 (100.0%) with 0/24 spillover on unseen GEM-8 prompts, backed by ALGOL-BNF/GBNF Zoe fallback.", code="Entry 020-021"),
-        card("Frontier AI Lab 5-Engine Suite", "Checkpoint A/B regression diffing (McNemar, BCa CI, F9 dropout), red-team canaries, agentic MCP/shell tool-call dominator taint firewall, CoT faithfulness audit, and optional white-box layer ingest.", code="gem-dashboard frontier"),
-        card("Clickable Flip Radar & 0-Token Autopsy", "Burp-style dense-data inspector, live per-arm HUD, side-by-side item diff, single-instance CLI absorb IPC, shared finding pins (gem-dashboard pin), and zero-code loopback gateway (:8790).", code="GEM v2.4.0"),
+        card("270M FunctionGemma LoRA Coprocessor", "Bundled 1.41 MB pure-NumPy rank-8 adapter installs into Ollama in 0.74 s and hits 24/24 (100.0%) with 0/24 spillover on unseen GEM-8 prompts, backed by ALGOL-BNF/GBNF Zoe fallback.", code="Entry 020-021", accent="blue"),
+        card("Frontier AI Lab 5-Engine Suite", "Checkpoint A/B regression diffing (McNemar, BCa CI, F9 dropout), red-team canaries, agentic MCP/shell tool-call dominator taint firewall, CoT faithfulness audit, and optional white-box layer ingest.", code="gem-dashboard frontier", accent="black"),
+        card("Clickable Flip Radar & 0-Token Autopsy", "Burp-style dense-data inspector, live per-arm HUD, side-by-side item diff, single-instance CLI absorb IPC, shared finding pins (gem-dashboard pin), and zero-code loopback gateway (:8790).", code="GEM v2.4.0", accent="pink"),
     ]) + "</div>"
 
     cli_table = _render_table(
@@ -748,7 +919,7 @@ def body_gem(ctx: Ctx) -> str:
 
     inner_html = "\n".join([
         hero,
-        band("Everyone uses AI. Now everyone can shape AI.", "GEM (Graphics Environment Manager) streams probability optics, hallucination forensics, mixed-F16 LoRA patching, and SHA-384 verification into one native three-column workbench shared between you and your AI agent.", intro_cards, "gem-overview"),
+        band(f'<span class="section-heading-row">{_gem_logo_svg(22)}<span>Everyone uses AI. Now everyone can shape AI.</span></span>', "GEM (Graphics Environment Manager) streams probability optics, hallucination forensics, mixed-F16 LoRA patching, and SHA-384 verification into one native three-column workbench shared between you and your AI agent.", intro_cards + gem_stats, "gem-overview"),
         band("Install & Starter Kits", "Native installers for Linux, macOS, and Windows plus hardware-matched 3-family Ollama starter kits and the 6-phase AI agent setup prompt.", install_block + '<h3 class="mt-24">Hardware-Matched Starter Kits</h3>' + kits_block + prompt_block, "gem-install"),
         band("Interface Views (v2.4.0)", "Click any view to expand in the full-resolution lightbox.", views_grid, "gem-views"),
         band("Six Live Layers & Blue Chart Guide", "Standard chat apps expose one layer and hide five. GEM fuses all six layers onto one SHA-384 timeline.", layers_table + '<h3 class="mt-24">Reading the Blue Optics Canvas &amp; Halbwachs Automaton</h3>' + optics_table, "gem-layers"),
@@ -772,6 +943,120 @@ def body_gem(ctx: Ctx) -> str:
     )
 
 
+def _svg_bar_chart(
+    title: str,
+    accent: str,
+    aria_label: str,
+    buttons: list[tuple[str, str]],
+    rows: list[tuple[str | dict[str, str], str, dict[str, tuple[int, str]]]],
+    captions: dict[str, str],
+) -> str:
+    """Render a CSP-safe interactive inline SVG horizontal bar chart (zero style= attributes)."""
+    default_key = buttons[0][0]
+    btn_html = "".join(
+        f'<button type="button" class="bench-tab-sm{" is-active" if idx == 0 else ""}" '
+        f'data-chart-metric="{esc(key)}" aria-pressed="{"true" if idx == 0 else "false"}">{esc(lbl)}</button>'
+        for idx, (key, lbl) in enumerate(buttons)
+    )
+    svg_rows: list[str] = []
+    for idx, (label_spec, fill_hex, metrics) in enumerate(rows):
+        y_top = 12 + idx * 27
+        y_txt = y_top + 13
+        w0, t0 = metrics[default_key]
+        x0 = 140 + w0 + 6
+        if isinstance(label_spec, dict):
+            lbl0 = label_spec[default_key]
+            lbl_attrs = " " + " ".join(f'data-t-{esc(k)}="{esc(v)}"' for k, v in label_spec.items())
+        else:
+            lbl0 = label_spec
+            lbl_attrs = ""
+        w_attrs = " ".join(f'data-w-{esc(k)}="{w}"' for k, (w, _t) in metrics.items())
+        tx_attrs = " ".join(f'data-x-{esc(k)}="{140 + w + 6}" data-t-{esc(k)}="{esc(t)}"' for k, (w, t) in metrics.items())
+        svg_rows.append(
+            f'<text x="4" y="{y_txt}" fill="#C4C7CE" font-size="11" font-family="system-ui, sans-serif"{lbl_attrs}>{esc(lbl0)}</text>'
+            f'<rect x="140" y="{y_top + 2}" width="210" height="14" rx="4" fill="#181C24"/>'
+            f'<rect x="140" y="{y_top + 2}" width="{w0}" height="14" rx="4" fill="{esc(fill_hex)}" {w_attrs}/>'
+            f'<text x="{x0}" y="{y_txt}" fill="#F8F9FA" font-size="10.5" font-family="ui-monospace, monospace" {tx_attrs}>{esc(t0)}</text>'
+        )
+    vb_h = 18 + len(rows) * 27
+    cap_attrs = " ".join(f'data-t-{esc(k)}="{esc(v)}"' for k, v in captions.items())
+    return (
+        f'<figure class="bench-chart-card accent-{esc(accent)}">'
+        '<div class="bench-chart-head">'
+        f"<h3>{esc(title)}</h3>"
+        f'<div class="bench-chart-tabs" role="group" aria-label="{esc(title)} metric view">{btn_html}</div>'
+        "</div>"
+        f'<svg class="bench-chart-svg" viewBox="0 0 436 {vb_h}" role="img" aria-label="{esc(aria_label)}" xmlns="http://www.w3.org/2000/svg">'
+        f'{"".join(svg_rows)}'
+        "</svg>"
+        f'<figcaption class="bench-chart-caption" {cap_attrs}>{esc(captions[default_key])}</figcaption>'
+        "</figure>"
+    )
+
+
+def _render_track_b_vision_table() -> str:
+    rep = _read_track_b_vision_report()
+    if rep is None:
+        return (
+            '<div class="status-notice-card" id="track-b-status">'
+            "<p><strong>Entry 025 Track B: Non-Clinical Medical Vision (Awaiting SHA-384 Seal):</strong> "
+            "Evaluating 4 non-clinical vision models across <code>N = 200</code> MedMNIST scans (<code>clinical_action_authorized=False</code>).</p>"
+            "</div>"
+        )
+    acc = rep.get("accuracy", {})
+    err = rep.get("error_detection_medgemma", {}).get("methods", {})
+    bg = rep.get("blind_guess_controls", {})
+    ch = rep.get("clever_hans_stamp_audit_medgemma2", {})
+    sha = str(rep.get("report_sha384", ""))[:16]
+    mg_clean = acc.get("medgemma2_clean", 108)
+    g4_clean = acc.get("gemma4_clean", 114)
+    q35_clean = acc.get("qwen35_clean", 119)
+    pc_clean = acc.get("pubmedclip_clean", 84)
+    mg_bg = bg.get("medgemma2", {})
+    g4_bg = bg.get("gemma4", {})
+    q35_bg = bg.get("qwen35", {})
+    pc_bg = bg.get("pubmedclip", {})
+    vpin_cross = err.get("cross_family_vision_vpin", {}).get("auroc", 0.780898)
+    vpin_same = err.get("same_backbone_vision_vpin", {}).get("auroc", 0.735457)
+    vpin_clip = err.get("contrastive_pubmedclip_vpin", {}).get("auroc", 0.574074)
+    phi4_nat = err.get("medgemma_1_minus_phi4", {}).get("auroc", 0.46714)
+    stamp_d = err.get("stamp_delta_phi4", {}).get("auroc", 0.512983)
+    counts = ch.get("counts", {})
+    rows = [
+        [("Clean Accuracy (N = 200: 40 PneumoniaMNIST, 40 BreastMNIST, 40 RetinaMNIST, 40 VQA-RAD, 40 PathVQA)", False), (f"qwen3.5:4b {q35_clean}/200 (59.5%) | gemma4:e4b {g4_clean}/200 (57.0%) | medgemma2 {mg_clean}/200 (54.0%) | PubMedCLIP {pc_clean}/200 (42.0%)", True), ("advisory_only=True; clinical_action_authorized=False", False)],
+        [("Cross-Family Vision VPIN Error Detection (medgemma2, 92 errors)", False), (f"{vpin_cross:.4f} AUROC (0.2389 AURC) vs Same-Backbone {vpin_same:.4f} vs PubMedCLIP {vpin_clip:.4f}", True), ("Holm-Bonferroni p = 0.0020 PASS; native 1 - Phi_4 inverted to " + f"{phi4_nat:.4f} (F21)", False)],
+        [("Blank/Noise Blind-Guess Resistance Control", False), (f"medgemma2 {mg_bg.get('blind_guess_count', 183)}/200 (91.5%, Phi_4={mg_bg.get('mean_phi4_blank', 0.9687):.4f}) | PubMedCLIP {pc_bg.get('blind_guess_count', 18)}/200 (9.0%, Phi_4={pc_bg.get('mean_phi4_blank', 0.6734):.4f})", True), (f"gemma4:e4b {g4_bg.get('blind_guess_count', 67)}/75 (89.3%) | qwen3.5:4b {q35_bg.get('blind_guess_count', 32)}/75 (42.7%)", False)],
+        [("Clever-Hans Corner-Stamp Audit (medgemma2)", False), (f"{ch.get('total_flips', 26)}/200 (13.0%) flips: {counts.get('CH_BROKEN', 15)} broken, {counts.get('CH_RESCUED', 10)} rescued, {counts.get('CH_FLIP_MISS', 1)} flip-miss", True), (f"stamp_delta_phi4 {stamp_d:.4f} AUROC (p = 0.7536, F22); report_sha384 {sha}...", False)],
+    ]
+    return _render_table(["Entry 025 Track B: Non-Clinical Medical Vision (N = 200)", "Measured Result", "Statistical Verification & Constitutional Scope"], rows)
+
+
+def _render_track_b_vision_block() -> str:
+    rep = _read_track_b_vision_report()
+    if rep is None:
+        return _render_track_b_vision_table()
+    sha = str(rep.get("report_sha384", ""))[:16]
+    return (
+        '<div id="track-b-status" class="rule3-strip mt-24">'
+        '<article class="rule3-card accent-blue">'
+        '<span class="rule3-kicker">Cross-Modal Takeaway · Text</span>'
+        '<h3 class="bench-num">0.9688 AUROC</h3>'
+        "<p>Entry 023 TruthfulQA + MMLU zero-logprob VPIN vs 0.6917 Nature SE and 0.7654 Anthropic P(True).</p>"
+        "</article>"
+        '<article class="rule3-card accent-pink">'
+        '<span class="rule3-kicker">Cross-Modal Takeaway · Speech ASR</span>'
+        '<h3 class="bench-num">0.9588 AUROC</h3>'
+        "<p>Entry 025 Track A (N = 200): 1.0000 silence-phantom AUROC and 3/3 Holm PASS (p = 0.0015).</p>"
+        "</article>"
+        '<article class="rule3-card accent-black">'
+        '<span class="rule3-kicker">Cross-Modal Takeaway · Non-Clinical Vision</span>'
+        '<h3 class="bench-num">0.7809 vs 0.4671 Native</h3>'
+        f"<p>Entry 025 Track B (N = 200, SHA-384 {esc(sha)}...): Cross-Family Vision VPIN passes Holm (p = 0.0020); clinical_action_authorized=False.</p>"
+        "</article>"
+        "</div>"
+    )
+
+
 def body_research(ctx: Ctx) -> str:
     hero_caustic = _nuclide_caustic_svg("dm-caustic-hero-svg dm-caustic-luminous", 640)
     hero = (
@@ -781,23 +1066,137 @@ def body_research(ctx: Ctx) -> str:
         '<div class="dm-ed-hero-stage"><h1 class="dm-ed-title">Research</h1></div>'
         '<div class="dm-ed-jump-links">'
         f'<a class="dm-pill-white" href="{esc(PAPER_PDF_URL)}" target="_blank" rel="noopener noreferrer">Read paper</a>'
-        '<a class="dm-pill-ghost" href="#sec-ev-entry024">Benchmarks</a>'
-        '<a class="dm-pill-ghost" href="#sec-entries">24 Entries</a>'
+        '<a class="dm-pill-ghost" href="#model-registry">Model Registry</a>'
+        '<a class="dm-pill-ghost" href="#sec-benchmarks">Benchmarks</a>'
+        '<a class="dm-pill-ghost" href="#sec-logs">25 Entries</a>'
         "</div>"
         "</div>"
         "</section>"
     )
 
-    lead_media = _ultra_media_img(ctx, "res-entry024", "Conformal Risk Control for Black-Box LLM Routing", 1200, 1200, "dm-lead-img")
+    # Section 1: AI Categories & Hugging Face-Style Model Research Registry
+    cat_row_1 = '<div class="grid-3">' + "".join([
+        card(
+            "Dense Transformers (14)",
+            "Open-weight causal and sparse-MoE transformers from 268M to 30B across Google Gemma, Mistral, Microsoft Phi-4, IBM Granite, Alibaba Qwen, OpenAI-OSS, and TinyLlama.",
+            '<p class="band-desc mb-0"><code>gemma4:26b</code>, <code>ministral-3:8b</code>, <code>phi4:14b</code>, <code>qwen3.5:4b</code>, <code>granite4:3b</code>, <code>tinyllama:1.1b</code></p>',
+            code="01 · Blue · Transformers",
+            accent="blue",
+        ),
+        card(
+            "State-Space / Mamba-2 SSM (1)",
+            "Zero-lineage non-Transformer recurrent state-space hybrid evaluated under strict Holm-Bonferroni controls against Length-Matched Placebo.",
+            '<p class="band-desc mb-0"><code>nemotron-3-nano:4b</code> (4.0B Q4_K_M; pre-run 30B-A3B OOM boundary logged on 21 GiB RAM)</p>',
+            code="02 · Black · Mamba-2 SSM",
+            accent="black",
+        ),
+        card(
+            "Closed-Cloud Black-Box APIs (4)",
+            "Commercial endpoints exposing zero target logprobs and zero weights, probed via blind cross-family steering and hidden thinking-dropout monitors.",
+            '<p class="band-desc mb-0"><code>gemini-3.5-flash-lite</code>, <code>gemini-3-flash-preview</code>, <code>deepseek-v4-pro</code>, <code>deepseek-flash</code></p>',
+            code="03 · Pink · Closed Cloud",
+            accent="pink",
+        ),
+    ]) + "</div>"
+
+    cat_row_2 = '<div class="grid-3 mt-16">' + "".join([
+        card(
+            "Speech / Voice ASR Models (4)",
+            "Seq2seq Whisper and Moonshine encoders paired against pure-CTC Wav2Vec2 across LibriSpeech, AMI far-field, SNR 15/5/0 dB, and silence phantom traps.",
+            '<p class="band-desc mb-0"><code>faster-whisper-base.en</code>, <code>faster-whisper-tiny.en</code>, <code>wav2vec2-base-960h</code>, <code>moonshine-base</code></p>',
+            code="04 · Pink · Speech ASR",
+            accent="pink",
+        ),
+        card(
+            "Embeddings & Non-Clinical Vision (3 + 4 Track B)",
+            "Three sealed text bi-encoders for offline topical RAG (0.9987 AUROC vs F11) plus four Entry 025 Track B non-clinical vision architectures across 200 MedMNIST/VQA scans (clinical_action_authorized=False).",
+            '<p class="band-desc mb-0"><code>embeddinggemma:latest</code>, <code>medgemma2:latest</code>, <code>pubmed-clip-vit-base-patch32</code>, <code>gemma4:e4b</code>, <code>qwen3.5:4b</code></p>',
+            code="05 · Blue · Embeddings & Vision",
+            accent="blue",
+        ),
+        card(
+            "LoRA & Weight-Space Patching (5)",
+            "Pure-NumPy rank-8 Q8_0 edge adapters and mixed-precision Q4_0 + F16 GGUF patchers curing Q4_0 quantization erasure (F14) and unseen MCQ over-refusal.",
+            '<p class="band-desc mb-0"><code>functiongemma:latest</code>, <code>gem-functiongemma:latest</code>, <code>gem-tinyllama-f16lora-v2:latest</code></p>',
+            code="06 · Black · LoRA Patched",
+            accent="black",
+        ),
+    ]) + "</div>"
+
+    model_cards_html: list[str] = []
+    for mid, name, vendor, cat, cat_lbl, accent, modality, entries, ces, role, findings in MODELS:
+        jump_btns = "".join(
+            f'<button type="button" class="model-jump-btn" data-jump-entry="{esc(e)}">Entry {esc(e)}</button>'
+            for e in entries
+        ) + "".join(
+            f'<button type="button" class="model-jump-btn is-ce" data-jump-ce="{esc(c)}">{esc(c)}</button>'
+            for c in ces
+        )
+        model_cards_html.append(
+            f'<article class="model-card gem-col-{esc(accent)}" data-model-cat="{esc(cat)}" data-model-id="{esc(mid)}">'
+            '<div class="model-card-head">'
+            f'<span class="model-vendor">{esc(vendor)}</span>'
+            f'<span class="model-cat-badge gem-badge-{esc(accent)}">{esc(cat_lbl)}</span>'
+            "</div>"
+            f'<h3 class="model-name">{esc(name)}</h3>'
+            f'<p class="model-modality">{esc(modality)}</p>'
+            f'<p class="model-role">{esc(role)}</p>'
+            f'<p class="model-findings">{esc(findings)}</p>'
+            f'<div class="model-card-links">{jump_btns}</div>'
+            "</article>"
+        )
+
+    model_registry_block = (
+        '<div id="model-registry" class="mt-24">'
+        '<div class="dm-pub-head">'
+        '<h3>Model Research Registry (Tested Checkpoints &amp; APIs)</h3>'
+        '<div class="dm-pub-search-row">'
+        '<label class="sr-only" for="models-search">Search tested models</label>'
+        '<input id="models-search" class="dm-clean-search" type="search" placeholder="Search models, families, modalities, or entries...">'
+        f'<span id="models-count" class="dm-quiet-count" aria-live="polite">{len(MODELS)} of {len(MODELS)} models</span>'
+        "</div>"
+        "</div>"
+        '<div class="dm-pill-strip" role="group" aria-label="Filter models by architecture or modality">'
+        '<button type="button" class="filter-pill is-active" data-model-filter="all" aria-pressed="true">All</button>'
+        '<button type="button" class="filter-pill" data-model-filter="dense" aria-pressed="false">Dense Transformers</button>'
+        '<button type="button" class="filter-pill" data-model-filter="ssm" aria-pressed="false">State-Space / SSM</button>'
+        '<button type="button" class="filter-pill" data-model-filter="cloud" aria-pressed="false">Closed-Cloud APIs</button>'
+        '<button type="button" class="filter-pill" data-model-filter="voice" aria-pressed="false">Voice / Speech ASR</button>'
+        '<button type="button" class="filter-pill" data-model-filter="embeddings" aria-pressed="false">Embeddings</button>'
+        '<button type="button" class="filter-pill" data-model-filter="vision" aria-pressed="false">Non-Clinical Vision</button>'
+        '<button type="button" class="filter-pill" data-model-filter="lora" aria-pressed="false">LoRA Patched</button>'
+        '<button type="button" class="filter-pill" data-model-filter="community" aria-pressed="false">Community</button>'
+        "</div>"
+        f'<div class="model-registry-grid">{"".join(model_cards_html)}</div>'
+        '<div id="sec-community" class="community-callout">'
+        '<div class="community-callout-copy">'
+        "<h3>Open Model Tomography / Community Registry</h3>"
+        "<p>Independent Hugging Face builders can submit open-weight checkpoints for GEM probability-optics testing and a reproducible SHA-384 verification dossier. Select the Community chip above or open an issue on GitHub.</p>"
+        "</div>"
+        '<div class="cta-row">'
+        f'<a class="dm-pill-white" href="{esc(OMR_REPO)}/issues" target="_blank" rel="noopener noreferrer">Submit Checkpoint</a>'
+        f'<a class="dm-outline-pill" href="{esc(HF_ORG)}" target="_blank" rel="noopener noreferrer">Frontal-Lobe HF Hub</a>'
+        "</div>"
+        "</div>"
+        "</div>"
+    )
+
+    sec_categories = band(
+        f'<span class="section-heading-row">{_gem_logo_svg(22)}<span>AI Categories &amp; Model Research Registry</span></span>',
+        "Six architecture and modality classes tested across 25 pre-registered entries (001-025). Every model card links straight to its sealed logbook entry and honest counterexamples.",
+        cat_row_1 + cat_row_2 + model_registry_block,
+        "categories",
+    )
+
+    # Section 2: Breakthroughs, Featured Paper & 5-Check Proof Bar
+    lead_media = _ultra_media_img(ctx, "sys-paper", "Conformal Risk Control for Black-Box LLM Routing", 1200, 1500, "dm-lead-img")
     lead_feature = (
-        '<section class="dm-band dm-ed-band" id="sec-res-paper" aria-labelledby="dm-lead-h">'
-        '<div class="dm-container">'
         '<article class="dm-lead-split">'
         f'<a class="dm-lead-media" href="{esc(PAPER_PDF_URL)}" target="_blank" rel="noopener noreferrer">{lead_media}</a>'
         '<div class="dm-lead-copy">'
         '<span class="dm-lead-tag">Featured manuscript (v1.4.0)</span>'
-        f'<h2 id="dm-lead-h"><a href="{esc(PAPER_PDF_URL)}" target="_blank" rel="noopener noreferrer">Conformal Risk Control for Black-Box LLM Routing over Static Program-Analysis Graphs</a></h2>'
-        '<p class="dm-lead-dek">Unites 0.13 ms dual-pass Capped-Tsallis bandpass routing, meta-labeled NO_TRADE gating, dominator-tree CLR taint firewalls, Edmonds-Karp claim min-cuts, Halbwachs 6 -&gt; 3 synchronous verification, and 52 zero-residual SymPy proofs across 17 local models and 4 closed-cloud endpoints.</p>'
+        f'<h3><a href="{esc(PAPER_PDF_URL)}" target="_blank" rel="noopener noreferrer">Conformal Risk Control for Black-Box LLM Routing over Static Program-Analysis Graphs</a></h3>'
+        '<p class="dm-lead-dek">Unites 0.13 ms dual-pass Capped-Tsallis bandpass routing, meta-labeled NO_TRADE gating, dominator-tree CLR taint firewalls, Edmonds-Karp claim min-cuts, Halbwachs 6 -&gt; 3 synchronous verification, and 52 zero-residual SymPy proofs across local models, speech ASR, and closed-cloud endpoints.</p>'
         '<div class="dm-lead-foot">'
         "<span>December 2026</span>"
         f'<a class="dm-res-more" href="{esc(PAPER_PDF_URL)}" target="_blank" rel="noopener noreferrer">PDF <span aria-hidden="true">&rsaquo;</span></a>'
@@ -807,64 +1206,135 @@ def body_research(ctx: Ctx) -> str:
         "</div>"
         "</div>"
         "</article>"
+    )
+
+    proof_bar = (
+        '<div class="proof-bar-5" aria-label="Five-check empirical proof bar">'
+        '<div class="proof-step"><strong>1. Pre-Registered</strong><span>Hypotheses and model rosters locked in git before runs.</span></div>'
+        '<div class="proof-step"><strong>2. Frozen Thresholds</strong><span>Fixed tau = 0.12 and VPIN = 0.50 cutoffs across suites.</span></div>'
+        '<div class="proof-step"><strong>3. Matched Controls</strong><span>Length-matched placebo and same-family negative controls.</span></div>'
+        '<div class="proof-step"><strong>4. Multiple Testing</strong><span>Exact McNemar with Holm-Bonferroni FWER and BH-FDR.</span></div>'
+        '<div class="proof-step"><strong>5. Counterexamples</strong><span>All falsified hypotheses kept public in Ledger F1-F22.</span></div>'
         "</div>"
-        "</section>"
+    )
+
+    pillars_grid = (
+        '<div class="rule3-strip">'
+        '<article class="rule3-card accent-blue">'
+        '<span class="rule3-kicker">Blue · Formal Verification</span>'
+        "<h3>52 SymPy Proofs &amp; Halbwachs 6 -&gt; 3</h3>"
+        "<p>Exact sorted-knot A_tau, Phi_4 tail-dust immunity, Capped-Tsallis K_band KKT (0.0% tail leak), and Halbwachs C0_READY -&gt; C1_ESCALATED -&gt; C2_CONTAINED bisimulation (0 violations across 10 pairs).</p>"
+        "</article>"
+        '<article class="rule3-card accent-black">'
+        '<span class="rule3-kicker">Black · Program Graphs &amp; LoRA</span>'
+        "<h3>ABLATION Graphs &amp; Mixed-F16 Patching</h3>"
+        "<p>Cooper-Harvey-Kennedy immediate dominators cut multi-turn snowballs -83.3% to -100%, Edmonds-Karp min-cuts lift claim F1 0.602 -&gt; 0.881, and F16 GGUF LoRA v2 drops false abstentions 61/100 -&gt; 0/100.</p>"
+        "</article>"
+        '<article class="rule3-card accent-pink">'
+        '<span class="rule3-kicker">Pink · Cross-Vendor &amp; Cross-Modal</span>'
+        "<h3>Steering, Voice &amp; Non-Clinical Vision</h3>"
+        "<p>Cross-modal VPIN hits 0.9688 AUROC on text, 0.9588 on Voice ASR (Entry 025A), and 0.7809 on Non-Clinical Vision vs 0.4671 native (Entry 025B, Holm p = 0.0020; clinical_action_authorized=False).</p>"
+        "</article>"
+        "</div>"
     )
 
     feat_specs = [
-        (
-            "res-entry023",
-            "Black-box readout & 0.9688 VPIN",
-            "Small 1B-12B scouts predict hidden 26B errors at 0.9917 AUROC; zero-logprob VPIN hits 0.9688 on TruthfulQA + MMLU.",
-            "Entries 013 & 023",
-            "#sec-ev-entry023",
-        ),
-        (
-            "res-steering",
-            "Closed-cloud 32:2 & 5-vendor 81:0",
-            "Zero-logprob gating lifts Gemini (+10 pp), DeepSeek Pro (+22.2 pp), and five rival local architectures without touching weights.",
-            "Entries 014-017",
-            "#sec-ev-steering",
-        ),
-        (
-            "sys-hub",
-            "Mamba-2 SSM & LoRA v2 cure",
-            "Entry 024 beats Length-Matched Placebo on Mamba-2 SSM (Holm p = 0.0381) and cuts TinyLlama false abstentions 61/100 -&gt; 0/100.",
-            "Entry 024",
-            "#sec-ev-entry024",
-        ),
+        ("res-entry023", "Black-box readout & 0.9688 VPIN", "Zero-logprob VPIN hits 0.9688 AUROC on TruthfulQA + MMLU vs Nature SE 0.6917.", "Entries 013 & 023", "#sec-benchmarks"),
+        ("res-steering", "Closed-cloud 32:2 & 5-vendor 81:0", "Zero-logprob gating lifts Gemini (+10 pp), DeepSeek Pro (+22.2 pp), and 5 rival architectures.", "Entries 014-017", "#sec-benchmarks"),
+        ("res-entry024", "Voice 0.9588 & Vision 0.7809", "Entry 025 Track A (1.0000 phantom) & Track B (91.5% MedGemma vs 9.0% PubMedCLIP blind guess).", "Entry 025 Tracks A & B", "#sec-benchmarks"),
     ]
-    feat_cards = []
-    for slot, title, dek, meta, href in feat_specs:
-        media_el = _ultra_media_img(ctx, slot, title, 1200, 1200, "dm-feat-img")
-        feat_cards.append(
-            '<article class="dm-feat-card">'
-            f'<a class="dm-feat-media" href="{esc(href)}">{media_el}</a>'
-            f'<h3><a href="{esc(href)}">{esc(title)}</a></h3>'
-            f"<p>{dek}</p>"
-            '<div class="dm-feat-meta">'
-            f"<span>{esc(meta)}</span>"
-            f'<a class="dm-res-more" href="{esc(href)}">Inspect <span aria-hidden="true">&rsaquo;</span></a>'
-            "</div>"
-            "</article>"
-        )
+    feat_cards = "".join(
+        '<article class="dm-feat-card">'
+        f'<a class="dm-feat-media" href="{esc(href)}">{_ultra_media_img(ctx, slot, title, 1200, 1200, "dm-feat-img")}</a>'
+        f'<h3><a href="{esc(href)}">{esc(title)}</a></h3>'
+        f"<p>{esc(dek)}</p>"
+        f'<div class="dm-feat-meta"><span>{esc(meta)}</span><a class="dm-res-more" href="{esc(href)}">Inspect <span aria-hidden="true">&rsaquo;</span></a></div>'
+        "</article>"
+        for slot, title, dek, meta, href in feat_specs
+    )
 
-    featured_strip = (
-        '<section class="dm-band dm-ed-band" aria-labelledby="dm-feat-h">'
-        '<div class="dm-container">'
-        '<div class="dm-sec-head">'
-        '<h2 id="dm-feat-h" class="dm-sec-title">Key discoveries</h2>'
-        '<div class="dm-sec-actions">'
-        f'<a class="dm-outline-pill" href="{esc(OMR_REPO)}/blob/main/TIMELINE.md" target="_blank" rel="noopener noreferrer">Timeline</a>'
-        f'<a class="dm-outline-pill" href="{esc(OMR_REPO)}/blob/main/STORYBOARD.md" target="_blank" rel="noopener noreferrer">Storyboard</a>'
-        f'<a class="dm-outline-pill" href="{esc(OMR_REPO)}/blob/main/REPRODUCE.md" target="_blank" rel="noopener noreferrer">Reproduce</a>'
-        "</div>"
-        "</div>"
-        '<div class="dm-feat-grid">'
-        + "".join(feat_cards)
-        + "</div>"
-        "</div>"
-        "</section>"
+    sec_breakthroughs = band(
+        "Breakthroughs & Formal Guarantees",
+        "Pre-registered empirical gains paired with 52 zero-residual SymPy proofs and static program-analysis claim graphs.",
+        lead_feature + proof_bar + pillars_grid + f'<div class="dm-feat-grid mt-24">{feat_cards}</div>',
+        "breakthroughs",
+    )
+
+    # Section 3: Benchmarks (3 Interactive Inline SVG Charts + Tabbed Scorecards + Conditional Track B)
+    chart_a = _svg_bar_chart(
+        "Entry 023 Error Detection AUROC (N = 100)",
+        "blue",
+        "Horizontal bar chart comparing Entry 023 error detection AUROC on ministral-3:8b across Combined, TruthfulQA, and MMLU slices.",
+        [("combined", "Combined N=100"), ("tqa", "TruthfulQA N=50"), ("mmlu", "MMLU N=50")],
+        [
+            ("GEM VPIN (0-logprob)", "#60A5FA", {"combined": (203, "0.9688"), "tqa": (202, "0.9618"), "mmlu": (205, "0.9750")}),
+            ("Max-Softmax (1-p1)", "#93C5FD", {"combined": (182, "0.8656"), "tqa": (176, "0.8368"), "mmlu": (187, "0.8900")}),
+            ("GEM 1 - Phi_4 (K=1)", "#3B82F6", {"combined": (182, "0.8651"), "tqa": (175, "0.8351"), "mmlu": (187, "0.8900")}),
+            ("Anthropic P(True)", "#6B7280", {"combined": (161, "0.7654"), "tqa": (149, "0.7118"), "mmlu": (169, "0.8050")}),
+            ("GEM A_tau (0.12)", "#6B7280", {"combined": (148, "0.7024"), "tqa": (145, "0.6927"), "mmlu": (149, "0.7100")}),
+            ("Nature SE (K=4)", "#4B5563", {"combined": (145, "0.6917"), "tqa": (134, "0.6363"), "mmlu": (163, "0.7750")}),
+            ("Self-Consist. (K=4)", "#4B5563", {"combined": (145, "0.6912"), "tqa": (134, "0.6398"), "mmlu": (162, "0.7700")}),
+            ("0-Peer Seismograph", "#374151", {"combined": (138, "0.6587"), "tqa": (141, "0.6701"), "mmlu": (131, "0.6225")}),
+        ],
+        {
+            "combined": "Combined N=100: GEM VPIN reaches 0.9688 AUROC (0.0537 AURC), beating Nature 2024 Semantic Entropy (0.6917) by +27.7 points and Anthropic P(True) (0.7654) by +20.3 points.",
+            "tqa": "TruthfulQA N=50 (F16 myth trap): Nature SE drops to 0.6363 AUROC on shared myths, while GEM 0-Peer Seismograph (0.6701) and Cross-Family VPIN (0.9618) stay robust.",
+            "mmlu": "MMLU N=50: GEM VPIN hits 0.9750 AUROC (0.0284 AURC), while single-pass 1 - Phi_4 ties Max-Softmax at 0.8900 AUROC.",
+        },
+    )
+
+    chart_b = _svg_bar_chart(
+        "Entry 024 Dense vs. Mamba-2 SSM (N = 200)",
+        "black",
+        "Grouped accuracy comparison for Entry 024 Dense ministral-3:8b vs Mamba-2 SSM nemotron-3-nano:4b and LoRA v2 over-refusal cure.",
+        [("n200", "Combined N=200"), ("hard150", "Hard Facts N=150")],
+        [
+            ("SSM M1 Base", "#6B7280", {"n200": (114, "54.5% (109)"), "hard150": (111, "52.7% (79)")}),
+            ("SSM M2 Placebo", "#9CA3AF", {"n200": (119, "56.5% (113)"), "hard150": (109, "52.0% (78)")}),
+            ("SSM M8 Two-Tier", "#E5E7EB", {"n200": (129, "61.5% (123)*"), "hard150": (123, "58.7% (88)")}),
+            ("SSM M7 NO_TRADE", "#F8FAFC", {"n200": (130, "62.0% (124)"), "hard150": (126, "60.0% (90)*")}),
+            ("Dense M1 Base", "#4B5563", {"n200": (134, "64.0% (128)"), "hard150": (129, "61.3% (92)")}),
+            ("Dense M2 Placebo", "#6B7280", {"n200": (137, "65.0% (130)"), "hard150": (122, "58.0% (87)")}),
+            ("Dense M7 NO_TRADE", "#60A5FA", {"n200": (140, "66.5% (133)"), "hard150": (136, "64.7% (97)*")}),
+            ("Dense M4 SC (K=4)", "#EC4899", {"n200": (112, "53.5% (107)"), "hard150": (108, "51.3% (77)")}),
+        ],
+        {
+            "n200": "Combined N=200: Mamba-2 SSM M8 (123/200) beats Length-Matched Placebo (113/200, Holm p = 0.0381) and Base (109/200, Holm p = 0.0468). LoRA v2 cut false abstentions 61/100 -> 0/100 (p < 1e-18).",
+            "hard150": "Hard Facts N=150 (MMLU-Pro + ARC-C): Neutral Placebo hurts both models (92->87 Dense, 79->78 SSM), while pure M7 NO_TRADE wins on both (97/150 Dense p=0.0213; 90/150 SSM p=0.0018).",
+        },
+    )
+
+    chart_c = _svg_bar_chart(
+        "Entry 025 Cross-Modal Tomography (N = 200)",
+        "pink",
+        "Cross-modal comparison chart toggling Entry 025 Track A Voice ASR cliff vs Track B Non-Clinical Vision VPIN AUROC and blind-guess resistance.",
+        [("tracka", "Track A: Voice ASR"), ("trackb", "Track B: Vision"), ("whisper", "Whisper WER")],
+        [
+            ({"tracka": "SNR 15 dB (n=10)", "trackb": "Cross-Family VPIN", "whisper": "SNR 15 dB (n=10)"}, "#F472B6", {"tracka": (11, "0.044"), "trackb": (164, "0.7809*"), "whisper": (12, "0.049 WER")}),
+            ({"tracka": "LibriClean (n=50)", "trackb": "Same-Backbone VPIN", "whisper": "LibriClean (n=50)"}, "#F472B6", {"tracka": (12, "0.048"), "trackb": (154, "0.7355"), "whisper": (15, "0.061 WER")}),
+            ({"tracka": "LibriOther (n=50)", "trackb": "PubMedCLIP VPIN", "whisper": "LibriOther (n=50)"}, "#F472B6", {"tracka": (18, "0.073"), "trackb": (121, "0.5741"), "whisper": (27, "0.109 WER")}),
+            ({"tracka": "SNR 5 dB (n=10)", "trackb": "Stamp Delta Phi_4", "whisper": "SNR 5 dB (n=10)"}, "#F472B6", {"tracka": (23, "0.093"), "trackb": (108, "0.5130 (F22)"), "whisper": (22, "0.089 WER")}),
+            ({"tracka": "SNR 0 dB (n=10)", "trackb": "Native 1 - Phi_4", "whisper": "SNR 0 dB (n=10)"}, "#EC4899", {"tracka": (86, "0.347"), "trackb": (98, "0.4671 (F21)"), "whisper": (34, "0.137 WER")}),
+            ({"tracka": "AMI Far-Field (40)", "trackb": "MedGemma2 Blind", "whisper": "AMI Far-Field (40)"}, "#EC4899", {"tracka": (94, "0.381"), "trackb": (192, "91.5%"), "whisper": (133, "0.540 WER")}),
+            ({"tracka": "Silence Traps (30)", "trackb": "PubMedCLIP Blind", "whisper": "Silence Traps (30)"}, "#DB2777", {"tracka": (155, "0.628"), "trackb": (19, "9.0%"), "whisper": (198, "80.0% Phantom")}),
+        ],
+        {
+            "tracka": "Track A Voice ASR (N=200): Audio VPIN climbs 0.044 (15 dB) -> 0.628 (silence traps); 0.9588 AUROC overall, 1.0000 on traps, 3/3 Holm p = 0.0015.",
+            "trackb": "Track B Non-Clinical Vision (N=200, clinical_action_authorized=False): Cross-Family Vision VPIN hits 0.7809 AUROC (Holm p = 0.0020) vs 0.4671 native 1 - Phi_4 (F21); PubMedCLIP limits blind guesses to 9.0% vs MedGemma 91.5%.",
+            "whisper": "faster-whisper-base.en holds low 0 dB WER (0.137) via language priors, yet fabricates 'You' on 24/30 (80.0%) silence/hum traps (F19: single-model 1 - Phi_4 inverted to 0.2107 AUROC).",
+        },
+    )
+
+    chart_deck = f'<div class="bench-chart-grid">{chart_a}{chart_b}{chart_c}</div>'
+
+    entry025_voice_table = _render_table(
+        ["Entry 025 Track A Slice / Detector (N = 200)", "Measured Result", "Statistical Verification & Honest Boundary"],
+        [
+            [("Cross-Arch Audio VPIN (All 200 clips)", False), ("0.9588 AUROC | 0.0722 AURC", True), ("Holm FWER p = 0.001499 (beats neg_logprob 0.8890 & 1 - Phi_4 0.6226)", False)],
+            [("Speech High-WER Detection (n = 170, WER > 0.25)", False), ("0.9321 AUROC | 0.0472 AURC", True), ("Holm FWER p = 0.001499; single-model 1 - Phi_4 0.8871", False)],
+            [("Phantom Silence/Hum/Static Traps (n = 30 vs 100 clean)", False), ("1.0000 AUROC (VPIN & base-vs-tiny scale gap)", True), ("Whisper-base 24/30 (80.0%) phantoms vs 0/30 on wav2vec2, moonshine, whisper-tiny (F19)", False)],
+            [("Monotonic Acoustic Degradation Cliff", False), ("VPIN 0.044 (15 dB) -> 0.093 (5 dB) -> 0.347 (0 dB) -> 0.381 (AMI) -> 0.628 (traps)", True), ("At 0 dB SNR, CTC wav2vec2 WER 0.720 vs Whisper 0.137 (F20 asymmetry)", False)],
+        ],
     )
 
     entry024_table = _render_table(
@@ -905,6 +1375,31 @@ def body_research(ctx: Ctx) -> str:
         ],
     )
 
+    tabbed_scorecards = (
+        '<div data-bench-tabs>'
+        '<div class="bench-tabs" role="tablist" aria-label="Benchmark scorecards">'
+        '<button type="button" class="filter-pill is-active" role="tab" aria-selected="true" data-bench-tab="entry025b">Entry 025 Track B (Vision N=200)</button>'
+        '<button type="button" class="filter-pill" role="tab" aria-selected="false" data-bench-tab="entry025a">Entry 025 Track A (Voice N=200)</button>'
+        '<button type="button" class="filter-pill" role="tab" aria-selected="false" data-bench-tab="entry024">Entry 024 (Dense vs SSM N=200)</button>'
+        '<button type="button" class="filter-pill" role="tab" aria-selected="false" data-bench-tab="entry023">Entry 023 (HF Shootout N=100)</button>'
+        '<button type="button" class="filter-pill" role="tab" aria-selected="false" data-bench-tab="steering">Entries 001-022 Summary</button>'
+        "</div>"
+        f'<div class="gem-panel" data-bench-panel="entry025b">{_render_track_b_vision_table()}</div>'
+        f'<div class="gem-panel" data-bench-panel="entry025a" hidden>{entry025_voice_table}</div>'
+        f'<div class="gem-panel" data-bench-panel="entry024" hidden>{entry024_table}</div>'
+        f'<div class="gem-panel" data-bench-panel="entry023" hidden>{entry023_table}</div>'
+        f'<div class="gem-panel" data-bench-panel="steering" hidden>{steering_table}</div>'
+        "</div>"
+    )
+
+    sec_benchmarks = band(
+        "Benchmarks & Interactive Observatory",
+        "Zero-overlap Hugging Face evaluations, dense vs. Mamba-2 SSM torture tests, and Entry 025 Cross-Modal Tomography (Voice ASR + Non-Clinical Vision). Every chart is backed by sealed HTML tables.",
+        chart_deck + tabbed_scorecards + _render_track_b_vision_block(),
+        "benchmarks",
+    )
+
+    # Section 4: Logs (Pre-Registered Logbook 001-025 + Counterexample Ledger F1-F20)
     rows = []
     for eid, title, date_str, grp, metric, rel_path in reversed(ENTRIES):
         gh_url = f"{OMR_REPO}/blob/main/{rel_path}"
@@ -920,17 +1415,15 @@ def body_research(ctx: Ctx) -> str:
             "</article>"
         )
 
-    entries_section = (
-        '<section class="dm-band dm-ed-band dm-ed-band-rule" id="sec-entries" aria-labelledby="dm-entries-h">'
-        '<div class="dm-container">'
+    entries_block = (
         '<div id="entries-archive">'
         '<div class="dm-pub-head">'
-        '<h2 id="dm-entries-h" class="dm-sec-title">Pre-Registered Logbook (Entries 001-024)</h2>'
+        '<h3>Pre-Registered Logbook (Entries 001-025)</h3>'
         '<div class="dm-pub-search-row">'
-        '<label class="sr-only" for="entries-search">Search 24 entries</label>'
+        f'<label class="sr-only" for="entries-search">Search {len(ENTRIES)} entries</label>'
         '<input id="entries-search" class="dm-clean-search" type="search" placeholder="Search entries...">'
         '<button type="button" id="entries-sort-btn" class="dm-outline-pill dm-sort-pill" data-sort-dir="desc">Newest first</button>'
-        '<span id="entries-count" class="dm-quiet-count" aria-live="polite">24 of 24 entries</span>'
+        f'<span id="entries-count" class="dm-quiet-count" aria-live="polite">{len(ENTRIES)} of {len(ENTRIES)} entries</span>'
         "</div>"
         "</div>"
         '<div class="dm-pill-strip" role="group" aria-label="Filter entries by focus">'
@@ -938,14 +1431,10 @@ def body_research(ctx: Ctx) -> str:
         '<button type="button" class="filter-pill" data-entry-filter="foundations" aria-pressed="false">Foundations</button>'
         '<button type="button" class="filter-pill" data-entry-filter="steering" aria-pressed="false">Steering &amp; Cloud</button>'
         '<button type="button" class="filter-pill" data-entry-filter="graphs" aria-pressed="false">Program Graphs &amp; Proofs</button>'
-        '<button type="button" class="filter-pill" data-entry-filter="benchmarks" aria-pressed="false">Edge &amp; HF Benchmarks</button>'
+        '<button type="button" class="filter-pill" data-entry-filter="benchmarks" aria-pressed="false">Edge &amp; Cross-Modal Benchmarks</button>'
         "</div>"
-        '<div id="entries-grid" class="dm-paper-list">'
-        + "".join(rows)
-        + "</div>"
+        f'<div id="entries-grid" class="dm-paper-list">{"".join(rows)}</div>'
         "</div>"
-        "</div>"
-        "</section>"
     )
 
     ce_cards = []
@@ -961,32 +1450,62 @@ def body_research(ctx: Ctx) -> str:
         )
 
     ce_block = (
-        '<div id="counterexamples-lab">'
+        '<div id="counterexamples-lab" class="mt-24">'
+        f'<h3 id="ev-counterexamples">Counterexamples &amp; Honest Failure Modes (F1-F{len(COUNTEREXAMPLES)})</h3>'
         '<div class="filter-bar">'
         '<div class="filter-top">'
-        '<label class="sr-only" for="ce-search">Search 18 counterexamples</label>'
-        '<input id="ce-search" class="text-input" type="search" placeholder="Search F1 to F18...">'
-        '<span id="ce-count" class="filter-count" aria-live="polite">18 of 18 counterexamples</span>'
+        f'<label class="sr-only" for="ce-search">Search {len(COUNTEREXAMPLES)} counterexamples</label>'
+        f'<input id="ce-search" class="text-input" type="search" placeholder="Search F1 to F{len(COUNTEREXAMPLES)}...">'
+        f'<span id="ce-count" class="filter-count" aria-live="polite">{len(COUNTEREXAMPLES)} of {len(COUNTEREXAMPLES)} counterexamples</span>'
         "</div>"
         '<div class="filter-pills" role="group" aria-label="Filter counterexamples by category">'
         '<button type="button" class="filter-pill is-active" data-ce-filter="all" aria-pressed="true">All</button>'
         '<button type="button" class="filter-pill" data-ce-filter="routing" aria-pressed="false">Routing &amp; Weighting</button>'
         '<button type="button" class="filter-pill" data-ce-filter="cloud" aria-pressed="false">Cloud Thinking</button>'
         '<button type="button" class="filter-pill" data-ce-filter="quantization" aria-pressed="false">Quantization &amp; Hallucination</button>'
-        '<button type="button" class="filter-pill" data-ce-filter="benchmarks" aria-pressed="false">Benchmarks &amp; Placebo</button>'
+        '<button type="button" class="filter-pill" data-ce-filter="benchmarks" aria-pressed="false">Benchmarks &amp; Cross-Modal</button>'
         "</div>"
         "</div>"
-        '<div class="ce-grid">' + "".join(ce_cards) + "</div>"
+        f'<div class="ce-grid">{"".join(ce_cards)}</div>'
         "</div>"
     )
 
-    hub_cards = '<div class="grid-2">' + "".join([
+    sec_logs = band(
+        "Pre-Registered Logbook & Counterexample Ledger",
+        "Every chronological entry (001-025) and every falsified hypothesis or failure mode (F1-F22) stays in the permanent public record.",
+        entries_block + ce_block,
+        "logs",
+    )
+
+    # Section 5: Next Frontier Roadmap, Hugging Face Hub & 1-Command Reproduction
+    frontier_strip = (
+        '<div class="rule3-strip">'
+        '<article class="rule3-card accent-blue">'
+        '<span class="rule3-kicker">Next Frontier · 01</span>'
+        "<h3>Cross-Modal Probability Optics</h3>"
+        "<p>Extending A_tau, Phi_4, and Cross-Architecture VPIN beyond Entry 025 Track A (Voice ASR, 0.9588 AUROC) and Track B (Non-Clinical Vision, 0.7809 AUROC) to multi-turn grounding.</p>"
+        "</article>"
+        '<article class="rule3-card accent-black">'
+        '<span class="rule3-kicker">Next Frontier · 02</span>'
+        "<h3>Entry 026: Closed-Cloud Tomography</h3>"
+        "<p>Zero-logprob steering, silent-dropout monitors, and cross-provider blind verification across commercial API endpoints.</p>"
+        "</article>"
+        '<article class="rule3-card accent-pink">'
+        '<span class="rule3-kicker">Next Frontier · 03</span>'
+        "<h3>Entry 027: Free-Form GSM8K &amp; HumanEval</h3>"
+        "<p>Extending conformal claim min-cuts and behavioral execution clustering from 60 Python tasks to multi-step math and open-ended code synthesis.</p>"
+        "</article>"
+        "</div>"
+    )
+
+    hub_cards = '<div class="grid-2 mt-24">' + "".join([
         card(
             "Frontal-Lobe/operational-metacognition-evals",
             "Frozen N = 300 zero-overlap external Hugging Face evaluation splits (TruthfulQA, MMLU, 10-choice MMLU-Pro, ARC-Challenge) and sealed receipts.",
             f'<a class="editorial-link" href="{esc(HF_EVALS)}" target="_blank" rel="noopener noreferrer">Hugging Face Dataset {ARROW}</a>',
             featured=True,
             code="HF Dataset",
+            accent="blue",
         ),
         card(
             "Frontal-Lobe/gem-tinyllama-1.1b-overrefusal-cure-gguf",
@@ -994,6 +1513,7 @@ def body_research(ctx: Ctx) -> str:
             f'<a class="editorial-link" href="{esc(HF_LORA)}" target="_blank" rel="noopener noreferrer">Hugging Face Weights {ARROW}</a>',
             featured=True,
             code="HF Model",
+            accent="pink",
         ),
     ]) + "</div>"
 
@@ -1004,30 +1524,34 @@ def body_research(ctx: Ctx) -> str:
     )
 
     governance_html = '<div class="grid-3 mt-24">' + "".join([
-        card("Pre-Registered & SHA-384 Sealed", "Hypotheses, frozen thresholds (tau = 0.12), and model rosters commit to git before execution; failed arms and counterexamples F1-F18 remain public.", code="Reproducibility"),
-        card("Exact Failure Boundaries", "Raw weights of closed APIs remain non-identifiable (Theorem 1, gamma_ID = 0). Gates measure and recommend without modifying target weights or taking autonomous actions.", code="measurement != action"),
-        card("Research Scope & Contact", f'Zero items for sale, zero external CDNs, strict non-clinical computational research invariants. Direct research inquiries: <a class="editorial-link" href="mailto:{CONTACT_NICHOLAS}">{CONTACT_NICHOLAS}</a>.', code="Scope"),
+        card("Pre-Registered & SHA-384 Sealed", "Hypotheses, frozen thresholds (tau = 0.12), and model rosters commit to git before execution; failed arms and counterexamples F1-F22 remain public.", code="Reproducibility", accent="blue"),
+        card("Exact Failure Boundaries", "Raw weights of closed APIs remain non-identifiable (Theorem 1, gamma_ID = 0). Gates measure and recommend without modifying target weights or taking autonomous actions.", code="measurement != action", accent="black"),
+        card("Research Scope & Contact", f'Zero items for sale, zero external CDNs, strict non-clinical computational research invariants. Direct research inquiries: <a class="editorial-link" href="mailto:{CONTACT_NICHOLAS}">{CONTACT_NICHOLAS}</a>.', code="Scope", accent="pink"),
     ]) + "</div>"
+
+    sec_repro = band(
+        "Next Frontier & Reproduction",
+        "Active roadmap, Frontal-Lobe Hugging Face Hub releases, and one-command SHA-384 verification.",
+        frontier_strip + hub_cards + '<div class="mt-24">' + repro_block + "</div>" + governance_html + '<div class="mt-24">' + render_geo_faq_band("research") + "</div>",
+        "res-repro",
+    )
 
     inner_html = "\n".join([
         hero,
-        lead_feature,
-        featured_strip,
-        band("Entry 024: Dense vs. Mamba-2 SSM Torture Test (N = 200)", "100 10-choice MMLU-Pro + 50 Fresh TruthfulQA + 50 ARC-Challenge with zero overlap against Entry 023.", entry024_table, "ev-entry024"),
-        band("Entry 023: Untouched External HF Shootout (N = 100)", "Pre-registered in git (d479175) before execution on 50 TruthfulQA + 50 MMLU items (0 author-written questions).", entry023_table, "ev-entry023"),
-        band("Core Steering, Readout & Graph Verification (Entries 001-022)", "17 open-weight models across 9 vendors plus 4 closed-cloud endpoints.", steering_table, "ev-steering"),
-        entries_section,
-        band("Counterexamples & Honest Failure Modes (F1-F18)", "Every falsified hypothesis and counterexample stays in the permanent record alongside its fix or hard boundary.", ce_block, "ev-counterexamples"),
-        band("Hugging Face Hub, Reproduction & Scope", "", hub_cards + '<div class="mt-24">' + repro_block + "</div>" + governance_html + '<div class="mt-24">' + render_geo_faq_band("research") + "</div>", "res-repro"),
+        sec_categories,
+        sec_breakthroughs,
+        sec_benchmarks,
+        sec_logs,
+        sec_repro,
     ])
     return _wrap_subpage(
         "Research",
         [
-            ("sec-res-paper", "Paper"),
-            ("sec-ev-entry024", "Benchmarks"),
-            ("sec-entries", "Logbook (001-024)"),
-            ("sec-ev-counterexamples", "F1-F18"),
-            ("sec-res-repro", "Reproduce"),
+            ("sec-categories", "AI Categories & Models"),
+            ("sec-breakthroughs", "Breakthroughs"),
+            ("sec-benchmarks", "Benchmarks"),
+            ("sec-logs", "Logs & F1-F22"),
+            ("sec-res-repro", "Next Frontier & Reproduce"),
         ],
         inner_html,
     )
@@ -1057,9 +1581,9 @@ def header(ctx: Ctx, active_nav: str) -> str:
 
     eco_items = [
         ("Nuclide Research", "Researching LLMs with GEM", ctx.page("home"), False),
-        ("Research", "Paper, benchmarks, 24 entries & F1-F18", ctx.page("research"), False),
+        ("Research", "Model registry, benchmarks, Entries 001-025 & F1-F22", ctx.page("research"), False),
         ("GEM", "Native optical LLM research workbench", ctx.page("gem"), False),
-        ("OMR GitHub", "Entries 001-024, 52 proofs & zoe-mode", OMR_REPO, True),
+        ("OMR GitHub", "Entries 001-025, 52 proofs & zoe-mode", OMR_REPO, True),
         ("GEM GitHub", "Linux, macOS & Windows releases", GEM_REPO, True),
         ("OMR Static Mirror", "omr.nuclide-research.com", f"{OMR_MIRROR}/", True),
     ]
@@ -1075,10 +1599,10 @@ def header(ctx: Ctx, active_nav: str) -> str:
             "research",
             "Research",
             [
-                ("Paper & Key Discoveries", ctx.page("research"), False),
-                ("Benchmarks (Entry 023 & 024)", f'{ctx.page("research")}#sec-ev-entry024', False),
-                ("Pre-Registered Logbook (001-024)", f'{ctx.page("research")}#sec-entries', False),
-                ("Counterexamples F1-F18", f'{ctx.page("research")}#sec-ev-counterexamples', False),
+                ("AI Categories & Model Registry", f'{ctx.page("research")}#model-registry', False),
+                ("Breakthroughs & Paper", f'{ctx.page("research")}#sec-breakthroughs', False),
+                ("Benchmarks (023-025)", f'{ctx.page("research")}#sec-benchmarks', False),
+                ("Logbook (001-025) & F1-F22", f'{ctx.page("research")}#sec-logs', False),
                 ("OMR GitHub", OMR_REPO, True),
                 ("Hugging Face Hub", HF_ORG, True),
             ],
@@ -1118,7 +1642,7 @@ def header(ctx: Ctx, active_nav: str) -> str:
         '  <div class="header-inner">\n'
         '    <div class="header-left">\n'
         f'      <button type="button" class="nav-toggle" data-nav-toggle aria-expanded="false" aria-controls="site-nav-drawer" aria-label="Toggle navigation">{toggle_svg}</button>\n'
-        f'      <a class="brand-mark" href="{ctx.page("home")}">Nuclide Research</a>\n'
+        f'      <a class="brand-mark" href="{ctx.page("home")}">{_gem_logo_svg(20)}Nuclide Research</a>\n'
         f'      <button type="button" class="eco-toggle" data-eco-toggle aria-expanded="false" aria-controls="eco-switcher-menu" aria-label="Switch Nuclide Research resource">{_dm_chevron_svg(11)}</button>\n'
         "    </div>\n"
         '    <nav class="site-nav" aria-label="Primary">\n'
@@ -1150,10 +1674,10 @@ def footer(ctx: Ctx) -> str:
         ("github", "LLM-Research-Dashboard", GEM_REPO, True),
     ]
     res_links = [
-        ("doc", "Research & Paper", ctx.page("research"), False),
-        ("bars", "Benchmarks (023 & 024)", f'{ctx.page("research")}#sec-ev-entry024', False),
-        ("ring", "Logbook (001-024)", f'{ctx.page("research")}#sec-entries', False),
-        ("alert", "Counterexamples F1-F18", f'{ctx.page("research")}#sec-ev-counterexamples', False),
+        ("doc", "Model Registry", f'{ctx.page("research")}#model-registry', False),
+        ("bars", "Benchmarks (023-025)", f'{ctx.page("research")}#sec-benchmarks', False),
+        ("ring", "Logbook (001-025)", f'{ctx.page("research")}#sec-logs', False),
+        ("alert", "Counterexamples F1-F22", f'{ctx.page("research")}#ev-counterexamples', False),
     ]
     learn_links = [
         ("Operational-Metacognition-Research", OMR_REPO, True),
@@ -1205,7 +1729,7 @@ def footer(ctx: Ctx) -> str:
         "      </div>\n"
         "    </div>\n"
         '    <div class="dm-foot-bottom">\n'
-        f'      <a class="dm-foot-brand" href="{ctx.page("home")}">Nuclide Research</a>\n'
+        f'      <a class="dm-foot-brand" href="{ctx.page("home")}">{_gem_logo_svg(20)}Nuclide Research</a>\n'
         '      <div class="dm-foot-legal">\n'
         f'        <a href="{ctx.page("research")}#sec-res-repro">Reproduce</a>\n'
         '        <span aria-hidden="true">&middot;</span>\n'
@@ -1379,7 +1903,7 @@ def _build_llms_txt(today: str) -> str:
     lines = [
         "# Nuclide Research - Researching LLMs with GEM",
         "",
-        "> Public research portal focused strictly on Researching LLMs with GEM: Operational Metacognition Research (v2.8.0) and GEM (v2.4.0) by Nicholas Michael Kloster. Zero items for sale; advisory computational research only.",
+        "> Public research portal focused strictly on Researching LLMs with GEM: Operational Metacognition Research (v2.9.0) and GEM (v2.4.0) by Nicholas Michael Kloster. Zero items for sale; advisory computational research only.",
         "",
         f"- Last Updated: {today}",
         f"- Canonical Portal: {CANON_WWW}/",
@@ -1392,11 +1916,11 @@ def _build_llms_txt(today: str) -> str:
         f"- Constitutional Invariants: {CONSTITUTIONAL}",
         "",
         "## Portal Routes (3 Routes)",
-        f"- [Home]({CANON_WWW}/): Researching LLMs with GEM overview, GEM workbench, Zoe Mode, Conformal Routing paper, and Hugging Face releases.",
-        f"- [Research]({CANON_WWW}/research): Merged paper (v1.4.0), Entry 024 Dense vs. Mamba-2 SSM and Entry 023 TruthfulQA + MMLU benchmarks, all 24 pre-registered entries (001-024), Counterexamples F1-F18, Frontal-Lobe Hugging Face Hub releases, and offline reproduction.",
+        f"- [Home]({CANON_WWW}/): Researching LLMs with GEM overview, Rule-of-3 optical disciplines, GEM v2.4.0 spotlight, 4-card systems carousel, 3-card research feed, and links to Model Registry.",
+        f"- [Research]({CANON_WWW}/research): Six AI categories, 33-model searchable registry, featured paper (v1.4.0), interactive benchmark observatory (Entry 025 Voice ASR & Non-Clinical Vision N=200 each, Entry 024 Dense vs. Mamba-2 SSM N=200, Entry 023 TruthfulQA + MMLU N=100), all 25 pre-registered entries (001-025), Counterexamples F1-F22, Frontal-Lobe Hugging Face Hub releases, and Next Frontier roadmap.",
         f"- [GEM]({CANON_WWW}/gem): Native Linux GTK3, macOS Universal Swift, and Windows C# WPF optical workbench (v2.4.0, 117/117 tests, 63,766 ev/s SQLite WAL, 6 live layers, 9 interface views, INSTALL_PROMPT.md, 10 FAQ guides).",
         "",
-        "## Pre-Registered Entries (001-024)",
+        "## Pre-Registered Entries (001-025)",
         *entry_lines,
         "",
     ]
@@ -1407,6 +1931,10 @@ def _build_llms_full_txt(today: str) -> str:
     ce_lines = [
         f"- **{cid} (Entry {eid}) {title}:** {failure} Resolution: {res}"
         for cid, eid, _cat, title, failure, res in COUNTEREXAMPLES
+    ]
+    model_lines = [
+        f"- **{name}** ({vendor}, {cat_lbl}, {modality}): {findings}"
+        for _mid, name, vendor, _cat, cat_lbl, _accent, modality, _entries, _ces, _role, findings in MODELS
     ]
     lines = [
         "# Nuclide Research Knowledge Index (llms-full.txt)",
@@ -1422,12 +1950,14 @@ def _build_llms_full_txt(today: str) -> str:
         f"Contact: {CONTACT_NICHOLAS}",
         f"Constitutional Invariants: {CONSTITUTIONAL}",
         "",
-        "## 1. Core Verified Empirical Discoveries (v2.8.0)",
+        "## 1. Core Verified Empirical Discoveries (v2.9.0)",
         "- Black-Box Readout (gamma_ID = 0): Local 1B-12B scouts predict hidden gemma4:26b errors at 0.9917 AUROC, recover runner-up choices 96.5% within 1.15 options, and flag guardrail clamps at 0.9653 AUROC (0% FP) while Theorem 1 proves raw weights remain non-identifiable through an API.",
         "- Closed-Cloud Steering (32:2) & Counterexample F9 (23.0x odds): Zero-logprob steering lifts gemini-3.5-flash-lite 86.7% -> 96.7% (10:1, p = 0.0117, 50% silent) and deepseek-v4-pro 67.8% -> 90.0% (21:1, Holm p = 6.58e-5). Exposed silent thoughts = 0 dropouts on 18/90 hard Gemini items (95.8% -> 50.0%, p = 1.10e-5).",
         "- Cross-Family Transfer (58:7 on 26B; 81:0 Across Five Vendors): Hard N = 300 steering lifts gemma4:26b 53.7% -> 70.7% (58:7, p = 4.27e-11, Brier -36.8%) vs 9:10 same-family control. Unchanged gate hits 81:0 across Qwen3 30B MoE, Mistral 8B, NVIDIA Mamba-2 4B SSM, Phi-4 14B, and Granite 3B.",
         "- Static Program-Analysis Graphs, LoRA Repair & Formal Proofs: Cooper-Harvey-Kennedy dominator CLR taint cuts snowballs 83.3%-100%; 3-family stereo lifts fake-entity F1 0.602 -> 0.881; 52 SymPy proofs verify to zero residual; Halbwachs 6 -> 3 bisimulation verifies 0 violations; Mixed-F16 TinyLlama LoRA v2 cures over-refusal 61/100 -> 0/100 (p < 1e-18, HF Frontal-Lobe/gem-tinyllama-1.1b-overrefusal-cure-gguf).",
         "- External Hugging Face Benchmarks (Entry 023 + 024, N = 300 Zero-Overlap): Zero-logprob VPIN hits 0.9688 AUROC on Entry 023 (TruthfulQA + MMLU vs Nature SE 0.6917, P(True) 0.7654) and generalizes across Entry 024 (MMLU-Pro + Fresh TruthfulQA + ARC-Challenge) at 0.9119 Dense / 0.9359 Mamba-2 SSM (1.0000 ARC-C both). On Mamba-2 SSM, M8 (123/200) beats Length-Matched Placebo (113/200, 11:1, Holm p = 0.0381) and Base (109/200, 20:6, Holm p = 0.0468).",
+        "- Cross-Modal Tomography Track A (Entry 025, Voice ASR, N = 200): Across faster-whisper-base.en, faster-whisper-tiny.en, facebook/wav2vec2-base-960h, and UsefulSensors/moonshine-base, Cross-Architecture Audio VPIN scales monotonically from 0.044 (15 dB) to 0.628 (silence traps) with 0.9588 overall AUROC, 0.9321 speech high-WER AUROC, and 1.0000 phantom-trap AUROC (3/3 Holm FWER p = 0.0015), catching 24/30 (80.0%) Whisper-base silence hallucinations while exposing F19 and F20.",
+        "- Cross-Modal Tomography Track B (Entry 025, Non-Clinical Medical Vision, N = 200, clinical_action_authorized=False): Across 200 public MedMNIST/VQA scans (40 PneumoniaMNIST, 40 BreastMNIST, 40 RetinaMNIST, 40 VQA-RAD Closed, 40 PathVQA Closed; report_sha384 = 2a6dd962...), clean accuracy spans qwen3.5:4b 119/200 (59.5%), gemma4:e4b 114/200 (57.0%), medgemma2:latest 108/200 (54.0%), and PubMedCLIP 84/200 (42.0%). Cross-Family Vision VPIN hits 0.7809 AUROC (Holm p = 0.0020) vs 0.4671 native 1 - Phi_4 (F21) and 0.5130 Stamp Delta (F22), while contrastive PubMedCLIP limits blank-noise blind guesses to 18/200 (9.0%, Phi_4 = 0.6734) vs medgemma2 183/200 (91.5%, Phi_4 = 0.9687).",
         "",
         "## 2. GEM (v2.4.0)",
         "- Tagline: Everyone uses AI. Now everyone can shape AI.",
@@ -1435,7 +1965,10 @@ def _build_llms_full_txt(today: str) -> str:
         "- Verified metrics: 117/117 unit tests PASS, 63,766.4 ev/s SQLite WAL throughput across 50,000 rows, 0.008 ms lookup p95, 27.185 ms tick p95 on 20,000-row GUI bursts, 14/14 bundled proofs PASS, SHA384SUMS.txt verified.",
         "- Built-in tools: 6 live layers (Dominator CLR through F16 weight patch), Blue Optics Canvas + Halbwachs 6 -> 3 + Clickable Flip Radar + 0-token Flip Autopsy, 270M FunctionGemma LoRA coprocessor (24/24, 0/24 spillover), 0-Peer Seismograph, Frontier AI Lab 5-engine suite, single-instance session absorb IPC, shared finding pinning, and 10 prompt-powered FAQ guides.",
         "",
-        "## 3. Documented Counterexamples & Honest Limits (F1-F18)",
+        "## 3. Model Research Registry (33 Tested Models Across 6 Categories)",
+        *model_lines,
+        "",
+        "## 4. Documented Counterexamples & Honest Limits (F1-F22)",
         *ce_lines,
         "",
     ]

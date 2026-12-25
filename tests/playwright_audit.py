@@ -64,6 +64,7 @@ def run_interactive_desktop_checks(page, base_url: str) -> dict[str, dict[str, o
             sysMaxWords: sysTaglines.length ? Math.max(...sysTaglines) : 99,
             researchCount: document.querySelectorAll('.dm-research-feed .dm-res-card').length,
             resMaxWords: resTitles.length ? Math.max(...resTitles) : 99,
+            spotlightWidth: document.querySelector('.gem-spotlight-shot img')?.naturalWidth || 0,
             footerVisible: Boolean(document.querySelector('footer.dm-footer')),
         };
     }""")
@@ -96,6 +97,7 @@ def run_interactive_desktop_checks(page, base_url: str) -> dict[str, dict[str, o
             and home_state["sysMaxWords"] <= 7
             and home_state["researchCount"] == 3
             and home_state["resMaxWords"] <= 9
+            and home_state["spotlightWidth"] >= 1200
             and home_state["footerVisible"]
             and eco_open and eco_items == 6 and eco_closed
             and drawer_open and drawer_rows == 2 and drawer_sub and drawer_closed
@@ -103,7 +105,7 @@ def run_interactive_desktop_checks(page, base_url: str) -> dict[str, dict[str, o
         "state": home_state,
     }
 
-    # 2. Research (/research/) - 24 entries + F1-F18 counterexamples
+    # 2. Research (/research/) - 25 entries, F1-F22 counterexamples, Model Registry (33), SVG charts & Track B
     page.goto(f"{base_url}/research/", wait_until="networkidle")
     page.wait_for_timeout(250)
     init_count = page.locator("#entries-count").inner_text()
@@ -111,6 +113,8 @@ def run_interactive_desktop_checks(page, base_url: str) -> dict[str, dict[str, o
     bench_count = page.locator("#entries-count").inner_text()
     page.fill("#entries-search", "Mamba-2")
     mamba_count = page.locator("#entries-count").inner_text()
+    page.locator('[data-entry-filter="all"]').click()
+    page.fill("#entries-search", "")
 
     ce_init = page.locator("#ce-count").inner_text()
     page.locator('[data-ce-filter="cloud"]').click()
@@ -118,17 +122,99 @@ def run_interactive_desktop_checks(page, base_url: str) -> dict[str, dict[str, o
     page.locator('[data-ce-filter="all"]').click()
     page.fill("#ce-search", "Placebo Mirage")
     ce_search = page.locator("#ce-count").inner_text()
+    page.fill("#ce-search", "")
 
     checks["research_entries_and_counterexamples"] = {
         "passed": (
-            "24 of 24" in init_count
-            and "1 of 24" in mamba_count
+            "25 of 25" in init_count
+            and "1 of 25" in mamba_count
             and bench_count != init_count
-            and "18 of 18" in ce_init
-            and "1 of 18" in ce_cloud
-            and "1 of 18" in ce_search
+            and "22 of 22" in ce_init
+            and "1 of 22" in ce_cloud
+            and "1 of 22" in ce_search
         ),
         "counts": [init_count, bench_count, mamba_count, ce_init, ce_cloud, ce_search],
+    }
+
+    # Model Research Registry checks (33 models)
+    models_init = page.locator("#models-count").inner_text()
+    page.locator('[data-model-filter="ssm"]').click()
+    models_ssm = page.locator("#models-count").inner_text()
+    page.locator('[data-model-filter="vision"]').click()
+    models_vision = page.locator("#models-count").inner_text()
+    page.locator('[data-model-filter="dense"]').click()
+    models_dense = page.locator("#models-count").inner_text()
+    page.locator('[data-model-filter="community"]').click()
+    models_comm = page.locator("#models-count").inner_text()
+    comm_notice_vis = page.locator("#models-special-notice").is_visible()
+    page.locator('[data-model-filter="vision"]').click()
+    page.fill("#models-search", "zzzz_no_match")
+    vision_nomatch = page.locator("#models-count").inner_text()
+    vision_notice_vis = page.locator("#models-special-notice").is_visible()
+    vision_notice_text = page.locator("#models-special-notice").inner_text()
+    page.fill("#models-search", "")
+    page.locator('[data-model-filter="all"]').click()
+    page.fill("#models-search", "wav2vec2")
+    models_search = page.locator("#models-count").inner_text()
+    page.fill("#models-search", "")
+
+    page.locator('.model-card [data-jump-entry="025"]').first.click()
+    page.wait_for_timeout(150)
+    jump_entry_val = page.locator("#entries-search").input_value()
+    jump_entry_count = page.locator("#entries-count").inner_text()
+
+    page.locator('.model-card [data-jump-ce="F21"]').first.click()
+    page.wait_for_timeout(150)
+    jump_ce_val = page.locator("#ce-search").input_value()
+    jump_ce_count = page.locator("#ce-count").inner_text()
+
+    checks["research_model_registry"] = {
+        "passed": (
+            "33 of 33" in models_init
+            and "1 of 33" in models_ssm
+            and "4 of 33" in models_vision
+            and "14 of 33" in models_dense
+            and "0 of 33" in models_comm
+            and comm_notice_vis
+            and "0 of 33" in vision_nomatch
+            and vision_notice_vis
+            and "Pending N=200 Seal" not in vision_notice_text
+            and "1 of 33" in models_search
+            and jump_entry_val == "025"
+            and "1 of 25" in jump_entry_count
+            and jump_ce_val == "F21"
+            and "1 of 22" in jump_ce_count
+        ),
+        "counts": [
+            models_init, models_ssm, models_vision, models_dense,
+            models_comm, vision_nomatch, models_search, jump_entry_count, jump_ce_count,
+        ],
+    }
+
+    # Inline SVG benchmark charts + Track B + scorecard tabs
+    svg_count = page.locator(".bench-chart-svg").count()
+    page.locator('.bench-chart-card [data-chart-metric="tqa"]').click()
+    svg_tqa_text = page.locator(".bench-chart-svg").first.text_content() or ""
+    page.locator('.bench-chart-card [data-chart-metric="trackb"]').click()
+    svg_trackb_text = page.locator(".bench-chart-svg").nth(2).text_content() or ""
+    page.locator('[data-bench-tab="entry025b"]').click()
+    tab25b_vis = page.locator('[data-bench-panel="entry025b"]').is_visible()
+    page.locator('[data-bench-tab="entry024"]').click()
+    tab24_vis = page.locator('[data-bench-panel="entry024"]').is_visible()
+    tab25_hid = not page.locator('[data-bench-panel="entry025a"]').is_visible()
+
+    checks["research_svg_and_tabs"] = {
+        "passed": (
+            svg_count == 3
+            and "0.9618" in svg_tqa_text
+            and "0.7809" in svg_trackb_text
+            and tab25b_vis
+            and tab24_vis
+            and tab25_hid
+        ),
+        "svg_count": svg_count,
+        "tab25b_vis": tab25b_vis,
+        "tab24_vis": tab24_vis,
     }
 
     # 3. GEM (/gem/)
@@ -140,6 +226,16 @@ def run_interactive_desktop_checks(page, base_url: str) -> dict[str, dict[str, o
     page.locator('[data-gem-kit="full"]').click()
     full_kit_vis = page.locator('[data-gem-kit-panel="full"]').is_visible()
     shot_count = page.locator(".app-shot-frame img").count()
+    workspace_widths = page.evaluate("""() => {
+        return [...document.querySelectorAll('.app-shot-frame img')].map(img => ({
+            src: img.getAttribute('src') || '',
+            attrW: parseInt(img.getAttribute('width') || '0', 10),
+            natW: img.naturalWidth || 0
+        }));
+    }""")
+    hd_workspace_ok = (
+        len([x for x in workspace_widths if x["attrW"] >= 1200 and x["natW"] >= 1200]) >= 7
+    )
     page.locator(".app-shot-frame img").first.click()
     page.wait_for_timeout(150)
     lb_open = page.locator(".shot-lightbox").is_visible()
@@ -147,8 +243,9 @@ def run_interactive_desktop_checks(page, base_url: str) -> dict[str, dict[str, o
     page.wait_for_timeout(150)
     lb_closed = not page.locator(".shot-lightbox").is_visible()
     checks["gem_workbench_interactive"] = {
-        "passed": macos_visible and linux_hidden and full_kit_vis and shot_count == 9 and lb_open and lb_closed,
+        "passed": macos_visible and linux_hidden and full_kit_vis and shot_count == 9 and hd_workspace_ok and lb_open and lb_closed,
         "shot_count": shot_count,
+        "workspace_widths": workspace_widths,
     }
 
     return checks
@@ -210,12 +307,16 @@ def main() -> int:
                         const doc = document.documentElement;
                         const imgs = [...document.querySelectorAll('img')];
                         const brokenImgs = imgs.filter(i => !i.complete || i.naturalWidth === 0).map(i => i.getAttribute('src'));
+                        const asyncImgs = imgs.filter(i => (i.getAttribute('decoding') || '').toLowerCase() === 'async').map(i => i.getAttribute('src'));
                         const navLabels = [...document.querySelectorAll('header nav.site-nav a')].map(a => a.innerText.trim());
+                        const brandText = (document.querySelector('header .brand-mark')?.innerText || '').trim();
                         return {
                             overflowX: doc.scrollWidth - doc.clientWidth,
                             bg: getComputedStyle(document.body).backgroundColor,
                             brokenImgs,
+                            asyncImgs,
                             navLabels,
+                            brandText,
                             h1Count: document.querySelectorAll('main h1').length,
                         };
                     }""")
@@ -225,8 +326,12 @@ def main() -> int:
                         failures.append(f"{vp_name} {route}: unexpected bg {metrics['bg']}")
                     if metrics["brokenImgs"]:
                         failures.append(f"{vp_name} {route}: broken images {metrics['brokenImgs']}")
+                    if metrics["asyncImgs"]:
+                        failures.append(f"{vp_name} {route}: unexpected decoding=async images {metrics['asyncImgs']}")
                     if vp_name == "desktop" and metrics["navLabels"] != EXPECTED_NAV:
                         failures.append(f"{vp_name} {route}: nav mismatch {metrics['navLabels']}")
+                    if metrics["brandText"] != "Nuclide Research":
+                        failures.append(f"{vp_name} {route}: brandText mismatch {metrics['brandText']!r}")
                     if metrics["h1Count"] != 1:
                         failures.append(f"{vp_name} {route}: expected 1 H1, got {metrics['h1Count']}")
                     if console_errors:
