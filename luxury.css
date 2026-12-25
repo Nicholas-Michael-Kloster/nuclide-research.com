@@ -2909,6 +2909,281 @@ details.dm-drawer > summary:hover { color: var(--link); }
   margin-bottom: 16px;
 }
 
+.gem-os-tabs .filter-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.os-svg-icon {
+  display: inline-block;
+  flex-shrink: 0;
+  vertical-align: middle;
+}
+
+.os-svg-cut {
+  fill: #14161D;
+}
+
+.os-svg-accent-linux {
+  fill: #60A5FA;
+}
+
+/* Native 4-OS Download Card Grid (Exact Rule-of-3/4 Integer Lattice: 4 x 288px + 3 x 24px = 1224px) */
+.os-download-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: var(--space-grid);
+  margin: 0 0 24px;
+}
+
+@media (max-width: 1080px) {
+  .os-download-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 640px) {
+  .os-download-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+.os-card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  padding: 20px;
+  border-radius: 16px;
+  background: #14161D;
+  border: 1px solid rgba(255, 255, 255, 0.10);
+  border-top: 3px solid rgba(255, 255, 255, 0.24);
+  transition: transform 280ms var(--ease-out-quint), border-color 220ms var(--ease-standard), background-color 220ms var(--ease-standard);
+}
+
+.os-card:hover {
+  transform: translateY(-3px);
+  background: #171A23;
+  border-color: rgba(255, 255, 255, 0.20);
+}
+
+.os-card.accent-blue { border-top-color: var(--gem-blue-ink); }
+.os-card.accent-black { border-top-color: #E5E7EB; }
+.os-card.accent-pink { border-top-color: var(--gem-pink-ink); }
+
+.os-card-head {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.os-icon-badge {
+  width: 48px;
+  height: 48px;
+  border-radius: 12px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  color: #F8F9FA;
+}
+
+.os-card.accent-blue .os-icon-badge {
+  background: rgba(29, 78, 216, 0.16);
+  border-color: rgba(96, 165, 250, 0.34);
+  color: #93C5FD;
+}
+
+.os-card.accent-black .os-icon-badge {
+  background: rgba(255, 255, 255, 0.08);
+  border-color: rgba(255, 255, 255, 0.22);
+  color: #FFFFFF;
+}
+
+.os-card.accent-pink .os-icon-badge {
+  background: rgba(236, 72, 153, 0.16);
+  border-color: rgba(244, 114, 182, 0.36);
+  color: #F9A8D4;
+}
+
+.os-card-title {
+  margin: 0;
+  font-size: 1.06rem;
+  font-weight: 500;
+  color: #FFFFFF;
+  letter-spacing: -0.015em;
+}
+
+.os-card-sub {
+  display: block;
+  font-family: var(--font-mono);
+  font-size: 0.74rem;
+  color: var(--ink-sec);
+  margin-top: 2px;
+}
+
+.os-card-desc {
+  margin: 0;
+  font-size: 0.87rem;
+  line-height: 1.5;
+  color: #B9C0CC;
+}
+
+.os-dl-btn {
+  margin-top: auto;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-height: 44px;
+  padding: 10px 14px;
+  border-radius: 12px;
+  background: #F8F9FA;
+  color: #0B0B0D;
+  font-weight: 600;
+  font-size: 0.88rem;
+  text-decoration: none;
+  border: 1px solid #F8F9FA;
+  transition: transform 220ms var(--ease-out-quint), background-color 180ms var(--ease-standard), color 180ms var(--ease-standard);
+}
+
+.os-dl-btn:hover {
+  background: #FFFFFF;
+  color: #0B0B0D;
+  transform: translateY(-1px);
+  text-decoration: none;
+}
+
+.os-card.accent-blue .os-dl-btn:hover {
+  background: #DBEAFE;
+  border-color: #93C5FD;
+}
+
+.os-card.accent-pink .os-dl-btn:hover {
+  background: #FCE7F3;
+  border-color: #F9A8D4;
+}
+
+.os-dl-btn-inline {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 44px;
+  padding: 8px 16px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.08);
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  color: #F8F9FA;
+  font-size: 0.86rem;
+  font-weight: 500;
+  text-decoration: none;
+  transition: transform 200ms var(--ease-out-quint), background-color 180ms var(--ease-standard), border-color 180ms var(--ease-standard);
+}
+
+.os-dl-btn-inline:hover {
+  background: rgba(255, 255, 255, 0.14);
+  border-color: rgba(255, 255, 255, 0.34);
+  color: #FFFFFF;
+  transform: translateY(-1px);
+  text-decoration: none;
+}
+
+.os-meta-links {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+  font-family: var(--font-mono);
+  font-size: 0.74rem;
+  color: var(--ink-sec);
+}
+
+.os-meta-links a {
+  color: #C7CDD8;
+  text-decoration: none;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.18);
+  padding-bottom: 1px;
+}
+
+.os-meta-links a:hover {
+  color: #FFFFFF;
+  border-bottom-color: #FFFFFF;
+}
+
+/* Home Meet GEM Spotlight: Compact 3-OS Icon Download Strip */
+.os-quick-strip {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 8px;
+  margin-top: 4px;
+}
+
+@media (max-width: 560px) {
+  .os-quick-strip {
+    grid-template-columns: 1fr;
+  }
+}
+
+.os-quick-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-height: 44px;
+  padding: 8px 10px;
+  border-radius: 12px;
+  background: rgba(255, 255, 255, 0.045);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  color: #F8F9FA;
+  text-decoration: none;
+  font-size: 0.82rem;
+  font-weight: 500;
+  transition: transform 220ms var(--ease-out-quint), background-color 180ms var(--ease-standard), border-color 180ms var(--ease-standard);
+}
+
+.os-quick-btn:hover {
+  transform: translateY(-2px);
+  background: rgba(255, 255, 255, 0.09);
+  border-color: rgba(255, 255, 255, 0.28);
+  color: #FFFFFF;
+  text-decoration: none;
+}
+
+.os-quick-btn.accent-blue:hover { border-color: rgba(96, 165, 250, 0.55); background: rgba(29, 78, 216, 0.20); }
+.os-quick-btn.accent-pink:hover { border-color: rgba(244, 114, 182, 0.55); background: rgba(236, 72, 153, 0.20); }
+
+.os-quick-ext {
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  color: var(--ink-sec);
+}
+
+/* Monochrome Shared $GEM_SESSION Bus Architecture Diagram */
+.gem-arch-pre {
+  margin: 0 0 18px;
+  padding: 18px 20px;
+  border-radius: 14px;
+  background: #0D1018;
+  border: 1px solid rgba(255, 255, 255, 0.10);
+  font-family: "DejaVu Sans Mono", "Liberation Mono", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-size: 0.78rem;
+  line-height: 1.45;
+  letter-spacing: 0;
+  font-variant-ligatures: none;
+  color: #E2E8F0;
+  overflow-x: auto;
+  white-space: pre;
+}
+
+.gem-arch-pre code {
+  font-family: inherit;
+  letter-spacing: 0;
+  font-variant-ligatures: none;
+}
+
 .gem-panel {
   background: rgba(255, 255, 255, 0.025);
   border: 1px solid rgba(255, 255, 255, 0.09);

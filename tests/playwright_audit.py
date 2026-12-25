@@ -671,7 +671,7 @@ def run_interactive_desktop_checks(page, base_url: str) -> dict[str, dict[str, o
             and lb_closed
             and cli_open
             and cli_closed
-            and cli_rows == 41
+            and cli_rows == 42
             and cli_ovf <= 2
         ),
         "tabs": gem_cat_labels,
@@ -811,7 +811,7 @@ def main() -> int:
                         mob_ovf = page.evaluate("() => document.documentElement.scrollWidth - document.documentElement.clientWidth")
                         summ.click()
                         mob_closed = not det.evaluate("el => el.open")
-                        if not (mob_open and mob_closed and mob_rows == 41 and mob_ovf <= 2):
+                        if not (mob_open and mob_closed and mob_rows == 42 and mob_ovf <= 2):
                             failures.append(f"mobile /gem/ drawer sec-gem-cli-all failed: open={mob_open} closed={mob_closed} rows={mob_rows} ovf={mob_ovf}")
                     if metrics["overflowX"] > 2:
                         failures.append(f"{vp_name} {route}: horizontal overflow {metrics['overflowX']}px")

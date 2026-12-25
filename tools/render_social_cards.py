@@ -424,7 +424,7 @@ def _build_home_html(font_uri: str, shot_uri: str) -> str:
         <div class="brand-row">
           {_gem_emblem_svg(34)}
           <span class="brand-name">Nuclide Research</span>
-          <span class="route-tag">GEM v2.4.0</span>
+          <span class="route-tag">GEM v2.5.0</span>
         </div>
         <div class="copy-stack">
           <h1>Researching LLMs with GEM</h1>
@@ -445,7 +445,7 @@ def _build_home_html(font_uri: str, shot_uri: str) -> str:
         <div class="stage-frame">
           <div class="frame-chrome">
             <div class="frame-bars"><span class="bar-b"></span><span class="bar-k"></span><span class="bar-p"></span></div>
-            <span class="frame-title">GEM v2.4.0 · Blue / Black / Pink Optical Workbench</span>
+            <span class="frame-title">GEM v2.5.0 · Blue / Black / Pink Optical Workbench</span>
           </div>
           <div class="frame-media">
             <img src="{shot_uri}" alt="">
@@ -531,7 +531,7 @@ def _build_gem_html(font_uri: str, shot_uri: str, vet_uri: str) -> str:
         <div class="brand-row">
           {_gem_emblem_svg(34)}
           <span class="brand-name">Nuclide Research</span>
-          <span class="route-tag">GEM v2.4.0</span>
+          <span class="route-tag">GEM v2.5.0</span>
         </div>
         <div class="copy-stack">
           <h1 class="gem-h1">GEM</h1>
@@ -543,7 +543,7 @@ def _build_gem_html(font_uri: str, shot_uri: str, vet_uri: str) -> str:
           <div class="chips">
             <span class="chip"><span class="dot dot-blue"></span>Workspace &amp; Optics</span>
             <span class="chip"><span class="dot dot-pink"></span>gem-dashboard vet</span>
-            <span class="chip"><span class="dot dot-white"></span>126/126 Tests Pass</span>
+            <span class="chip"><span class="dot dot-white"></span>135/135 Tests Pass</span>
           </div>
         </div>
         <div class="domain-bar">
