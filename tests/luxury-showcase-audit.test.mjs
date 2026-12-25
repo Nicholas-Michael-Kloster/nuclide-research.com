@@ -247,10 +247,22 @@ test("All 26 OMR entries (001-026), 25 Counterexamples (F1-F25), Entry 023/024/0
     'data-bench-tab="entry025b"',
     "bench-chart-svg",
     "data-chart-metric",
-    "data-bench-tab"
+    "data-bench-tab",
+    'id="sec-field-guide"',
+    'id="sec-visual-atlas"',
+    'data-fg-filter="government"',
+    'data-fg-filter="university"',
+    'data-fg-filter="satellite"',
+    'data-fg-filter="weather"',
+    'data-fg-filter="audio"',
+    'data-fg-filter="protein"',
+    "15 of 15 models",
+    "mindmap-svg",
+    "assets/studio/entry026-infographic.webp"
   ]) {
     assert.ok(researchHtml.includes(tok), `research/index.html missing required token: ${tok}`);
   }
+  assert.equal((researchHtml.match(/data-fg-id="/g) || []).length, 15, "research/index.html expected 15 Field Guide cards");
 
   for (const [label, htmlStr] of [
     ["index.html", homeHtml],

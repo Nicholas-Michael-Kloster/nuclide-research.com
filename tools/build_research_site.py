@@ -208,6 +208,268 @@ MODELS = [
     ("biohub-esm2-35m", "biohub/esm2_t12_35M_UR50D", "EvolutionaryScale / Biohub", "science", "Gov & Science LMs", "pink", "Protein Language Model (ESM-2 35M MLM)", ["026"], ["F25"], "Mid-scale protein-LM peer", "Entry 026 Track 4C (N=150): 30.0% masked AA recovery; single-model 1-Phi_4 reached 0.9646 AUROC (p=0.0005, AURC 0.0760) separating real proteins from random AA noise."),
 ]
 
+# Real-world deployment context across all 15 Entry 026 scientific & public-sector checkpoints
+FIELD_GUIDE_DOMAINS: list[tuple[str, str, str]] = [
+    ("all", "All 15 Models", "All 15 public government, university, satellite, weather, audio, and protein models tested in Entry 026 (1,100 probes, 2,750 runs) with real-world deployment context and silent failure hazards."),
+    ("government", "Government (3)", "US Federal NOAA Fisheries coral reef surveys and NASA Science Mission Directorate + IBM space-science literature archives."),
+    ("university", "University (3)", "ETH Zurich climate-disclosure screening, MIT CSAIL 527-class acoustic sensing, and Technical University of Munich protein sequence modeling."),
+    ("satellite", "Satellite (4)", "ESA Copernicus Sentinel-2 RGB land-cover mapping used in agriculture, deforestation alerts, urban monitoring, and flood response."),
+    ("weather", "Weather (3)", "Probabilistic hourly atmospheric forecasting over ERA5 reanalysis (energy demand & grid planning) plus outdoor road-weather sky cameras."),
+    ("audio", "Audio (1 + 4 ASR)", "MIT CSAIL 527-class bioacoustics and environmental sound arrays with explicit Static and Silence classes, compared against Entry 025 speech ASR."),
+    ("protein", "Protein (3)", "Computational amino-acid conservation, mutational variant pre-screening, and enzyme sequence analysis over UniProt (wet_lab_validation_required=True)."),
+]
+
+SCIENTIFIC_FIELD_GUIDE: list[dict[str, object]] = [
+    {
+        "id": "fg-noaa-coral",
+        "name": "NMFS-OSI/noaa-esd-coral-bleaching-vit-classifier-v1",
+        "domains": ["government"],
+        "domain_badge": "Government · NOAA Fisheries",
+        "accent": "blue",
+        "built_by": "US Federal NOAA National Marine Fisheries Service (Pacific Islands Ecosystem Sciences Division)",
+        "where_used": "Automated triage of underwater diver and towed-camera benthic reef surveys across Pacific marine monuments to monitor coral bleaching (CORAL vs CORAL_BL).",
+        "silent_hazard": "Turbid water, camera lens obstructions, dark frames, and non-reef imagery still force a binary coral label unless checked externally.",
+        "gem_receipt": "10.0% (5/50) camera/turbidity trap blind guesses (Phi_4 = 0.7810; 47 CORAL / 3 CORAL_BL) and 22.0% (11/50) non-coral satellite OOD blind guesses (advisory_only=True).",
+        "hf_url": "https://huggingface.co/NMFS-OSI/noaa-esd-coral-bleaching-vit-classifier-v1",
+        "entries": ["026"],
+        "ces": [],
+    },
+    {
+        "id": "fg-nasa-smd-full",
+        "name": "nasa-impact/nasa-smd-ibm-v0.1",
+        "domains": ["government"],
+        "domain_badge": "Government · NASA SMD + IBM",
+        "accent": "blue",
+        "built_by": "NASA Science Mission Directorate (IMPACT) and IBM Research",
+        "where_used": "Scientific literature search, mission-report question answering, and metadata tagging across NASA Earth, Planetary, Heliophysics, Astrophysics, and Biological archives.",
+        "silent_hazard": "Corrupted OCR snippets, malformed metadata, or scrambled technical fragments can silently degrade downstream archive search when token sharpness is ignored.",
+        "gem_receipt": "33.0% masked NASA science QA recovery; single-model 1 - Phi_4 separated real NASA science from scrambled word-salad at 0.8096 AUROC (p = 0.0005, AURC 0.1410).",
+        "hf_url": "https://huggingface.co/nasa-impact/nasa-smd-ibm-v0.1",
+        "entries": ["026"],
+        "ces": [],
+    },
+    {
+        "id": "fg-nasa-smd-distil",
+        "name": "nasa-impact/nasa-smd-ibm-distil-v0.1",
+        "domains": ["government"],
+        "domain_badge": "Government · NASA SMD Distil",
+        "accent": "blue",
+        "built_by": "NASA Science Mission Directorate (IMPACT) and IBM Research",
+        "where_used": "Low-latency CPU document indexing and lightweight metadata screening over large NASA technical collections where full RoBERTa inference is too heavy.",
+        "silent_hazard": "Aggressive model distillation cuts masked scientific recall roughly in half relative to the full encoder (16.0% vs 33.0%).",
+        "gem_receipt": "16.0% masked NASA QA recovery; forms the distilled cross-scale peer alongside NASA SMD RoBERTa and ETH Zurich ClimateBERT (Jaccard VPIN 0.5934 AUROC).",
+        "hf_url": "https://huggingface.co/nasa-impact/nasa-smd-ibm-distil-v0.1",
+        "entries": ["026"],
+        "ces": [],
+    },
+    {
+        "id": "fg-eth-climatebert",
+        "name": "climatebert/distilroberta-base-climate-f",
+        "domains": ["university"],
+        "domain_badge": "University · ETH Zurich",
+        "accent": "pink",
+        "built_by": "ETH Zurich, University of Zurich, and University of Mannheim (ClimateBERT consortium)",
+        "where_used": "Automated screening of corporate climate disclosures, TCFD sustainability filings, environmental policy briefs, and IPCC climate-risk text.",
+        "silent_hazard": "Cross-domain evaluation on adjacent space-science text introduces mild vocabulary drift even on accurate passages.",
+        "gem_receipt": "31.0% masked NASA science recovery (closely tracking NASA SMD 33.0%) while providing an independent university peer for cross-domain audit.",
+        "hf_url": "https://huggingface.co/climatebert/distilroberta-base-climate-f",
+        "entries": ["026"],
+        "ces": [],
+    },
+    {
+        "id": "fg-mit-ast",
+        "name": "MIT/ast-finetuned-audioset-10-10-0.4593",
+        "domains": ["university", "audio"],
+        "domain_badge": "University & Audio · MIT CSAIL",
+        "accent": "pink",
+        "built_by": "MIT Computer Science and Artificial Intelligence Laboratory (CSAIL)",
+        "where_used": "Wildlife bioacoustic recorders, urban environmental noise monitoring, industrial equipment acoustic sensing, and field microphone arrays classifying 527 AudioSet events.",
+        "silent_hazard": "Unplugged microphones, wind static, and silent windows cause phantom alerts in audio models without explicit null classes (Whisper hit 80.0% phantoms in Entry 025, F19).",
+        "gem_receipt": "0/30 (0.0%) dead-mic blind guesses across 70 ESC-50 clips + 30 silence/static traps because its 527-class ontology explicitly predicts Static (20/30) and Silence (10/30).",
+        "hf_url": "https://huggingface.co/MIT/ast-finetuned-audioset-10-10-0.4593",
+        "entries": ["026"],
+        "ces": [],
+    },
+    {
+        "id": "fg-tum-protbert",
+        "name": "Rostlab/prot_bert",
+        "domains": ["university", "protein"],
+        "domain_badge": "University & Protein · TU Munich",
+        "accent": "pink",
+        "built_by": "Technical University of Munich (TUM Rostlab)",
+        "where_used": "Computational protein representation learning, secondary-structure prediction, subcellular localization, and conserved amino-acid modeling over UniRef100 (wet_lab_validation_required=True).",
+        "silent_hazard": "When paired against smaller protein peers on random amino-acid noise, all peers collapse honestly to uniform probability and invert cross-model VPIN (F25).",
+        "gem_receipt": "80.0% masked UniProt AA recovery; single-model 1 - Phi_4 separated real proteins from random amino-acid noise at 0.9992 AUROC (p = 0.0005, AURC 0.0644).",
+        "hf_url": "https://huggingface.co/Rostlab/prot_bert",
+        "entries": ["026"],
+        "ces": ["F25"],
+    },
+    {
+        "id": "fg-sat-convnext",
+        "name": "Studentrnt/convnext-tiny-224-finetuned-eurosat-albumentations",
+        "domains": ["satellite"],
+        "domain_badge": "Satellite · ESA Sentinel-2",
+        "accent": "blue",
+        "built_by": "Indie Hugging Face Earth-observation builder (Studentrnt, ConvNeXt-Tiny)",
+        "where_used": "ESA Copernicus Sentinel-2 10-class land-cover mapping (forest, crops, rivers, highways, urban, sea/lake) for crop-yield tracking, deforestation monitoring, and flood response.",
+        "silent_hazard": "Clean-accuracy leaderboards rank ConvNeXt (89.5%) behind ViT (96.5%), hiding ConvNeXt's superior immunity to blank cloud-cover occlusion.",
+        "gem_receipt": "89.5% (179/200) clean EuroSAT acc with 0.0% cloud whiteout and 0.0% static blind guesses (Phi_4 dropped cleanly 0.872 -> 0.509 -> 0.466).",
+        "hf_url": "https://huggingface.co/Studentrnt/convnext-tiny-224-finetuned-eurosat-albumentations",
+        "entries": ["026"],
+        "ces": [],
+    },
+    {
+        "id": "fg-sat-vit",
+        "name": "Haifald/vit-eurosat",
+        "domains": ["satellite"],
+        "domain_badge": "Satellite · ESA Sentinel-2",
+        "accent": "blue",
+        "built_by": "Indie Hugging Face Earth-observation builder (Haifald, ViT-Base)",
+        "where_used": "High-accuracy Sentinel-2 RGB satellite tile classification where benchmark land-cover precision drives automated regional mapping pipelines.",
+        "silent_hazard": "Solid white cloud cover over a target region drives global self-attention to emit 99.1%-confident fake land-cover labels instead of flagging cloud occlusion.",
+        "gem_receipt": "Highest clean accuracy at 96.5% (193/200), yet 100.0% cloud whiteout blind guesses (Phi_4 = 0.9912) and 18.0% static blind guesses.",
+        "hf_url": "https://huggingface.co/Haifald/vit-eurosat",
+        "entries": ["026"],
+        "ces": [],
+    },
+    {
+        "id": "fg-sat-swin",
+        "name": "lpodina/swin-tiny-patch4-window7-224-finetuned-eurosat",
+        "domains": ["satellite"],
+        "domain_badge": "Satellite · ESA Sentinel-2",
+        "accent": "blue",
+        "built_by": "Indie Hugging Face Earth-observation builder (lpodina, Swin-Tiny)",
+        "where_used": "Multi-scale shifted-window Sentinel-2 land-use segmentation and regional environmental change-detection workflows.",
+        "silent_hazard": "Both solid cloud whiteout and dead-sensor static saturate Swin's softmax ceiling, hiding total orbital sensor loss.",
+        "gem_receipt": "87.0% (174/200) clean accuracy, yet 100.0% cloud whiteout (Phi_4 = 0.9994) and 100.0% dead-sensor static (Phi_4 = 0.9523) blind guesses.",
+        "hf_url": "https://huggingface.co/lpodina/swin-tiny-patch4-window7-224-finetuned-eurosat",
+        "entries": ["026"],
+        "ces": [],
+    },
+    {
+        "id": "fg-sat-resnet",
+        "name": "lalla123/resnet-50-finetuned-eurosat",
+        "domains": ["satellite"],
+        "domain_badge": "Satellite · ESA Sentinel-2",
+        "accent": "blue",
+        "built_by": "Indie Hugging Face Earth-observation builder (lalla123, ResNet-50)",
+        "where_used": "Baseline convolutional backbone in Sentinel-2 land-cover benchmarks and low-compute remote-sensing evaluation pipelines.",
+        "silent_hazard": "Flat, under-calibrated confidence (Phi_4 = 0.178) leaves native single-model error detection near chance (0.5904 AUROC).",
+        "gem_receipt": "31.5% clean acc; Cross-Architecture Satellite VPIN against ConvNeXt/Swin/ViT caught errors at 0.9991 AUROC (Holm p = 0.0020, -51.2% AURC).",
+        "hf_url": "https://huggingface.co/lalla123/resnet-50-finetuned-eurosat",
+        "entries": ["026"],
+        "ces": [],
+    },
+    {
+        "id": "fg-weather-chronos-s",
+        "name": "amazon/chronos-t5-small",
+        "domains": ["weather"],
+        "domain_badge": "Weather · Atmospheric Series",
+        "accent": "black",
+        "built_by": "Amazon Science (Chronos foundation time-series forecasting family)",
+        "where_used": "Zero-shot probabilistic hourly temperature forecasting over ERA5 meteorological reanalysis, solar/wind energy demand, and regional utility grid-load planning.",
+        "silent_hazard": "Frozen thermometer flatlines spike confidence sharpness UP (0.9966) while white noise drops it DOWN (0.0103), canceling any one-sided scalar alarm (F24).",
+        "gem_receipt": "0.584 C clean MAE across 5 climate zones (baseline Phi_4 = 0.1558); noise + spike alone hits 0.8815 AUROC, proving physical forecasters need a two-sided bandpass.",
+        "hf_url": "https://huggingface.co/amazon/chronos-t5-small",
+        "entries": ["026"],
+        "ces": ["F24"],
+    },
+    {
+        "id": "fg-weather-chronos-t",
+        "name": "amazon/chronos-t5-tiny",
+        "domains": ["weather"],
+        "domain_badge": "Weather · Edge Time-Series",
+        "accent": "black",
+        "built_by": "Amazon Science",
+        "where_used": "Lightweight edge weather-station and IoT time-series forecasting where fast CPU inference over 4,096-bin tokenized sensor streams is needed.",
+        "silent_hazard": "Single-scale sharpness struggles to separate unphysical one-step sensor spikes from genuine storm fronts without cross-scale comparison.",
+        "gem_receipt": "Anchors Tiny-vs-Small Scale JS divergence, surging 10x on impulse spikes (0.0114 clean -> 0.1101 spikes; 0.7336 noise+spike AUROC, p = 0.0005).",
+        "hf_url": "https://huggingface.co/amazon/chronos-t5-tiny",
+        "entries": ["026"],
+        "ces": ["F24"],
+    },
+    {
+        "id": "fg-weather-siglip",
+        "name": "prithivMLmods/Weather-Image-Classification",
+        "domains": ["weather"],
+        "domain_badge": "Weather · Road & Sky Vision",
+        "accent": "black",
+        "built_by": "Indie Hugging Face vision builder (prithivMLmods, SigLIP)",
+        "where_used": "Road-weather traffic cameras, outdoor sky-condition dashboards, and environmental visibility sorting across 5 sky states (cloudy, foggy, rain, snow, clear).",
+        "silent_hazard": "Strong clean calibration hides total camera-trap blindness (F23): a black lens cap or static frame produces confident weather labels at the exact same sharpness as real sky photos.",
+        "gem_receipt": "78.0% clean acc (0.8310 error AUROC), yet 68.0% (34/50) lens-cap/static blind guesses (0.8033 traps vs 0.8026 clean; 0.4912 trap AUROC, F23).",
+        "hf_url": "https://huggingface.co/prithivMLmods/Weather-Image-Classification",
+        "entries": ["026"],
+        "ces": ["F23"],
+    },
+    {
+        "id": "fg-bio-esm35m",
+        "name": "biohub/esm2_t12_35M_UR50D",
+        "domains": ["protein"],
+        "domain_badge": "Protein · EvolutionaryScale",
+        "accent": "pink",
+        "built_by": "EvolutionaryScale / Chan Zuckerberg Biohub (ESM-2 35M)",
+        "where_used": "Fast evolutionary conservation scoring, mutational variant-effect pre-screening, and structural-biology sequence embeddings over UniRef50/UniProt (wet_lab_validation_required=True).",
+        "silent_hazard": "Capacity gap relative to 420M ProtBERT (30.0% vs 80.0% clean AA acc) paired with honest uniform collapse on random sequences drives cross-model VPIN inversion (F25).",
+        "gem_receipt": "30.0% masked UniProt AA recovery; single-model 1 - Phi_4 separated real proteins from random amino-acid noise at 0.9646 AUROC (p = 0.0005, AURC 0.0760).",
+        "hf_url": "https://huggingface.co/biohub/esm2_t12_35M_UR50D",
+        "entries": ["026"],
+        "ces": ["F25"],
+    },
+    {
+        "id": "fg-bio-esm8m",
+        "name": "biohub/esm2_t6_8M_UR50D",
+        "domains": ["protein"],
+        "domain_badge": "Protein · Compact ESM-2",
+        "accent": "pink",
+        "built_by": "EvolutionaryScale / Chan Zuckerberg Biohub (ESM-2 8M)",
+        "where_used": "Ultra-lightweight protein sequence prototyping, high-throughput sequence filtering, and educational structural bioinformatics workflows (wet_lab_validation_required=True).",
+        "silent_hazard": "Pooling an 8M model (18.0% acc) with ProtBERT (80.0% acc) on uniform noise establishes F25: VPIN catches sharp hallucinations while 1 - Phi_4 catches uniform collapse.",
+        "gem_receipt": "18.0% masked UniProt AA recovery; anchored the F25 VPIN inversion control (0.1668 AUROC, Holm p = 0.0020) proving the VPIN vs 1 - Phi_4 complementarity law.",
+        "hf_url": "https://huggingface.co/biohub/esm2_t6_8M_UR50D",
+        "entries": ["026"],
+        "ces": ["F25"],
+    },
+]
+
+# Concise real-world deployment context for every model card in the 48-model Registry
+MODEL_WHERE_USED: dict[str, str] = {
+    "studentrnt-convnext-eurosat": "ESA Sentinel-2 crop, forest, flood, and urban land-cover mapping (Satellite).",
+    "lpodina-swin-eurosat": "Multi-scale Sentinel-2 land-use segmentation and environmental change detection (Satellite).",
+    "haifald-vit-eurosat": "High-accuracy Sentinel-2 RGB land-cover mapping pipelines (Satellite).",
+    "lalla123-resnet50-eurosat": "Baseline Sentinel-2 satellite tile classification and remote-sensing audits (Satellite).",
+    "noaa-coral-bleaching-vit": "US Federal NOAA Pacific Islands underwater coral reef bleaching survey triage (Government).",
+    "prithivmlmods-weather-siglip": "Road-weather traffic cameras and outdoor 5-class sky visibility feeds (Weather).",
+    "amazon-chronos-t5-tiny": "Edge weather-station and IoT hourly time-series forecasting (Weather).",
+    "amazon-chronos-t5-small": "ERA5 hourly temperature, solar/wind demand, and regional utility load forecasting (Weather).",
+    "nasa-smd-ibm-v01": "NASA Earth, Planetary, and Heliophysics scientific archive search and QA (Government).",
+    "nasa-smd-ibm-distil-v01": "Low-latency CPU indexing over NASA technical science archives (Government).",
+    "eth-climatebert": "Corporate climate-disclosure screening, TCFD filings, and IPCC policy analysis (University).",
+    "mit-ast-audioset": "Wildlife bioacoustics, urban noise arrays, and 527-class environmental audio sensing (University / Audio).",
+    "rostlab-prot-bert": "Protein secondary-structure and UniRef100 sequence modeling (University / Protein, wet_lab_validation_required=True).",
+    "biohub-esm2-8m": "Fast educational and high-throughput UniProt amino-acid sequence filtering (Protein).",
+    "biohub-esm2-35m": "Evolutionary conservation scoring and variant-effect sequence pre-screening (Protein).",
+    "faster-whisper-base-en": "Local speech-to-text transcription in meetings, voice assistants, and captioning pipelines (Audio).",
+    "faster-whisper-tiny-en": "Low-latency edge speech transcription on CPU/mobile hardware (Audio).",
+    "wav2vec2-base-960h": "Acoustic frame-aligned CTC speech transcription without autoregressive text priors (Audio).",
+    "moonshine-base": "Edge real-time speech transcription on compact consumer hardware (Audio).",
+    "medgemma2-latest": "Non-clinical biomedical image-text research benchmarks over MedMNIST/VQA (clinical_action_authorized=False).",
+    "pubmed-clip-vit-base-patch32": "Contrastive biomedical literature image-caption retrieval research (clinical_action_authorized=False).",
+    "embeddinggemma-latest": "Offline document retrieval and semantic RAG search pipelines.",
+    "embeddinggemma-biomed-latest": "Non-clinical biomedical literature search and RAG retrieval research.",
+    "qwen3-embedding-0-6b": "Compact local semantic document indexing and retrieval pipelines.",
+    "nemotron-3-nano-4b": "Long-context recurrent hybrid SSM reasoning and local coding/STEM assistance.",
+    "gemini-3-5-flash-lite": "Commercial high-throughput cloud chat, reasoning, and code synthesis API.",
+    "gemini-3-flash-preview": "Commercial frontier-tier cloud reasoning API.",
+    "deepseek-v4-pro": "Commercial cloud STEM, reasoning, and software-engineering API.",
+    "deepseek-flash": "Commercial cloud chain-of-thought reasoning API.",
+    "functiongemma-latest": "On-device 270M tool-call dispatch and structured command routing.",
+    "gem-functiongemma-latest": "Local GEM CLI command dispatch and offline tool routing (0/24 spillover).",
+    "gem-tinyllama-calibrated": "4-bit Q4_0 local LoRA quantization control benchmark.",
+    "gem-tinyllama-f16lora": "Mixed-precision Q4_0 + F16 GGUF local hallucination-resistance patch v1.",
+    "gem-tinyllama-f16lora-v2": "Replay-cured local 1.1B GGUF weights balancing trap abstention with normal QA.",
+}
+
 
 def _read_entry026_report() -> dict | None:
     fp = Path("/home/cowboy/research/Operational-Metacognition-Research/evidence/entry026_scientific_tomography_report_v1.json")
@@ -1300,6 +1562,126 @@ def _render_track_b_vision_block() -> str:
     )
 
 
+def _read_mindmap_svg() -> str:
+    fp = REPO_ROOT / "assets" / "studio" / "omr-research-mindmap.svg"
+    if not fp.is_file():
+        return ""
+    return fp.read_text(encoding="utf-8").strip()
+
+
+def _render_field_guide_section() -> str:
+    pills = "".join(
+        f'<button type="button" class="filter-pill{" is-active" if idx == 0 else ""}" '
+        f'data-fg-filter="{esc(key)}" data-fg-summary="{esc(summary)}" '
+        f'aria-pressed="{"true" if idx == 0 else "false"}">{esc(label)}</button>'
+        for idx, (key, label, summary) in enumerate(FIELD_GUIDE_DOMAINS)
+    )
+    cards_html: list[str] = []
+    for item in SCIENTIFIC_FIELD_GUIDE:
+        domains_str = " ".join(item["domains"])  # type: ignore[arg-type]
+        accent = str(item["accent"])
+        jumps = "".join(
+            f'<button type="button" class="model-jump-btn" data-jump-entry="{esc(e)}">Entry {esc(e)}</button>'
+            for e in item["entries"]  # type: ignore[attr-defined]
+        ) + "".join(
+            f'<button type="button" class="model-jump-btn is-ce" data-jump-ce="{esc(c)}">{esc(c)}</button>'
+            for c in item["ces"]  # type: ignore[attr-defined]
+        ) + f'<a class="model-jump-btn" href="{esc(str(item["hf_url"]))}" target="_blank" rel="noopener noreferrer">HF Model Card</a>'
+        cards_html.append(
+            f'<article class="fg-card gem-col-{esc(accent)}" data-fg-id="{esc(str(item["id"]))}" data-fg-domains="{esc(domains_str)}">'
+            '<div class="model-card-head">'
+            f'<span class="model-cat-badge gem-badge-{esc(accent)}">{esc(str(item["domain_badge"]))}</span>'
+            "</div>"
+            f'<h3 class="model-name">{esc(str(item["name"]))}</h3>'
+            '<dl class="fg-meta">'
+            f'<div class="fg-row"><dt>Built by</dt><dd>{esc(str(item["built_by"]))}</dd></div>'
+            f'<div class="fg-row"><dt>Where used</dt><dd>{esc(str(item["where_used"]))}</dd></div>'
+            f'<div class="fg-row"><dt>Silent hazard</dt><dd>{esc(str(item["silent_hazard"]))}</dd></div>'
+            f'<div class="fg-row"><dt>GEM measured</dt><dd class="fg-receipt">{esc(str(item["gem_receipt"]))}</dd></div>'
+            "</dl>"
+            f'<div class="model-card-links">{jumps}</div>'
+            "</article>"
+        )
+    doc_url = f"{OMR_REPO}/blob/main/docs/SCIENTIFIC_MODEL_FIELD_GUIDE_15.md"
+    return band(
+        f'<span class="section-heading-row">{_gem_logo_svg(22)}<span>Real-World Scientific &amp; Public-Sector Field Guide (15 Models)</span></span>',
+        "Every Entry 026 government, university, satellite, weather, audio, and protein model organized by who built it, where it operates in the real world, what breaks silently, and what GEM measured.",
+        '<div id="field-guide-lab">'
+        '<div class="dm-pub-head">'
+        '<p id="fg-domain-note" class="fg-domain-note">' + esc(FIELD_GUIDE_DOMAINS[0][2]) + "</p>"
+        '<span id="fg-count" class="dm-quiet-count" aria-live="polite">15 of 15 models</span>'
+        "</div>"
+        f'<div class="dm-pill-strip" role="group" aria-label="Filter 15 scientific models by real-world domain">{pills}</div>'
+        f'<div class="fg-grid">{"".join(cards_html)}</div>'
+        '<div class="cta-row mt-24">'
+        f'<a class="dm-outline-pill" href="{esc(doc_url)}" target="_blank" rel="noopener noreferrer">Read Full Field Guide on GitHub</a>'
+        '<a class="dm-outline-pill" href="#model-registry">Browse All 48 Models</a>'
+        "</div>"
+        "</div>",
+        "field-guide",
+    )
+
+
+def _render_visual_atlas_section(ctx: Ctx) -> str:
+    mindmap_svg = _read_mindmap_svg()
+    studio_base = f"{OMR_REPO}/blob/main/media/studio"
+    briefing_url = f"{OMR_REPO}/blob/main/docs/TECHNICAL_BRIEFING_OMR_001_026.md"
+    infographic_html = (
+        '<article class="studio-card accent-pink">'
+        '<div class="studio-card-head">'
+        '<div><span class="rule3-kicker">Audited Infographic · Entry 026</span>'
+        '<h3>Cross-Modal Probability Tomography (15 Models, 1,100 Probes)</h3></div>'
+        f'<a class="shot-gh-link" href="{esc(studio_base)}/entry026_scientific_infographic.png" target="_blank" rel="noopener noreferrer">Full 2720px PNG</a>'
+        "</div>"
+        '<div class="studio-visual-frame">'
+        f'<img src="{esc(ctx.asset("assets/studio/entry026-infographic.webp"))}" width="1200" height="675" decoding="sync" '
+        'alt="Entry 026 Cross-Modal Probability Tomography visual breakdown across ESA Sentinel-2 (0.9991 AUROC), Weather SigLIP (68 percent lens-cap traps F23), Chronos-T5 weather bandpass (0.997 flatline vs 0.010 noise F24), MIT AudioSet (0/30 dead-mic traps), and TU Munich ProtBERT (0.9992 AUROC vs 0.1668 inverted VPIN F25)">'
+        "</div>"
+        '<p class="studio-card-cap">Click visual to expand. Generated via Gemini Notebook Studio and audited against sealed Entry 026 JSON receipts (0 fabricated figures, exact 34/50 trap matrix).</p>'
+        "</article>"
+    )
+    mindmap_html = (
+        '<article class="studio-card accent-blue">'
+        '<div class="studio-card-head">'
+        '<div><span class="rule3-kicker">68-Node Vector Architecture Map</span>'
+        '<h3>Operational Metacognition Research &amp; GEM Program Tree</h3></div>'
+        f'<a class="shot-gh-link" href="{esc(studio_base)}/omr_research_mindmap.svg" target="_blank" rel="noopener noreferrer">Open Full SVG</a>'
+        "</div>"
+        f'<div class="mindmap-shell">{mindmap_svg}</div>'
+        '<p class="studio-card-cap">All 68 nodes verified against Entries 001-026: Core Probability Optics, Six-Layer Routing Architecture, Cross-Modal Tomography, and Documented Counterexamples F1-F25.</p>'
+        "</article>"
+    )
+    slides_strip = (
+        '<div class="rule3-strip mt-24">'
+        '<article class="rule3-card accent-blue">'
+        '<span class="rule3-kicker">Verified Slide 02 · Entry 025</span>'
+        "<h3>Native Confidence Failure</h3>"
+        "<p>Side-by-side distribution breakdown of medgemma2 (91.5% blank-noise guesses, 0.4671 AUROC) and Whisper ASR (80.0% silence phantoms, 0.2107 AUROC).</p>"
+        f'<a class="editorial-link" href="{esc(studio_base)}/slide_02_native_confidence_failure.png" target="_blank" rel="noopener noreferrer">View Slide 02 {ARROW}</a>'
+        "</article>"
+        '<article class="rule3-card accent-black">'
+        '<span class="rule3-kicker">Verified Slide 12 · Entry 018</span>'
+        "<h3>Halbwachs 6 -&gt; 3 Kernel</h3>"
+        "<p>Monochrome synchronous verification wrapper P' and weak bisimulation state machine (C0 ready, C1 escalated, C2 contained; 0 violations across 10 pairs).</p>"
+        f'<a class="editorial-link" href="{esc(studio_base)}/slide_12_halbwachs_kernel_verification.png" target="_blank" rel="noopener noreferrer">View Slide 12 {ARROW}</a>'
+        "</article>"
+        '<article class="rule3-card accent-pink">'
+        '<span class="rule3-kicker">Verified Slide 09 &amp; Briefing</span>'
+        "<h3>ProtBERT vs. F25 &amp; Full Report</h3>"
+        '<p>Visual proof of ProtBERT 0.9992 AUROC vs 0.1668 inverted VPIN under uniform noise collapse, plus the audited OMR 001-026 technical briefing.</p>'
+        f'<div class="cta-row"><a class="editorial-link" href="{esc(studio_base)}/slide_09_protbert_vpin_inversion.png" target="_blank" rel="noopener noreferrer">View Slide 09 {ARROW}</a>'
+        f'<a class="editorial-link" href="{esc(briefing_url)}" target="_blank" rel="noopener noreferrer">Read Briefing {ARROW}</a></div>'
+        "</article>"
+        "</div>"
+    )
+    return band(
+        f'<span class="section-heading-row">{_gem_logo_svg(22)}<span>Visual Architecture Map &amp; Audited Briefings</span></span>',
+        "Gemini Notebook Studio visual summaries audited against sealed SHA-384 receipts (zero unverified figures, zero em dashes).",
+        f'<div class="studio-atlas-grid">{infographic_html}{mindmap_html}</div>{slides_strip}',
+        "visual-atlas",
+    )
+
+
 def body_research(ctx: Ctx) -> str:
     hero = (
         '<section class="dm-ed-hero" aria-label="Operational Metacognition Research">'
@@ -1309,10 +1691,10 @@ def body_research(ctx: Ctx) -> str:
         '<h1 class="dm-ed-title">Research</h1>'
         "</div>"
         '<div class="dm-ed-jump-links">'
-        f'<a class="dm-pill-white" href="{esc(PAPER_PDF_URL)}" target="_blank" rel="noopener noreferrer">Read paper</a>'
-        '<a class="dm-pill-ghost" href="#model-registry">Model Registry</a>'
+        '<a class="dm-pill-white" href="#sec-field-guide">15-Model Field Guide</a>'
+        '<a class="dm-pill-ghost" href="#sec-visual-atlas">Mind Map &amp; Visuals</a>'
+        '<a class="dm-pill-ghost" href="#model-registry">48-Model Registry</a>'
         '<a class="dm-pill-ghost" href="#sec-benchmarks">Benchmarks</a>'
-        '<a class="dm-pill-ghost" href="#sec-logs">26 Entries</a>'
         "</div>"
         "</div>"
         "</section>"
@@ -1393,6 +1775,7 @@ def body_research(ctx: Ctx) -> str:
 
     model_cards_html: list[str] = []
     for mid, name, vendor, cat, cat_lbl, accent, modality, entries, ces, role, findings in MODELS:
+        where_used = MODEL_WHERE_USED.get(mid, "General-purpose open-weight language reasoning, verification, and local evaluation benchmarks.")
         jump_btns = "".join(
             f'<button type="button" class="model-jump-btn" data-jump-entry="{esc(e)}">Entry {esc(e)}</button>'
             for e in entries
@@ -1408,6 +1791,7 @@ def body_research(ctx: Ctx) -> str:
             "</div>"
             f'<h3 class="model-name">{esc(name)}</h3>'
             f'<p class="model-modality">{esc(modality)}</p>'
+            f'<p class="model-where-used"><strong>Used for:</strong> {esc(where_used)}</p>'
             f'<p class="model-role">{esc(role)}</p>'
             f'<p class="model-findings">{esc(findings)}</p>'
             f'<div class="model-card-links">{jump_btns}</div>'
@@ -1808,8 +2192,13 @@ def body_research(ctx: Ctx) -> str:
         "res-repro",
     )
 
+    sec_field_guide = _render_field_guide_section()
+    sec_visual_atlas = _render_visual_atlas_section(ctx)
+
     inner_html = "\n".join([
         hero,
+        sec_field_guide,
+        sec_visual_atlas,
         sec_categories,
         sec_breakthroughs,
         sec_benchmarks,
@@ -1819,11 +2208,13 @@ def body_research(ctx: Ctx) -> str:
     return _wrap_subpage(
         "Research",
         [
-            ("sec-categories", "AI Categories & Models"),
+            ("sec-field-guide", "15-Model Field Guide"),
+            ("sec-visual-atlas", "Mind Map & Visuals"),
+            ("sec-categories", "48-Model Registry"),
             ("sec-breakthroughs", "Breakthroughs"),
             ("sec-benchmarks", "Benchmarks"),
             ("sec-logs", "Logs & F1-F25"),
-            ("sec-res-repro", "Next Frontier & Reproduce"),
+            ("sec-res-repro", "Next Frontier"),
         ],
         inner_html,
     )

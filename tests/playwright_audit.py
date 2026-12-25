@@ -229,6 +229,53 @@ def run_interactive_desktop_checks(page, base_url: str) -> dict[str, dict[str, o
         "tab24_vis": tab24_vis,
     }
 
+    # 15-Model Real-World Field Guide (6 Domains) & Studio Visual Atlas
+    fg_init = page.locator("#fg-count").inner_text()
+    page.locator('[data-fg-filter="government"]').click()
+    fg_gov = page.locator("#fg-count").inner_text()
+    page.locator('[data-fg-filter="university"]').click()
+    fg_uni = page.locator("#fg-count").inner_text()
+    page.locator('[data-fg-filter="satellite"]').click()
+    fg_sat = page.locator("#fg-count").inner_text()
+    page.locator('[data-fg-filter="weather"]').click()
+    fg_wx = page.locator("#fg-count").inner_text()
+    page.locator('[data-fg-filter="audio"]').click()
+    fg_aud = page.locator("#fg-count").inner_text()
+    page.locator('[data-fg-filter="protein"]').click()
+    fg_pro = page.locator("#fg-count").inner_text()
+    page.locator('[data-fg-filter="all"]').click()
+    fg_all = page.locator("#fg-count").inner_text()
+
+    studio_state = page.evaluate("""() => {
+        const img = document.querySelector('.studio-visual-frame img');
+        const mm = document.querySelector('svg.mindmap-svg');
+        const mmRect = mm ? mm.getBoundingClientRect() : { width: 0, height: 0 };
+        return {
+            infographicW: img ? img.naturalWidth : 0,
+            mindmapW: Math.round(mmRect.width),
+            mindmapNodes: mm ? mm.querySelectorAll('text').length : 0,
+            whereUsedCount: document.querySelectorAll('.model-where-used').length,
+        };
+    }""")
+    checks["research_field_guide_and_studio_atlas"] = {
+        "passed": (
+            "15 of 15" in fg_init
+            and "3 of 15" in fg_gov
+            and "3 of 15" in fg_uni
+            and "4 of 15" in fg_sat
+            and "3 of 15" in fg_wx
+            and "1 of 15" in fg_aud
+            and "3 of 15" in fg_pro
+            and "15 of 15" in fg_all
+            and studio_state["infographicW"] >= 1100
+            and studio_state["mindmapW"] >= 400
+            and studio_state["mindmapNodes"] >= 60
+            and studio_state["whereUsedCount"] == 48
+        ),
+        "counts": [fg_init, fg_gov, fg_uni, fg_sat, fg_wx, fg_aud, fg_pro, fg_all],
+        "studio": studio_state,
+    }
+
     # 3. GEM (/gem/)
     page.goto(f"{base_url}/gem/", wait_until="networkidle")
     page.wait_for_timeout(300)

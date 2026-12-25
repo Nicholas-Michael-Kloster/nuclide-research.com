@@ -283,7 +283,7 @@
   }
 
   function initShotLightbox() {
-    var imgs = document.querySelectorAll(".app-shot-frame img");
+    var imgs = document.querySelectorAll(".app-shot-frame img, .studio-visual-frame img");
     if (!imgs.length) return;
 
     var overlay = null;
@@ -864,6 +864,49 @@
     }
   }
 
+  /* 6. Real-World Scientific & Public-Sector Field Guide Filter (/research/) */
+  function initFieldGuideFilter() {
+    var root = document.getElementById("field-guide-lab");
+    if (!root) return;
+    var filterBtns = root.querySelectorAll("[data-fg-filter]");
+    var cards = root.querySelectorAll(".fg-card[data-fg-domains]");
+    var countEl = document.getElementById("fg-count");
+    var noteEl = document.getElementById("fg-domain-note");
+    if (!filterBtns.length || !cards.length) return;
+
+    function applyFilter(key, summary) {
+      var shown = 0;
+      for (var i = 0; i < cards.length; i += 1) {
+        var doms = (cards[i].getAttribute("data-fg-domains") || "").split(/\s+/);
+        var vis = key === "all" || doms.indexOf(key) !== -1;
+        cards[i].hidden = !vis;
+        if (vis) shown += 1;
+      }
+      if (countEl) {
+        countEl.textContent = String(shown) + " of " + String(cards.length) + " models";
+      }
+      if (noteEl && summary) {
+        noteEl.textContent = summary;
+      }
+    }
+
+    for (var b = 0; b < filterBtns.length; b += 1) {
+      (function (btn) {
+        btn.addEventListener("click", function () {
+          var key = btn.getAttribute("data-fg-filter") || "all";
+          var summary = btn.getAttribute("data-fg-summary") || "";
+          for (var j = 0; j < filterBtns.length; j += 1) {
+            var on = filterBtns[j] === btn;
+            filterBtns[j].classList.toggle("is-active", on);
+            filterBtns[j].setAttribute("aria-pressed", on ? "true" : "false");
+          }
+          applyFilter(key, summary);
+        });
+      })(filterBtns[b]);
+    }
+    applyFilter("all", filterBtns[0].getAttribute("data-fg-summary") || "");
+  }
+
   function bootAll() {
     initSubpagePills();
     initHomeScrollHeader();
@@ -876,6 +919,7 @@
     initEntriesArchive();
     initCounterexamplesFilter();
     initModelsRegistry();
+    initFieldGuideFilter();
     initBenchmarksObservatory();
   }
 
