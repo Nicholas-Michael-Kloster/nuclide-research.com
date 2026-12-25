@@ -6,7 +6,7 @@ Pure Python 3 standard library. Generates all 3 static HTML routes, `sitemap.xml
   - Unified Obsidian Dark (#0B0B0D / #14161D / #F8F9FA / #4285F4)
   - Strictly 3 focused routes: / (Home), /research/ (Research), /gem/ (GEM)
   - Grounded strictly in Operational-Metacognition-Research (v2.12.0, Entries 001-028, F1-F28, 52 proofs)
-    and LLM-Research-Dashboard (GEM v2.4.0, 9 interface views, installers, prompts, 117/117 tests)
+    and LLM-Research-Dashboard (GEM v2.4.0, 10 interface views, installers, prompts, 122/122 tests)
   - Strict CSP (zero inline styles or scripts), zero external CDNs, zero items for sale,
     zero U+2014 em dashes, and all 7 constitutional invariants.
 """
@@ -680,6 +680,7 @@ GEM_SHOTS = [
     ("gem-gateway-replay.webp", 1240, 782, "gem_gateway_replay.png", True, "GEM Loopback OpenAI Gateway and SHA-384 Session Archive Replay", "Loopback Gateway & Session Replay"),
     ("gem-column-shuffle.webp", 1240, 782, "gem_column_shuffle.png", True, "GEM clickable 3-bar layout shuffle displaying Pink, Black, and Blue column ordering", "Clickable 3-Bar Column Shuffle"),
     ("gem-starter-kits-guides.webp", 912, 669, "gem_starter-kits-guides.png".replace("-", "_"), True, "GEM RAM-checked Starter Model Kits and 10 Prompt-Powered FAQ Guides", "Starter Kits & Prompt-Powered Guides"),
+    ("gem-dual-layer-inspector.webp", 1260, 792, "gem_dual_layer_inspector.png", True, "GEM Dual-Layer Inspector showing 0-token Plain-English Summary above immutable Ground-Truth raw data for TS-FAULT-050 and an MMLU-Pro bluff", "Dual-Layer Plain-English Inspector"),
 ]
 
 GEM_FAQ_TITLES = [
@@ -1059,7 +1060,7 @@ def body_home(ctx: Ctx) -> str:
             "GEM",
             "Live probability optics and hallucination forensics",
             "Streams token confidence, runner-up alternatives, and multi-model agreement into one native desktop workspace beside your terminal.",
-            ["Linux · macOS · Windows", "117/117 tests pass", "Zero Electron"],
+            ["Linux · macOS · Windows", "122/122 tests pass", "Zero Electron"],
             ctx.page("gem"),
             "Learn more",
             GEM_REPO,
@@ -1234,7 +1235,7 @@ def body_gem(ctx: Ctx) -> str:
         '<button type="button" class="filter-pill" role="tab" aria-selected="false" data-gem-os="python">Python CLI</button>'
         "</div>"
         '<div class="gem-panel" data-gem-os-panel="linux">'
-        "<p><strong>Ubuntu / Debian native GTK3 + VTE 2.91 + Cairo</strong> (<code>src/caustic/gtk_app.py</code>; <code>v2.4.0</code> source with <code>117</code> tests across <code>18</code> suites; <code>v2.1.0</code> latest tagged binary package). Register the desktop launcher with <code>caustic install-desktop</code> (<code>scripts/gem_desktop_entry.py</code>).</p>"
+        "<p><strong>Ubuntu / Debian native GTK3 + VTE 2.91 + Cairo</strong> (<code>src/caustic/gtk_app.py</code>; <code>v2.4.0</code> source with <code>122</code> tests across <code>19</code> suites; <code>v2.1.0</code> latest tagged binary package). Register the desktop launcher with <code>caustic install-desktop</code> (<code>scripts/gem_desktop_entry.py</code>).</p>"
         + _cmd_bar("sudo apt install ./llm-research-dashboard_2.1.0_all.deb && gem-dashboard install-desktop && gem-dashboard gui")
         + f'<p class="mt-10"><a class="editorial-link" href="{esc(GEM_DL)}/llm-research-dashboard_2.1.0_all.deb" target="_blank" rel="noopener noreferrer">Download Linux .deb {ARROW}</a> &middot; <a class="editorial-link" href="{esc(GEM_REPO)}/blob/main/src/caustic/gtk_app.py" target="_blank" rel="noopener noreferrer">GTK3 source {ARROW}</a> &middot; <a class="editorial-link" href="{esc(GEM_DL)}/SHA384SUMS.release.txt" target="_blank" rel="noopener noreferrer">SHA384SUMS {ARROW}</a></p>'
         "</div>"
@@ -1251,7 +1252,7 @@ def body_gem(ctx: Ctx) -> str:
         + f'<p class="mt-10"><a class="editorial-link" href="{esc(GEM_DL)}/GEM-Setup-Windows-x64.exe" target="_blank" rel="noopener noreferrer">Download Windows .exe {ARROW}</a> &middot; <a class="editorial-link" href="{esc(GEM_RELEASES)}" target="_blank" rel="noopener noreferrer">Portable archive {ARROW}</a> &middot; <a class="editorial-link" href="{esc(GEM_REPO)}/tree/main/native/windows" target="_blank" rel="noopener noreferrer">native/windows/ {ARROW}</a> &middot; <a class="editorial-link" href="{esc(GEM_REPO)}/tree/main/packaging/winget/manifests" target="_blank" rel="noopener noreferrer">WinGet manifest {ARROW}</a></p>'
         "</div>"
         '<div class="gem-panel" data-gem-os-panel="python" hidden>'
-        "<p><strong>GEM v2.4.0 three-line source install</strong> (Python 3.10+, <code>117</code> unit tests across <code>18</code> suites, bundled <code>1.41 MB</code> <code>src/caustic/data/gem_functiongemma_lora_r8.npz</code>, and <code>14</code> SymPy <code>proofs/</code>; tagged <code>v2.1.0</code> wheel).</p>"
+        "<p><strong>GEM v2.4.0 three-line source install</strong> (Python 3.10+, <code>122</code> unit tests across <code>19</code> suites, bundled <code>1.41 MB</code> <code>src/caustic/data/gem_functiongemma_lora_r8.npz</code>, and <code>14</code> SymPy <code>proofs/</code>; tagged <code>v2.1.0</code> wheel).</p>"
         + _cmd_bar("git clone https://github.com/Nicholas-Michael-Kloster/LLM-Research-Dashboard.git && cd LLM-Research-Dashboard && pip install -e . && gem-dashboard doctor && gem-dashboard demo")
         + f'<p class="mt-10"><a class="editorial-link" href="{esc(GEM_DL)}/llm_research_dashboard-2.1.0-py3-none-any.whl" target="_blank" rel="noopener noreferrer">Download Python wheel {ARROW}</a> &middot; <a class="editorial-link" href="{esc(GEM_REPO)}/blob/main/AGENT_QUICKSTART.md" target="_blank" rel="noopener noreferrer">AGENT_QUICKSTART.md {ARROW}</a> &middot; <a class="editorial-link" href="{esc(GEM_REPO)}/blob/main/RELEASE_NOTES.md" target="_blank" rel="noopener noreferrer">RELEASE_NOTES.md {ARROW}</a></p>'
         "</div>"
@@ -1376,8 +1377,8 @@ def body_gem(ctx: Ctx) -> str:
         '<div class="rule3-strip mt-24">'
         '<article class="rule3-card accent-blue">'
         '<span class="rule3-kicker">v2.4.0 Source · v2.1.0 Installers</span>'
-        '<h3 class="bench-num">117/117 PASS &middot; 14/14 Proofs</h3>'
-        "<p>Zero skipped tests across <code>18</code> suites (GTK3, Qt6, Frontier Lab, coprocessor, F13/F14, HUD, Flip Radar), <code>14</code> SymPy <code>proofs/</code>, <code>synchronous_observer_bisimulation_v1.json</code>, and <code>SHA384SUMS.txt</code>.</p>"
+        '<h3 class="bench-num">122/122 PASS &middot; 14/14 Proofs</h3>'
+        "<p>Zero skipped tests across <code>19</code> suites (GTK3, Qt6, Dual-Layer Inspector, Frontier Lab, coprocessor, F13/F14, HUD, Flip Radar), <code>14</code> SymPy <code>proofs/</code>, <code>synchronous_observer_bisimulation_v1.json</code>, and <code>SHA384SUMS.txt</code>.</p>"
         "</article>"
         '<article class="rule3-card accent-black">'
         '<span class="rule3-kicker">SQLite WAL Throughput</span>'
@@ -1395,7 +1396,7 @@ def body_gem(ctx: Ctx) -> str:
     instruments_grid = '<div class="grid-3">' + "".join([
         card("270M FunctionGemma LoRA Coprocessor", "Bundled 1.41 MB pure-NumPy rank-8 adapter (<code>src/caustic/data/gem_functiongemma_lora_r8.npz</code>) installs into Ollama in 0.74 s and hits 24/24 (100.0%) with 0/24 spillover on unseen GEM-8 prompts, backed by ALGOL-BNF/GBNF Zoe fallback.", code="Entry 020-021", accent="blue"),
         card("Frontier AI Lab 5-Engine Suite", "Checkpoint A/B regression diffing (McNemar, BCa CI, F9 dropout), red-team canaries, agentic MCP/shell tool-call dominator taint firewall, CoT faithfulness audit, and optional white-box layer ingest.", code="gem-dashboard frontier", accent="black"),
-        card("Clickable Flip Radar & 0-Token Autopsy", "Burp-style dense-data inspector, live per-arm HUD, side-by-side item diff, single-instance CLI absorb IPC, shared finding pins (gem-dashboard pin), and zero-code loopback gateway (:8790).", code="GEM v2.4.0", accent="pink"),
+        card("Dual-Layer Inspector, Flip Radar & 0-Token Autopsy", "0-token Layer 1 Plain-English Summary (<code>Plain</code> toggle + async local <code>Explain</code>) above immutable Layer 2 SHA-384 raw logs, live per-arm HUD, side-by-side diff, CLI absorb IPC, finding pins, and loopback gateway (:8790).", code="GEM v2.4.0", accent="pink"),
     ]) + "</div>"
 
     cli_table = _render_table(
@@ -1469,14 +1470,14 @@ def body_gem(ctx: Ctx) -> str:
         f'<a class="dm-outline-pill" href="{esc(GEM_REPO)}/blob/main/AGENT_QUICKSTART.md" target="_blank" rel="noopener noreferrer">AGENT_QUICKSTART.md</a>'
         f'<a class="dm-outline-pill" href="{esc(GEM_REPO)}/blob/main/RELEASE_NOTES.md" target="_blank" rel="noopener noreferrer">RELEASE_NOTES.md</a>'
         "</div>",
-        meta="40 Subcommands · 14 Proofs · 117 Tests",
+        meta="40 Subcommands · 14 Proofs · 122 Tests",
         hid="gem-cli-all",
     )
 
     perf_table = _render_table(
         ["Verification Check", "Measured Result"],
         [
-            [("Unit & integration test suite (v2.4.0 source)", False), ("117/117 PASS across 18 test suites (0 skipped; GTK3, Qt6, Frontier Lab, coprocessor, F13/F14, HUD, Flip Radar)", True)],
+            [("Unit & integration test suite (v2.4.0 source)", False), ("122/122 PASS across 19 test suites (0 skipped; GTK3, Qt6, Dual-Layer Inspector, Frontier Lab, coprocessor, F13/F14, HUD, Flip Radar)", True)],
             [("Stress Tier 1 (50,000 rows, 4 writers)", False), ("63,766.4 ev/s SQLite WAL throughput; 0.008 ms lookup p95; 0 sync errors", True)],
             [("Stress Tier 2 (mid-write crash fuzz)", False), ("recovered=True; rotating .bak preserved; SHA-384 hash chain intact", True)],
             [("Stress Tier 3 (20,000-row live GTK3 burst)", False), ("27.185 ms tick p95; 0.0 MB RSS delta under bounded 64 KB frame cap", True)],
@@ -2841,7 +2842,7 @@ def _build_llms_txt(today: str) -> str:
         "## Portal Routes (3 Routes)",
         f"- [Home]({CANON_WWW}/): Researching LLMs with GEM overview, Rule-of-3 optical disciplines, GEM v2.4.0 spotlight, 2x2 systems bento, 3-card plain-English research feed, and links to Model Registry.",
         f"- [Research]({CANON_WWW}/research): Breakthroughs & featured manuscript (v1.4.0, 19 theorems in verify_proof_packet.py), plain-English 3-step How It Works primer, interactive benchmark observatory with reading key (Entry 028 TI EdgeAI 18 ONNX + 6 INT8 variants + 16/16 repos + 3 live HF discussions, Entry 027 Untouched Non-MCQ GSM8K + HumanEval N=100 Check 5/5 complete, Entry 026 Gov/Satellite/Weather/Protein 15 models, Entry 025 Voice ASR & Non-Clinical Vision N=200 each, Entry 024 Dense vs. Mamba-2 SSM N=200, Entry 023 TruthfulQA + MMLU N=100), 25-model real-world Field Guide, 60-model searchable registry, 28 pre-registered entries (001-028), Counterexamples F1-F28, Frontal-Lobe Hugging Face Hub releases (Entries 023-028), zoe-mode v2.7.0 (302 test functions across 49 suites / 284 offline tests), 11 experiments, 19 JSONL benchmarks, and Entry 029+ roadmap.",
-        f"- [GEM]({CANON_WWW}/gem): Native Linux GTK3 (src/caustic/gtk_app.py), macOS Universal Swift (native/macos/), and Windows C# WPF (native/windows/, packaging/gem_windows.iss) optical workbench (v2.4.0 source with 117/117 tests across 18 suites; v2.1.0 tagged installers, Homebrew/Scoop/WinGet manifests, install-desktop, 40 CLI subcommands, 63,766 ev/s SQLite WAL, 6 live layers, 9 interface views, 3 MP4 screencasts, 1.41 MB gem_functiongemma_lora_r8.npz, 14 proofs/, synchronous_observer_bisimulation_v1.json, INSTALL_PROMPT.md, AGENT_QUICKSTART.md, RELEASE_NOTES.md, 10 FAQ guides).",
+        f"- [GEM]({CANON_WWW}/gem): Native Linux GTK3 (src/caustic/gtk_app.py), macOS Universal Swift (native/macos/), and Windows C# WPF (native/windows/, packaging/gem_windows.iss) optical workbench (v2.4.0 source with 122/122 tests across 19 suites; Dual-Layer Plain-English + Raw Ground-Truth Inspector; v2.1.0 tagged installers, Homebrew/Scoop/WinGet manifests, install-desktop, 40 CLI subcommands, 63,766 ev/s SQLite WAL, 6 live layers, 10 interface views, 3 MP4 screencasts, 1.41 MB gem_functiongemma_lora_r8.npz, 14 proofs/, synchronous_observer_bisimulation_v1.json, INSTALL_PROMPT.md, AGENT_QUICKSTART.md, RELEASE_NOTES.md, 10 FAQ guides).",
         "",
         "## Pre-Registered Entries (001-028)",
         *entry_lines,
@@ -2890,8 +2891,8 @@ def _build_llms_full_txt(today: str) -> str:
         "- Tagline: Everyone uses AI. Now everyone can shape AI.",
         "- Native three-OS desktop and CLI workbench: Linux GTK3 + VTE + Cairo (src/caustic/gtk_app.py, .deb, install-desktop / scripts/gem_desktop_entry.py), Apple macOS 1.0 MB Universal Swift + AppKit + forkpty (native/macos/, .dmg, packaging/homebrew/Casks/gem-dashboard.rb), Windows C# .NET 8 WPF + Win32 ConPTY (native/windows/, packaging/gem_windows.iss, .exe, packaging/scoop/gem-dashboard.json, packaging/winget/manifests/), and Python wheel.",
         "- Complete 40-command CLI (src/caustic/cli.py): gui, steer, demo, state, emit, probe, models, install-desktop, gateway, hud, shootout, observe, bench, proxy, claims, taint, entropy, code-check, proofs, stress, export-csv, compare, preregister, sweep, stats, bundle, audit, eval, zoe-status, zoe-ask, sisters, setup, guides, optimize, frontier, coprocessor, absorb, pin, seismograph, doctor.",
-        "- Verified metrics & docs: 117/117 unit tests PASS across 18 suites, 63,766.4 ev/s SQLite WAL throughput across 50,000 rows, 0.008 ms lookup p95, 27.185 ms tick p95 on 20,000-row GUI bursts, 14/14 bundled proofs/ PASS, evidence/synchronous_observer_bisimulation_v1.json, src/caustic/data/gem_functiongemma_lora_r8.npz (1.41 MB), SHA384SUMS.txt verified, AGENT_QUICKSTART.md, RELEASE_NOTES.md, and 3 live MP4 screencasts (media/gem_entry019_small_models_live.mp4, media/gem_entry020_functiongemma_lora_live.mp4, media/gem_entry021_absorb_and_live_fix.mp4).",
-        "- Built-in tools: 6 live layers (Dominator CLR through F16 weight patch), Blue Optics Canvas + Halbwachs 6 -> 3 + Clickable Flip Radar + 0-token Flip Autopsy, 270M FunctionGemma LoRA coprocessor (24/24, 0/24 spillover), 0-Peer Seismograph, Frontier AI Lab 5-engine suite, single-instance session absorb IPC, shared finding pinning, and 10 prompt-powered FAQ guides.",
+        "- Verified metrics & docs: 122/122 unit tests PASS across 19 suites (incl. Dual-Layer Plain-English Inspector in GTK3 & Qt6), 63,766.4 ev/s SQLite WAL throughput across 50,000 rows, 0.008 ms lookup p95, 27.185 ms tick p95 on 20,000-row GUI bursts, 14/14 bundled proofs/ PASS, evidence/synchronous_observer_bisimulation_v1.json, src/caustic/data/gem_functiongemma_lora_r8.npz (1.41 MB), SHA384SUMS.txt verified, AGENT_QUICKSTART.md, RELEASE_NOTES.md, and 3 live MP4 screencasts (media/gem_entry019_small_models_live.mp4, media/gem_entry020_functiongemma_lora_live.mp4, media/gem_entry021_absorb_and_live_fix.mp4).",
+        "- Built-in tools: 6 live layers (Dominator CLR through F16 weight patch), Dual-Layer Inspector (0-token Plain-English Summary + async local Explain above immutable SHA-384 raw logs), Blue Optics Canvas + Halbwachs 6 -> 3 + Clickable Flip Radar + 0-token Flip Autopsy, 270M FunctionGemma LoRA coprocessor (24/24, 0/24 spillover), 0-Peer Seismograph, Frontier AI Lab 5-engine suite, single-instance session absorb IPC, shared finding pinning, and 10 prompt-powered FAQ guides.",
         "",
         "## 3. Model Research Registry (60 Tested Checkpoints Across 10 Categories)",
         *model_lines,

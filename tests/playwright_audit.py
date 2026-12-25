@@ -418,7 +418,7 @@ def run_interactive_desktop_checks(page, base_url: str) -> dict[str, dict[str, o
             macos_visible
             and linux_hidden
             and full_kit_vis
-            and shot_count == 9
+            and shot_count == 10
             and hd_workspace_ok
             and lb_open
             and lb_closed

@@ -65,7 +65,8 @@ const EXPECTED_GEM_SHOTS = [
   "gem-gateway-replay.webp",
   "gem-column-shuffle.webp",
   "gem-setup-dialog.webp",
-  "gem-starter-kits-guides.webp"
+  "gem-starter-kits-guides.webp",
+  "gem-dual-layer-inspector.webp"
 ];
 
 const ALLOWED_PUBLIC_REPOS = [
@@ -402,7 +403,8 @@ test("All 28 OMR entries (001-028), 28 Counterexamples (F1-F28), Entry 023/024/0
     "data-gem-os=\"macos\"",
     "data-gem-os=\"windows\"",
     "data-copy-prompt=\"install\"",
-    "117/117 PASS",
+    "122/122 PASS",
+    "Dual-Layer Plain-English Inspector",
     "63,766.4 ev/s",
     "assets/screenshots/gem-three-column.webp",
     "v2.4.0",
