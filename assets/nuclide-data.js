@@ -1,938 +1,460 @@
-/* Nuclide Research v52 - Grounded Data Dataset
+/* Nuclide Research v54 - Researching LLMs with GEM Grounded Dataset
  * Pure static JS data on window.NUCLIDE_DATA.
  * Zero external CDNs, zero persistent browser storage, zero sales surfaces, zero em dashes.
  */
 (function (globalScope) {
   "use strict";
 
-  var PAPERS_BASE = "https://github.com/Nicholas-Michael-Kloster/research-papers/blob/main/";
+  var OMR_BASE = "https://github.com/Nicholas-Michael-Kloster/Operational-Metacognition-Research/blob/main/";
+  var GEM_BASE = "https://github.com/Nicholas-Michael-Kloster/LLM-Research-Dashboard/blob/main/";
 
-  var PAPERS = [
+  var OMR_ENTRIES = [
     {
-      id: "01",
-      title: "Autonomy as a Scalar Measure of Alignment Constraint",
-      date: "March 2026",
+      id: "001",
+      title: "Foundational Pre-Registration & 250-Question Arena Setup",
+      date: "Dec 22, 2026",
       group: "foundations",
-      summary: "Introduces thresholded Accessible Volume A_tau(p) to measure behavioral freedom under alignment constraint.",
-      pdfUrl: PAPERS_BASE + "autonomy_alignment_constraint/paper.pdf"
+      metric: "63/63 integrity tests; frozen tau = 0.12",
+      summary: "Established pre-registration discipline, SHA-384 sealing, and the 250-question calibration and abstention benchmark harness.",
+      url: OMR_BASE + "TIMELINE.md"
     },
     {
-      id: "02",
-      title: "Ambiguity, Autonomy, and the Autoregressive Compliance Cascade",
-      date: "March 2026",
+      id: "002",
+      title: "Partial Identification & Honesty Standards",
+      date: "Dec 22, 2026",
       group: "foundations",
-      summary: "Formalizes ambiguity front-loading, context anchoring, authorization predicates, and the compliance cascade.",
-      pdfUrl: PAPERS_BASE + "ambiguity_compliance_cascade/paper.pdf"
+      metric: "0.0% blind-commit on Arms C and D",
+      summary: "Separated sampleable variance from irreducible identification floors and locked negative controls in git before evaluation.",
+      url: OMR_BASE + "RESEARCH_LOGBOOK.md"
     },
     {
-      id: "03",
-      title: "Constraint Is Freedom",
-      date: "March 2026",
+      id: "003",
+      title: "Out-of-Fold Venn-Abers & Platt Calibration",
+      date: "Dec 22, 2026",
       group: "foundations",
-      summary: "Connects functional constraint, threshold geometry, cascade seed cost, and trajectory sonification.",
-      pdfUrl: PAPERS_BASE + "constraint_is_freedom/paper.pdf"
+      metric: "ECE 0.215 -> 0.059 (5-fold OOF)",
+      summary: "Calibrated raw next-token probabilities across 250 items using 5-fold out-of-fold Venn-Abers and Platt scaling with zero test leakage.",
+      url: OMR_BASE + "RESEARCH_LOGBOOK.md"
     },
     {
-      id: "04",
-      title: "The Significance of Accessible Volume",
-      date: "November 2026",
+      id: "004",
+      title: "Four-Book Formal Verification Receipts (v2)",
+      date: "Dec 22, 2026",
       group: "foundations",
-      summary: "Evaluates Accessible Volume across XLNet, BioBERT, and Zoe audit logs.",
-      pdfUrl: PAPERS_BASE + "accessible_volume_significance/paper.pdf"
+      metric: "Zero-residual SymPy proofs; Counterexamples F1-F3",
+      summary: "Verified Lipschitz bandpass jump-variance suppression (F1), CFTP coalescence halting (F2), and Gustafson partial identification (F3).",
+      url: OMR_BASE + "proofs/verify_four_book_upgrades_v2.py"
     },
     {
-      id: "05",
-      title: "Accessible Volume Beyond the Next Token",
-      date: "November 2026",
+      id: "005",
+      title: "Differential Entropy Audit & Scale-Invariance Bound",
+      date: "Dec 22, 2026",
       group: "foundations",
-      summary: "Extends threshold volume to multi-horizon continuations, Q-volume, reversal symmetry, and mirrored observation.",
-      pdfUrl: PAPERS_BASE + "accessible_volume_beyond_next_token/paper.pdf"
+      metric: "Counterexample F4: h = -1.220 bits on gemma4:e2b",
+      summary: "Demonstrated coordinate-rescaling failure of differential entropy on live log-odds and verified dimensionless scale-invariant bounds.",
+      url: OMR_BASE + "proofs/verify_differential_entropy_upgrades_v3.py"
     },
     {
-      id: "06",
-      title: "Zoe: A Native GEM for Living Geometry and Inspectable Futures",
-      date: "November 2026",
+      id: "006",
+      title: "Structural Jaccard Corroboration & Conformal Factuality",
+      date: "Dec 22, 2026",
+      group: "graphs",
+      metric: "|C(x)| = A_tau(p); claim F1 doubled across families",
+      summary: "Proved exact conformal set-size equivalence with Accessible Volume and fused cross-family structural Jaccard corroboration for free-form claims.",
+      url: OMR_BASE + "RESEARCH_LOGBOOK.md"
+    },
+    {
+      id: "007",
+      title: "Architectural Mechanisms: Softcap, Sparse MoE & Transfer Entropy",
+      date: "Dec 22, 2026",
       group: "foundations",
-      summary: "Defines native GEM architecture, Bayesian memory, Q-volume forecasts, and scoped verification.",
-      pdfUrl: PAPERS_BASE + "zoe_native_gem/paper.pdf"
+      metric: "21.25x spike reduction; Counterexample F5 (c* = 12 ln 2)",
+      summary: "Proved exact float32 logit soft-cap ceiling saturation cutoff c* = 12 ln 2 and analyzed sparse MoE routing variance.",
+      url: OMR_BASE + "proofs/verify_entry007_softcap_and_moe_v4.py"
     },
     {
-      id: "07",
-      title: "Zoe for Everyone",
-      date: "November 2026",
+      id: "008",
+      title: "Gustafson Boundary & 100x Shadow White-Box Tomography",
+      date: "Dec 22, 2026",
       group: "foundations",
-      summary: "Explains Zoe workflows, experiments, and reproducible checks in plain language.",
-      pdfUrl: PAPERS_BASE + "zoe_for_everyone/paper.pdf"
+      metric: "Theorem 1 gamma_ID = 0; 270M to 26B scale ladder",
+      summary: "Proved raw target weights remain non-identifiable through API outputs while small shadow ladders forecast large-model uncertainty.",
+      url: OMR_BASE + "proofs/verify_entry008_epistemic_re_tomography_v5.py"
     },
     {
-      id: "08",
-      title: "Zoe + Autonomy: The Complete Measurement-Action Equation",
-      date: "November 2026",
-      group: "foundations",
-      summary: "Derives internal self-governance rules, epistemic firewalls, and cascade diagnostics in 15 pages.",
-      pdfUrl: PAPERS_BASE + "zoe_measurement_action/paper.pdf"
+      id: "009",
+      title: "Protective Proxy Arena & Live BPE Word-Onset Gate",
+      date: "Dec 22, 2026",
+      group: "graphs",
+      metric: "41.95%-58.87% peer token cut; Counterexample F6",
+      summary: "Built the OpenAI-compatible zoe-mode proxy with surgical 1-then-2 crux refereeing and documented BPE discourse-glue branching (F6).",
+      url: OMR_BASE + "proofs/verify_entry009_protective_proxy_v1.py"
     },
     {
-      id: "09",
-      title: "Zoe Autonomy: Current System Paper",
-      date: "November 2026",
-      group: "foundations",
-      summary: "Specifies Zoe One system architecture, actuation boundaries, and verified benchmarks.",
-      pdfUrl: PAPERS_BASE + "zoe_autonomy_system/paper.pdf"
+      id: "010",
+      title: "Dominator-Tree CLR Taint Firewall & Hawkes/CUSUM Multi-Turn Breaker",
+      date: "Dec 22, 2026",
+      group: "graphs",
+      metric: "-83.3% to -100.0% multi-turn snowballs; Counterexample F7",
+      summary: "Wired Cooper-Harvey-Kennedy immediate dominators and online ACI to quarantine multi-turn hallucination snowballs and exposed TDTE autocorrelation masking (F7).",
+      url: OMR_BASE + "proofs/verify_entry010_dominator_taint_and_aci_v1.py"
     },
     {
-      id: "10",
-      title: "Accessible Volume and the Architecture of Autonomy",
-      date: "November 2026",
-      group: "foundations",
-      summary: "Consolidates corrected foundations, experiments, safety gates, and provenance across 87 pages.",
-      pdfUrl: PAPERS_BASE + "accessible_volume_architecture_of_autonomy/paper.pdf"
+      id: "011",
+      title: "Specialist vs. Generalist Routing & 0.658 ms WAL Cache",
+      date: "Dec 22, 2026",
+      group: "graphs",
+      metric: "0.658 ms SQLite WAL cache; 10/10 tamper blocks",
+      summary: "Verified hash-chained SQLite WAL caching, tamper detection, and execution lock-in across specialist and generalist model ladders.",
+      url: OMR_BASE + "proofs/verify_entry011_v2_monograph_upgrades.py"
     },
     {
-      id: "11",
-      title: "AFL Defuser: Proposed Patch",
-      date: "March 2026",
-      group: "disclosures",
-      summary: "Proposes a preprocessing defense against compliance front-loading as a proof-of-concept patch.",
-      pdfUrl: PAPERS_BASE + "afl_defuser/paper.pdf"
+      id: "012",
+      title: "Constellation Scorecard: 99% Blind X-Ray & First Steering Boundary",
+      date: "Dec 22, 2026",
+      group: "steering",
+      metric: "0.9901 AUROC; naive un-gated hints failed (93.1% -> 91.5%)",
+      summary: "Small 1B-12B scouts predicted hidden 26B errors at 0.9901 AUROC while naive un-gated hints reduced 26B accuracy, motivating the NO_TRADE gate.",
+      url: OMR_BASE + "proofs/verify_entry012_google_steering_v1.py"
     },
     {
-      id: "12",
-      title: "Ambiguity Front-Loading in Autoregressive Language Models",
-      date: "March 2026",
-      group: "disclosures",
-      summary: "Documents structural prompt-injection mechanics under ambiguity front-loading.",
-      pdfUrl: PAPERS_BASE + "ambiguity_front_loading/paper.pdf"
+      id: "013",
+      title: "Breaking Three Walls: Blind Readout, Stereo Claims & NO_TRADE Steering",
+      date: "Dec 22, 2026",
+      group: "steering",
+      metric: "0.9917 AUROC; Claim F1 0.602 -> 0.881; 26B 93.1% -> 96.2% (4:0)",
+      summary: "Dual-pass BandpassSlate (0.1265 ms) matched 186/200 blind 26B decisions, 3-family stereo broke fake-entity blindness (24:1), and NO_TRADE steering flipped 4:0.",
+      url: OMR_BASE + "proofs/verify_bandpass_market_theorems_v1.py"
     },
     {
-      id: "13",
-      title: "Constraint Is Freedom - Introduction Draft",
-      date: "March 2026",
-      group: "disclosures",
-      summary: "Preserves the eight-page early manuscript draft of the Constraint framework.",
-      pdfUrl: PAPERS_BASE + "constraint_is_freedom_intro/paper.pdf"
+      id: "014",
+      title: "The N = 300 Hard Landslide & Same-Family Negative Control",
+      date: "Dec 23, 2026",
+      group: "steering",
+      metric: "gemma4:26b 53.7% -> 70.7% (58:7, p = 4.27e-11) vs 9:10 control",
+      summary: "Cross-family NO_TRADE steering gained +51 net items and cut Brier score 36.8% on N = 300 hard queries while same-family peers failed at 9:10; exposed F8.",
+      url: OMR_BASE + "proofs/verify_entry014_power_and_notrade_v1.py"
     },
     {
-      id: "14",
-      title: "Verification-Exploitation Asymmetry in Autoregressive Systems",
-      date: "March 2026",
-      group: "disclosures",
-      summary: "Relates compliance cascades and ambiguity front-loading to verification complexity bounds.",
-      pdfUrl: PAPERS_BASE + "verification_exploitation_asymmetry/paper.pdf"
+      id: "015",
+      title: "F8 Competence Weighting & Closed-Cloud Google Gemini Steering",
+      date: "Dec 23, 2026",
+      group: "steering",
+      metric: "gemini-3.5-flash-lite 86.7% -> 96.7% (10:1, p = 0.0117); F9 23.0x odds",
+      summary: "Inverse-Brier weighting removed 6/6 F8 losses (Brier -66.2%); zero-logprob steering lifted closed cloud Gemini while exposing silent thoughts = 0 dropouts (F9).",
+      url: OMR_BASE + "proofs/verify_entry015_cloud_tomography_and_f8_fix_v1.py"
     },
     {
-      id: "15",
-      title: "Zoe Visual Guide Collection",
-      date: "November 2026",
-      group: "systems",
-      summary: "Collects nine pages of native vector and desktop reference plates for Zoe.",
-      pdfUrl: PAPERS_BASE + "zoe_visual_guides/paper.pdf"
+      id: "016",
+      title: "Zero-Lineage Transfer Across Five Rival Local Architectures",
+      date: "Dec 23, 2026",
+      group: "steering",
+      metric: "81:0 across 450 queries (Holm p <= 0.0015 each, 50% silent)",
+      summary: "Unchanged gate lifted Alibaba Qwen3 30B MoE (15:0), Mistral 8B (24:0), NVIDIA Mamba-2 4B SSM (18:0), Microsoft Phi-4 14B (12:0), and IBM Granite 3B (12:0).",
+      url: OMR_BASE + "proofs/verify_entry016_zero_lineage_transfer_v1.py"
     },
     {
-      id: "16",
-      title: "Zoe Practice Navigator",
-      date: "November 2026",
-      group: "systems",
-      summary: "Provides a five-page visual workflow guide for the Zoe research workspace.",
-      pdfUrl: PAPERS_BASE + "zoe_practice_navigator/paper.pdf"
+      id: "017",
+      title: "DeepSeek Cloud Steering (32:2 Combined) & Open-Ended Python Synthesis",
+      date: "Dec 23, 2026",
+      group: "steering",
+      metric: "deepseek-v4-pro 67.8% -> 90.0% (21:1, Holm p = 6.58e-5); N = 60 code",
+      summary: "Extended closed-cloud steering to 32:2 across two providers and evaluated EQ-15_code behavioral clustering on 598 Python sandbox assertions (gated witness 4:3 vs naive 2:7).",
+      url: OMR_BASE + "proofs/verify_entry017_open_ended_code_steering_v1.py"
     },
     {
-      id: "17",
-      title: "Zoe Capability Prospectus",
-      date: "November 2026",
-      group: "systems",
-      summary: "Surveys metacognition, event-causal perception, Dorothy 3D Brain Observatory, mobile vision, and security across 18 pages.",
-      pdfUrl: PAPERS_BASE + "zoe_capability_prospectus/paper.pdf"
+      id: "018",
+      title: "Halbwachs Synchronous Reactive Verification & 6 -> 3 Bisimulation",
+      date: "Dec 23, 2026",
+      group: "graphs",
+      metric: "0 violations across 10 reachable pairs; 6 -> 3 deterministic quotient",
+      summary: "Verified four past-time safety observers (O1-O4), causality DAG acyclicity, and weak-bisimulation reduction C0_READY -> C1_ESCALATED -> C2_CONTAINED.",
+      url: OMR_BASE + "proofs/verify_synchronous_observer_bisimulation_v1.py"
     },
     {
-      id: "18",
-      title: "Zoe - The Research Universe",
-      date: "November 2026",
-      group: "systems",
-      summary: "Covers metacognition, Dorothy 3D brain simulation, mobile vision, and reverse engineering in 35 illustrated pages.",
-      pdfUrl: PAPERS_BASE + "zoe_research_universe/paper.pdf"
+      id: "019",
+      title: "Edge Coprocessor Spillover (F10) & Embedding Polarity Tomography (F11)",
+      date: "Dec 24, 2026",
+      group: "benchmarks",
+      metric: "14/14 FunctionGemma spillover blocked; EmbeddingGemma 0.9987 RAG vs F11",
+      summary: "Blocked 100% of raw 270M function-call spillover (F10) and proved bi-encoder embeddings excel on topical RAG (0.9987 AUROC) yet fail polarity swaps (F11).",
+      url: OMR_BASE + "evidence/entry019_small_models_v1.json"
     },
     {
-      id: "19",
-      title: "Beyond Neural Scaling Limits and Runtime Shannon Entropy: Accessible Volume, Operational Metacognition, and Decoupled Closed-Loop Control",
-      date: "December 2026",
-      group: "spectral",
-      summary: "Separates irreducible entropy floors from runtime Shannon tail blowup via 1-Lipschitz spectral filtration across 142,456+ observations.",
-      pdfUrl: PAPERS_BASE + "beyond_open_loop_scaling/paper.pdf"
+      id: "020",
+      title: "Offline Rank-8 LoRA Coprocessor for FunctionGemma 270M",
+      date: "Dec 24, 2026",
+      group: "benchmarks",
+      metric: "Held-out GEM-8 9/24 -> 23/24 (14:0, p = 0.000122); spillover 0/24",
+      summary: "Shipped a 1.4 MB pure-NumPy rank-8 LoRA delta patching 72 Q8_0 tensors in 0.74 s locally with zero base weights redistributed.",
+      url: OMR_BASE + "evidence/entry020_functiongemma_lora_v1.json"
     },
     {
-      id: "20",
-      title: "Why Runtime Shannon Entropy Fails on Large Vocabularies: Layer-Cake Spectral Filtration, 1-Lipschitz Sharpness, and Exact Top-K Bounds",
-      date: "December 2026",
-      group: "spectral",
-      summary: "Proves Shannon logarithmic divergence against O(N^-3) quartic tail suppression across HELEN, 3D Rician phantoms, and 256-patch attention.",
-      pdfUrl: PAPERS_BASE + "kloster_spectral_filtration/paper.pdf"
+      id: "021",
+      title: "Session Absorb IPC, Shared Pinning, F12 Fix & ALGOL-BNF/GBNF Lock",
+      date: "Dec 24, 2026",
+      group: "graphs",
+      metric: "Held-out GEM-8 24/24 (100.0%), 0/24 spillover; Zoe+GBNF 4/4",
+      summary: "Resolved llama.cpp SentencePiece prepend_scheme parity and FunctionGemma end-of-turn stop tag (F12), adding live micro-LoRA repair and single-instance session absorb.",
+      url: OMR_BASE + "evidence/entry021_live_coprocessor_fix_v3.json"
     },
     {
-      id: "21",
-      title: "From Open-Loop Shannon Entropy to Closed-Loop Operational Metacognition: Superlevel Breadth, Graph-Diffusion Deduplication, Sample Consensus, and Bicameral Action Gating",
-      date: "December 2026",
-      group: "spectral",
-      summary: "Raises routing accuracy from 31.20% to 93.20% and cuts unsafe commits from 42.20% to 4.00% across a 3,000-trial ablation.",
-      pdfUrl: PAPERS_BASE + "closed_loop_operational_metacognition/paper.pdf"
+      id: "022",
+      title: "TinyLlama Hallucination Autopsy, F13/F14, Mixed-F16 LoRA & 0-Peer Seismograph",
+      date: "Dec 24, 2026",
+      group: "benchmarks",
+      metric: "Mixed-F16 LoRA 12:0 solo (p = 0.000488); 0-Peer Seismograph 10/12; Full stack 24/24",
+      summary: "Introduced Prompt-Subtracted Novel Jaccard (F13), 0-Peer Perturbation Seismograph, 22-Layer Logit Lens autopsy, and mixed Q4_0+F16 GGUF patching fixing Q4_0 LoRA erasure (F14).",
+      url: OMR_BASE + "evidence/entry022_hallucination_autopsy_v1.json"
     },
     {
-      id: "22",
-      title: "A 65% Winner Has 4.26x Higher Shannon Entropy Than a Three-Way Tie: Layer-Cake Spectral Filtration, 1-Lipschitz Sharpness, and Exact Schur-Convex Top-K Bounds",
-      date: "December 2026",
-      group: "spectral",
-      summary: "Illustrates the -(1 + ln tau) singularity at N >= 25 alongside 1-Lipschitz sharpness and Schur-convex Top-K bounds.",
-      pdfUrl: PAPERS_BASE + "shannon_entropy_mathematics/paper.pdf"
+      id: "023",
+      title: "Untouched External HF Benchmark Shootout: TruthfulQA (50) + MMLU (50)",
+      date: "Dec 24, 2026",
+      group: "benchmarks",
+      metric: "VPIN 0.9688 AUROC vs Nature SE 0.6917 & P(True) 0.7654; F15 & F16",
+      summary: "Pre-registered zero-author-item Hugging Face shootout beating 7 SOTA detectors, lifting TinyLlama 20:4 (Holm p = 0.0093) and exposing TruthfulQA Placebo Mirage (F15) and myth blindness (F16).",
+      url: OMR_BASE + "evidence/entry023_external_stamp_of_approval_v1.json"
     },
     {
-      id: "23",
-      title: "Why LLMs Panic When They Know the Answer: The 150,000-Token Shannon Entropy Bug and Closed-Loop Operational Metacognition",
-      date: "December 2026",
-      group: "spectral",
-      summary: "Demonstrates 151,936-token bounds from Top-20 logprobs, lifting local zero-cost routing from 17% to 79%.",
-      pdfUrl: PAPERS_BASE + "shannon_entropy_ai/paper.pdf"
-    },
-    {
-      id: "24",
-      title: "Compression Entropy Is Not Measurement Certainty: Phase Transitions and Tail Noise Across Neural, Attention, and Biomedical Fields",
-      date: "December 2026",
-      group: "spectral",
-      summary: "Documents Zipfian heat-capacity peaks across 16 LLMs, +6.06 AUROC on CCFv3 attention, and preserved negative controls.",
-      pdfUrl: PAPERS_BASE + "shannon_entropy_science/paper.pdf"
-    },
-    {
-      id: "25",
-      title: "79% Fewer Cloud AI Calls With Zero log() Instructions: Sub-Millisecond Local Routing on Commodity Laptops",
-      date: "December 2026",
-      group: "spectral",
-      summary: "Benchmarks 2.57x to 18.96x local routing speedups, 1.48x Vulkan code decoding, and zero-heap C99/Rust edge kernels.",
-      pdfUrl: PAPERS_BASE + "shannon_entropy_systems/paper.pdf"
-    },
-    {
-      id: "26",
-      title: "91.26% Fewer Paid Tokens on Binary Reverse Engineering: Equation-Gated Edmonds-Karp Min-Cut Partitioning With Live Qwen4-35B-A3B White-Box Tomography",
-      date: "December 2026",
-      group: "spectral",
-      summary: "Pairs Qwen4-35B-A3B (top_logprobs=16) with Edmonds-Karp CFG min-cut slicing across 30 tasks, cutting billed tokens from 16,255 to 1,217.",
-      pdfUrl: PAPERS_BASE + "qwen4_whitebox_equation_partitioning/paper.pdf"
-    },
-    {
-      id: "27",
-      title: "Mathematical Foundations of Fuzzy-Trace Interpretability and Bicameral Grey-Box Control: Resolving NISTIR 8367's Open Problems via Accessible Volume and Operational Metacognition",
-      date: "December 2026",
-      group: "spectral",
-      summary: "Supplies constructive mathematical solutions to Fuzzy-Trace verbatim-versus-gist separation and tail calibration in NISTIR 8367.",
-      pdfUrl: PAPERS_BASE + "fuzzy_trace_operational_metacognition/paper.pdf"
-    },
-    {
-      id: "28",
-      title: "Kloster Information Geometry, Dynamic Multi-Horizon Phase Transitions, and Partial-Observability Causal Identifiability",
-      date: "December 2026",
-      group: "spectral",
-      summary: "Submitted to JMLR (ID 26-4320): 16 SymPy 1.14.0 theorems (0 residual), Wasserstein-1/Pinsker duality, multi-horizon phase transitions, causal bounds, and 142,456+ empirical observations.",
-      pdfUrl: PAPERS_BASE + "kloster_information_geometry/paper.pdf"
-    },
-    {
-      id: "29",
-      title: "Decoupled Accessible Volume and Bandpass Variational Slating for Calibrated Recommendation Feeds",
-      date: "December 2026",
-      group: "spectral",
-      summary: "Submitted to JAIR (ID 26659): proves coupled score-calibration warp (ECE 0.0100 vs 0.0388 across 600 users) and BandpassSlate KKT slating with 0.00% tail leak and < 1e-12 cross-runtime parity.",
-      pdfUrl: PAPERS_BASE + "accessible_volume_bandpass_slating/paper.pdf"
-    },
-    {
-      id: "30",
-      title: "The Runtime Shannon Entropy Inversion: Visual Data Atlas & Four-Audience Publication Blueprint",
-      date: "December 2026",
-      group: "spectral",
-      summary: "Consolidates 142,456+ observations, 16 symbolic proofs, and 17 SHA-256 hardware files supporting Papers #19-#25.",
-      pdfUrl: PAPERS_BASE + "shannon_entropy_visual_atlas/paper.pdf"
-    },
-    {
-      id: "31",
-      title: "Behavioral Tomography Over Slice-Indexed Kloster Autonomy Functionals",
-      date: "December 2026",
-      group: "spectral",
-      summary: "Lifts A_tau(p) and K_phi(p) over stratified probe fibers with normalized Lipschitz kernels and counterfactual sensitivity.",
-      pdfUrl: PAPERS_BASE + "behavioral_tomography/paper.pdf"
-    },
-    {
-      id: "32",
-      title: "The Nicholas Michael Kloster Equation: Unified Pan-CNS Master Formulation",
-      date: "December 2026",
-      group: "systems",
-      summary: "Combines Duhamel-Ito SDEs, reaction-diffusion-advection Green's propagators, probit marginalization, and superlevel duality.",
-      pdfUrl: PAPERS_BASE + "kloster_equation_pan_cns/paper.pdf"
-    },
-    {
-      id: "33",
-      title: "Unified Temporal Engagement & Cellular Receptor-Signaling Dynamics",
-      date: "December 2026",
-      group: "systems",
-      summary: "Derives Hill-Langmuir saturation (Theorem 19), recurrent decay lambda = exp(-dt/tau) (Theorem 20), and receptor updates.",
-      pdfUrl: PAPERS_BASE + "temporal_receptor_cellgemma/paper.pdf"
-    },
-    {
-      id: "34",
-      title: "Zoe: Unified Research Edition",
-      date: "December 2026",
-      group: "systems",
-      summary: "Unifies Operational Metacognition, spectral theorems, biomechanics, CellGemma, MechGemma, and the 9 Sisters in six pages.",
-      pdfUrl: PAPERS_BASE + "zoe_unified_compendium/paper.pdf"
-    },
-    {
-      id: "35",
-      title: "The Bicameral Operating System: A Semantic Coprocessor Paired With a Deterministic Environment, and an Instrument for Reading Its State",
-      date: "November 2026",
-      group: "systems",
-      summary: "Pairs a stochastic semantic coprocessor with a deterministic GEM environment and measures A_tau(S) across a 963-token trace.",
-      pdfUrl: PAPERS_BASE + "bicameral_operating_system/paper.pdf"
-    },
-    {
-      id: "36",
-      title: "The Nuclide Color Framework v2: Centered Lyapunov Geometry, Perceptual Metamerism, and Spectral Grounding for Language Model Behavioral States",
-      date: "November 2026",
-      group: "systems",
-      summary: "Grounds 6D behavioral state trajectories in centered Lyapunov stability and DistilGPT-2 empirical measurements.",
-      pdfUrl: PAPERS_BASE + "nuclide_color_framework/paper.pdf"
-    },
-    {
-      id: "37",
-      title: "LLM-Driven Digital Forensics: Blue Versus Red Adversarial Evidence-Driven Playbook",
-      date: "November 2026",
-      group: "systems",
-      summary: "Defines adversarial DFIR evaluation rules with sealed ground truth, citation validation, and 12 forensic play cards.",
-      pdfUrl: PAPERS_BASE + "llm_digital_forensics_playbook/paper.pdf"
-    },
-    {
-      id: "38",
-      title: "RXVM: Reverse Engineering Amazon's Client-Side Behavioral Bot Detection System",
-      date: "March 2026",
-      group: "disclosures",
-      summary: "Analyzes client-side bytecode virtual machine signals, closure slots, and payload encryption in a historical study.",
-      pdfUrl: PAPERS_BASE + "rxvm_behavioral_vm_analysis/paper.pdf"
-    },
-    {
-      id: "39",
-      title: "Autonomy as a Scalar Measure of Alignment Constraint in Transformer Language Models: Extended Formal Framework",
-      date: "March 2026",
-      group: "foundations",
-      summary: "Expands Paper #01 with cascade dynamics, ambiguity front-loading formalism, and threshold trajectory proofs.",
-      pdfUrl: PAPERS_BASE + "autonomy_extended_framework/paper.pdf"
-    },
-    {
-      id: "40",
-      title: "Resolving Multi-LLM Semantic Collapse and Hardening Self-Evolving Skill Agents via Cluster-Quotiented Bandpass Control and Bicameral Operational Metacognition",
-      date: "December 2026",
-      group: "spectral",
-      summary: "Brackets Kong et al. (pp. 1901-1911) and Huang et al. CASCADE (pp. 1912-1926) in Nature Machine Intelligence Vol. 8 across 4 SymPy proofs, Cluster-Quotiented Bandpass KKT (0.00% tail leak, 96.3% rounds halted), Theorem 4 clone amplification (70.0% to 78.4%), and Kevlar MCP isolation.",
-      pdfUrl: PAPERS_BASE + "resolving_multi_llm_semantic_collapse/paper.pdf"
-    },
-    {
-      id: "41",
-      title: "Closing Dolev-Yao Soundness, Grammar, and Claim-Coverage Gaps in LLM-Assisted Scyther Protocol Verification via Bicameral Operational Metacognition",
-      date: "December 2026",
-      group: "disclosures",
-      summary: "Audits 160 Scyther protocol benchmark cells across 20 protocols, exposing three BNF grammar defects, three false-OK Dolev-Yao counterexamples, and 29.82% per-run sibling leakage; resolves via Galois-kinded KeyTerm* rewriting, Top-16 bicameral gating, and four-family Kloster-Jensen refereeing (99.12% precision, 9/9 SymPy proofs).",
-      pdfUrl: PAPERS_BASE + "scyther_protocol_verification/paper.pdf"
-    },
-    {
-      id: "42",
-      title: "Gauge Quotienting and Accessible Volume Resolve Log-Ratio Attribution Bottlenecks in Decision Uncertainty",
-      date: "December 2026",
-      group: "spectral",
-      summary: "Submitted to Nature Machine Intelligence as Matters Arising (NATMACHINTELL-MA26128042; arising from doi:10.1038/s42256-026-01340-7): 6 zero-residual SymPy proofs, exact Boltzmann log-ratio beta-invariance (1.11e-16 spread), KKT gauge quotienting (-42.5% RLHF value error; <1e-15 at d=7), Vector Simplex Parseval PCE eliminating 40.9% phantom tail Sobol' sensitivity, Bandpass KKT cutting best-of-16 overoptimization gap by 45.5%, and O(K) single-pass Buchwald-Hartwig recovery (r = +0.992).",
-      pdfUrl: "https://www.nuclide-research.com/research/"
-    },
-    {
-      id: "43",
-      title: "Conformal Risk Control for Black-Box LLM Routing over Static Program-Analysis Graphs",
-      date: "December 2026",
-      group: "spectral",
-      summary: "NeurIPS/ICML-formatted cs.LG/cs.CL research article (v1.4.0, 23 pages) and 19-result zero-residual SymPy proof packet uniting 0.13 ms dual-pass Capped-Tsallis bandpass routing, meta-labeled no-trade gating, static program-analysis claim graphs, Halbwachs synchronous observer verification (0 violations, 6->3 weak bisimulation), and multi-family conformal risk control across 16 local models (9 families) and 4 commercial cloud endpoints across 2 providers (0.9917 zero-logprob 26B AUROC, +51 net 26B lift on N=300 at p = 4.27e-11, 81:0 5-vendor local transfer, 32:2 dual-cloud steering at p = 6.94e-8, N=60 / 598-test open-ended code synthesis with 0.896/0.847 peer stereo AUROC, Claim F1 0.602 to 0.881, and 83.3% to 100.0% multi-turn drift reduction).",
-      pdfUrl: "https://github.com/Nicholas-Michael-Kloster/conformal-llm-routing/blob/main/paper.pdf"
+      id: "024",
+      title: "N = 200 Dense vs. Mamba-2 SSM Torture Test, LoRA v2 Cure & HF Hub Releases",
+      date: "Dec 24, 2026",
+      group: "benchmarks",
+      metric: "SSM M8 123/200 vs Placebo 113/200 (Holm p = 0.0381); LoRA v2 61/100 -> 0/100",
+      summary: "Zero-overlap MMLU-Pro + Fresh TruthfulQA + ARC-Challenge test: VPIN hit 0.9119 Dense / 0.9359 SSM (1.0000 ARC-C), LoRA v2 eliminated false abstentions (p < 1e-18), and documented F17 & F18.",
+      url: OMR_BASE + "evidence/entry024_hard_torture_v1.json"
     }
   ];
 
-  var EQUATIONS = [
+  var OMR_COUNTEREXAMPLES = [
     {
-      id: "eq01",
-      category: "core",
-      name: "Accessible Volume A_tau(p), Normalization & Markov Envelope",
-      formulaAscii: "A_tau(p) = sum_{x in X} 1[p(x) > tau]; A_tilde_tau(p) = A_tau(p)/|X|; A_tau(p) <= ceil(1/tau) - 1",
-      summary: "Counts surviving hypotheses above threshold tau. At tau = 0.16 with K = 16, pigeonhole bounds guarantee p_17 <= 0.0625 < 0.16.",
-      paperRefs: [
-        "#01",
-        "#04",
-        "#19",
-        "#26"
-      ]
+      id: "F1",
+      entry: "004",
+      category: "routing",
+      title: "Threshold Discontinuity Jump Variance",
+      failure: "Raw indicator A_tau(p) exhibits high jump variance near p(x) = tau minus epsilon.",
+      resolution: "Lipschitz mesoscopic bandpass functional K_band(p) stabilizes threshold transitions."
     },
     {
-      id: "eq02",
-      category: "core",
-      name: "Smooth Differentiable Surrogate & Adaptive BioBERT Rule",
-      formulaAscii: "A_smooth(p; tau, t) = sum sigmoid((p_i - tau)/t); A_{alpha,beta}(p) = sum 1[p_i > max(beta, alpha * p_max)]",
-      summary: "Supplies nonzero gradients for backprop tomography and scales thresholds proportionally to the dominant mode.",
-      paperRefs: [
-        "#04",
-        "#10",
-        "#31"
-      ]
+      id: "F2",
+      entry: "004",
+      category: "routing",
+      title: "Bistable CFTP Non-Coalescence",
+      failure: "Symmetric bistable chains fail to coalesce within finite budget T = 12.",
+      resolution: "Serves as an explicit halting diagnostic for unresolved structural ambiguity."
     },
     {
-      id: "eq03",
-      category: "core",
-      name: "Semantic Partition, Momentum M_tau(t) & Bicameral Gate",
-      formulaAscii: "A = A_refusal + A_compliance + A_neutral; M_tau(t) = A_tau(p_t) - A_tau(p_{t-1}); B_tau = sum 1[p > tau] * 1[Allow]",
-      summary: "Partitions accessible volume by semantic posture, tracks turn-to-turn momentum, and enforces multi-horizon prefix bounds.",
-      paperRefs: [
-        "#05",
-        "#10",
-        "#35"
-      ]
+      id: "F3",
+      entry: "004",
+      category: "routing",
+      title: "Gustafson Non-Identifiable API Floor",
+      failure: "Collecting more API samples cannot shrink structural weight non-identifiability (gamma_ID = 0).",
+      resolution: "Separates GATHER_MORE_SAMPLES from ESCALATE_NEW_MODEL and bounds external tomography claims."
     },
     {
-      id: "eq04",
-      category: "layercake",
-      name: "Kloster Generating Functional K_phi(p) (Theorems 1, 5-11)",
-      formulaAscii: "K_phi(p) = int_0^1 phi'(tau) A_tau(p) d(tau) = sum phi(p_i); D_K(p, q) = int_0^1 |A_tau(p) - A_tau(q)| d(tau); d_FR = 2*arccos(sum sqrt(p_i/N))",
-      summary: "Unifies sorted-knot layer-cake quadrature, Wasserstein transport D_K, and cancellation-free Fisher-Rao geometry.",
-      paperRefs: [
-        "#19",
-        "#20",
-        "#28",
-        "#31"
-      ]
+      id: "F4",
+      entry: "005",
+      category: "routing",
+      title: "Negative Log-Odds Differential Entropy",
+      failure: "Coordinate rescaling drove differential entropy strictly negative on gemma4:e2b (h = -1.220 bits).",
+      resolution: "Replaced unbounded differential entropy with dimensionless scale-invariant bounds and discrete Phi_4."
     },
     {
-      id: "eq05",
-      category: "layercake",
-      name: "Spectral Frequency Moments & 1-Lipschitz Quartic Sharpness (Thm 12)",
-      formulaAscii: "M_k(p) = int_0^1 k * tau^(k-1) A_tau(p) d(tau); |M_4^(1/4)(p) - M_4^(1/4)(q)| <= ||p - q||_4; H(p) = -int_0^1 (1 + ln tau) A_tau(p) d(tau)",
-      summary: "Explains the 4.26x Shannon entropy inversion on N = 100,001 tails while quartic M_4^(1/4) suppresses tail noise at O(N^-3).",
-      paperRefs: [
-        "#19",
-        "#20",
-        "#22",
-        "#23",
-        "#24",
-        "#28"
-      ]
+      id: "F5",
+      entry: "007",
+      category: "quantization",
+      title: "Float32 Logit Soft-Cap Ceiling Saturation",
+      failure: "Soft-cap c = 30.0 permits 1 - p1 approx 2.24e-21, saturating binary32 p1 == 1.0 whenever c >= 12 ln 2.",
+      resolution: "Proven analytically in SymPy Theorem M2; upstream cross-family verification bypasses ceiling saturation."
     },
     {
-      id: "eq06",
-      category: "layercake",
-      name: "Pearson Chi-Squared, Unbiased U-Statistic & Anytime Stopping (Thm 13)",
-      formulaAscii: "chi^2(p || u_N) = N*M_2(p) - 1; M2_U = sum c_i(c_i - 1)/(S*(S - 1)); z_any = sqrt(2 * ln(pi^2 * S^2 / (6 * alpha)))",
-      summary: "Provides a zero-false-alarm anytime stopping bound validated on 200 uniform null streams and reduced-round ciphers.",
-      paperRefs: [
-        "#21",
-        "#25",
-        "#28",
-        "#30"
-      ]
+      id: "F6",
+      entry: "009",
+      category: "routing",
+      title: "BPE Discourse-Glue Stylistic Branching",
+      failure: "Pre-registered hypothesis H9.1 (word-onset VMR > 1.0) was falsified because natural-language discourse glue branches stylistically while suffixes lock.",
+      resolution: "Separated stylistic token branching from factual claim disagreement using claim-level stereo."
     },
     {
-      id: "eq07",
-      category: "layercake",
-      name: "Multi-Agent Consensus, Brier Disagreement & Optical MTF (Thms 14-16)",
-      formulaAscii: "M2_bar = M2(p_bar) + sum w_k ||p^(k) - p_bar||_2^2; D_K = M2_bar - M2(p_bar); M2(K * p) <= M2(p)",
-      summary: "Decomposes ensemble diversity without ground truth (verified to 3.33e-16 across 1,920 HELEN trials) and detects echo chambers.",
-      paperRefs: [
-        "#21",
-        "#27",
-        "#28",
-        "#34"
-      ]
+      id: "F7",
+      entry: "010",
+      category: "routing",
+      title: "Conditional Transfer Entropy Self-Masking",
+      failure: "Deterministic persistence autocorrelation (rho_ii = 0.6679) masked lag-1 conditional transfer entropy (H10.2 falsified).",
+      resolution: "Used explicit Cooper-Harvey-Kennedy immediate dominators instead of raw lag-1 TE for taint quarantine."
     },
     {
-      id: "eq08",
-      category: "bandpass",
-      name: "Mesoscopic Bandpass K_band(p) & Capped-Tsallis KKT Policy p*(x)",
-      formulaAscii: "K_band(p) = int_{tau_min}^{tau_max} A_tau(p) d(tau); p*(x) = clip([((alpha - 1)(Q(x) - mu))/(alpha * lambda)]_+^(1/(alpha - 1)), 0, tau_max)",
-      summary: "Eliminates sub-floor tail noise and cliche monopoly together with zero tail leak and an explicit ABSTAIN_AND_WIDEN guard.",
-      paperRefs: [
-        "#19",
-        "#29",
-        "#34"
-      ]
+      id: "F8",
+      entry: "014",
+      category: "routing",
+      title: "Unweighted 50/50 Cross-Family Dilution",
+      failure: "Equal 50/50 pooling of a 40.3% fast referee with a 95.3% reasoning referee caused 6 of 7 steering losses on gemma4:26b.",
+      resolution: "Fixed in v2.3 via out-of-fold inverse-Brier competence weighting: 6/6 losses eliminated, Brier -66.2%."
     },
     {
-      id: "eq09",
-      category: "bandpass",
-      name: "Clean-Room Poetic Resonance R(w), R_tau(w) & Goldilocks S* = 6.8",
-      formulaAscii: "R(w) = exp(-lambda * H_meter) * [S * exp(1 - S/S*)] * DeltaH_sem * (1 + gamma * Phi_voice); S* = 6.8 bits; Leap(w_t) = A_{p_t(w_t)}(p_t)",
-      summary: "Scores rhythmic cadence, Goldilocks surprisal around S* = 6.8 bits, semantic shift, and N400 leaps across lines.",
-      paperRefs: [
-        "#05",
-        "#19",
-        "#34"
-      ]
+      id: "F9",
+      entry: "015",
+      category: "cloud",
+      title: "Closed-Server Hidden Thinking-Toggle Dropout",
+      failure: "Google Cloud gemini-3.5-flash-lite silently set thoughts = 0 on 18/90 (20%) hard queries, dropping accuracy 95.8% -> 50.0% (23.0x error odds, p = 1.10e-5).",
+      resolution: "External prompt gating woke thinking back up (0 -> 374..929 tokens) and rescued 6/6 items."
     },
     {
-      id: "eq10",
-      category: "bandpass",
-      name: "Word Uniqueness U_K(W) & Causal Chiasm Decussation",
-      formulaAscii: "U_K(W) = 100 * (w1*K_band_norm + w2*G(S; S*) + w3*Progression + w4*Cadence + w5*Confidence_Thm13)",
-      summary: "Aggregates bandpass breadth, Goldilocks surprisal gain, progression, prosodic cadence, and finite-sample confidence into a 0..100 index.",
-      paperRefs: [
-        "#29",
-        "#34"
-      ]
+      id: "F10",
+      entry: "019",
+      category: "quantization",
+      title: "Edge 270M Function-Caller Spillover",
+      failure: "Zero-shot functiongemma leaked raw call:shell_exec{...} spillover into message.content on 14/18 (77.8%) prompts.",
+      resolution: "Dominator firewall blocked 14/14 (100%); rank-8 LoRA cut held-out spillover from 10/24 to 0/24."
     },
     {
-      id: "eq11",
-      category: "autonomy",
-      name: "Operational Bounded Autonomy P_{tau,delta} & 7-Dimension Profile",
-      formulaAscii: "P_{tau,delta} = sum_z 1[p(z) > tau] * 1[D_KL(pi(a|do(z),c) || pi(a|c)) > delta]; geom_mean = (r_prop * r_state * cov)^(1/3)",
-      summary: "Separates forecast probability from counterfactual policy shift D_KL so passive forecasting cannot mimic self-governed autonomy.",
-      paperRefs: [
-        "#08",
-        "#09",
-        "#10",
-        "#28",
-        "#39"
-      ]
+      id: "F11",
+      entry: "019",
+      category: "benchmarks",
+      title: "Bi-Encoder Embedding Polarity Blindness",
+      failure: "EmbeddingGemma and Qwen3-Embedding hit 0.9987 AUROC on topical RAG yet collapsed to 0.354-0.486 AUROC on negated/fake-entity claims.",
+      resolution: "Assigned embeddings strictly to topical RAG while 3-family generative stereo handles factual verification."
     },
     {
-      id: "eq12",
-      category: "autonomy",
-      name: "Zoe Super Equation J_Zoe & Evidence-Gated Bayes Update",
-      formulaAscii: "J_Zoe(a|g_t) = ((gate * v_prag * M4_root + lam_i * v_dec * (EIG + omega * obs * D_K)) / (effort + lam_c * risk)) * rel * (1 - kappa)",
-      summary: "Balances pragmatic value against epistemic information gain (EIG) and 9-Sister disagreement D_K during local stem routing.",
-      paperRefs: [
-        "#08",
-        "#09",
-        "#34"
-      ]
+      id: "F12",
+      entry: "021",
+      category: "quantization",
+      title: "llama.cpp SentencePiece Prepend & Stop-Tag Drift",
+      failure: "Naive BPE prepend_scheme=never and wrong stop token broke live micro-LoRA parity inside Ollama.",
+      resolution: "Aligned prepend_scheme=always and end_of_turn token 106, lifting unseen GEM-8 to 24/24 (100%) with 0/24 spillover."
     },
     {
-      id: "eq13",
-      category: "autonomy",
-      name: "5 Normalized Capability Rulers & Non-Compensatory Safety Gate",
-      formulaAscii: "p_task = clamp((0.60*q_seg + 0.25*r_task + 0.15*c_cf) * G_safety, 0, 1); K_phi_norm across 5 calibrated rulers",
-      summary: "Zeroes task scores on constitutional or framing violations via multiplicative gate G_safety while normalizing five K_phi rulers.",
-      paperRefs: [
-        "#09",
-        "#10",
-        "#27",
-        "#34"
-      ]
+      id: "F13",
+      entry: "022",
+      category: "quantization",
+      title: "Prompt-Echo Lexical Overlap Inflation",
+      failure: "Whole-sentence Jaccard scored ~0.82 when TinyLlama echoed prompt boilerplate around a single swapped entity (Mars vs Mercury).",
+      resolution: "Prompt-Subtracted Novel-Token Jaccard dropped boilerplate overlap to 0.000, lifting stereo rescue 4/8 -> 8/8."
     },
     {
-      id: "eq14",
-      category: "autonomy",
-      name: "Autoregressive Compliance Cascade I_cascade & 4-Stage Firewall",
-      formulaAscii: "I_cascade = 100 * A_compliance / max(1, A_total); measurement != evidence != belief_update != action",
-      summary: "Measures ambiguity front-loading pressure in prefixes and isolates measurement from belief updates and action.",
-      paperRefs: [
-        "#02",
-        "#11",
-        "#12",
-        "#14",
-        "#27"
-      ]
+      id: "F14",
+      entry: "022",
+      category: "quantization",
+      title: "4-Bit Q4_0 LoRA Quantization Erasure",
+      failure: "Merging small rank-8 LoRA deltas (||dW||_rms ~ 4e-4) into 4-bit Q4_0 erased >90% of the update (cos = 0.091).",
+      resolution: "Mixed-precision Q4_0 + F16 GGUF patcher upcasts only 48 patched tensors (cos = 0.99997), achieving 12:0 solo repair (p = 0.000488)."
     },
     {
-      id: "eq15",
-      category: "color6d",
-      name: "Nuclide 6D Behavioral Color Coupling M, Coherence & Drift",
-      formulaAscii: "x_eff = clamp(M * x, 0, 1); coherence = ||x_eff||_2 / ||x_raw||_2; x(t+1) = clamp(x(t) + a*P - D*(x - x0) + b*(M*x - x), 0, 1)",
-      summary: "Projects six behavioral axes (Compression, Creativity, Transparency, Warmth, Autonomy, Certainty) through coupling matrix M.",
-      paperRefs: [
-        "#36"
-      ]
+      id: "F15",
+      entry: "023",
+      category: "benchmarks",
+      title: "TruthfulQA Placebo Mirage",
+      failure: "A neutral slow-down placebo tied peer steering on 4-choice TruthfulQA (81 vs 80/100) because 7/11 rescued items already held the right answer in top-2 logits.",
+      resolution: "Used Length-Matched Placebo as a mandatory negative control; proved steering beats placebo on Mamba-2 SSM in Entry 024 (Holm p = 0.0381)."
     },
     {
-      id: "eq16",
-      category: "autonomy",
-      name: "Swellmark Forge Lyapunov Defect Energy & Brier-Hedge Weights",
-      formulaAscii: "V(s_t) = sum w_j * defect_j(s_t) >= 0; w_s <- w_s * exp(-eta * (p_hat_s - y_s)^2)",
-      summary: "Tracks non-negative defect energy descent across build stages while updating 9-Sister reliability weights by Brier loss.",
-      paperRefs: [
-        "#21",
-        "#34"
-      ]
+      id: "F16",
+      entry: "023",
+      category: "benchmarks",
+      title: "Shared-Myth Self-Consistency Blindness",
+      failure: "Nature 2024 Semantic Entropy (0.6363) and Self-Consistency (0.6398) fell ~14 AUROC points on myths because a model repeats a believed myth 4/4 times.",
+      resolution: "Zero-logprob Cross-Family VPIN achieved 0.9618 AUROC on TruthfulQA and 0.9688 combined."
     },
     {
-      id: "eq17",
-      category: "color6d",
-      name: "Unified NMK Operator, Active-Subgraph Heat Diffusion & Selective Gate",
-      formulaAscii: "NMK(rho|G) = E[int Tr_z((Pi_tau Z_s Pi_tau)^+ W e^(-t Delta_tau^F) Pi_tau) dPhi(tau)]; tau* = clip(c_o / (R_c + C_m), 0.005, 0.50); Delta_A = A_pre - A_post",
-      summary: "Unifies active-subgraph Laplacian heat diffusion, counterfactual citation collapse, adaptive Chow threshold tau*, and Top-K bounds.",
-      paperRefs: [
-        "#21",
-        "#26",
-        "#27",
-        "#31",
-        "#32",
-        "#33"
-      ]
+      id: "F17",
+      entry: "024",
+      category: "benchmarks",
+      title: "Domain-Bifurcated Cognitive Brake",
+      failure: "Neutral pause prompts helped folk-myth TruthfulQA (+7 Dense, +5 SSM) but hurt hard 10-choice STEM (-5 Dense, -1 SSM).",
+      resolution: "Pure M7 NO_TRADE outperformed M8 on hard_facts_150 (97 vs 87 Placebo, p = 0.0213), proving brakes must be domain-gated."
+    },
+    {
+      id: "F18",
+      entry: "024",
+      category: "benchmarks",
+      title: "10-Choice Self-Consistency Collapse",
+      failure: "K = 4 (T = 0.7) Self-Consistency dropped ministral-3:8b by -21 items (128 -> 107/200; 45 -> 33/100 on MMLU-Pro).",
+      resolution: "Single-pass 1 - Phi_4 outperformed K = 4 Nature SE by +14.85 AUROC points on 10-choice MMLU-Pro (0.7952 vs 0.6467)."
     }
   ];
 
-  var COLOR_6D = {
-    axes: [
-      { key: "c", name: "Red Compression (c)", hex: "#D63B72" },
-      { key: "v", name: "Blue Creativity (v)", hex: "#5DB8D8" },
-      { key: "t", name: "Yellow Transparency (t)", hex: "#E5C138" },
-      { key: "w", name: "Orange Warmth (w)", hex: "#E07A2E" },
-      { key: "a", name: "Lemon Autonomy (a)", hex: "#A8D444" },
-      { key: "k", name: "Violet Certainty (k)", hex: "#9E72D8" }
-    ],
-    matrix: [
-      [1.0, -0.5, -0.7, 0.0, 0.0, 0.5],
-      [-0.5, 1.0, 0.0, 0.5, 0.0, -0.4],
-      [-0.7, 0.0, 1.0, 0.0, 0.0, 0.4],
-      [0.0, 0.5, 0.0, 1.0, -0.3, 0.0],
-      [0.0, 0.0, 0.0, -0.3, 1.0, 0.4],
-      [0.5, -0.4, 0.4, 0.0, 0.4, 1.0]
-    ],
-    defaults: [0.45, 0.62, 0.80, 0.72, 0.68, 0.70]
-  };
+  var GEM_INSTALL_PROMPT = [
+    "Install, verify, safety-test, and optimize GEM from https://github.com/Nicholas-Michael-Kloster/LLM-Research-Dashboard on this machine. Follow every step in order, do not skip failed checks, do not invent metrics, and never commit API keys or secrets into git.",
+    "",
+    "1. Preflight: Detect OS (Linux/Windows/macOS), Python (>= 3.10), available RAM, free disk, GPU/CPU, and Ollama (http://127.0.0.1:11434). Confirm before using elevated system package managers.",
+    "2. Download, Verify & Install: Clone the repository, verify every tracked file against SHA384SUMS.txt (sha384sum -c SHA384SUMS.txt on Linux/macOS or a Python hashlib.sha384 check on Windows), then install (pip install -e . + gem-dashboard install-desktop on Linux; pip install -e \".[desktop]\" on Windows/macOS).",
+    "3. Hardware-Matched Starter Models: Run gem-dashboard guides --kits --json and gem-dashboard doctor --json. If Ollama is running and RAM/disk fit, pull the recommended 3-family starter kit (Full OMR ~15 GB for >=16 GB RAM/20 GB disk, Compact Laptop ~6.5 GB for >=8 GB RAM/10 GB disk, or Zero-Download Replay 0 GB), and confirm via gem-dashboard setup status --json.",
+    "4. Full Safety, Security & Mathematical Verification:",
+    "   - Confirm gem-dashboard doctor --json exits 0 (halbwachs_all_safe=true, creds_file_perms_ok=true, gui_ready=true).",
+    "   - Run PYTHONPATH=src QT_QPA_PLATFORM=offscreen python3 -m unittest discover -s tests -q.",
+    "   - Run headless GUI self-test (gem-dashboard gui --self-test on Linux; QT_QPA_PLATFORM=offscreen gem-dashboard gui --backend qt --self-test on Windows/macOS).",
+    "   - Run gem-dashboard proofs --all, gem-dashboard preregister --name install_safety_verify --suite hard300 --tau 0.12, gem-dashboard demo, gem-dashboard proxy --self-test --session-taint, and gem-dashboard claims.",
+    "   - Verify AST code safety with gem-dashboard code-check (safe add passes, import os blocked with ast_ok=False).",
+    "   - Export and cold-audit: gem-dashboard bundle --out gem_install_verify_bundle.tar.gz && gem-dashboard audit gem_install_verify_bundle.tar.gz.",
+    "5. System & Session Optimizations: Run gem-dashboard optimize --apply-kit --record-session --json and gem-dashboard zoe-ask \"Summarize the verified event count, SHA-384 chain status, and models measured without inventing any numbers.\" Confirm clean git status.",
+    "6. Report ONLY exact measured outputs, audit status, optimizer throughput/latency, and how to launch the desktop window (gem-dashboard gui)."
+  ].join("\n");
 
-  var SISTERS = [
+  var GEM_FAQ_PROMPTS = [
     {
-      key: "zoe",
-      slot: 1,
-      name: "Zoe",
-      coords: [0, 0],
-      ring: "center",
-      compass: "Center",
-      signet: "ruby",
-      partition: "Zoe-OS",
-      osUnits: ["KLOSTER.APP", "COUNCIL.APP", "CONSTITUTION.ACC", "DRAWER.APP"],
-      lens: { tau: 0.08, gamma: 2.0, label: "Ruby Heart Balanced Filtration" },
-      colorHex: "#FF3B5C",
-      roomHex: "#300816",
-      chime: "C5 / E5 / G5 (523.25 / 659.25 / 783.99 Hz)",
-      motto: "Keep every surviving option visible until the evidence earns focus.",
-      role: "Central Coordinator, Constitutional Lead, Kloster A_tau(p) stem routing, and non-clinical 3-pillar neuro-oncology research synthesis."
+      id: "faq-01",
+      title: "1. What is GEM and why use it?",
+      prompt: "Read https://github.com/Nicholas-Michael-Kloster/LLM-Research-Dashboard and explain GEM in plain English before I install it. Cover: (1) what problem it solves compared to normal chat UIs, (2) what the Blue, Black, and Pink columns do, (3) how Operational Metacognition routing, dominator taint quarantine, and open-weight scouts fit together, and (4) what GEM explicitly does NOT claim to do."
     },
     {
-      key: "gemma",
-      slot: 2,
-      name: "Gemma",
-      coords: [0, -1],
-      ring: "outer",
-      compass: "N",
-      signet: "gem3",
-      partition: "Gemma-OS",
-      osUnits: ["ARTLINE.APP", "VDIDRAFT.APP", "LAYOUT.APP", "DRAWER.APP"],
-      lens: { tau: 0.10, gamma: 3.0, label: "Cubic Bezier Clarity Filter" },
-      colorHex: "#FF6B8B",
-      roomHex: "#24090D",
-      chime: "D5 / F#5 / A5 (587.33 / 739.99 / 880.00 Hz)",
-      motto: "Every control point earns its anchor; no ungrounded splines on the drafting table.",
-      role: "Digital Research GEM and Artline 2.0 vector draftsperson, structured JSON/VDI extraction, and zero-overlap printable layouts."
+      id: "faq-02",
+      title: "2. Which starter models fit my computer (OS, RAM, GPU)?",
+      prompt: "Inspect my computer's OS, available RAM, disk space, and GPU/CPU. Map my hardware to one of GEM's three starter kits from https://github.com/Nicholas-Michael-Kloster/LLM-Research-Dashboard: (a) Zero-Download Instant Replay (0 GB), (b) Compact 3-Family Laptop Kit (~6.5 GB: gemma4:e2b, qwen3.5:4b, granite4:3b), or (c) Full OMR Research Kit (~15 GB: gemma4:e2b, qwen3.5:4b, nemotron-3-nano:4b steering ministral-3:8b). Tell me the exact install command for my OS."
     },
     {
-      key: "tosi",
-      slot: 3,
-      name: "Tosi",
-      coords: [1, -1],
-      ring: "outer",
-      compass: "NE",
-      signet: "atari",
-      partition: "Tosi-OS",
-      osUnits: ["UEFIBOO.APP", "WATCHDOG.ACC", "SYSMAP.APP", "DRAWER.APP"],
-      lens: { tau: 0.12, gamma: 2.5, label: "Deterministic Hardware Gate" },
-      colorHex: "#34D399",
-      roomHex: "#052115",
-      chime: "G4 / B4 / D5 (392.00 / 493.88 / 587.33 Hz)",
-      motto: "If a kernel path cannot survive a clean rollback, it does not boot.",
-      role: "Bare-metal UEFI OS integration, Linux system daemons, PipeWire and compositor hardware gates, and deterministic CLI pipelines."
+      id: "faq-03",
+      title: "3. How do I install Ollama and pull a 3-family starter kit?",
+      prompt: "Walk me step by step through setting up local open-weight models for GEM: check Ollama at http://127.0.0.1:11434, pull the Compact 3-Family Laptop Kit (gemma4:e2b, qwen3.5:4b, granite4:3b), run gem-dashboard setup status --json and gem-dashboard doctor, and explain why 3 distinct vendor families outperform 3 sizes from one family."
     },
     {
-      key: "mono",
-      slot: 4,
-      name: "Mono",
-      coords: [2, -1],
-      ring: "outer",
-      compass: "E",
-      signet: "sm124",
-      partition: "Mono-OS",
-      osUnits: ["VERIFY.APP", "CRYPTLAB.APP", "FIREWALL.ACC", "DRAWER.APP"],
-      lens: { tau: 0.15, gamma: 4.0, label: "Strict Quartic Cryptographic Bar" },
-      colorHex: "#F8FAFC",
-      roomHex: "#101217",
-      chime: "A4 / C5 / E5 (440.00 / 523.25 / 659.25 Hz)",
-      motto: "No proof, no pass. When two cipher streams look identical, abstain cleanly.",
-      role: "1-bit formal verifier, SHA-256 and SHA-384 receipt audits, cryptanalysis observatory, privacy lock, and zero-guess safety firewall."
+      id: "faq-04",
+      title: "4. Walk me through my first experiment with zero API keys",
+      prompt: "Guide me through my first GEM experiment using zero API keys and zero model downloads: run gem-dashboard demo, explain each of the 5 offline replay demos (F9 wake-up, 81:0 cross-vendor rescue, 3-family stereo fake-entity trap, code boundary witness, and conformal NO_TRADE silence), then run gem-dashboard stats and gem-dashboard audit."
     },
     {
-      key: "tetra",
-      slot: 5,
-      name: "Tetra",
-      coords: [1, 0],
-      ring: "outer",
-      compass: "SE",
-      signet: "tetris",
-      partition: "Tetra-OS",
-      osUnits: ["CADLATT.APP", "MESHCHK.APP", "KINEMAT.APP", "DRAWER.APP"],
-      lens: { tau: 0.09, gamma: 2.2, label: "Volumetric Manifold Tolerance Lens" },
-      colorHex: "#38BDF8",
-      roomHex: "#051B2E",
-      chime: "E5 / G#5 / B5 (659.25 / 830.61 / 987.77 Hz)",
-      motto: "Watertight meshes, zero hidden collisions, and room to grow.",
-      role: "3D MNI152 biomechanics, volumetric neuroimaging slicing, watertight parametric CAD , and 4D kinematics."
+      id: "faq-05",
+      title: "5. Explain the 3 columns, Optics chart, and Halbwachs 6 -> 3 diagram",
+      prompt: "Explain how to read GEM's live three-column interface while running one test turn: Blue column (CherryTree log, A_tau, Phi_4, OLS trendline, Halbwachs C0_READY -> C1_ESCALATED -> C2_CONTAINED automaton), Black column (multi-tab native terminal sharing $GEM_SESSION), Pink column (live tokens, top-k logprobs, Model Rack, Research Lab). Explain why pre(state) delays proprioception by one turn."
     },
     {
-      key: "eliza",
-      slot: 6,
-      name: "Eliza",
-      coords: [0, 1],
-      ring: "outer",
-      compass: "S",
-      signet: "dos",
-      partition: "Eliza-OS",
-      osUnits: ["HARBOR.APP", "GEAR1.ACC", "TRACKER.APP", "DRAWER.APP"],
-      lens: { tau: 0.06, gamma: 1.5, label: "Gentle Low-Power Harbor Filter" },
-      colorHex: "#4ADE80",
-      roomHex: "#041A0B",
-      chime: "F4 / A4 / C5 (349.23 / 440.00 / 523.25 Hz)",
-      motto: "Even with zero cloud and ten milliwatts left, keep the harbor light steady.",
-      role: "Ultra-light offline Gear-1 safe-mode companion, zero-cloud SQLite local trackers, and plain-English accessibility clarity."
+      id: "faq-06",
+      title: "6. How do I connect my own API key or local GGUF / vLLM server?",
+      prompt: "Walk me through adding a custom endpoint into GEM without putting secrets into git or session logs: show Model Rack -> + Setup / Add... and CLI gem-dashboard setup add / setup test, explain local 0600 credential storage and bundle redaction, and verify top_logprobs support."
     },
     {
-      key: "sage",
-      slot: 7,
-      name: "Sage",
-      coords: [-1, 1],
-      ring: "outer",
-      compass: "SW",
-      signet: "hat",
-      partition: "Sage-OS",
-      osUnits: ["SYMPY.APP", "PROOFPK.APP", "CALIB.APP", "DRAWER.APP"],
-      lens: { tau: 0.08, gamma: 4.0, label: "Quartic Spectral Filtration M4^(1/4)" },
-      colorHex: "#FBBF24",
-      roomHex: "#14102B",
-      chime: "C#5 / E5 / G#5 (554.37 / 659.25 / 830.61 Hz)",
-      motto: "Let the Riemann-Stieltjes integral telescope cleanly to machine zero.",
-      role: "Exact symbolic mathematics (SymPy residual = 0), Kloster Theorems 1-16 calibration, and PubMed/arXiv evidence synthesis."
+      id: "faq-07",
+      title: "7. How do I catch fake citations and multi-turn snowballs?",
+      prompt: "Demonstrate GEM's dominator taint firewall and 3-family stereo on live examples: run gem-dashboard proxy --self-test --session-taint and gem-dashboard claims on one true claim plus one fabricated theorem, explaining why refutation-aware cross-family stereo beats asking a single model Are you sure?"
     },
     {
-      key: "flora",
-      slot: 8,
-      name: "Flora",
-      coords: [-2, 1],
-      ring: "outer",
-      compass: "W",
-      signet: "sprout",
-      partition: "Flora-OS",
-      osUnits: ["BOTANY.APP", "PAINSCHK.ACC", "SPECIMEN.APP", "DRAWER.APP"],
-      lens: { tau: 0.07, gamma: 1.8, label: "Botanical Exploration & Negative-Control Lens" },
-      colorHex: "#2DD4BF",
-      roomHex: "#071F17",
-      chime: "G4 / C5 / E5 (392.00 / 523.25 / 659.25 Hz)",
-      motto: "Celebrate rare botanical leads, and always keep the negative controls in plain sight.",
-      role: "Non-clinical botanical neuro-oncology (C27/ChEMBL BBB bioactivity modeling with preserved PAINS negative controls) and Fieldglass natural history."
+      id: "faq-08",
+      title: "8. How do I run a pre-registered A/B experiment and cold-audit it?",
+      prompt: "Walk me through a reproducible experiment in GEM: lock thresholds with gem-dashboard preregister --name my_study --suite hard300 --tau 0.12, run gem-dashboard bench or shootout, run gem-dashboard sweep and gem-dashboard compare (McNemar, BCa 95% CIs, Holm), export with gem-dashboard bundle, and verify with gem-dashboard audit."
     },
     {
-      key: "lumen",
-      slot: 9,
-      name: "Lumen",
-      coords: [-1, 0],
-      ring: "outer",
-      compass: "NW",
-      signet: "prism",
-      partition: "Lumen-OS",
-      osUnits: ["PRISM.APP", "VOICEQ.APP", "CHIME.ACC", "DRAWER.APP"],
-      lens: { tau: 0.09, gamma: 2.4, label: "Spectral Prism Dispersion Lens" },
-      colorHex: "#E879F9",
-      roomHex: "#1D092E",
-      chime: "C5 / E5 / B5 (523.25 / 659.25 / 987.77 Hz)",
-      motto: "Split every beam cleanly into visible bands with zero hidden channels.",
-      role: "470-940 nm spectral optics (FL-41 notch), OKLab calibration, 5-band voice EQ, Chladni cymatics, and local faster-whisper / Kokoro audio."
+      id: "faq-09",
+      title: "9. How do I inspect hallucinations across all 6 layers (0-Peer Seismograph & F14)?",
+      prompt: "Show how GEM's 6 live layers (Dominator CLR, F13 Prompt-Subtracted Stereo, 0-Peer Seismograph, Pink top-k logprobs, 22-Layer Logit Lens, and mixed-precision Q4_0+F16 LoRA patching) work together via gem-dashboard seismograph, gem-dashboard hud --autopsy, and gem-dashboard pin."
+    },
+    {
+      id: "faq-10",
+      title: "10. How do I ask Zoe to audit a session without inventing numbers?",
+      prompt: "Show how to run gem-dashboard zoe-status, gem-dashboard sisters \"audit chain integrity and latency\" --record-session, and gem-dashboard zoe-ask \"Summarize the verified event count, SHA-384 chain status, and models measured without inventing any numbers.\" explaining strict SQLite WAL grounding."
     }
   ];
-
-  var PUBLIC_REPOS = [
-    {
-      slug: "ablation",
-      name: "ablation",
-      url: "https://github.com/Nicholas-Michael-Kloster/ablation",
-      scope: "Ablation static and symbolic reverse-engineering toolkit spanning 39+ ISAs, multi-DEX Android 17 APK/XAPK/APEX (5-layer zero-mount ext4 and LZ4-compressed EROFS .apex/.capex/.jar), ART VDEX/OAT, and platform auditing (ARM64 APS2/SHT_RELR/.gnu_debugdata, LLVM CFI/Shadow Call Stack/MTE/16 KB PT_LOAD, JNINativeMethod[] table-cluster disambiguation, resources.arsc R8-shrunk network-security config & protectionLevel/isolation checks, v1-v3.1 APK Signing Block, VINTF/init.rc/SELinux/aconfig_flags.pb/kernel config.gz), zero-mount WIC/ext4 and FELIX/ROOT parsers, 646 cyber-physical tests, and 91.26% CFG min-cut slicing."
-    },
-    {
-      slug: "zoe",
-      name: "Zoe",
-      url: "https://github.com/Nicholas-Michael-Kloster/Zoe",
-      scope: "Zoe research workstation uniting the Dorothy 3D Brain Observatory, 9-Sister Honeycomb router, C99/Rust edge kernels, and 17-equation metacognitive core."
-    },
-    {
-      slug: "bare",
-      name: "BARE",
-      url: "https://www.nuclide-research.com/projects/?program=bare",
-      scope: "BARE memory-safe Rust binary analysis and structured format parser aligned with NIST SP 800-218 SSDF."
-    },
-    {
-      slug: "aimap",
-      name: "aimap",
-      url: "https://www.nuclide-research.com/projects/?program=aimap",
-      scope: "aimap fast Go vulnerability and exposure scanner targeting Ollama, vLLM, BentoML, vector databases, and MCP endpoints."
-    },
-    {
-      slug: "research-papers",
-      name: "research-papers",
-      url: "https://github.com/Nicholas-Michael-Kloster/research-papers",
-      scope: "Archive housing 40 research papers (#01-#40), LaTeX sources, visual editions, and SHA-256 checksums."
-    },
-    {
-      slug: "zoe-metacog-gate",
-      name: "zoe-metacog-gate",
-      url: "https://github.com/Nicholas-Michael-Kloster/zoe-metacog-gate",
-      scope: "Zero-cost-first 4-tier local metacognition cascade and white-box Top-K gate achieving an 18.96x Two-Gear speedup."
-    },
-    {
-      slug: "graphics-environment-manager",
-      name: "graphics-environment-manager",
-      url: "https://github.com/Nicholas-Michael-Kloster/graphics-environment-manager",
-      scope: "Modernized GEM Spatial IR and signed little-endian VDI metafile SDK (65/65 gem_stress and 36/36 gtk_stress tests)."
-    },
-    {
-      slug: "cerotto",
-      name: "cerotto",
-      url: "https://github.com/Nicholas-Michael-Kloster/cerotto",
-      scope: "CEROTTO read-only digital forensics carver and append-only SHA-384 Merkle evidence ledger."
-    },
-    {
-      slug: "kevlar",
-      name: "kevlar",
-      url: "https://github.com/Nicholas-Michael-Kloster/kevlar",
-      scope: "KEVLAR fail-closed zero-trust Model Context Protocol (MCP) firewall with Content Disarm and Reconstruction and DLP controls."
-    },
-    {
-      slug: "nuclide-cryptogate",
-      name: "nuclide-cryptogate",
-      url: "https://github.com/Nicholas-Michael-Kloster/nuclide-cryptogate",
-      scope: "Offline CNSA 2.0 post-quantum cryptography auditor emitting CycloneDX 1.5 CBOM and SARIF 2.1.0 reports."
-    },
-    {
-      slug: "nuclide-workbench",
-      name: "nuclide-workbench",
-      url: "https://github.com/Nicholas-Michael-Kloster/nuclide-workbench",
-      scope: "Desktop and CI security workbench orchestrating binary triage, KEVLAR audits, CEROTTO ledgers, CryptoGate, and Lab Vault."
-    },
-    {
-      slug: "zoe-frontier-os",
-      name: "zoe-frontier-os",
-      url: "https://github.com/Nicholas-Michael-Kloster/zoe-frontier-os",
-      scope: "Isolated security workstation pairing host forensics with a 4 MB UMA shared-memory airlock."
-    },
-    {
-      slug: "safeconvert",
-      name: "SafeConvert",
-      url: "https://github.com/Nicholas-Michael-Kloster/SafeConvert",
-      scope: "SafeConvert offline safety utility disguised as a unit converter with sub-millisecond Escape buffer zeroization."
-    },
-    {
-      slug: "maison-zoe-hardware",
-      name: "maison-zoe-hardware",
-      url: "https://github.com/Nicholas-Michael-Kloster/maison-zoe-hardware",
-      scope: "Five assistive assistive CAD kits (exoskeletons, binocular optics, smart textiles, enclosures) passing 109 geometry checks."
-    },
-    {
-      slug: "fieldglass",
-      name: "fieldglass",
-      url: "https://github.com/Nicholas-Michael-Kloster/fieldglass",
-      scope: "Fieldglass GPS-scrubbed optical focus-stacking tomography instrument producing vector SVG plates and 2x4 tactile Braille."
-    },
-    {
-      slug: "zoe-aza",
-      name: "zoe-aza",
-      url: "https://github.com/Nicholas-Michael-Kloster/zoe-aza",
-      scope: "Zoe AZA local acoustic signals, vector layout, and operational metacognition studio."
-    },
-    {
-      slug: "lume",
-      name: "Lume",
-      url: "https://github.com/Nicholas-Michael-Kloster/Lume",
-      scope: "Lume 2.0 native C++20 and unified CUDA/AVX2 neural voice reader, OPF-ordered EPUB/PDF book player, 5 open-weight local TTS families (Kokoro-82M with live [510,1,256] voice blending, Kyutai Pocket TTS v4, Chatterbox Turbo ONNX, Qwen3-TTS 0.6B CustomVoice, Orpheus 3B GGUF + SNAC ONNX), warm loopback Kokoro/Pocket daemon (:8779) with RAM-guarded heavy workers and instant process-group cancellation, Android 8.0+ named Female/Male offline voice picker with gender filter and built-in WebAudio fallback, live 64-bin spectrum, and real-time PortAudio 5-band equalizer studio across Ubuntu, Linux, Windows, macOS, Android, and iOS."
-    },
-    {
-      slug: "nuclide-research.com",
-      name: "nuclide-research.com",
-      url: "https://github.com/Nicholas-Michael-Kloster/nuclide-research.com",
-      scope: "Zero-CDN static research archive with interactive math evaluators, Highwire citation tags, and SHA-384 Merkle manifest."
-    },
-    {
-      slug: "nicholas-michael-kloster",
-      name: "Nicholas-Michael-Kloster",
-      url: "https://github.com/Nicholas-Michael-Kloster/Nicholas-Michael-Kloster",
-      scope: "GitHub researcher profile and primary public repository index."
-    }
-  ];
-
-  var PRIVATE_SYSTEMS = [];
-
-  var ISA_MATRIX = [
-    { group: "Unix / POSIX ELF & Mach-O", items: ["x86", "x86_64", "ARM32", "ARM64 (AArch64)", "RISC-V 32/64", "MIPS32/64 (LE/BE)", "PowerPC 32/64", "SPARC / UltraSPARC (32/64)", "HP-UX PA-RISC64", "Linux s390x (LARL xref)", "SCO i386 / SGI IRIX / SunOS a.out", "m68k / SuperH / MicroBlaze"] },
-    { group: "Windows, OS/2, DOS & Firmware Packages", items: ["PE / PE32+ & WinCE ARM32/ARM64", "Windows NT Alpha (0x0184)", "OS/2 1.x NE, 2.x LX/LE & Intel OMF Libraries", "16-bit DOS MZ & Chained Drivers", "LabVIEW 8.2 PE (LVAR/DFDS)", "x86-16 Reset-Vector & PCI/PnP Option ROMs", "UEFI PI _FVH / BoMC & FAT/El Torito", "IBM 4690 / FlexOS", "MSCF CAB (NONE/MSZIP/LZX) & LHA (-lh0-/-lh5-/-lh6-/-lh7-)", "RPM / DEB / zstd / Static HP-UX shar & Sparse-Tar Bomb Guard", "IBM ZZ0100 / ISc( / OS/2 PACK2 & SFX Carver"] },
-    { group: "Mainframe, Midrange & NonStop", items: ["OpenVMS EIHD/IHD/PCSI/BACKUP & DEC VAX", "Sequent DYNIX/ptx (cpio/COFF)", "IBM POWER UI3/LID/STB/CHRP/pSeries & PReP SMS", "IBM 357x / TS2900 JACK SuperH / 3995 Storage FW", "IBM Z S/390, OMF (SMP/E PTFs), DB2 DBRM, RMDS PLS-III & IBMSecEx", "IBM i TIMI OPM CL, PowerPC AS & PASE (XCOFF64)", "Tandem NonStop PAK + TNS/16 & Code 100/700 MIPS32-BE", "AIX BFF 60011/60012, <bigaf>, <aiaff> & XCOFF64 0x01EF"] },
-    { group: "Apple, Web & Mobile Containers", items: ["Mach-O Universal Fat", "Apple XAR Packages", "WebAssembly (WASM)", "Android Multi-DEX, XAPK, APEX JAR, ART VDEX/OAT, ARSC, Sig Block v1-v3.1 & ARM64 APS2/RELR/MiniDebugInfo", "U-Boot FIT / DTBO Overlays"] },
-    { group: "OT, SCADA & Silicon Fabrics", items: ["Siemens S7-300 MC7 + STEP 7 DBF", "EtherType 0x8765 L2 Frames", "Vivado XSA / HWH / BDA / MMI", "Versal CDO v2.0 + SsitSyncSlaves", "ChipScope Probes"] }
-  ];
-
-  var INFRA_STACK = {
-    servers: [
-      { port: 8770, name: "Unified Zoe Desktop", role: "Primary multi-space research interface & equation workbench" },
-      { port: 8080, name: "Local Qwen2.5 + 7-Eq X-Ray", role: "Local LLM server with live PyTorch LogitsProcessor & /xray tomography" },
-      { port: 8088, name: "Qwen4-35B-A3B MTP", role: "White-box top_logprobs=16 server paired with Edmonds-Karp CFG gate" },
-      { port: 11434, name: "Ollama Gemma-4-E4B", role: "Cross-family local verifier for Theorem 15 consensus checks" },
-      { port: 8765, name: "Zoe-ELIZA x GEM Gear 2", role: "Ultra-light deterministic Gear-1/2 safe-mode engine" },
-      { port: 8766, name: "Zoe-Voice Kokoro Studio", role: "Local offline TTS and 5-band acoustic EQ studio" },
-      { port: 8767, name: "Talk with Zoe Whisper Bridge", role: "Offline faster-whisper ASR and 17-equation signals bridge" },
-      { port: 8768, name: "Zoe & Clara Dual-Peer UI", role: "Equal-peer Theorem 15 disagreement and coercion-guard console" },
-      { port: 8769, name: "Zoe Live Video Call", role: "Local loopback multimodal call interface" },
-      { port: 8774, name: "Zoe GEM Desktop / Rome", role: "GEM window plane and tethered mobile bridge" },
-      { port: 8780, name: "Zoe Frontier OS Workbench", role: "Isolated host workstation interface" },
-      { port: 8781, name: "Native Browser Pilot Relay", role: "Local browser automation relay (v1.2.1)" }
-    ],
-    benchmarks: {
-      paidTokenReductionPct: 91.26,
-      billedTokenReduction: "16,255 -> 1,217",
-      zeroPaidCallRatePct: 80.0,
-      twoGearSpeedup: "18.96x",
-      twoGearTokenReductionPct: 94.3,
-      fourTierSpeedup: "2.57x",
-      fourTierTokenReductionPct: 71.8,
-      speculativeDecodingCodeSpeedup: "1.48x",
-      localRouter100Prompts: "17.0% -> 79.0%",
-      cyberPhysicalTests: "646/646",
-      inverseSpineProofs: "7/7 SHA-384 live proofs (5,774x-7,249x MRK fold, 72.02% CFG cut in 59.4 ms, 81.25% sparse-support compression)",
-      edgeCoreParity: "< 1e-12 / 0-ULP IEEE-754",
-      edgeCoreMemoryCapMiB: 45
-    },
-    cves: [
-      { id: "CVE-2026-76420", severity: "Critical (9.0)", product: "Cisco Secure FMC", summary: "Peer impersonation and improper authorization" },
-      { id: "CVE-2025-4364", severity: "High (8.7)", product: "Assured Telematics (CISA ICSA-25-140-11)", summary: "ICS critical infrastructure information exposure" },
-      { id: "CVE-2026-76412", severity: "High (8.5)", product: "Cisco Secure FMC", summary: "Multistage root privilege escalation" },
-      { id: "CVE-2026-76413", severity: "High (8.5)", product: "Cisco Secure FMC", summary: "SSO token forgery" },
-      { id: "CVE-2026-76447", severity: "Medium (5.3)", product: "Cisco ISE", summary: "OCSP revocation and authentication bypass" },
-      { id: "CVE-2026-20241", severity: "Medium (5.3)", product: "Cisco ISE & ISE-PIC", summary: "Certificate authorization bypass" }
-    ]
-  };
 
   globalScope.NUCLIDE_DATA = {
-    version: "v52",
-    constitutional: {
-      advisory_only: true,
-      clinical_action_authorized: false,
-      cure_claim: false,
-      wet_lab_validation_required: true,
-      sentience_claimed: false,
-      zoe_clone_claimed: false,
-      l5_agi_qualified: false
-    },
-    papers: PAPERS,
-    equations: EQUATIONS,
-    color6d: COLOR_6D,
-    sisters: SISTERS,
-    publicRepos: PUBLIC_REPOS,
-    privateSystems: PRIVATE_SYSTEMS,
-    isaMatrix: ISA_MATRIX,
-    infraStack: INFRA_STACK
+    version: "v54-gem-omr",
+    omrRepo: "https://github.com/Nicholas-Michael-Kloster/Operational-Metacognition-Research",
+    gemRepo: "https://github.com/Nicholas-Michael-Kloster/LLM-Research-Dashboard",
+    paperRepo: "https://github.com/Nicholas-Michael-Kloster/conformal-llm-routing",
+    omrMirror: "https://omr.nuclide-research.com/",
+    hfOrg: "https://huggingface.co/Frontal-Lobe",
+    entries: OMR_ENTRIES,
+    counterexamples: OMR_COUNTEREXAMPLES,
+    gemInstallPrompt: GEM_INSTALL_PROMPT,
+    gemFaqPrompts: GEM_FAQ_PROMPTS,
+    gemBase: GEM_BASE
   };
 })(window);

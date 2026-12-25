@@ -1,26 +1,17 @@
 /**
  * Nuclide Research - AI Visibility & Edge Discovery Cloudflare Worker
  *
- * Solves the New Google Sites Full-Page Embed limitation at the domain edge
- * without changing a single visual pixel for human visitors or Googlebot:
- *
- * 1. Serves root AI & search discovery files directly on https://www.nuclide-research.com/:
- *    - /llms.txt
- *    - /llms-full.txt
- *    - /robots.txt
- *    - /sitemap.xml
- *    - /nuclide-indexnow-2026-4a9c7e1b8f0d.txt
- *
- * 2. Optional anti-cloaking semantic passthrough (env.ENABLE_BOT_PRE_RENDER === "true"):
- *    For verified non-JS AI retrieval crawlers (OAI-SearchBot, GPTBot, ChatGPT-User,
- *    ClaudeBot, Claude-SearchBot, PerplexityBot, Applebot-Extended), serves the exact
- *    canonical static HTML5 + Schema.org JSON-LD generated from the identical
- *    build_research_site.py source powering the Google Sites Full-Page Embeds.
- *    Human browsers and Googlebot pass directly through to Google Sites untouched.
+ * Serves root AI & search discovery files directly on https://www.nuclide-research.com/
+ * for the focused 3-route Researching LLMs with GEM portal:
+ *   - /llms.txt
+ *   - /llms-full.txt
+ *   - /robots.txt
+ *   - /sitemap.xml
+ *   - /nuclide-indexnow-2026-4a9c7e1b8f0d.txt
  */
 
 export const INDEXNOW_KEY = "nuclide-indexnow-2026-4a9c7e1b8f0d";
-export const PAPERS_ORIGIN = "https://papers.nuclide-research.com";
+export const OMR_MIRROR_ORIGIN = "https://omr.nuclide-research.com";
 export const WWW_ORIGIN = "https://www.nuclide-research.com";
 export const DEFAULT_STATIC_MIRROR =
   "https://raw.githubusercontent.com/Nicholas-Michael-Kloster/nuclide-research.com/main";
@@ -49,29 +40,20 @@ export const ALL_ROBOTS_BOTS = Object.freeze([
 
 export const CANONICAL_HTML_ROUTES = Object.freeze({
   "/": "index.html",
-  "/portfolio": "portfolio/index.html",
-  "/projects": "projects/index.html",
-  "/ai-infra": "ai-infra/index.html",
-  "/ablation": "ablation/index.html",
-  "/zoe": "zoe/index.html",
   "/research": "research/index.html",
-  "/equations": "equations/index.html",
-  "/evidence": "evidence/index.html",
-  "/capabilities": "capabilities/index.html",
-  "/about": "about/index.html",
-  "/certifications": "certifications/index.html"
+  "/gem": "gem/index.html"
 });
 
 export const ROOT_DISCOVERY_MAP = Object.freeze({
   "/llms.txt": {
     upstream: `${DEFAULT_STATIC_MIRROR}/llms.txt`,
-    fallback: `${PAPERS_ORIGIN}/llms.txt`,
+    fallback: `${OMR_MIRROR_ORIGIN}/llms.txt`,
     contentType: "text/plain; charset=utf-8",
     cacheSeconds: 3600
   },
   "/llms-full.txt": {
     upstream: `${DEFAULT_STATIC_MIRROR}/llms-full.txt`,
-    fallback: `${PAPERS_ORIGIN}/llms-full.txt`,
+    fallback: `${OMR_MIRROR_ORIGIN}/llms-full.txt`,
     contentType: "text/plain; charset=utf-8",
     cacheSeconds: 3600
   },
@@ -101,7 +83,6 @@ export function normalizePathname(pathname) {
 export function isVerifiedAiCrawler(userAgent) {
   if (!userAgent) return false;
   const uaLower = String(userAgent).toLowerCase();
-  // Never intercept Googlebot so Google Search evaluates the native Google Sites surface directly.
   if (uaLower.includes("googlebot")) return false;
   return AI_CRAWLERS.some((bot) => uaLower.includes(bot.toLowerCase()));
 }
@@ -121,37 +102,22 @@ export function buildRobotsTxt() {
     "Allow: /",
     "",
     `Sitemap: ${WWW_ORIGIN}/sitemap.xml`,
-    `Sitemap: ${PAPERS_ORIGIN}/sitemap.xml`,
     ""
   );
   return lines.join("\n");
 }
 
-export function buildRootSitemapXml(lastmod = "2026-12-22") {
+export function buildRootSitemapXml(lastmod = "2026-12-24") {
   const corePaths = [
     "/",
-    "/portfolio",
-    "/projects",
-    "/ai-infra",
-    "/ablation",
-    "/zoe",
     "/research",
-    "/equations",
-    "/evidence",
-    "/capabilities",
-    "/about",
-    "/certifications",
-    "/papers",
-    "/overview",
-    "/ablation-overview",
-    "/zoe-overview",
-    "/credentials-overview",
+    "/gem",
     "/llms.txt",
     "/llms-full.txt"
   ];
   const entries = corePaths.map((p) => {
     const loc = `${WWW_ORIGIN}${p}`;
-    const pri = p === "/" || p === "/research" || p === "/papers" || p === "/ablation" || p === "/zoe" ? "1.0" : "0.9";
+    const pri = p.endsWith(".txt") ? "0.9" : "1.0";
     return `  <url><loc>${loc}</loc><lastmod>${lastmod}</lastmod><changefreq>weekly</changefreq><priority>${pri}</priority></url>`;
   });
   return (
@@ -214,61 +180,41 @@ export default {
         });
       }
       if (spec.synthetic === "sitemap") {
-        const body = buildRootSitemapXml(env.SITEMAP_LASTMOD || "2026-12-22");
+        const body = buildRootSitemapXml(env.SITEMAP_LASTMOD || "2026-12-24");
         return new Response(request.method === "HEAD" ? null : body, {
           status: 200,
           headers: withSecurityHeaders({ "Content-Type": spec.contentType }, "ai-discovery-sitemap", spec.cacheSeconds)
         });
       }
       if (spec.synthetic === "indexnow") {
-        const key = env.INDEXNOW_KEY || INDEXNOW_KEY;
-        const body = `${key}\n`;
-        return new Response(request.method === "HEAD" ? null : body, {
+        return new Response(request.method === "HEAD" ? null : `${INDEXNOW_KEY}\n`, {
           status: 200,
           headers: withSecurityHeaders({ "Content-Type": spec.contentType }, "ai-discovery-indexnow", spec.cacheSeconds)
         });
       }
-      let upstreamResp = await fetch(spec.upstream, {
-        headers: { "User-Agent": "Nuclide-AI-Visibility-Edge/1.0" }
-      });
+      let upstreamResp = await fetch(spec.upstream, { cf: { cacheTtl: spec.cacheSeconds } });
       if (!upstreamResp.ok && spec.fallback) {
-        upstreamResp = await fetch(spec.fallback, {
-          headers: { "User-Agent": "Nuclide-AI-Visibility-Edge/1.0" }
-        });
+        upstreamResp = await fetch(spec.fallback, { cf: { cacheTtl: spec.cacheSeconds } });
       }
       if (upstreamResp.ok) {
-        const text = await upstreamResp.text();
-        return new Response(request.method === "HEAD" ? null : text, {
+        return new Response(request.method === "HEAD" ? null : upstreamResp.body, {
           status: 200,
-          headers: withSecurityHeaders({ "Content-Type": spec.contentType }, "ai-discovery-proxy", spec.cacheSeconds)
+          headers: withSecurityHeaders({ "Content-Type": spec.contentType }, "ai-discovery-llms", spec.cacheSeconds)
         });
       }
-      return new Response("Upstream discovery resource temporarily unavailable.\n", {
-        status: 502,
-        headers: { "Content-Type": "text/plain; charset=utf-8" }
-      });
     }
 
     if (route.kind === "ai-semantic-snapshot") {
-      try {
-        const snapResp = await fetch(route.upstream, {
-          headers: { "User-Agent": "Nuclide-AI-Visibility-Edge/1.0" }
-        });
-        if (snapResp.ok) {
-          const html = await snapResp.text();
-          const headers = withSecurityHeaders(
-            {
-              "Content-Type": "text/html; charset=utf-8",
-              Vary: "User-Agent",
-              Link: `<${WWW_ORIGIN}${route.path}>; rel="canonical", <${WWW_ORIGIN}/llms.txt>; rel="alternate"; type="text/plain"`
-            },
+      const snapResp = await fetch(route.upstream, { cf: { cacheTtl: 1800 } });
+      if (snapResp.ok) {
+        return new Response(request.method === "HEAD" ? null : snapResp.body, {
+          status: 200,
+          headers: withSecurityHeaders(
+            { "Content-Type": "text/html; charset=utf-8", Vary: "User-Agent" },
             "ai-semantic-snapshot",
             1800
-          );
-          return new Response(request.method === "HEAD" ? null : html, { status: 200, headers });
-        }
-      } catch (_err) {
-        // Fall back cleanly to Google Sites origin on any upstream fetch error.
+          )
+        });
       }
     }
 
