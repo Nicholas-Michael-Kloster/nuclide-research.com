@@ -1,6 +1,6 @@
 # Nuclide Research - Researching LLMs with GEM
 
-> Public research portal focused strictly on Researching LLMs with GEM: Operational Metacognition Research (v2.10.0) and GEM (v2.4.0) by Nicholas Michael Kloster. Zero items for sale; advisory computational research only.
+> Public research portal focused strictly on Researching LLMs with GEM: Operational Metacognition Research (v2.11.0) and GEM (v2.4.0) by Nicholas Michael Kloster. Zero items for sale; advisory computational research only.
 
 - Last Updated: 2026-12-24
 - Canonical Portal: https://www.nuclide-research.com/

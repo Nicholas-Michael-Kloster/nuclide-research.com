@@ -2147,7 +2147,7 @@ def body_research(ctx: Ctx) -> str:
         '<section class="dm-ed-hero" aria-label="Operational Metacognition Research">'
         '<div class="dm-ed-hero-inner">'
         '<div class="dm-ed-hero-stage">'
-        f'<span class="hero-emblem-badge">{_gem_logo_svg(14)}<span>Operational Metacognition Research v2.10.0</span></span>'
+        f'<span class="hero-emblem-badge">{_gem_logo_svg(14)}<span>Operational Metacognition Research v2.11.0</span></span>'
         '<h1 class="dm-ed-title">Research</h1>'
         '<p class="dm-subpage-sub">Pre-registered probability optics, cross-family conformal routing, and falsifiable benchmarks across 60 open, scientific, TI EdgeAI ONNX, and closed-cloud models.</p>'
         "</div>"
@@ -2693,8 +2693,8 @@ def body_research(ctx: Ctx) -> str:
             ("sec-breakthroughs", "Breakthroughs"),
             ("sec-benchmarks", "Benchmarks"),
             ("sec-visual-atlas", "Visual Atlas"),
-            ("sec-field-guide", "Field Guide (15)"),
-            ("sec-categories", "Models (48)"),
+            ("sec-field-guide", "Field Guide (25)"),
+            ("sec-categories", "Models (60)"),
             ("sec-logs", "Logs & F1-F27"),
             ("sec-res-repro", "Reproduce"),
         ],
@@ -3050,7 +3050,7 @@ def _build_llms_txt(today: str) -> str:
     lines = [
         "# Nuclide Research - Researching LLMs with GEM",
         "",
-        "> Public research portal focused strictly on Researching LLMs with GEM: Operational Metacognition Research (v2.10.0) and GEM (v2.4.0) by Nicholas Michael Kloster. Zero items for sale; advisory computational research only.",
+        "> Public research portal focused strictly on Researching LLMs with GEM: Operational Metacognition Research (v2.11.0) and GEM (v2.4.0) by Nicholas Michael Kloster. Zero items for sale; advisory computational research only.",
         "",
         f"- Last Updated: {today}",
         f"- Canonical Portal: {CANON_WWW}/",
@@ -3097,7 +3097,7 @@ def _build_llms_full_txt(today: str) -> str:
         f"Contact: {CONTACT_NICHOLAS}",
         f"Constitutional Invariants: {CONSTITUTIONAL}",
         "",
-        "## 1. Core Verified Empirical Discoveries (v2.10.0)",
+        "## 1. Core Verified Empirical Discoveries (v2.11.0)",
         "- Black-Box Readout (gamma_ID = 0): Local 1B-12B scouts predict hidden gemma4:26b errors at 0.9917 AUROC, recover runner-up choices 96.5% within 1.15 options, and flag guardrail clamps at 0.9653 AUROC (0% FP) while Theorem 1 proves raw weights remain non-identifiable through an API.",
         "- Closed-Cloud Steering (32:2) & Counterexample F9 (23.0x odds): Zero-logprob steering lifts gemini-3.5-flash-lite 86.7% -> 96.7% (10:1, p = 0.0117, 50% silent) and deepseek-v4-pro 67.8% -> 90.0% (21:1, Holm p = 6.58e-5). Exposed silent thoughts = 0 dropouts on 18/90 hard Gemini items (95.8% -> 50.0%, p = 1.10e-5).",
         "- Cross-Family Transfer (58:7 on 26B; 81:0 Across Five Vendors): Hard N = 300 steering lifts gemma4:26b 53.7% -> 70.7% (58:7, p = 4.27e-11, Brier -36.8%) vs 9:10 same-family control. Unchanged gate hits 81:0 across Qwen3 30B MoE, Mistral 8B, NVIDIA Mamba-2 4B SSM, Phi-4 14B, and Granite 3B.",
