@@ -52,12 +52,18 @@ REQUIRED_OMR_TOKENS = (
     "0.9688",
     "0.9588",
     "0.7809",
+    "0.9991",
+    "0.9992",
     "nemotron-3-nano:4b",
     "faster-whisper-base.en",
     "medgemma2:latest",
+    "Rostlab/prot_bert",
+    "amazon/chronos-t5-small",
+    "NMFS-OSI/noaa-esd-coral-bleaching-vit-classifier-v1",
+    "MIT/ast-finetuned-audioset-10-10-0.4593",
     "gem-tinyllama-f16lora-v2:latest",
     "2.4.0",
-    "F22",
+    "F25",
     "Frontal-Lobe",
 )
 
@@ -271,7 +277,7 @@ def audit_local(repo_root: Path) -> dict[str, object]:
         if rel == "research/index.html":
             if int(info["figcaption_count"]) < 3:  # type: ignore[arg-type]
                 errors.append(f"{rel}: expected >= 3 <figcaption> elements backing SVG benchmark charts, got {info['figcaption_count']}")
-            for tok in ("Entry 025", "Model Research Registry", "F1-F22", "0.9688", "0.9588", "0.7809", "91.5%", "9.0%", "2a6dd962", "123/200", "nemotron-3-nano:4b"):
+            for tok in ("Entry 026", "Entry 025", "Model Research Registry", "F1-F25", "0.9688", "0.9588", "0.7809", "0.9991", "0.9992", "91.5%", "9.0%", "2a6dd962", "9052b54e", "123/200", "nemotron-3-nano:4b", "Rostlab/prot_bert"):
                 if tok not in plain_text:
                     errors.append(f"{rel}: non-SVG/non-JS plain text missing {tok!r}")
         elif rel == "gem/index.html":

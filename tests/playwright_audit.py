@@ -107,7 +107,7 @@ def run_interactive_desktop_checks(page, base_url: str) -> dict[str, dict[str, o
         "state": home_state,
     }
 
-    # 2. Research (/research/) - 25 entries, F1-F22 counterexamples, Model Registry (33), SVG charts & Track B
+    # 2. Research (/research/) - 26 entries, F1-F25 counterexamples, Model Registry (48), SVG charts & Entry 026
     page.goto(f"{base_url}/research/", wait_until="networkidle")
     page.wait_for_timeout(250)
     init_count = page.locator("#entries-count").inner_text()
@@ -128,17 +128,17 @@ def run_interactive_desktop_checks(page, base_url: str) -> dict[str, dict[str, o
 
     checks["research_entries_and_counterexamples"] = {
         "passed": (
-            "25 of 25" in init_count
-            and "1 of 25" in mamba_count
+            "26 of 26" in init_count
+            and "1 of 26" in mamba_count
             and bench_count != init_count
-            and "22 of 22" in ce_init
-            and "1 of 22" in ce_cloud
-            and "1 of 22" in ce_search
+            and "25 of 25" in ce_init
+            and "1 of 25" in ce_cloud
+            and "1 of 25" in ce_search
         ),
         "counts": [init_count, bench_count, mamba_count, ce_init, ce_cloud, ce_search],
     }
 
-    # Model Research Registry checks (33 models)
+    # Model Research Registry checks (48 models)
     models_init = page.locator("#models-count").inner_text()
     page.locator('[data-model-filter="ssm"]').click()
     models_ssm = page.locator("#models-count").inner_text()
@@ -146,9 +146,12 @@ def run_interactive_desktop_checks(page, base_url: str) -> dict[str, dict[str, o
     models_vision = page.locator("#models-count").inner_text()
     page.locator('[data-model-filter="dense"]').click()
     models_dense = page.locator("#models-count").inner_text()
+    page.locator('[data-model-filter="earth"]').click()
+    models_earth = page.locator("#models-count").inner_text()
+    page.locator('[data-model-filter="science"]').click()
+    models_science = page.locator("#models-count").inner_text()
     page.locator('[data-model-filter="community"]').click()
     models_comm = page.locator("#models-count").inner_text()
-    comm_notice_vis = page.locator("#models-special-notice").is_visible()
     page.locator('[data-model-filter="vision"]').click()
     page.fill("#models-search", "zzzz_no_match")
     vision_nomatch = page.locator("#models-count").inner_text()
@@ -156,65 +159,72 @@ def run_interactive_desktop_checks(page, base_url: str) -> dict[str, dict[str, o
     vision_notice_text = page.locator("#models-special-notice").inner_text()
     page.fill("#models-search", "")
     page.locator('[data-model-filter="all"]').click()
-    page.fill("#models-search", "wav2vec2")
+    page.fill("#models-search", "prot_bert")
     models_search = page.locator("#models-count").inner_text()
     page.fill("#models-search", "")
 
-    page.locator('.model-card [data-jump-entry="025"]').first.click()
+    page.locator('.model-card [data-jump-entry="026"]').first.click()
     page.wait_for_timeout(150)
     jump_entry_val = page.locator("#entries-search").input_value()
     jump_entry_count = page.locator("#entries-count").inner_text()
 
-    page.locator('.model-card [data-jump-ce="F21"]').first.click()
+    page.locator('.model-card [data-jump-ce="F25"]').first.click()
     page.wait_for_timeout(150)
     jump_ce_val = page.locator("#ce-search").input_value()
     jump_ce_count = page.locator("#ce-count").inner_text()
 
     checks["research_model_registry"] = {
         "passed": (
-            "33 of 33" in models_init
-            and "1 of 33" in models_ssm
-            and "4 of 33" in models_vision
-            and "14 of 33" in models_dense
-            and "0 of 33" in models_comm
-            and comm_notice_vis
-            and "0 of 33" in vision_nomatch
+            "48 of 48" in models_init
+            and "1 of 48" in models_ssm
+            and "4 of 48" in models_vision
+            and "14 of 48" in models_dense
+            and "8 of 48" in models_earth
+            and "7 of 48" in models_science
+            and "5 of 48" in models_comm
+            and "0 of 48" in vision_nomatch
             and vision_notice_vis
             and "Pending N=200 Seal" not in vision_notice_text
-            and "1 of 33" in models_search
-            and jump_entry_val == "025"
-            and "1 of 25" in jump_entry_count
-            and jump_ce_val == "F21"
-            and "1 of 22" in jump_ce_count
+            and "1 of 48" in models_search
+            and jump_entry_val == "Entry 026"
+            and "1 of 26" in jump_entry_count
+            and jump_ce_val == "F25"
+            and "1 of 25" in jump_ce_count
         ),
         "counts": [
-            models_init, models_ssm, models_vision, models_dense,
+            models_init, models_ssm, models_vision, models_dense, models_earth, models_science,
             models_comm, vision_nomatch, models_search, jump_entry_count, jump_ce_count,
         ],
     }
 
-    # Inline SVG benchmark charts + Track B + scorecard tabs
+    # Inline SVG benchmark charts + Entry 026 + Track B + scorecard tabs
     svg_count = page.locator(".bench-chart-svg").count()
+    svg_26_text = page.locator(".bench-chart-svg").nth(2).text_content() or ""
     page.locator('.bench-chart-card [data-chart-metric="tqa"]').click()
     svg_tqa_text = page.locator(".bench-chart-svg").first.text_content() or ""
     page.locator('.bench-chart-card [data-chart-metric="trackb"]').click()
     svg_trackb_text = page.locator(".bench-chart-svg").nth(2).text_content() or ""
+    tab26_vis = page.locator('[data-bench-panel="entry026"]').is_visible()
     page.locator('[data-bench-tab="entry025b"]').click()
     tab25b_vis = page.locator('[data-bench-panel="entry025b"]').is_visible()
     page.locator('[data-bench-tab="entry024"]').click()
     tab24_vis = page.locator('[data-bench-panel="entry024"]').is_visible()
-    tab25_hid = not page.locator('[data-bench-panel="entry025a"]').is_visible()
+    tab26_hid = not page.locator('[data-bench-panel="entry026"]').is_visible()
 
     checks["research_svg_and_tabs"] = {
         "passed": (
             svg_count == 3
+            and "0.9992" in svg_26_text
+            and "0.9991" in svg_26_text
             and "0.9618" in svg_tqa_text
             and "0.7809" in svg_trackb_text
+            and tab26_vis
             and tab25b_vis
             and tab24_vis
-            and tab25_hid
+            and tab26_hid
         ),
         "svg_count": svg_count,
+        "tab26_vis": tab26_vis,
         "tab25b_vis": tab25b_vis,
         "tab24_vis": tab24_vis,
     }

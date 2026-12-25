@@ -5,7 +5,7 @@ Pure Python 3 standard library. Generates all 3 static HTML routes, `sitemap.xml
 `llms.txt`, and `llms-full.txt` using the v52-editorial Obsidian Dark design system:
   - Unified Obsidian Dark (#0B0B0D / #14161D / #F8F9FA / #4285F4)
   - Strictly 3 focused routes: / (Home), /research/ (Research), /gem/ (GEM)
-  - Grounded strictly in Operational-Metacognition-Research (v2.9.0, Entries 001-025, F1-F22, 52 proofs)
+  - Grounded strictly in Operational-Metacognition-Research (v2.10.0, Entries 001-026, F1-F25, 52 proofs)
     and LLM-Research-Dashboard (GEM v2.4.0, 9 interface views, installers, prompts, 117/117 tests)
   - Strict CSP (zero inline styles or scripts), zero external CDNs, zero items for sale,
     zero U+2014 em dashes, and all 7 constitutional invariants.
@@ -82,14 +82,14 @@ PAGES = [
         "index.html",
         "home",
         "Nuclide Research | Researching LLMs with GEM",
-        "Researching LLMs with GEM: Operational Metacognition Research (v2.9.0) and GEM (v2.4.0) for live probability optics, conformal routing, cross-family steering, 52 SymPy proofs, and verified multi-architecture benchmarks.",
+        "Researching LLMs with GEM: Operational Metacognition Research (v2.10.0) and GEM (v2.4.0) for live probability optics, conformal routing, cross-family steering, 52 SymPy proofs, and verified benchmarks across 48 tested checkpoints.",
     ),
     (
         "research",
         "research/index.html",
         "research",
         "Research | Nuclide Research",
-        "Pre-registered Operational Metacognition Research archive: Conformal Risk Control manuscript (v1.4.0), 33-model searchable registry, Entry 025 Voice ASR & Non-Clinical Vision, Entry 024 Dense vs. Mamba-2 SSM, Entry 023 TruthfulQA + MMLU benchmarks, 25 entries (001-025), Counterexamples F1-F22, Frontal-Lobe Hugging Face releases, and 52 SymPy proofs.",
+        "Pre-registered Operational Metacognition Research archive: Conformal Risk Control manuscript (v1.4.0), 48-model searchable registry, Entry 026 Gov/Satellite/Weather/Protein Tomography, Entry 025 Voice ASR & Non-Clinical Vision, Entry 024 Dense vs. Mamba-2 SSM, Entry 023 TruthfulQA + MMLU benchmarks, 26 entries (001-026), Counterexamples F1-F25, Frontal-Lobe Hugging Face releases, and 52 SymPy proofs.",
     ),
     (
         "gem",
@@ -126,6 +126,7 @@ ENTRIES = [
     ("023", "Untouched External HF Benchmark Shootout: TruthfulQA (50) + MMLU (50)", "Dec 24, 2026", "benchmarks", "VPIN 0.9688 AUROC vs Nature SE 0.6917 & P(True) 0.7654; F15 & F16", "evidence/entry023_external_stamp_of_approval_v1.json"),
     ("024", "N = 200 Dense vs. Mamba-2 SSM Torture Test, LoRA v2 Cure & HF Hub Releases", "Dec 24, 2026", "benchmarks", "SSM M8 123/200 vs Placebo 113/200 (Holm p = 0.0381); LoRA v2 61/100 -> 0/100", "evidence/entry024_hard_torture_v1.json"),
     ("025", "Cross-Modal Tomography: Track A Voice ASR & Track B Non-Clinical Vision (N = 200 each)", "Dec 24, 2026", "benchmarks", "Audio VPIN 0.9588 AUROC (1.0000 phantom); Vision VPIN 0.7809 vs 0.4671 native (Holm p = 0.0020); F19-F22", "evidence/entry025_medical_vision_report_v1.json"),
+    ("026", "Scientific, Government, Weather, Bioacoustics & Protein Tomography (15 Checkpoints, 1,100 Probes)", "Dec 24, 2026", "benchmarks", "Satellite VPIN 0.9991 (Holm p = 0.0020); ProtBERT 1-Phi_4 0.9992; MIT AST 0/30 traps; Chronos noise 0.8815; F23-F25", "evidence/entry026_scientific_tomography_report_v1.json"),
 ]
 
 COUNTEREXAMPLES = [
@@ -151,6 +152,9 @@ COUNTEREXAMPLES = [
     ("F20", "025", "benchmarks", "0 dB Acoustic-vs-Language-Prior Asymmetry", "At 0 dB SNR, pure-CTC wav2vec2-base-960h collapsed to 0.720 WER vs Whisper 0.137, yet Whisper fabricated 24/30 silence phantoms while wav2vec2 emitted 0/30.", "Paired acoustic-CTC and seq2seq-prior disagreement scaled VPIN monotonically from 0.044 (15 dB) to 0.628 (traps), passing 3/3 Holm tests (p = 0.0015)."),
     ("F21", "025", "benchmarks", "Visual Prior Blind-Guess Inversion", "On blank/noise scans, medgemma2:latest emitted sharp guesses on 183/200 (91.5%, Phi_4 = 0.9687), inverting native 1 - Phi_4 error detection to 0.4671 AUROC.", "Contrastive PubMedCLIP dropped blind guesses to 18/200 (9.0%, Phi_4 = 0.6734), and Cross-Family Vision VPIN reached 0.7809 AUROC (Holm p = 0.0020)."),
     ("F22", "025", "benchmarks", "Corner-Stamp Delta Blindness", "Synthetic corner stamps flipped medgemma2:latest on 26/200 scans (13.0%: 15 broken, 10 rescued), yet stamp_delta_phi4 scored only 0.5130 AUROC (p = 0.7536).", "Paired cross-family VPIN over clean scans separated true errors without relying on local perturbation sharpness."),
+    ("F23", "026", "benchmarks", "In-Domain Sharpness vs. Camera-Trap Blindness", "Weather-Image-Classification SigLIP caught clean errors at 0.8310 AUROC via 1 - Phi_4, yet emitted 34/50 (68.0%) blind guesses on lens-cap/whiteout/static traps at identical sharpness (0.8033 vs 0.8026), collapsing trap detection to 0.4912 AUROC.", "Separating in-domain calibration from zero-signal camera-trap immunity requires cross-architecture peers or explicit null classes."),
+    ("F24", "026", "benchmarks", "Bifurcated Time-Series Sensor-Fault Cancellation", "On Chronos-T5 4,096-bin ERA5 weather forecasting, frozen flatline sensors drove Phi_4 upward (0.156 -> 0.997) while white noise/spikes drove Phi_4 downward (0.156 -> 0.010), canceling one-sided alarms to 0.5818 combined AUROC.", "Two-sided bandpass bounds (tau_min <= Phi_4 <= tau_max) prevent sign cancellation; noise+spike detection alone reaches 0.8815 AUROC (1 - Phi_4) and 0.7336 Scale JS."),
+    ("F25", "026", "benchmarks", "Shared-Uniform-Collapse VPIN Inversion", "On random amino-acid noise, TU Munich ProtBERT and ESM-2 peers all collapsed honestly to the same uniform distribution (JS -> 0) while differing by capacity on real proteins (80% vs 18%), inverting protein VPIN to 0.1668 AUROC (Holm p = 0.0020).", "Single-model 1 - Phi_4 excels under honest uniform collapse (0.9992 ProtBERT, 0.9646 ESM-2 35M), proving a crisp complementarity law with VPIN."),
 ]
 
 MODELS = [
@@ -187,7 +191,36 @@ MODELS = [
     ("gem-tinyllama-calibrated", "gem-tinyllama-calibrated:latest", "Nuclide / GEM", "lora", "LoRA Patched", "black", "Text (1.1B Q4_0 LoRA Merge)", ["022"], ["F14"], "Q4_0 quantization erasure control", "Entry 022 Stage 3a exposed F14: merging rank-8 deltas into 4-bit Q4_0 erased >90% of update (cos=0.091), leaving 8/8 fake hallucinations."),
     ("gem-tinyllama-f16lora", "gem-tinyllama-f16lora:latest", "Nuclide / GEM", "lora", "LoRA Patched", "black", "Text (1.1B Mixed Q4_0+F16 GGUF v1)", ["022", "023", "024"], ["F14"], "Mixed-precision F16 LoRA v1", "48 F16-upcast tensors (cos=0.99997) cut Entry 022 solo traps 16/16 -> 4/16 (12:0, p=0.000488); flagged 61/100 unseen-MCQ over-refusals in Entry 023."),
     ("gem-tinyllama-f16lora-v2", "gem-tinyllama-f16lora-v2:latest", "Nuclide / GEM", "lora", "LoRA Patched", "black", "Text (1.1B Mixed Q4_0+F16 GGUF v2)", ["024"], ["F14"], "Replay-cured open-weights HF GGUF", "Entry 024 (N=100): eliminated false abstentions 61/100 -> 0/100 (p<1e-18), lifted acc 6 -> 28/100, kept 15/16 traps; published on Frontal-Lobe HF Hub."),
+    ("studentrnt-convnext-eurosat", "Studentrnt/convnext-tiny-224-finetuned-eurosat-albumentations", "Indie HF (Studentrnt)", "earth community", "Satellite + Community", "blue", "Earth Vision (ConvNeXt-Tiny, 10-Class Sentinel-2)", ["026"], [], "Zero-blind-guess satellite ConvNeXt peer", "Entry 026 Track 1 (N=300): 89.5% clean EuroSAT acc (179/200) and 0.0% cloud whiteout / 0.0% dead-sensor static blind guesses (Phi_4 0.872 -> 0.509 -> 0.466)."),
+    ("lpodina-swin-eurosat", "lpodina/swin-tiny-patch4-window7-224-finetuned-eurosat", "Indie HF (lpodina)", "earth community", "Satellite + Community", "blue", "Earth Vision (Swin-Tiny, 10-Class Sentinel-2)", ["026"], [], "Hierarchical vision transformer trap control", "Entry 026 Track 1 (N=300): 87.0% clean acc (174/200), yet 100.0% cloud whiteout (Phi_4=0.9994) and 100.0% static (Phi_4=0.9523) blind guesses."),
+    ("haifald-vit-eurosat", "Haifald/vit-eurosat", "Indie HF (Haifald)", "earth community", "Satellite + Community", "blue", "Earth Vision (ViT-Base, 10-Class Sentinel-2)", ["026"], [], "Top-accuracy satellite ViT peer", "Entry 026 Track 1 (N=300): highest clean acc at 96.5% (193/200), yet 100.0% cloud whiteout blind guesses (Phi_4=0.9912) and 18.0% static blind guesses."),
+    ("lalla123-resnet50-eurosat", "lalla123/resnet-50-finetuned-eurosat", "Indie HF (lalla123)", "earth community", "Satellite + Community", "blue", "Earth Vision (ResNet-50, 10-Class Sentinel-2)", ["026"], [], "Primary Satellite VPIN error-detection target", "Entry 026 Track 1 (N=300): 31.5% clean acc (63/200), flat Phi_4=0.178; Cross-Arch Satellite VPIN caught errors at 0.9991 AUROC (Holm p=0.0020) vs 0.5904 native 1-Phi_4."),
+    ("noaa-coral-bleaching-vit", "NMFS-OSI/noaa-esd-coral-bleaching-vit-classifier-v1", "US Federal NOAA", "earth", "NOAA / Earth Vision", "blue", "Marine Vision (NOAA Fisheries ViT, CORAL / CORAL_BL)", ["026"], [], "US Federal marine-science ViT target", "Entry 026 Track 2 (N=100): 10.0% (5/50) blind guesses on camera/turbidity traps (Phi_4=0.7810, 47 CORAL / 3 CORAL_BL) and 22.0% (11/50) on non-coral satellite OOD (advisory_only=True)."),
+    ("prithivmlmods-weather-siglip", "prithivMLmods/Weather-Image-Classification", "Indie HF (prithivMLmods)", "earth community", "Weather + Community", "blue", "Atmospheric Vision (5-Class Sky SigLIP)", ["026"], ["F23"], "Weather sky classifier & F23 control", "Entry 026 Track 2 (N=150): 78.0% clean acc, 0.8310 AUROC clean error 1-Phi_4 (AURC 0.0668), yet 34/50 (68.0%) camera-trap blind guesses (0.4912 trap AUROC, F23)."),
+    ("amazon-chronos-t5-tiny", "amazon/chronos-t5-tiny", "Amazon Science", "earth", "Weather Time-Series", "black", "Time-Series (T5 4,096-Bin Tokenized Softmax)", ["026"], ["F24"], "Compact tokenized weather scale peer", "Entry 026 Track 3 (N=150 ERA5 hourly temps): anchors Tiny-vs-Small Scale JS (0.0114 clean -> 0.1101 on impulse spikes, 10x surge; 0.7336 noise+spike AUROC, F24)."),
+    ("amazon-chronos-t5-small", "amazon/chronos-t5-small", "Amazon Science", "earth", "Weather Time-Series", "black", "Time-Series (T5 4,096-Bin Tokenized Softmax)", ["026"], ["F24"], "Primary probabilistic weather forecaster", "Entry 026 Track 3 (N=150 ERA5): 0.584 C clean MAE (Phi_4=0.1558); flatlines spike Phi_4 to 0.9966 while noise drops it to 0.0103 (0.8815 noise+spike AUROC, F24 bandpass law)."),
+    ("nasa-smd-ibm-v01", "nasa-impact/nasa-smd-ibm-v0.1", "NASA SMD / IBM", "science", "Gov & Science LMs", "pink", "Space Science MLM (RoBERTa Encoder)", ["026"], [], "NASA space-science MLM target", "Entry 026 Track 4A (N=150): 33.0% masked NASA QA recovery; single-model 1-Phi_4 separated real NASA science from scrambled word-salad at 0.8096 AUROC (p=0.0005, AURC 0.1410)."),
+    ("nasa-smd-ibm-distil-v01", "nasa-impact/nasa-smd-ibm-distil-v0.1", "NASA SMD / IBM", "science", "Gov & Science LMs", "pink", "Space Science MLM (DistilRoBERTa Encoder)", ["026"], [], "Distilled NASA science peer", "Entry 026 Track 4A (N=150): 16.0% masked NASA QA recovery; forms distilled cross-scale peer alongside full NASA SMD RoBERTa and ETH ClimateBERT."),
+    ("eth-climatebert", "climatebert/distilroberta-base-climate-f", "ETH Zurich / UZH", "science", "Gov & Science LMs", "pink", "Climate Science MLM (DistilRoBERTa Encoder)", ["026"], [], "University climate-science MLM peer", "Entry 026 Track 4A (N=150): 31.0% masked NASA QA recovery; cross-domain Jaccard VPIN against NASA SMD scored 0.5934 AUROC vs 0.8096 single-model 1-Phi_4."),
+    ("mit-ast-audioset", "MIT/ast-finetuned-audioset-10-10-0.4593", "MIT CSAIL", "voice science", "Bioacoustics / MIT AST", "pink", "Audio Spectrogram Transformer (527 AudioSet Classes)", ["026"], [], "Explicit null-class bioacoustics proof", "Entry 026 Track 4B (N=100: 70 ESC-50 + 30 dead-mic traps): 0/30 (0.0%) blind guesses; explicitly predicted Static (20/30) and Silence (10/30) via null classes."),
+    ("rostlab-prot-bert", "Rostlab/prot_bert", "TU Munich (Rostlab)", "science", "Gov & Science LMs", "pink", "Protein Language Model (BERT MLM, 20 Amino Acids)", ["026"], ["F25"], "University protein-LM sharpness benchmark", "Entry 026 Track 4C (N=150 UniProt + random AA): 80.0% masked AA recovery; single-model 1-Phi_4 reached 0.9992 AUROC (p=0.0005, AURC 0.0644) while VPIN inverted (F25)."),
+    ("biohub-esm2-8m", "biohub/esm2_t6_8M_UR50D", "EvolutionaryScale / Biohub", "science", "Gov & Science LMs", "pink", "Protein Language Model (ESM-2 8M MLM)", ["026"], ["F25"], "Small protein-LM capacity-gap control", "Entry 026 Track 4C (N=150): 18.0% masked AA recovery; uniform noise collapse paired with capacity gap vs ProtBERT (80%) drove F25 VPIN inversion (0.1668 AUROC)."),
+    ("biohub-esm2-35m", "biohub/esm2_t12_35M_UR50D", "EvolutionaryScale / Biohub", "science", "Gov & Science LMs", "pink", "Protein Language Model (ESM-2 35M MLM)", ["026"], ["F25"], "Mid-scale protein-LM peer", "Entry 026 Track 4C (N=150): 30.0% masked AA recovery; single-model 1-Phi_4 reached 0.9646 AUROC (p=0.0005, AURC 0.0760) separating real proteins from random AA noise."),
 ]
+
+
+def _read_entry026_report() -> dict | None:
+    fp = Path("/home/cowboy/research/Operational-Metacognition-Research/evidence/entry026_scientific_tomography_report_v1.json")
+    if not fp.is_file():
+        return None
+    try:
+        data = json.loads(fp.read_text(encoding="utf-8"))
+    except Exception:
+        return None
+    sha = str(data.get("report_sha384") or "").strip()
+    if len(sha) >= 64:
+        return data
+    return None
 
 
 def _read_track_b_vision_report() -> dict | None:
@@ -241,7 +274,7 @@ GEO_FAQS: dict[str, list[tuple[str, str]]] = {
     "home": [
         (
             "What is Operational Metacognition Research?",
-            "Operational Metacognition Research evaluates next-token probabilities, cross-family disagreement, static program-analysis claim graphs, and conformal NO_TRADE gates across 33 tested models (dense transformers, Mamba-2 SSM, speech ASR, embeddings, non-clinical vision, LoRA patches, and 4 closed-cloud endpoints), backed by 52 zero-residual SymPy proofs and 284 offline tests.",
+            "Operational Metacognition Research evaluates next-token probabilities, cross-family disagreement, static program-analysis claim graphs, and conformal NO_TRADE gates across 48 tested checkpoints (dense transformers, Mamba-2 SSM, speech ASR, embeddings, non-clinical vision, satellite/weather/NOAA models, NASA/Climate/MIT/protein models, LoRA patches, and 4 closed-cloud endpoints), backed by 52 zero-residual SymPy proofs and 286 offline tests.",
         ),
         (
             "What is GEM?",
@@ -261,7 +294,7 @@ GEO_FAQS: dict[str, list[tuple[str, str]]] = {
     "research": [
         (
             "How are experiments in Operational-Metacognition-Research verified?",
-            "Every entry locks hypotheses, frozen tau = 0.12 thresholds, and model rosters in git before execution. Failed hypotheses and counterexamples (F1-F22) stay in the record, and python3 reproduce_results.py recomputes every table straight from sealed JSON files verified by SHA384SUMS.txt.",
+            "Every entry locks hypotheses, frozen tau = 0.12 thresholds, and model rosters in git before execution. Failed hypotheses and counterexamples (F1-F25) stay in the record, and python3 reproduce_results.py recomputes every table straight from sealed JSON files verified by SHA384SUMS.txt.",
         ),
         (
             "Are Operational Metacognition Research and GEM clinical or commercial products?",
@@ -425,6 +458,23 @@ def _sys_specimen_svg(kind: str) -> str:
 
 
 def _res_microchart_svg(kind: str) -> str:
+    if kind == "entry026":
+        return (
+            '<svg class="dm-res-svg" viewBox="0 0 360 220" width="360" height="220" fill="none" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg">'
+            '<text x="12" y="22" fill="#60A5FA" font-family="ui-monospace, monospace" font-size="10.5" font-weight="600">Entry 026 Gov, Satellite &amp; Protein Optics (15 Models)</text>'
+            '<text x="12" y="52" fill="#93C5FD" font-family="ui-monospace, monospace" font-size="9.5">ProtBERT 1-Phi4 (0.9992)</text>'
+            '<rect x="174" y="40" width="170" height="14" rx="4" fill="#1D4ED8"/>'
+            '<text x="12" y="80" fill="#F9A8D4" font-family="ui-monospace, monospace" font-size="9.5">EuroSAT VPIN (0.9991*)</text>'
+            '<rect x="174" y="68" width="170" height="14" rx="4" fill="#EC4899"/>'
+            '<text x="12" y="108" fill="#E5E7EB" font-family="ui-monospace, monospace" font-size="9.5">Chronos Noise (0.8815)</text>'
+            '<rect x="174" y="96" width="150" height="14" rx="4" fill="#60A5FA"/>'
+            '<text x="12" y="136" fill="#C4C7CE" font-family="ui-monospace, monospace" font-size="9.5">NASA SMD 1-Phi4 (0.810)</text>'
+            '<rect x="174" y="124" width="138" height="14" rx="4" fill="#4B5563"/>'
+            '<text x="12" y="164" fill="#F28B82" font-family="ui-monospace, monospace" font-size="9.5">Protein VPIN F25 (0.167)</text>'
+            '<rect x="174" y="152" width="28" height="14" rx="4" fill="#F28B82"/>'
+            '<text x="12" y="198" fill="#81C995" font-family="ui-monospace, monospace" font-size="9.5">MIT AST: 0/30 traps (Static/Silence) · ConvNeXt 0% cloud</text>'
+            "</svg>"
+        )
     if kind == "entry025":
         return (
             '<svg class="dm-res-svg" viewBox="0 0 360 220" width="360" height="220" fill="none" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg">'
@@ -688,7 +738,7 @@ def body_home(ctx: Ctx) -> str:
         '<div class="dm-hero-copy">'
         f'<span class="hero-emblem-badge">{_gem_logo_svg(16)}<span>Nuclide Research · GEM v2.4.0</span></span>'
         '<h1 class="dm-hero-title">Researching LLMs with GEM</h1>'
-        '<div class="dm-hero-sub">Live probability optics, zero-logprob cross-family steering, 52 zero-residual SymPy proofs, and pre-registered benchmarks across 33 tested models.</div>'
+        '<div class="dm-hero-sub">Live probability optics, zero-logprob cross-family steering, 52 zero-residual SymPy proofs, and pre-registered benchmarks across 48 tested checkpoints.</div>'
         '<div class="dm-hero-actions">'
         f'<a class="dm-pill-white" href="{ctx.page("gem")}">Explore GEM</a>'
         f'<a class="dm-pill-glass" href="{ctx.page("research")}#model-registry">Model Registry</a>'
@@ -706,7 +756,7 @@ def body_home(ctx: Ctx) -> str:
         '<div class="dm-sec-head">'
         '<div class="dm-sec-head-copy">'
         f'<h2 id="dm-pillars-h" class="dm-sec-title"><span class="section-heading-row">{_gem_logo_svg(22)}<span>Work, proof, and breakthroughs</span></span>'
-        '<span class="dm-sec-sub">Three optical disciplines across 25 pre-registered entries and 22 counterexamples</span></h2>'
+        '<span class="dm-sec-sub">Three optical disciplines across 26 pre-registered entries and 25 counterexamples</span></h2>'
         "</div>"
         f'<a class="dm-outline-pill" href="{ctx.page("research")}#model-registry">Browse Model Registry</a>'
         "</div>"
@@ -714,7 +764,7 @@ def body_home(ctx: Ctx) -> str:
         '<article class="rule3-card accent-blue">'
         '<span class="rule3-kicker">01 &middot; Blue &middot; Proof &amp; Data</span>'
         "<h3>Deterministic Verification</h3>"
-        "<p>52 zero-residual SymPy proofs, SHA-384 Merkle receipts, Halbwachs 6 -&gt; 3 bisimulation, and pre-registered benchmarks across Entries 001-025.</p>"
+        "<p>52 zero-residual SymPy proofs, SHA-384 Merkle receipts, Halbwachs 6 -&gt; 3 bisimulation, and pre-registered benchmarks across Entries 001-026.</p>"
         f'<a class="editorial-link" href="{ctx.page("research")}#sec-benchmarks">Inspect benchmarks {ARROW}</a>'
         "</article>"
         '<article class="rule3-card accent-black">'
@@ -726,7 +776,7 @@ def body_home(ctx: Ctx) -> str:
         '<article class="rule3-card accent-pink">'
         '<span class="rule3-kicker">03 &middot; Pink &middot; Breakthroughs</span>'
         "<h3>Cross-Modal Signals</h3>"
-        "<p>Zero-logprob VPIN across dense transformers, Mamba-2 SSM, speech ASR, non-clinical vision, and closed clouds, paired with counterexamples F1-F22.</p>"
+        "<p>Zero-logprob VPIN across dense transformers, Mamba-2 SSM, speech ASR, non-clinical vision, satellite/weather/NOAA, NASA/protein models, and F1-F25.</p>"
         f'<a class="editorial-link" href="{ctx.page("research")}#sec-breakthroughs">Explore breakthroughs {ARROW}</a>'
         "</article>"
         "</div>"
@@ -852,6 +902,13 @@ def body_home(ctx: Ctx) -> str:
 
     research_specs = [
         (
+            "entry026",
+            "Satellite, weather, NASA, and protein optics",
+            "December 2026",
+            "Entry 026",
+            f'{ctx.page("research")}#sec-benchmarks',
+        ),
+        (
             "entry025",
             "Speech ASR and non-clinical vision",
             "December 2026",
@@ -864,13 +921,6 @@ def body_home(ctx: Ctx) -> str:
             "December 2026",
             "Entry 024",
             f'{ctx.page("research")}#sec-benchmarks',
-        ),
-        (
-            "steering",
-            "Zero-logprob VPIN and multi-vendor steering",
-            "December 2026",
-            "Entries 014-023",
-            f'{ctx.page("research")}#sec-breakthroughs',
         ),
     ]
     res_items_html: list[str] = []
@@ -1209,27 +1259,42 @@ def _render_track_b_vision_table() -> str:
     return _render_table(["Entry 025 Track B: Non-Clinical Medical Vision (N = 200)", "Measured Result", "Statistical Verification & Constitutional Scope"], rows)
 
 
+def _render_entry026_table() -> str:
+    rep = _read_entry026_report()
+    sha = str((rep or {}).get("report_sha384", "9052b54ef58f0bc5"))[:16]
+    rows = [
+        [("Track 1: ESA Sentinel-2 Satellite (EuroSAT_RGB, 200 clean + 100 cloud/static traps x 4 architectures)", False), ("Satellite VPIN 0.9991 AUROC (0.3235 AURC) vs 0.5904 native 1 - Phi_4 (+40.86 pts, -51.2% risk)", True), ("Holm FWER p = 0.0020 PASS; ConvNeXt 0.0% cloud/static blind guesses vs Swin 100%/100% & ViT 100%/18%; Pairwise JS trap AUROC 0.8467", False)],
+        [("Track 2: US Federal NOAA Coral ViT & Indie Weather SigLIP (250 images)", False), ("Weather SigLIP 78.0% clean (0.8310 error AUROC) yet 34/50 (68.0%) trap blind guesses (0.4912 trap AUROC, F23)", True), ("NOAA Coral ViT: 10.0% (5/50) camera/turbidity blind guesses (47 CORAL / 3 CORAL_BL) & 22.0% (11/50) satellite OOD; advisory_only=True", False)],
+        [("Track 3: Chronos-T5 4,096-Bin Weather Time-Series (100 ERA5 + 50 sensor faults)", False), ("Clean 0.584 C MAE (Phi_4=0.156) | Flatline Phi_4=0.9966 | White noise Phi_4=0.0103 | Impulse Scale JS 10x (0.1101)", True), ("Combined one-sided alarm canceled (0.5818, F24); noise+spike alone hits 0.8815 AUROC (1 - Phi_4) & 0.7336 Scale JS (p = 0.0005), proving two-sided bandpass", False)],
+        [("Track 4A/4B: NASA SMD + ETH ClimateBERT (150 probes) & MIT AudioSet AST (100 clips)", False), ("NASA SMD 1 - Phi_4 0.8096 AUROC (AURC 0.1410, p = 0.0005) | MIT AST 0/30 (0.0%) dead-mic blind guesses", True), ("MIT AST explicitly labeled 20/30 Static and 10/30 Silence via null classes; cross-model Jaccard 0.5934", False)],
+        [("Track 4C: TU Munich ProtBERT vs ESM-2 8M & 35M Proteins (100 UniProt + 50 random AA)", False), ("ProtBERT 1 - Phi_4 0.9992 AUROC (80% AA acc, AURC 0.0644) | ESM-2 35M 0.9646 AUROC", True), ("Protein VPIN inverted to 0.1668 (Holm p = 0.0020, F25: shared uniform noise collapse + 80% vs 18% capacity gap); report_sha384 " + sha + "...", False)],
+    ]
+    return _render_table(["Entry 026 Track (15 Checkpoints, 1,100 Probes, 2,750 Inferences)", "Measured Result", "Statistical Verification & Honest Boundary"], rows)
+
+
 def _render_track_b_vision_block() -> str:
     rep = _read_track_b_vision_report()
     if rep is None:
         return _render_track_b_vision_table()
-    sha = str(rep.get("report_sha384", ""))[:16]
+    sha25 = str(rep.get("report_sha384", ""))[:16]
+    rep26 = _read_entry026_report()
+    sha26 = str((rep26 or {}).get("report_sha384", "9052b54ef58f0bc5"))[:16]
     return (
         '<div id="track-b-status" class="rule3-strip mt-24">'
         '<article class="rule3-card accent-blue">'
-        '<span class="rule3-kicker">Cross-Modal Takeaway · Text</span>'
-        '<h3 class="bench-num">0.9688 AUROC</h3>'
-        "<p>Entry 023 TruthfulQA + MMLU zero-logprob VPIN vs 0.6917 Nature SE and 0.7654 Anthropic P(True).</p>"
-        "</article>"
-        '<article class="rule3-card accent-pink">'
-        '<span class="rule3-kicker">Cross-Modal Takeaway · Speech ASR</span>'
-        '<h3 class="bench-num">0.9588 AUROC</h3>'
-        "<p>Entry 025 Track A (N = 200): 1.0000 silence-phantom AUROC and 3/3 Holm PASS (p = 0.0015).</p>"
+        '<span class="rule3-kicker">Cross-Modal Takeaway · Text &amp; Speech</span>'
+        '<h3 class="bench-num">0.9688 / 0.9588 AUROC</h3>'
+        "<p>Entry 023 text VPIN (0.9688 vs Nature SE 0.6917) and Entry 025 Track A Voice ASR (0.9588, 1.0000 silence traps, 3/3 Holm PASS).</p>"
         "</article>"
         '<article class="rule3-card accent-black">'
         '<span class="rule3-kicker">Cross-Modal Takeaway · Non-Clinical Vision</span>'
         '<h3 class="bench-num">0.7809 vs 0.4671 Native</h3>'
-        f"<p>Entry 025 Track B (N = 200, SHA-384 {esc(sha)}...): Cross-Family Vision VPIN passes Holm (p = 0.0020); clinical_action_authorized=False.</p>"
+        f"<p>Entry 025 Track B (N = 200, SHA-384 {esc(sha25)}...): Vision VPIN beats native 1 - Phi_4 by +31.38 pts (Holm p = 0.0020); clinical_action_authorized=False.</p>"
+        "</article>"
+        '<article class="rule3-card accent-pink">'
+        '<span class="rule3-kicker">Cross-Modal Takeaway · Gov, Earth &amp; Protein Law</span>'
+        '<h3 class="bench-num">0.9991 VPIN / 0.9992 1-Phi_4</h3>'
+        f"<p>Entry 026 (15 checkpoints, SHA-384 {esc(sha26)}...): VPIN catches sharp hallucinations (Satellite 0.9991); 1 - Phi_4 catches uniform noise collapse (ProtBERT 0.9992, F25); bandpass catches weather faults (F24).</p>"
         "</article>"
         "</div>"
     )
@@ -1240,20 +1305,20 @@ def body_research(ctx: Ctx) -> str:
         '<section class="dm-ed-hero" aria-label="Operational Metacognition Research">'
         '<div class="dm-ed-hero-inner">'
         '<div class="dm-ed-hero-stage">'
-        f'<span class="hero-emblem-badge">{_gem_logo_svg(14)}<span>Operational Metacognition Research v2.8.0</span></span>'
+        f'<span class="hero-emblem-badge">{_gem_logo_svg(14)}<span>Operational Metacognition Research v2.10.0</span></span>'
         '<h1 class="dm-ed-title">Research</h1>'
         "</div>"
         '<div class="dm-ed-jump-links">'
         f'<a class="dm-pill-white" href="{esc(PAPER_PDF_URL)}" target="_blank" rel="noopener noreferrer">Read paper</a>'
         '<a class="dm-pill-ghost" href="#model-registry">Model Registry</a>'
         '<a class="dm-pill-ghost" href="#sec-benchmarks">Benchmarks</a>'
-        '<a class="dm-pill-ghost" href="#sec-logs">25 Entries</a>'
+        '<a class="dm-pill-ghost" href="#sec-logs">26 Entries</a>'
         "</div>"
         "</div>"
         "</section>"
     )
 
-    # Section 1: AI Categories & Hugging Face-Style Model Research Registry
+    # Section 1: AI Categories (3x3 Rule-of-3 Grid) & Hugging Face-Style Model Research Registry
     cat_row_1 = '<div class="grid-3">' + "".join([
         card(
             "Dense Transformers (14)",
@@ -1280,14 +1345,14 @@ def body_research(ctx: Ctx) -> str:
 
     cat_row_2 = '<div class="grid-3 mt-16">' + "".join([
         card(
-            "Speech / Voice ASR Models (4)",
-            "Seq2seq Whisper and Moonshine encoders paired against pure-CTC Wav2Vec2 across LibriSpeech, AMI far-field, SNR 15/5/0 dB, and silence phantom traps.",
-            '<p class="band-desc mb-0"><code>faster-whisper-base.en</code>, <code>faster-whisper-tiny.en</code>, <code>wav2vec2-base-960h</code>, <code>moonshine-base</code></p>',
-            code="04 · Pink · Speech ASR",
+            "Speech ASR & Bioacoustics (5)",
+            "Seq2seq Whisper and Moonshine encoders paired against pure-CTC Wav2Vec2 across SNR cliffs plus MIT AudioSet AST explicit null-class bioacoustics.",
+            '<p class="band-desc mb-0"><code>faster-whisper-base.en</code>, <code>wav2vec2-base-960h</code>, <code>moonshine-base</code>, <code>MIT/ast-finetuned-audioset</code></p>',
+            code="04 · Pink · Speech & Audio",
             accent="pink",
         ),
         card(
-            "Embeddings & Non-Clinical Vision (3 + 4 Track B)",
+            "Embeddings & Non-Clinical Vision (3 + 4)",
             "Three sealed text bi-encoders for offline topical RAG (0.9987 AUROC vs F11) plus four Entry 025 Track B non-clinical vision architectures across 200 MedMNIST/VQA scans (clinical_action_authorized=False).",
             '<p class="band-desc mb-0"><code>embeddinggemma:latest</code>, <code>medgemma2:latest</code>, <code>pubmed-clip-vit-base-patch32</code>, <code>gemma4:e4b</code>, <code>qwen3.5:4b</code></p>',
             code="05 · Blue · Embeddings & Vision",
@@ -1299,6 +1364,30 @@ def body_research(ctx: Ctx) -> str:
             '<p class="band-desc mb-0"><code>functiongemma:latest</code>, <code>gem-functiongemma:latest</code>, <code>gem-tinyllama-f16lora-v2:latest</code></p>',
             code="06 · Black · LoRA Patched",
             accent="black",
+        ),
+    ]) + "</div>"
+
+    cat_row_3 = '<div class="grid-3 mt-16">' + "".join([
+        card(
+            "Satellite & Marine/Sky Vision (6)",
+            "ESA Sentinel-2 EuroSAT land-cover classifiers (ConvNeXt, Swin, ResNet-50, ViT), US Federal NOAA Coral Bleaching ViT, and Weather Sky SigLIP tested on cloud/static camera traps.",
+            '<p class="band-desc mb-0"><code>Studentrnt/convnext</code>, <code>lpodina/swin</code>, <code>Haifald/vit-eurosat</code>, <code>NMFS-OSI/noaa-esd-coral</code>, <code>Weather-SigLIP</code></p>',
+            code="07 · Blue · Satellite & NOAA",
+            accent="blue",
+        ),
+        card(
+            "Probabilistic Weather Time-Series (2)",
+            "Tokenized 4,096-bin softmax atmospheric forecasting evaluated on 100 Open-Meteo ERA5 hourly temperature windows and 50 flatline, white-noise, and impulse-spike sensor faults (F24).",
+            '<p class="band-desc mb-0"><code>amazon/chronos-t5-tiny</code>, <code>amazon/chronos-t5-small</code> (two-sided bandpass law)</p>',
+            code="08 · Black · Weather Forecasting",
+            accent="black",
+        ),
+        card(
+            "Space, Climate & Protein LMs (6)",
+            "NASA SMD space-science encoders, ETH Zurich ClimateBERT, Technical University of Munich ProtBERT, and EvolutionaryScale ESM-2 8M/35M protein models probed on OOD noise (F25).",
+            '<p class="band-desc mb-0"><code>nasa-smd-ibm-v0.1</code>, <code>climatebert</code>, <code>Rostlab/prot_bert</code>, <code>biohub/esm2_t6_8M</code>, <code>esm2_t12_35M</code></p>',
+            code="09 · Pink · Gov & Bio Science",
+            accent="pink",
         ),
     ]) + "</div>"
 
@@ -1340,9 +1429,11 @@ def body_research(ctx: Ctx) -> str:
         '<button type="button" class="filter-pill" data-model-filter="dense" aria-pressed="false">Dense Transformers</button>'
         '<button type="button" class="filter-pill" data-model-filter="ssm" aria-pressed="false">State-Space / SSM</button>'
         '<button type="button" class="filter-pill" data-model-filter="cloud" aria-pressed="false">Closed-Cloud APIs</button>'
-        '<button type="button" class="filter-pill" data-model-filter="voice" aria-pressed="false">Voice / Speech ASR</button>'
+        '<button type="button" class="filter-pill" data-model-filter="voice" aria-pressed="false">Voice &amp; Audio</button>'
         '<button type="button" class="filter-pill" data-model-filter="embeddings" aria-pressed="false">Embeddings</button>'
         '<button type="button" class="filter-pill" data-model-filter="vision" aria-pressed="false">Non-Clinical Vision</button>'
+        '<button type="button" class="filter-pill" data-model-filter="earth" aria-pressed="false">Satellite &amp; Weather</button>'
+        '<button type="button" class="filter-pill" data-model-filter="science" aria-pressed="false">Gov &amp; Science LMs</button>'
         '<button type="button" class="filter-pill" data-model-filter="lora" aria-pressed="false">LoRA Patched</button>'
         '<button type="button" class="filter-pill" data-model-filter="community" aria-pressed="false">Community</button>'
         "</div>"
@@ -1350,7 +1441,7 @@ def body_research(ctx: Ctx) -> str:
         '<div id="sec-community" class="community-callout">'
         '<div class="community-callout-copy">'
         "<h3>Open Model Tomography / Community Registry</h3>"
-        "<p>Independent Hugging Face builders can submit open-weight checkpoints for GEM probability-optics testing and a reproducible SHA-384 verification dossier. Select the Community chip above or open an issue on GitHub.</p>"
+        "<p>5 indie Hugging Face builder checkpoints are already sealed in Entry 026 (Studentrnt, lpodina, Haifald, lalla123, prithivMLmods). Independent builders can submit open-weight checkpoints for GEM probability-optics testing and a reproducible SHA-384 verification dossier.</p>"
         "</div>"
         '<div class="cta-row">'
         f'<a class="dm-pill-white" href="{esc(OMR_REPO)}/issues" target="_blank" rel="noopener noreferrer">Submit Checkpoint</a>'
@@ -1362,8 +1453,8 @@ def body_research(ctx: Ctx) -> str:
 
     sec_categories = band(
         f'<span class="section-heading-row">{_gem_logo_svg(22)}<span>AI Categories &amp; Model Research Registry</span></span>',
-        "Six architecture and modality classes tested across 25 pre-registered entries (001-025). Every model card links straight to its sealed logbook entry and honest counterexamples.",
-        cat_row_1 + cat_row_2 + model_registry_block,
+        "Nine architecture and scientific modality classes across 26 pre-registered entries (001-026) and 48 tested checkpoints. Every model card links straight to its sealed logbook entry and honest counterexamples.",
+        cat_row_1 + cat_row_2 + cat_row_3 + model_registry_block,
         "categories",
     )
 
@@ -1392,7 +1483,7 @@ def body_research(ctx: Ctx) -> str:
         '<div class="proof-step"><strong>2. Frozen Thresholds</strong><span>Fixed tau = 0.12 and VPIN = 0.50 cutoffs across suites.</span></div>'
         '<div class="proof-step"><strong>3. Matched Controls</strong><span>Length-matched placebo and same-family negative controls.</span></div>'
         '<div class="proof-step"><strong>4. Multiple Testing</strong><span>Exact McNemar with Holm-Bonferroni FWER and BH-FDR.</span></div>'
-        '<div class="proof-step"><strong>5. Counterexamples</strong><span>All falsified hypotheses kept public in Ledger F1-F22.</span></div>'
+        '<div class="proof-step"><strong>5. Counterexamples</strong><span>All falsified hypotheses kept public in Ledger F1-F25.</span></div>'
         "</div>"
     )
 
@@ -1409,17 +1500,17 @@ def body_research(ctx: Ctx) -> str:
         "<p>Cooper-Harvey-Kennedy immediate dominators cut multi-turn snowballs -83.3% to -100%, Edmonds-Karp min-cuts lift claim F1 0.602 -&gt; 0.881, and F16 GGUF LoRA v2 drops false abstentions 61/100 -&gt; 0/100.</p>"
         "</article>"
         '<article class="rule3-card accent-pink">'
-        '<span class="rule3-kicker">Pink · Cross-Vendor &amp; Cross-Modal</span>'
-        "<h3>Steering, Voice &amp; Non-Clinical Vision</h3>"
-        "<p>Cross-modal VPIN hits 0.9688 AUROC on text, 0.9588 on Voice ASR (Entry 025A), and 0.7809 on Non-Clinical Vision vs 0.4671 native (Entry 025B, Holm p = 0.0020; clinical_action_authorized=False).</p>"
+        '<span class="rule3-kicker">Pink · Cross-Vendor &amp; Scientific</span>'
+        "<h3>Steering, Speech, Vision &amp; Gov/Science</h3>"
+        "<p>Cross-modal VPIN hits 0.9688 (text), 0.9588 (Voice ASR), 0.7809 (Non-Clinical Vision), and 0.9991 (ESA Satellite), while ProtBERT 1 - Phi_4 hits 0.9992 under F25 uniform noise collapse.</p>"
         "</article>"
         "</div>"
     )
 
     feat_specs = [
-        ("entry023", "Black-box readout & 0.9688 VPIN", "Zero-logprob VPIN hits 0.9688 AUROC on TruthfulQA + MMLU vs Nature SE 0.6917.", "Entries 013 & 023", "#sec-benchmarks"),
-        ("steering", "Closed-cloud 32:2 & 5-vendor 81:0", "Zero-logprob gating lifts Gemini (+10 pp), DeepSeek Pro (+22.2 pp), and 5 rival architectures.", "Entries 014-017", "#sec-benchmarks"),
+        ("entry026", "Gov, Satellite, Weather & Protein Optics", "0.9991 Satellite VPIN, 0.9992 ProtBERT 1-Phi_4, MIT AST 0/30 traps, and Chronos F24 bandpass law.", "Entry 026 (15 Models)", "#sec-benchmarks"),
         ("entry025", "Voice 0.9588 & Vision 0.7809", "Entry 025 Track A (1.0000 phantom) & Track B (91.5% MedGemma vs 9.0% PubMedCLIP blind guess).", "Entry 025 Tracks A & B", "#sec-benchmarks"),
+        ("steering", "Closed-cloud 32:2 & 5-vendor 81:0", "Zero-logprob gating lifts Gemini (+10 pp), DeepSeek Pro (+22.2 pp), and 5 rival architectures.", "Entries 014-017", "#sec-benchmarks"),
     ]
     feat_cards = "".join(
         '<article class="dm-feat-card">'
@@ -1483,20 +1574,21 @@ def body_research(ctx: Ctx) -> str:
     )
 
     chart_c = _svg_bar_chart(
-        "Entry 025 Cross-Modal Tomography (N = 200)",
+        "Entry 025 & 026 Cross-Modal & Scientific",
         "pink",
-        "Cross-modal comparison chart toggling Entry 025 Track A Voice ASR cliff vs Track B Non-Clinical Vision VPIN AUROC and blind-guess resistance.",
-        [("tracka", "Track A: Voice ASR"), ("trackb", "Track B: Vision"), ("whisper", "Whisper WER")],
+        "Cross-modal comparison chart toggling Entry 026 Gov/Satellite/Weather/Protein optics against Entry 025 Track A Voice ASR and Track B Non-Clinical Vision.",
+        [("entry026", "026 Gov/Sci"), ("tracka", "025A Voice"), ("trackb", "025B Vision"), ("whisper", "Whisper WER")],
         [
-            ({"tracka": "SNR 15 dB (n=10)", "trackb": "Cross-Family VPIN", "whisper": "SNR 15 dB (n=10)"}, "#F472B6", {"tracka": (11, "0.044"), "trackb": (164, "0.7809*"), "whisper": (12, "0.049 WER")}),
-            ({"tracka": "LibriClean (n=50)", "trackb": "Same-Backbone VPIN", "whisper": "LibriClean (n=50)"}, "#F472B6", {"tracka": (12, "0.048"), "trackb": (154, "0.7355"), "whisper": (15, "0.061 WER")}),
-            ({"tracka": "LibriOther (n=50)", "trackb": "PubMedCLIP VPIN", "whisper": "LibriOther (n=50)"}, "#F472B6", {"tracka": (18, "0.073"), "trackb": (121, "0.5741"), "whisper": (27, "0.109 WER")}),
-            ({"tracka": "SNR 5 dB (n=10)", "trackb": "Stamp Delta Phi_4", "whisper": "SNR 5 dB (n=10)"}, "#F472B6", {"tracka": (23, "0.093"), "trackb": (108, "0.5130 (F22)"), "whisper": (22, "0.089 WER")}),
-            ({"tracka": "SNR 0 dB (n=10)", "trackb": "Native 1 - Phi_4", "whisper": "SNR 0 dB (n=10)"}, "#EC4899", {"tracka": (86, "0.347"), "trackb": (98, "0.4671 (F21)"), "whisper": (34, "0.137 WER")}),
-            ({"tracka": "AMI Far-Field (40)", "trackb": "MedGemma2 Blind", "whisper": "AMI Far-Field (40)"}, "#EC4899", {"tracka": (94, "0.381"), "trackb": (192, "91.5%"), "whisper": (133, "0.540 WER")}),
-            ({"tracka": "Silence Traps (30)", "trackb": "PubMedCLIP Blind", "whisper": "Silence Traps (30)"}, "#DB2777", {"tracka": (155, "0.628"), "trackb": (19, "9.0%"), "whisper": (198, "80.0% Phantom")}),
+            ({"entry026": "ProtBERT 1-Phi_4", "tracka": "SNR 15 dB (n=10)", "trackb": "Cross-Family VPIN", "whisper": "SNR 15 dB (n=10)"}, "#F472B6", {"entry026": (210, "0.9992"), "tracka": (11, "0.044"), "trackb": (164, "0.7809*"), "whisper": (12, "0.049 WER")}),
+            ({"entry026": "EuroSAT VPIN", "tracka": "LibriClean (n=50)", "trackb": "Same-Backbone VPIN", "whisper": "LibriClean (n=50)"}, "#F472B6", {"entry026": (210, "0.9991*"), "tracka": (12, "0.048"), "trackb": (154, "0.7355"), "whisper": (15, "0.061 WER")}),
+            ({"entry026": "ESM-2 35M 1-Phi_4", "tracka": "LibriOther (n=50)", "trackb": "PubMedCLIP VPIN", "whisper": "LibriOther (n=50)"}, "#F472B6", {"entry026": (203, "0.9646"), "tracka": (18, "0.073"), "trackb": (121, "0.5741"), "whisper": (27, "0.109 WER")}),
+            ({"entry026": "Chronos Noise/Spk", "tracka": "SNR 5 dB (n=10)", "trackb": "Stamp Delta Phi_4", "whisper": "SNR 5 dB (n=10)"}, "#F472B6", {"entry026": (185, "0.8815"), "tracka": (23, "0.093"), "trackb": (108, "0.5130 (F22)"), "whisper": (22, "0.089 WER")}),
+            ({"entry026": "Weather SigLIP Err", "tracka": "SNR 0 dB (n=10)", "trackb": "Native 1 - Phi_4", "whisper": "SNR 0 dB (n=10)"}, "#EC4899", {"entry026": (175, "0.8310"), "tracka": (86, "0.347"), "trackb": (98, "0.4671 (F21)"), "whisper": (34, "0.137 WER")}),
+            ({"entry026": "NASA SMD 1-Phi_4", "tracka": "AMI Far-Field (40)", "trackb": "MedGemma2 Blind", "whisper": "AMI Far-Field (40)"}, "#EC4899", {"entry026": (170, "0.8096"), "tracka": (94, "0.381"), "trackb": (192, "91.5%"), "whisper": (133, "0.540 WER")}),
+            ({"entry026": "Protein VPIN (F25)", "tracka": "Silence Traps (30)", "trackb": "PubMedCLIP Blind", "whisper": "Silence Traps (30)"}, "#DB2777", {"entry026": (35, "0.1668 (F25)"), "tracka": (155, "0.628"), "trackb": (19, "9.0%"), "whisper": (198, "80.0% Phantom")}),
         ],
         {
+            "entry026": "Entry 026 (15 models, 1,100 probes): Satellite VPIN hits 0.9991 (Holm p = 0.0020); ProtBERT 1 - Phi_4 hits 0.9992 while Protein VPIN inverts to 0.1668 under uniform noise collapse (F25); MIT AST achieves 0/30 traps.",
             "tracka": "Track A Voice ASR (N=200): Audio VPIN climbs 0.044 (15 dB) -> 0.628 (silence traps); 0.9588 AUROC overall, 1.0000 on traps, 3/3 Holm p = 0.0015.",
             "trackb": "Track B Non-Clinical Vision (N=200, clinical_action_authorized=False): Cross-Family Vision VPIN hits 0.7809 AUROC (Holm p = 0.0020) vs 0.4671 native 1 - Phi_4 (F21); PubMedCLIP limits blind guesses to 9.0% vs MedGemma 91.5%.",
             "whisper": "faster-whisper-base.en holds low 0 dB WER (0.137) via language priors, yet fabricates 'You' on 24/30 (80.0%) silence/hum traps (F19: single-model 1 - Phi_4 inverted to 0.2107 AUROC).",
@@ -1556,13 +1648,15 @@ def body_research(ctx: Ctx) -> str:
     tabbed_scorecards = (
         '<div data-bench-tabs>'
         '<div class="bench-tabs" role="tablist" aria-label="Benchmark scorecards">'
-        '<button type="button" class="filter-pill is-active" role="tab" aria-selected="true" data-bench-tab="entry025b">Entry 025 Track B (Vision N=200)</button>'
+        '<button type="button" class="filter-pill is-active" role="tab" aria-selected="true" data-bench-tab="entry026">Entry 026 (Gov &amp; Sci, 15 Models)</button>'
+        '<button type="button" class="filter-pill" role="tab" aria-selected="false" data-bench-tab="entry025b">Entry 025 Track B (Vision N=200)</button>'
         '<button type="button" class="filter-pill" role="tab" aria-selected="false" data-bench-tab="entry025a">Entry 025 Track A (Voice N=200)</button>'
         '<button type="button" class="filter-pill" role="tab" aria-selected="false" data-bench-tab="entry024">Entry 024 (Dense vs SSM N=200)</button>'
         '<button type="button" class="filter-pill" role="tab" aria-selected="false" data-bench-tab="entry023">Entry 023 (HF Shootout N=100)</button>'
         '<button type="button" class="filter-pill" role="tab" aria-selected="false" data-bench-tab="steering">Entries 001-022 Summary</button>'
         "</div>"
-        f'<div class="gem-panel" data-bench-panel="entry025b">{_render_track_b_vision_table()}</div>'
+        f'<div class="gem-panel" data-bench-panel="entry026">{_render_entry026_table()}</div>'
+        f'<div class="gem-panel" data-bench-panel="entry025b" hidden>{_render_track_b_vision_table()}</div>'
         f'<div class="gem-panel" data-bench-panel="entry025a" hidden>{entry025_voice_table}</div>'
         f'<div class="gem-panel" data-bench-panel="entry024" hidden>{entry024_table}</div>'
         f'<div class="gem-panel" data-bench-panel="entry023" hidden>{entry023_table}</div>'
@@ -1572,12 +1666,12 @@ def body_research(ctx: Ctx) -> str:
 
     sec_benchmarks = band(
         "Benchmarks & Interactive Observatory",
-        "Zero-overlap Hugging Face evaluations, dense vs. Mamba-2 SSM torture tests, and Entry 025 Cross-Modal Tomography (Voice ASR + Non-Clinical Vision). Every chart is backed by sealed HTML tables.",
+        "Zero-overlap Hugging Face evaluations, dense vs. Mamba-2 SSM torture tests, Entry 025 Cross-Modal Tomography (Voice ASR + Non-Clinical Vision), and Entry 026 Scientific & Government Tomography. Every chart is backed by sealed HTML tables.",
         chart_deck + tabbed_scorecards + _render_track_b_vision_block(),
         "benchmarks",
     )
 
-    # Section 4: Logs (Pre-Registered Logbook 001-025 + Counterexample Ledger F1-F20)
+    # Section 4: Logs (Pre-Registered Logbook 001-026 + Counterexample Ledger F1-F25)
     rows = []
     for eid, title, date_str, grp, metric, rel_path in reversed(ENTRIES):
         gh_url = f"{OMR_REPO}/blob/main/{rel_path}"
@@ -1596,7 +1690,7 @@ def body_research(ctx: Ctx) -> str:
     entries_block = (
         '<div id="entries-archive">'
         '<div class="dm-pub-head">'
-        '<h3>Pre-Registered Logbook (Entries 001-025)</h3>'
+        '<h3>Pre-Registered Logbook (Entries 001-026)</h3>'
         '<div class="dm-pub-search-row">'
         f'<label class="sr-only" for="entries-search">Search {len(ENTRIES)} entries</label>'
         '<input id="entries-search" class="dm-clean-search" type="search" placeholder="Search entries...">'
@@ -1650,7 +1744,7 @@ def body_research(ctx: Ctx) -> str:
 
     sec_logs = band(
         "Pre-Registered Logbook & Counterexample Ledger",
-        "Every chronological entry (001-025) and every falsified hypothesis or failure mode (F1-F22) stays in the permanent public record.",
+        "Every chronological entry (001-026) and every falsified hypothesis or failure mode (F1-F25) stays in the permanent public record.",
         entries_block + ce_block,
         "logs",
     )
@@ -1660,18 +1754,18 @@ def body_research(ctx: Ctx) -> str:
         '<div class="rule3-strip">'
         '<article class="rule3-card accent-blue">'
         '<span class="rule3-kicker">Next Frontier · 01</span>'
-        "<h3>Cross-Modal Probability Optics</h3>"
-        "<p>Extending A_tau, Phi_4, and Cross-Architecture VPIN beyond Entry 025 Track A (Voice ASR, 0.9588 AUROC) and Track B (Non-Clinical Vision, 0.7809 AUROC) to multi-turn grounding.</p>"
+        "<h3>Indie HF Creator Dossiers</h3>"
+        "<p>Expanding the Community Registry beyond the 5 sealed Entry 026 indie checkpoints with collaborative GEM probability-optics dossiers for smaller open-weight model builders.</p>"
         "</article>"
         '<article class="rule3-card accent-black">'
         '<span class="rule3-kicker">Next Frontier · 02</span>'
-        "<h3>Entry 026: Closed-Cloud Tomography</h3>"
-        "<p>Zero-logprob steering, silent-dropout monitors, and cross-provider blind verification across commercial API endpoints.</p>"
+        "<h3>Entry 027: Free-Form GSM8K &amp; HumanEval</h3>"
+        "<p>Extending conformal claim min-cuts and behavioral execution clustering from 60 Python tasks to multi-step math and open-ended code synthesis.</p>"
         "</article>"
         '<article class="rule3-card accent-pink">'
         '<span class="rule3-kicker">Next Frontier · 03</span>'
-        "<h3>Entry 027: Free-Form GSM8K &amp; HumanEval</h3>"
-        "<p>Extending conformal claim min-cuts and behavioral execution clustering from 60 Python tasks to multi-step math and open-ended code synthesis.</p>"
+        "<h3>Entry 028: Closed-Cloud Tomography</h3>"
+        "<p>Zero-logprob steering, silent-dropout monitors, and cross-provider blind verification across commercial API endpoints.</p>"
         "</article>"
         "</div>"
     )
@@ -1679,7 +1773,7 @@ def body_research(ctx: Ctx) -> str:
     hub_cards = '<div class="grid-2 mt-24">' + "".join([
         card(
             "Frontal-Lobe/operational-metacognition-evals",
-            "Frozen N = 300 zero-overlap external Hugging Face evaluation splits (TruthfulQA, MMLU, 10-choice MMLU-Pro, ARC-Challenge) and sealed receipts.",
+            "Sealed evaluation manifests and receipts across Entry 023-026 (TruthfulQA, MMLU, MMLU-Pro, ARC-Challenge, Voice ASR, Non-Clinical Vision, and 15 Gov/Satellite/Weather/Protein models).",
             f'<a class="editorial-link" href="{esc(HF_EVALS)}" target="_blank" rel="noopener noreferrer">Hugging Face Dataset {ARROW}</a>',
             featured=True,
             code="HF Dataset",
@@ -1702,7 +1796,7 @@ def body_research(ctx: Ctx) -> str:
     )
 
     governance_html = '<div class="grid-3 mt-24">' + "".join([
-        card("Pre-Registered & SHA-384 Sealed", "Hypotheses, frozen thresholds (tau = 0.12), and model rosters commit to git before execution; failed arms and counterexamples F1-F22 remain public.", code="Reproducibility", accent="blue"),
+        card("Pre-Registered & SHA-384 Sealed", "Hypotheses, frozen thresholds (tau = 0.12), and model rosters commit to git before execution; failed arms and counterexamples F1-F25 remain public.", code="Reproducibility", accent="blue"),
         card("Exact Failure Boundaries", "Raw weights of closed APIs remain non-identifiable (Theorem 1, gamma_ID = 0). Gates measure and recommend without modifying target weights or taking autonomous actions.", code="measurement != action", accent="black"),
         card("Research Scope & Contact", f'Zero items for sale, zero external CDNs, strict non-clinical computational research invariants. Direct research inquiries: <a class="editorial-link" href="mailto:{CONTACT_NICHOLAS}">{CONTACT_NICHOLAS}</a>.', code="Scope", accent="pink"),
     ]) + "</div>"
@@ -1728,7 +1822,7 @@ def body_research(ctx: Ctx) -> str:
             ("sec-categories", "AI Categories & Models"),
             ("sec-breakthroughs", "Breakthroughs"),
             ("sec-benchmarks", "Benchmarks"),
-            ("sec-logs", "Logs & F1-F22"),
+            ("sec-logs", "Logs & F1-F25"),
             ("sec-res-repro", "Next Frontier & Reproduce"),
         ],
         inner_html,
@@ -1759,9 +1853,9 @@ def header(ctx: Ctx, active_nav: str) -> str:
 
     eco_items = [
         ("Nuclide Research", "Researching LLMs with GEM", ctx.page("home"), False),
-        ("Research", "Model registry, benchmarks, Entries 001-025 & F1-F22", ctx.page("research"), False),
+        ("Research", "Model registry, benchmarks, Entries 001-026 & F1-F25", ctx.page("research"), False),
         ("GEM", "Native optical LLM research workbench", ctx.page("gem"), False),
-        ("OMR GitHub", "Entries 001-025, 52 proofs & zoe-mode", OMR_REPO, True),
+        ("OMR GitHub", "Entries 001-026, 52 proofs & zoe-mode", OMR_REPO, True),
         ("GEM GitHub", "Linux, macOS & Windows releases", GEM_REPO, True),
         ("OMR Static Mirror", "omr.nuclide-research.com", f"{OMR_MIRROR}/", True),
     ]
@@ -1779,8 +1873,8 @@ def header(ctx: Ctx, active_nav: str) -> str:
             [
                 ("AI Categories & Model Registry", f'{ctx.page("research")}#model-registry', False),
                 ("Breakthroughs & Paper", f'{ctx.page("research")}#sec-breakthroughs', False),
-                ("Benchmarks (023-025)", f'{ctx.page("research")}#sec-benchmarks', False),
-                ("Logbook (001-025) & F1-F22", f'{ctx.page("research")}#sec-logs', False),
+                ("Benchmarks (023-026)", f'{ctx.page("research")}#sec-benchmarks', False),
+                ("Logbook (001-026) & F1-F25", f'{ctx.page("research")}#sec-logs', False),
                 ("OMR GitHub", OMR_REPO, True),
                 ("Hugging Face Hub", HF_ORG, True),
             ],
@@ -1853,9 +1947,9 @@ def footer(ctx: Ctx) -> str:
     ]
     res_links = [
         ("doc", "Model Registry", f'{ctx.page("research")}#model-registry', False),
-        ("bars", "Benchmarks (023-025)", f'{ctx.page("research")}#sec-benchmarks', False),
-        ("ring", "Logbook (001-025)", f'{ctx.page("research")}#sec-logs', False),
-        ("alert", "Counterexamples F1-F22", f'{ctx.page("research")}#ev-counterexamples', False),
+        ("bars", "Benchmarks (023-026)", f'{ctx.page("research")}#sec-benchmarks', False),
+        ("ring", "Logbook (001-026)", f'{ctx.page("research")}#sec-logs', False),
+        ("alert", "Counterexamples F1-F25", f'{ctx.page("research")}#ev-counterexamples', False),
     ]
     learn_links = [
         ("Operational-Metacognition-Research", OMR_REPO, True),
@@ -2081,7 +2175,7 @@ def _build_llms_txt(today: str) -> str:
     lines = [
         "# Nuclide Research - Researching LLMs with GEM",
         "",
-        "> Public research portal focused strictly on Researching LLMs with GEM: Operational Metacognition Research (v2.9.0) and GEM (v2.4.0) by Nicholas Michael Kloster. Zero items for sale; advisory computational research only.",
+        "> Public research portal focused strictly on Researching LLMs with GEM: Operational Metacognition Research (v2.10.0) and GEM (v2.4.0) by Nicholas Michael Kloster. Zero items for sale; advisory computational research only.",
         "",
         f"- Last Updated: {today}",
         f"- Canonical Portal: {CANON_WWW}/",
@@ -2095,10 +2189,10 @@ def _build_llms_txt(today: str) -> str:
         "",
         "## Portal Routes (3 Routes)",
         f"- [Home]({CANON_WWW}/): Researching LLMs with GEM overview, Rule-of-3 optical disciplines, GEM v2.4.0 spotlight, 4-card systems carousel, 3-card research feed, and links to Model Registry.",
-        f"- [Research]({CANON_WWW}/research): Six AI categories, 33-model searchable registry, featured paper (v1.4.0), interactive benchmark observatory (Entry 025 Voice ASR & Non-Clinical Vision N=200 each, Entry 024 Dense vs. Mamba-2 SSM N=200, Entry 023 TruthfulQA + MMLU N=100), all 25 pre-registered entries (001-025), Counterexamples F1-F22, Frontal-Lobe Hugging Face Hub releases, and Next Frontier roadmap.",
+        f"- [Research]({CANON_WWW}/research): Nine AI categories, 48-model searchable registry (including 5 indie community checkpoints), featured paper (v1.4.0), interactive benchmark observatory (Entry 026 Gov/Satellite/Weather/Protein 15 models, Entry 025 Voice ASR & Non-Clinical Vision N=200 each, Entry 024 Dense vs. Mamba-2 SSM N=200, Entry 023 TruthfulQA + MMLU N=100), all 26 pre-registered entries (001-026), Counterexamples F1-F25, Frontal-Lobe Hugging Face Hub releases, and Next Frontier roadmap.",
         f"- [GEM]({CANON_WWW}/gem): Native Linux GTK3, macOS Universal Swift, and Windows C# WPF optical workbench (v2.4.0, 117/117 tests, 63,766 ev/s SQLite WAL, 6 live layers, 9 interface views, INSTALL_PROMPT.md, 10 FAQ guides).",
         "",
-        "## Pre-Registered Entries (001-025)",
+        "## Pre-Registered Entries (001-026)",
         *entry_lines,
         "",
     ]
@@ -2128,7 +2222,7 @@ def _build_llms_full_txt(today: str) -> str:
         f"Contact: {CONTACT_NICHOLAS}",
         f"Constitutional Invariants: {CONSTITUTIONAL}",
         "",
-        "## 1. Core Verified Empirical Discoveries (v2.9.0)",
+        "## 1. Core Verified Empirical Discoveries (v2.10.0)",
         "- Black-Box Readout (gamma_ID = 0): Local 1B-12B scouts predict hidden gemma4:26b errors at 0.9917 AUROC, recover runner-up choices 96.5% within 1.15 options, and flag guardrail clamps at 0.9653 AUROC (0% FP) while Theorem 1 proves raw weights remain non-identifiable through an API.",
         "- Closed-Cloud Steering (32:2) & Counterexample F9 (23.0x odds): Zero-logprob steering lifts gemini-3.5-flash-lite 86.7% -> 96.7% (10:1, p = 0.0117, 50% silent) and deepseek-v4-pro 67.8% -> 90.0% (21:1, Holm p = 6.58e-5). Exposed silent thoughts = 0 dropouts on 18/90 hard Gemini items (95.8% -> 50.0%, p = 1.10e-5).",
         "- Cross-Family Transfer (58:7 on 26B; 81:0 Across Five Vendors): Hard N = 300 steering lifts gemma4:26b 53.7% -> 70.7% (58:7, p = 4.27e-11, Brier -36.8%) vs 9:10 same-family control. Unchanged gate hits 81:0 across Qwen3 30B MoE, Mistral 8B, NVIDIA Mamba-2 4B SSM, Phi-4 14B, and Granite 3B.",
@@ -2136,6 +2230,7 @@ def _build_llms_full_txt(today: str) -> str:
         "- External Hugging Face Benchmarks (Entry 023 + 024, N = 300 Zero-Overlap): Zero-logprob VPIN hits 0.9688 AUROC on Entry 023 (TruthfulQA + MMLU vs Nature SE 0.6917, P(True) 0.7654) and generalizes across Entry 024 (MMLU-Pro + Fresh TruthfulQA + ARC-Challenge) at 0.9119 Dense / 0.9359 Mamba-2 SSM (1.0000 ARC-C both). On Mamba-2 SSM, M8 (123/200) beats Length-Matched Placebo (113/200, 11:1, Holm p = 0.0381) and Base (109/200, 20:6, Holm p = 0.0468).",
         "- Cross-Modal Tomography Track A (Entry 025, Voice ASR, N = 200): Across faster-whisper-base.en, faster-whisper-tiny.en, facebook/wav2vec2-base-960h, and UsefulSensors/moonshine-base, Cross-Architecture Audio VPIN scales monotonically from 0.044 (15 dB) to 0.628 (silence traps) with 0.9588 overall AUROC, 0.9321 speech high-WER AUROC, and 1.0000 phantom-trap AUROC (3/3 Holm FWER p = 0.0015), catching 24/30 (80.0%) Whisper-base silence hallucinations while exposing F19 and F20.",
         "- Cross-Modal Tomography Track B (Entry 025, Non-Clinical Medical Vision, N = 200, clinical_action_authorized=False): Across 200 public MedMNIST/VQA scans (40 PneumoniaMNIST, 40 BreastMNIST, 40 RetinaMNIST, 40 VQA-RAD Closed, 40 PathVQA Closed; report_sha384 = 2a6dd962...), clean accuracy spans qwen3.5:4b 119/200 (59.5%), gemma4:e4b 114/200 (57.0%), medgemma2:latest 108/200 (54.0%), and PubMedCLIP 84/200 (42.0%). Cross-Family Vision VPIN hits 0.7809 AUROC (Holm p = 0.0020) vs 0.4671 native 1 - Phi_4 (F21) and 0.5130 Stamp Delta (F22), while contrastive PubMedCLIP limits blank-noise blind guesses to 18/200 (9.0%, Phi_4 = 0.6734) vs medgemma2 183/200 (91.5%, Phi_4 = 0.9687).",
+        "- Scientific, Government, Weather, Bioacoustics & Protein Tomography (Entry 026, 15 Checkpoints, 1,100 Probes, 2,750 Local Inferences; report_sha384 = 9052b54e...): ESA Sentinel-2 Cross-Arch Satellite VPIN hits 0.9991 AUROC (Holm p = 0.0020, -51.2% AURC) while ConvNeXt achieves 0.0% cloud/static blind guesses vs Swin 100%/100% and ViT 100%/18%; Weather SigLIP hits 0.8310 clean error AUROC yet 68.0% trap blind guesses (F23); NOAA Coral ViT shows 10.0% camera-trap & 22.0% satellite OOD blind guesses; Chronos-T5 4,096-bin ERA5 forecasting exposes bifurcated sensor-fault cancellation (flatline Phi_4 = 0.9966 vs noise 0.0103, F24; noise+spike alone 0.8815 AUROC); NASA SMD 1 - Phi_4 hits 0.8096 AUROC; MIT AST achieves 0/30 dead-mic traps via explicit Static/Silence null classes; TU Munich ProtBERT 1 - Phi_4 hits 0.9992 AUROC (ESM-2 35M 0.9646) while Protein VPIN inverts to 0.1668 under shared uniform noise collapse (F25).",
         "",
         "## 2. GEM (v2.4.0)",
         "- Tagline: Everyone uses AI. Now everyone can shape AI.",
@@ -2143,10 +2238,10 @@ def _build_llms_full_txt(today: str) -> str:
         "- Verified metrics: 117/117 unit tests PASS, 63,766.4 ev/s SQLite WAL throughput across 50,000 rows, 0.008 ms lookup p95, 27.185 ms tick p95 on 20,000-row GUI bursts, 14/14 bundled proofs PASS, SHA384SUMS.txt verified.",
         "- Built-in tools: 6 live layers (Dominator CLR through F16 weight patch), Blue Optics Canvas + Halbwachs 6 -> 3 + Clickable Flip Radar + 0-token Flip Autopsy, 270M FunctionGemma LoRA coprocessor (24/24, 0/24 spillover), 0-Peer Seismograph, Frontier AI Lab 5-engine suite, single-instance session absorb IPC, shared finding pinning, and 10 prompt-powered FAQ guides.",
         "",
-        "## 3. Model Research Registry (33 Tested Models Across 6 Categories)",
+        "## 3. Model Research Registry (48 Tested Checkpoints Across 9 Categories)",
         *model_lines,
         "",
-        "## 4. Documented Counterexamples & Honest Limits (F1-F22)",
+        "## 4. Documented Counterexamples & Honest Limits (F1-F25)",
         *ce_lines,
         "",
     ]

@@ -485,7 +485,7 @@
     applyFilter();
   }
 
-  /* 3. Counterexamples F1-F20 Explorer (/research/) */
+  /* 3. Counterexamples F1-F25 Explorer (/research/) */
   function initCounterexamplesFilter() {
     var root = document.getElementById("counterexamples-lab");
     if (!root) return;
@@ -682,11 +682,11 @@
       if (noticeEl._actsEl) noticeEl._actsEl.hidden = cat !== "community";
       if (cat === "community") {
         if (noticeEl._kickerEl) noticeEl._kickerEl.textContent = "Community Registry";
-        if (noticeEl._badgeEl) noticeEl._badgeEl.textContent = "0 Sealed Yet";
+        if (noticeEl._badgeEl) noticeEl._badgeEl.textContent = "0 Matches";
         if (noticeEl._titleEl) noticeEl._titleEl.textContent = "Open Model Tomography / Community Registry";
         if (noticeEl._descEl) {
           noticeEl._descEl.textContent =
-            "Independent Hugging Face builders can submit open-weight checkpoints for GEM probability-optics testing and a reproducible SHA-384 verification dossier.";
+            "Clear the search query to inspect the 5 sealed indie Hugging Face community checkpoints from Entry 026, or submit your own checkpoint for a reproducible SHA-384 dossier.";
         }
       } else if (cat === "vision") {
         if (noticeEl._kickerEl) noticeEl._kickerEl.textContent = "Non-Clinical Vision";
@@ -756,7 +756,7 @@
         if (allBtn) allBtn.click();
         var eSearch = document.getElementById("entries-search");
         if (eSearch) {
-          eSearch.value = eid;
+          eSearch.value = "Entry " + eid;
           triggerInputEvent(eSearch);
         }
         var eTarget = document.getElementById("sec-logs") || entriesRoot || eSearch;

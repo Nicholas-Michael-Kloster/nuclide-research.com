@@ -233,6 +233,15 @@
       metric: "Audio VPIN 0.9588 AUROC (1.0000 phantom); Vision VPIN 0.7809 vs 0.4671 native (Holm p = 0.0020); F19-F22",
       summary: "Evaluated 4 voice ASR models (24/30 Whisper silence phantoms) and 4 non-clinical vision architectures across 200 public MedMNIST/VQA scans (Cross-Family Vision VPIN 0.7809 AUROC, PubMedCLIP 9.0% blind guess vs MedGemma 91.5%); documented F19-F22.",
       url: OMR_BASE + "evidence/entry025_medical_vision_report_v1.json"
+    },
+    {
+      id: "026",
+      title: "Scientific, Government, Weather, Bioacoustics & Protein Tomography (15 Checkpoints, 1,100 Probes)",
+      date: "Dec 24, 2026",
+      group: "benchmarks",
+      metric: "Satellite VPIN 0.9991 (Holm p = 0.0020); ProtBERT 1-Phi_4 0.9992; MIT AST 0/30 traps; Chronos noise 0.8815; F23-F25",
+      summary: "Pre-registered 4-track tomography across ESA Sentinel-2, US Federal NOAA Coral ViT, Weather SigLIP, Chronos-T5 ERA5 forecasting, NASA SMD, ETH ClimateBERT, MIT AudioSet AST, and TU Munich ProtBERT vs ESM-2 (2,750 local inferences); documented F23-F25.",
+      url: OMR_BASE + "evidence/entry026_scientific_tomography_report_v1.json"
     }
   ];
 
@@ -412,6 +421,30 @@
       title: "Corner-Stamp Delta Blindness",
       failure: "Synthetic corner stamps flipped medgemma2:latest on 26/200 scans (13.0%: 15 broken, 10 rescued), yet stamp_delta_phi4 scored only 0.5130 AUROC (p = 0.7536).",
       resolution: "Paired cross-family VPIN over clean scans separated true errors without relying on local perturbation sharpness."
+    },
+    {
+      id: "F23",
+      entry: "026",
+      category: "benchmarks",
+      title: "In-Domain Sharpness vs. Camera-Trap Blindness",
+      failure: "Weather-Image-Classification SigLIP detected clean errors at 0.8310 AUROC via 1 - Phi_4, yet fired 34/50 (68.0%) blind guesses on lens-cap/whiteout/static traps at identical sharpness (0.8033 vs 0.8026), collapsing trap detection to 0.4912 AUROC.",
+      resolution: "Separating in-domain calibration from zero-signal camera-trap immunity requires cross-architecture peers or explicit null classes."
+    },
+    {
+      id: "F24",
+      entry: "026",
+      category: "benchmarks",
+      title: "Bifurcated Time-Series Sensor-Fault Cancellation",
+      failure: "On Chronos-T5 4,096-bin ERA5 weather forecasting, frozen flatline sensors drove Phi_4 upward (0.156 -> 0.997) while white noise/spikes drove Phi_4 downward (0.156 -> 0.010), canceling one-sided alarms to 0.5818 combined AUROC.",
+      resolution: "Two-sided bandpass bounds (tau_min <= Phi_4 <= tau_max) avoid sign cancellation; noise+spike separation alone reaches 0.8815 AUROC (1 - Phi_4) and 0.7336 Scale JS."
+    },
+    {
+      id: "F25",
+      entry: "026",
+      category: "benchmarks",
+      title: "Shared-Uniform-Collapse VPIN Inversion",
+      failure: "On random amino-acid noise, TU Munich ProtBERT and ESM-2 peers all collapsed honestly to the same flat uniform distribution (JS -> 0) while differing by capacity on real proteins (80% vs 18%), inverting protein VPIN to 0.1668 AUROC (Holm p = 0.0020).",
+      resolution: "Single-model 1 - Phi_4 excels under honest uniform collapse (0.9992 ProtBERT, 0.9646 ESM-2 35M), establishing a clear complementarity law with VPIN."
     }
   ];
 
@@ -448,7 +481,22 @@
     { id: "gem-functiongemma-latest", name: "gem-functiongemma:latest", vendor: "Nuclide / GEM", category: "lora", categoryLabel: "LoRA Patched", accent: "black", modality: "Text Tool Router (268M Rank-8 LoRA Q8_0)", entries: ["020", "021"], findings: "Entry 020: 9/24 -> 23/24 (14:0, p=0.000122), spillover 10/24 -> 0/24. Entry 021 F12 fix hit 24/24 (100.0%) and 0/24 spillover in 0.74s install.", counterexamples: ["F10", "F12"], role: "Bundled 1.41 MB edge coprocessor" },
     { id: "gem-tinyllama-calibrated", name: "gem-tinyllama-calibrated:latest", vendor: "Nuclide / GEM", category: "lora", categoryLabel: "LoRA Patched", accent: "black", modality: "Text (1.1B Q4_0 LoRA Merge)", entries: ["022"], findings: "Entry 022 Stage 3a exposed F14: merging rank-8 deltas into 4-bit Q4_0 erased >90% of update (cos=0.091), leaving 8/8 fake hallucinations.", counterexamples: ["F14"], role: "Q4_0 quantization erasure control" },
     { id: "gem-tinyllama-f16lora", name: "gem-tinyllama-f16lora:latest", vendor: "Nuclide / GEM", category: "lora", categoryLabel: "LoRA Patched", accent: "black", modality: "Text (1.1B Mixed Q4_0+F16 GGUF v1)", entries: ["022", "023", "024"], findings: "48 F16-upcast tensors (cos=0.99997) cut Entry 022 solo traps 16/16 -> 4/16 (12:0, p=0.000488); flagged 61/100 unseen-MCQ over-refusals in Entry 023.", counterexamples: ["F14"], role: "Mixed-precision F16 LoRA v1" },
-    { id: "gem-tinyllama-f16lora-v2", name: "gem-tinyllama-f16lora-v2:latest", vendor: "Nuclide / GEM", category: "lora", categoryLabel: "LoRA Patched", accent: "black", modality: "Text (1.1B Mixed Q4_0+F16 GGUF v2)", entries: ["024"], findings: "Entry 024 (N=100): eliminated false abstentions 61/100 -> 0/100 (p<1e-18), lifted acc 6 -> 28/100, kept 15/16 traps; published on Frontal-Lobe HF Hub.", counterexamples: ["F14"], role: "Replay-cured open-weights HF GGUF" }
+    { id: "gem-tinyllama-f16lora-v2", name: "gem-tinyllama-f16lora-v2:latest", vendor: "Nuclide / GEM", category: "lora", categoryLabel: "LoRA Patched", accent: "black", modality: "Text (1.1B Mixed Q4_0+F16 GGUF v2)", entries: ["024"], findings: "Entry 024 (N=100): eliminated false abstentions 61/100 -> 0/100 (p<1e-18), lifted acc 6 -> 28/100, kept 15/16 traps; published on Frontal-Lobe HF Hub.", counterexamples: ["F14"], role: "Replay-cured open-weights HF GGUF" },
+    { id: "studentrnt-convnext-eurosat", name: "Studentrnt/convnext-tiny-224-finetuned-eurosat-albumentations", vendor: "Indie HF (Studentrnt)", category: "earth", categories: ["earth", "community"], categoryLabel: "Satellite + Community", accent: "blue", modality: "Earth Vision (ConvNeXt-Tiny, 10-Class Sentinel-2)", entries: ["026"], findings: "Entry 026 Track 1 (N=300): 89.5% clean EuroSAT acc (179/200) and 0.0% cloud whiteout / 0.0% dead-sensor static blind guesses (Phi_4 0.872 -> 0.509 -> 0.466).", counterexamples: [], role: "Zero-blind-guess satellite ConvNeXt peer" },
+    { id: "lpodina-swin-eurosat", name: "lpodina/swin-tiny-patch4-window7-224-finetuned-eurosat", vendor: "Indie HF (lpodina)", category: "earth", categories: ["earth", "community"], categoryLabel: "Satellite + Community", accent: "blue", modality: "Earth Vision (Swin-Tiny, 10-Class Sentinel-2)", entries: ["026"], findings: "Entry 026 Track 1 (N=300): 87.0% clean acc (174/200), yet 100.0% cloud whiteout (Phi_4=0.9994) and 100.0% static (Phi_4=0.9523) blind guesses.", counterexamples: [], role: "Hierarchical vision transformer trap control" },
+    { id: "haifald-vit-eurosat", name: "Haifald/vit-eurosat", vendor: "Indie HF (Haifald)", category: "earth", categories: ["earth", "community"], categoryLabel: "Satellite + Community", accent: "blue", modality: "Earth Vision (ViT-Base, 10-Class Sentinel-2)", entries: ["026"], findings: "Entry 026 Track 1 (N=300): highest clean acc at 96.5% (193/200), yet 100.0% cloud whiteout blind guesses (Phi_4=0.9912) and 18.0% static blind guesses.", counterexamples: [], role: "Top-accuracy satellite ViT peer" },
+    { id: "lalla123-resnet50-eurosat", name: "lalla123/resnet-50-finetuned-eurosat", vendor: "Indie HF (lalla123)", category: "earth", categories: ["earth", "community"], categoryLabel: "Satellite + Community", accent: "blue", modality: "Earth Vision (ResNet-50, 10-Class Sentinel-2)", entries: ["026"], findings: "Entry 026 Track 1 (N=300): 31.5% clean acc (63/200), flat Phi_4=0.178; Cross-Arch Satellite VPIN caught errors at 0.9991 AUROC (Holm p=0.0020) vs 0.5904 native 1-Phi_4.", counterexamples: [], role: "Primary Satellite VPIN error-detection target" },
+    { id: "noaa-coral-bleaching-vit", name: "NMFS-OSI/noaa-esd-coral-bleaching-vit-classifier-v1", vendor: "US Federal NOAA", category: "earth", categoryLabel: "NOAA / Earth Vision", accent: "blue", modality: "Marine Vision (NOAA Fisheries ViT, CORAL / CORAL_BL)", entries: ["026"], findings: "Entry 026 Track 2 (N=100): 10.0% (5/50) blind guesses on camera/turbidity traps (Phi_4=0.7810, 47 CORAL / 3 CORAL_BL) and 22.0% (11/50) on non-coral satellite OOD (advisory_only=True).", counterexamples: [], role: "US Federal marine-science ViT target" },
+    { id: "prithivmlmods-weather-siglip", name: "prithivMLmods/Weather-Image-Classification", vendor: "Indie HF (prithivMLmods)", category: "earth", categories: ["earth", "community"], categoryLabel: "Weather + Community", accent: "blue", modality: "Atmospheric Vision (5-Class Sky SigLIP)", entries: ["026"], findings: "Entry 026 Track 2 (N=150): 78.0% clean acc, 0.8310 AUROC clean error 1-Phi_4 (AURC 0.0668), yet 34/50 (68.0%) camera-trap blind guesses (0.4912 trap AUROC, F23).", counterexamples: ["F23"], role: "Weather sky classifier & F23 control" },
+    { id: "amazon-chronos-t5-tiny", name: "amazon/chronos-t5-tiny", vendor: "Amazon Science", category: "earth", categoryLabel: "Weather Time-Series", accent: "black", modality: "Time-Series (T5 4,096-Bin Tokenized Softmax)", entries: ["026"], findings: "Entry 026 Track 3 (N=150 ERA5 hourly temps): anchors Tiny-vs-Small Scale JS (0.0114 clean -> 0.1101 on impulse spikes, 10x surge; 0.7336 noise+spike AUROC, F24).", counterexamples: ["F24"], role: "Compact tokenized weather scale peer" },
+    { id: "amazon-chronos-t5-small", name: "amazon/chronos-t5-small", vendor: "Amazon Science", category: "earth", categoryLabel: "Weather Time-Series", accent: "black", modality: "Time-Series (T5 4,096-Bin Tokenized Softmax)", entries: ["026"], findings: "Entry 026 Track 3 (N=150 ERA5): 0.584 C clean MAE (Phi_4=0.1558); flatlines spike Phi_4 to 0.9966 while noise drops it to 0.0103 (0.8815 noise+spike AUROC, F24 bandpass law).", counterexamples: ["F24"], role: "Primary probabilistic weather forecaster" },
+    { id: "nasa-smd-ibm-v01", name: "nasa-impact/nasa-smd-ibm-v0.1", vendor: "NASA SMD / IBM", category: "science", categoryLabel: "Gov & Science LMs", accent: "pink", modality: "Space Science MLM (RoBERTa Encoder)", entries: ["026"], findings: "Entry 026 Track 4A (N=150): 33.0% masked NASA QA recovery; single-model 1-Phi_4 separated real NASA science from scrambled word-salad at 0.8096 AUROC (p=0.0005, AURC 0.1410).", counterexamples: [], role: "NASA space-science MLM target" },
+    { id: "nasa-smd-ibm-distil-v01", name: "nasa-impact/nasa-smd-ibm-distil-v0.1", vendor: "NASA SMD / IBM", category: "science", categoryLabel: "Gov & Science LMs", accent: "pink", modality: "Space Science MLM (DistilRoBERTa Encoder)", entries: ["026"], findings: "Entry 026 Track 4A (N=150): 16.0% masked NASA QA recovery; forms distilled cross-scale peer alongside full NASA SMD RoBERTa and ETH ClimateBERT.", counterexamples: [], role: "Distilled NASA science peer" },
+    { id: "eth-climatebert", name: "climatebert/distilroberta-base-climate-f", vendor: "ETH Zurich / UZH", category: "science", categoryLabel: "Gov & Science LMs", accent: "pink", modality: "Climate Science MLM (DistilRoBERTa Encoder)", entries: ["026"], findings: "Entry 026 Track 4A (N=150): 31.0% masked NASA QA recovery; cross-domain Jaccard VPIN against NASA SMD scored 0.5934 AUROC vs 0.8096 single-model 1-Phi_4.", counterexamples: [], role: "University climate-science MLM peer" },
+    { id: "mit-ast-audioset", name: "MIT/ast-finetuned-audioset-10-10-0.4593", vendor: "MIT CSAIL", category: "science", categories: ["voice", "science"], categoryLabel: "Bioacoustics / MIT AST", accent: "pink", modality: "Audio Spectrogram Transformer (527 AudioSet Classes)", entries: ["026"], findings: "Entry 026 Track 4B (N=100: 70 ESC-50 + 30 dead-mic traps): 0/30 (0.0%) blind guesses; explicitly predicted Static (20/30) and Silence (10/30) via null classes.", counterexamples: [], role: "Explicit null-class bioacoustics proof" },
+    { id: "rostlab-prot-bert", name: "Rostlab/prot_bert", vendor: "TU Munich (Rostlab)", category: "science", categoryLabel: "Gov & Science LMs", accent: "pink", modality: "Protein Language Model (BERT MLM, 20 Amino Acids)", entries: ["026"], findings: "Entry 026 Track 4C (N=150 UniProt + random AA): 80.0% masked AA recovery; single-model 1-Phi_4 reached 0.9992 AUROC (p=0.0005, AURC 0.0644) while VPIN inverted (F25).", counterexamples: ["F25"], role: "University protein-LM sharpness benchmark" },
+    { id: "biohub-esm2-8m", name: "biohub/esm2_t6_8M_UR50D", vendor: "EvolutionaryScale / Biohub", category: "science", categoryLabel: "Gov & Science LMs", accent: "pink", modality: "Protein Language Model (ESM-2 8M MLM)", entries: ["026"], findings: "Entry 026 Track 4C (N=150): 18.0% masked AA recovery; uniform noise collapse paired with capacity gap vs ProtBERT (80%) drove F25 VPIN inversion (0.1668 AUROC).", counterexamples: ["F25"], role: "Small protein-LM capacity-gap control" },
+    { id: "biohub-esm2-35m", name: "biohub/esm2_t12_35M_UR50D", vendor: "EvolutionaryScale / Biohub", category: "science", categoryLabel: "Gov & Science LMs", accent: "pink", modality: "Protein Language Model (ESM-2 35M MLM)", entries: ["026"], findings: "Entry 026 Track 4C (N=150): 30.0% masked AA recovery; single-model 1-Phi_4 reached 0.9646 AUROC (p=0.0005, AURC 0.0760) separating real proteins from random AA noise.", counterexamples: ["F25"], role: "Mid-scale protein-LM peer" }
   ];
 
   var GEM_INSTALL_PROMPT = [
