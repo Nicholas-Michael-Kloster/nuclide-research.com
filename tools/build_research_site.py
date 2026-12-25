@@ -960,7 +960,6 @@ def page_visual_hero(ctx: Ctx, title: str, actions_html: str = "", subtitle: str
         f'<section class="dm-gemma-hero" aria-label="{esc(title)}">'
         '<div class="dm-gemma-hero-inner">'
         '<div class="dm-gemma-hero-stage">'
-        f'<span class="hero-emblem-badge">{_gem_logo_svg(14)}<span>Native Optical Workbench v2.5.0</span></span>'
         f"<h1>{esc(title)}</h1>"
         f"{tag_block}"
         f"{sub_block}"
