@@ -40,6 +40,89 @@ def start_server(directory: Path):
     return httpd, port
 
 
+def measure_rule_of_3_geometry(page) -> dict[str, object]:
+    """Compute the live rendered Rule of 3 symmetry score S_3(page) on desktop (1440x900)."""
+    return page.evaluate("""() => {
+        const W = window.innerWidth;
+        const railNodes = [
+            ...document.querySelectorAll('header .header-inner, main .dm-container, main .band > .section-inner')
+        ].filter(el => {
+            const r = el.getBoundingClientRect();
+            return r.width > 100 && r.height > 0;
+        });
+        const d1Deltas = railNodes.map(el => {
+            const r = el.getBoundingClientRect();
+            return Math.abs(r.left - (W - r.right));
+        });
+        const deltaD1 = d1Deltas.length ? Math.max(...d1Deltas) : 99;
+
+        const catBar = document.querySelector('.dm-cat-pills');
+        let deltaPill = 0;
+        let pillCount = 0;
+        let pillWidthDelta = 0;
+        let pillMinH = 99;
+        if (catBar) {
+            const r = catBar.getBoundingClientRect();
+            deltaPill = Math.abs((r.left + r.right) / 2 - W / 2);
+            const pills = [...catBar.querySelectorAll('[data-page-cat]')];
+            pillCount = pills.length;
+            const pRects = pills.map(p => p.getBoundingClientRect());
+            pillWidthDelta = pRects.length ? (Math.max(...pRects.map(x => x.width)) - Math.min(...pRects.map(x => x.width))) : 99;
+            pillMinH = pRects.length ? Math.min(...pRects.map(x => x.height)) : 0;
+        }
+
+        const triadSelectors = [
+            '.dm-option-cards',
+            '.dm-research-feed',
+            '.how-steps-grid',
+            '.gem-why-grid',
+            '.rule3-strip'
+        ];
+        let maxRowDelta = 0;
+        let triadsChecked = 0;
+        const triadSamples = [];
+        for (const sel of triadSelectors) {
+            for (const grid of document.querySelectorAll(sel)) {
+                const gRect = grid.getBoundingClientRect();
+                if (gRect.width < 400 || gRect.height === 0) continue;
+                const kids = [...grid.children].filter(el => {
+                    const r = el.getBoundingClientRect();
+                    return r.width > 0 && r.height > 0;
+                });
+                if (kids.length !== 3) continue;
+                const rs = kids.map(k => k.getBoundingClientRect());
+                const topD = Math.max(...rs.map(r => r.top)) - Math.min(...rs.map(r => r.top));
+                const hD = Math.max(...rs.map(r => r.height)) - Math.min(...rs.map(r => r.height));
+                const wD = Math.max(...rs.map(r => r.width)) - Math.min(...rs.map(r => r.width));
+                const g1 = rs[1].left - rs[0].right;
+                const g2 = rs[2].left - rs[1].right;
+                const gutD = Math.abs(g1 - g2);
+                const rowDelta = topD + hD + wD + gutD;
+                maxRowDelta = Math.max(maxRowDelta, rowDelta);
+                triadsChecked += 1;
+                triadSamples.push({
+                    sel,
+                    widths: rs.map(r => Math.round(r.width * 10) / 10),
+                    gutters: [Math.round(g1 * 10) / 10, Math.round(g2 * 10) / 10],
+                    rowDelta: Math.round(rowDelta * 100) / 100,
+                });
+            }
+        }
+        const s3Score = Math.exp(-(deltaD1 + deltaPill + maxRowDelta) / 30.0);
+        return {
+            deltaD1: Math.round(deltaD1 * 100) / 100,
+            deltaPill: Math.round(deltaPill * 100) / 100,
+            pillCount,
+            pillWidthDelta: Math.round(pillWidthDelta * 100) / 100,
+            pillMinH: Math.round(pillMinH * 10) / 10,
+            maxRowDelta: Math.round(maxRowDelta * 100) / 100,
+            triadsChecked,
+            triadSamples,
+            s3Score: Math.round(s3Score * 10000) / 10000,
+        };
+    }""")
+
+
 def run_interactive_desktop_checks(page, base_url: str) -> dict[str, dict[str, object]]:
     checks: dict[str, dict[str, object]] = {}
 
@@ -111,6 +194,7 @@ def run_interactive_desktop_checks(page, base_url: str) -> dict[str, dict[str, o
     page.locator("[data-nav-toggle]").click()
     drawer_closed = not page.locator("[data-nav-drawer]").is_visible()
 
+    home_s3 = measure_rule_of_3_geometry(page)
     checks["home_v52_editorial"] = {
         "passed": (
             home_state["theme"] == "editorial"
@@ -139,13 +223,24 @@ def run_interactive_desktop_checks(page, base_url: str) -> dict[str, dict[str, o
             and home_state["footerVisible"]
             and eco_open and eco_items == 6 and eco_closed
             and drawer_open and drawer_rows == 2 and drawer_sub and drawer_closed
+            and home_s3["deltaD1"] <= 2.0
+            and home_s3["maxRowDelta"] <= 4.0
+            and home_s3["triadsChecked"] >= 2
+            and home_s3["s3Score"] >= 0.95
         ),
         "state": home_state,
+        "rule_of_3": home_s3,
     }
 
-    # 2. Research (/research/) - 26 entries, F1-F25 counterexamples, Model Registry (48), SVG charts & Entry 026
+    # 2. Research (/research/) - Rule of 3 Tabs: Overview | Benchmarks | Ledger
     page.goto(f"{base_url}/research/", wait_until="networkidle")
     page.wait_for_timeout(250)
+    res_cat_labels = page.evaluate("""() => [...document.querySelectorAll('.dm-cat-pills [data-page-cat]')].map(b => b.innerText.trim())""")
+    res_overview_s3 = measure_rule_of_3_geometry(page)
+    # Switch to Ledger tab for Entries & Counterexamples checks
+    page.locator('[data-page-cat="ledger"]').click()
+    page.wait_for_timeout(150)
+    res_ledger_s3 = measure_rule_of_3_geometry(page)
     init_count = page.locator("#entries-count").inner_text()
     page.locator('[data-entry-filter="benchmarks"]').click()
     bench_count = page.locator("#entries-count").inner_text()
@@ -164,17 +259,28 @@ def run_interactive_desktop_checks(page, base_url: str) -> dict[str, dict[str, o
 
     checks["research_entries_and_counterexamples"] = {
         "passed": (
-            "29 of 29" in init_count
+            res_cat_labels == ["Overview", "Benchmarks", "Ledger"]
+            and res_overview_s3["pillCount"] == 3
+            and res_overview_s3["deltaPill"] <= 2.0
+            and res_overview_s3["s3Score"] >= 0.95
+            and res_ledger_s3["s3Score"] >= 0.95
+            and "29 of 29" in init_count
             and "1 of 29" in mamba_count
             and bench_count != init_count
             and "30 of 30" in ce_init
             and "1 of 30" in ce_cloud
             and "1 of 30" in ce_search
         ),
+        "tabs": res_cat_labels,
+        "overview_s3": res_overview_s3,
+        "ledger_s3": res_ledger_s3,
         "counts": [init_count, bench_count, mamba_count, ce_init, ce_cloud, ce_search],
     }
 
-    # Model Research Registry checks (60 models including 12 TI EdgeAI ONNX)
+    # Switch to Benchmarks tab for Model Research Registry & SVG charts
+    page.locator('[data-page-cat="benchmarks"]').click()
+    page.wait_for_timeout(150)
+    res_bench_s3 = measure_rule_of_3_geometry(page)
     models_init = page.locator("#models-count").inner_text()
     page.locator('[data-model-filter="ssm"]').click()
     models_ssm = page.locator("#models-count").inner_text()
@@ -201,19 +307,25 @@ def run_interactive_desktop_checks(page, base_url: str) -> dict[str, dict[str, o
     models_search = page.locator("#models-count").inner_text()
     page.fill("#models-search", "")
 
+    # Cross-tab jump: Benchmarks -> Ledger via data-jump-entry & data-jump-ce
     page.locator('.model-card [data-jump-entry="026"]').first.click()
     page.wait_for_timeout(150)
     jump_entry_val = page.locator("#entries-search").input_value()
     jump_entry_count = page.locator("#entries-count").inner_text()
+    ledger_active_after_entry = page.locator('[data-page-cat-panel="ledger"]').is_visible()
 
+    page.locator('[data-page-cat="benchmarks"]').click()
+    page.wait_for_timeout(120)
     page.locator('.model-card [data-jump-ce="F25"]').first.click()
     page.wait_for_timeout(150)
     jump_ce_val = page.locator("#ce-search").input_value()
     jump_ce_count = page.locator("#ce-count").inner_text()
+    ledger_active_after_ce = page.locator('[data-page-cat-panel="ledger"]').is_visible()
 
     checks["research_model_registry"] = {
         "passed": (
-            "60 of 60" in models_init
+            res_bench_s3["s3Score"] >= 0.95
+            and "60 of 60" in models_init
             and "1 of 60" in models_ssm
             and "4 of 60" in models_vision
             and "14 of 60" in models_dense
@@ -227,16 +339,21 @@ def run_interactive_desktop_checks(page, base_url: str) -> dict[str, dict[str, o
             and "1 of 60" in models_search
             and jump_entry_val == "Entry 026"
             and "1 of 29" in jump_entry_count
+            and ledger_active_after_entry
             and jump_ce_val == "F25"
             and "1 of 30" in jump_ce_count
+            and ledger_active_after_ce
         ),
+        "bench_s3": res_bench_s3,
         "counts": [
             models_init, models_ssm, models_vision, models_dense, models_earth, models_science,
             models_edgeai, models_comm, vision_nomatch, models_search, jump_entry_count, jump_ce_count,
         ],
     }
 
-    # Inline SVG benchmark charts + Entry 026 + Track B + scorecard tabs
+    # Switch back to Benchmarks tab for SVG charts + Entry 029..024 scorecards
+    page.locator('[data-page-cat="benchmarks"]').click()
+    page.wait_for_timeout(120)
     svg_count = page.locator(".bench-chart-svg").count()
     svg_26_text = page.locator(".bench-chart-svg").nth(2).text_content() or ""
     page.locator('.bench-chart-card [data-chart-metric="tqa"]').click()
@@ -307,18 +424,15 @@ def run_interactive_desktop_checks(page, base_url: str) -> dict[str, dict[str, o
     primer_state = page.evaluate("""() => {
         const howSec = document.getElementById('sec-how-it-works');
         const benchSec = document.getElementById('sec-benchmarks');
-        const bands = [...document.querySelectorAll('.band > .section-inner')].map(el => {
+        const bands = [...document.querySelectorAll('.band > .section-inner')].filter(el => el.getBoundingClientRect().height > 0).map(el => {
             const r = el.getBoundingClientRect();
             return { left: Math.round(r.left), right: Math.round(window.innerWidth - r.right) };
         });
         const minMargin = bands.length ? Math.min(...bands.map(b => Math.min(b.left, b.right))) : 0;
         const maxAsym = bands.length ? Math.max(...bands.map(b => Math.abs(b.left - b.right))) : 99;
         const visFg = document.querySelectorAll('#field-guide-lab .fg-card:not(.is-slice-hidden):not([hidden])').length;
-        const filSvg = document.querySelector('#sec-how-it-works .omr-filtration-svg');
-        const filRect = filSvg ? filSvg.getBoundingClientRect() : null;
         return {
             howSteps: document.querySelectorAll('#sec-how-it-works .how-step-card').length,
-            filtrationSvgOk: Boolean(filSvg && filRect && filRect.width > 0 && filRect.height > 0 && filSvg.querySelectorAll('ellipse').length === 0),
             benchSvgInsideBench: document.querySelectorAll('#sec-benchmarks .bench-chart-svg').length,
             readingKeyItems: document.querySelectorAll('#sec-benchmarks .bench-reading-key .bench-key-item').length,
             howBeforeBench: Boolean(howSec && benchSec && (howSec.compareDocumentPosition(benchSec) & Node.DOCUMENT_POSITION_FOLLOWING)),
@@ -339,8 +453,19 @@ def run_interactive_desktop_checks(page, base_url: str) -> dict[str, dict[str, o
     cat_cloud_count = page.locator("#models-count").inner_text()
     page.locator('[data-model-filter="all"]').click()
 
+    # Check Overview filtration SVG + Paper Reader drawer, Benchmarks TI catalog drawer, Ledger OMR Archive drawer
     drawer_checks = {}
-    for did in ("sec-paper-reader", "sec-ti-catalog", "sec-omr-archive"):
+    page.locator('[data-page-cat="overview"]').click()
+    page.wait_for_timeout(120)
+    filtration_svg_ok = page.evaluate("""() => {
+        const filSvg = document.querySelector('#sec-how-it-works .omr-filtration-svg');
+        const filRect = filSvg ? filSvg.getBoundingClientRect() : null;
+        return Boolean(filSvg && filRect && filRect.width > 0 && filRect.height > 0 && filSvg.querySelectorAll('ellipse').length === 0);
+    }""")
+    primer_state["filtrationSvgOk"] = filtration_svg_ok
+    for cat_key, did in (("overview", "sec-paper-reader"), ("benchmarks", "sec-ti-catalog"), ("ledger", "sec-omr-archive")):
+        page.locator(f'[data-page-cat="{cat_key}"]').click()
+        page.wait_for_timeout(100)
         det = page.locator(f"details#{did}")
         summ = page.locator(f"details#{did} > summary")
         summ.scroll_into_view_if_needed()
@@ -351,20 +476,22 @@ def run_interactive_desktop_checks(page, base_url: str) -> dict[str, dict[str, o
         is_closed = not det.evaluate("el => el.open")
         drawer_checks[did] = {"open": is_open, "closed": is_closed, "overflow": overflow_open}
 
-    # Test Entry 028 expandable on-site dossier + View Benchmark Table jump + zero GitHub <a> links on /research/
+    # Test Entry 028 expandable on-site dossier in Ledger + cross-tab jump into Benchmarks + zero GitHub <a> links
     research_gh_links = page.locator('a[href*="github.com"]').count()
+    page.locator('[data-page-cat="ledger"]').click()
+    page.wait_for_timeout(120)
     page.fill("#entries-search", "")
-    page.wait_for_timeout(500)
+    page.wait_for_timeout(300)
     e28 = page.locator('details.dm-entry-dossier[data-entry-id="028"]')
     e28.evaluate("el => el.scrollIntoView({behavior: 'instant', block: 'center'})")
     page.wait_for_timeout(120)
     e28.locator("summary").click()
     e28_open = e28.evaluate("el => el.open")
-    page.locator('[data-bench-tab="entry024"]').click()
-    e28.evaluate("el => el.scrollIntoView({behavior: 'instant', block: 'center'})")
     e28.locator('[data-jump-bench="entry028"]').click()
     page.wait_for_timeout(200)
-    e28_jump_ok = page.locator('[data-bench-panel="entry028"]').is_visible()
+    e28_jump_ok = page.locator('[data-bench-panel="entry028"]').is_visible() and page.locator('[data-page-cat-panel="benchmarks"]').is_visible()
+    page.locator('[data-page-cat="ledger"]').click()
+    page.wait_for_timeout(100)
     e28.evaluate("el => el.scrollIntoView({behavior: 'instant', block: 'center'})")
     e28.locator("summary").click()
 
@@ -404,10 +531,12 @@ def run_interactive_desktop_checks(page, base_url: str) -> dict[str, dict[str, o
         "e28_jump_ok": e28_jump_ok,
     }
 
-    # 3. GEM (/gem/)
+    # 3. GEM (/gem/) - Rule of 3 Tabs: Workspace | Security | Install
     page.goto(f"{base_url}/gem/", wait_until="networkidle")
     page.wait_for_timeout(300)
-    # Interactive 3-Column Visual Stage tour + Standard AI Chat vs. GEM + 4 Core Workflows
+    gem_cat_labels = page.evaluate("""() => [...document.querySelectorAll('.dm-cat-pills [data-page-cat]')].map(b => b.innerText.trim())""")
+    gem_ws_s3 = measure_rule_of_3_geometry(page)
+    # Interactive 3-Column Visual Stage tour + Standard AI Chat vs. GEM + 4 Core Workflows (Workspace tab)
     page.locator('[data-gem-col="black"]').click()
     col_black_vis = page.locator('[data-gem-col-panel="black"]').is_visible()
     col_blue_hid = not page.locator('[data-gem-col-panel="blue"]').is_visible()
@@ -417,11 +546,6 @@ def run_interactive_desktop_checks(page, base_url: str) -> dict[str, dict[str, o
     why_count = page.locator("#sec-gem-why .gem-why-card").count()
     workflow_count = page.locator("#sec-gem-workflows .gem-workflow-card").count()
 
-    page.locator('[data-gem-os="macos"]').click()
-    macos_visible = page.locator('[data-gem-os-panel="macos"]').is_visible()
-    linux_hidden = not page.locator('[data-gem-os-panel="linux"]').is_visible()
-    page.locator('[data-gem-kit="full"]').click()
-    full_kit_vis = page.locator('[data-gem-kit-panel="full"]').is_visible()
     shot_count = page.locator(".app-shot-frame img").count()
     workspace_widths = page.evaluate("""() => {
         return [...document.querySelectorAll('.app-shot-frame img')].map(img => ({
@@ -431,7 +555,7 @@ def run_interactive_desktop_checks(page, base_url: str) -> dict[str, dict[str, o
         }));
     }""")
     hd_workspace_ok = (
-        len([x for x in workspace_widths if x["attrW"] >= 1200 and x["natW"] >= 1200]) >= 7
+        len([x for x in workspace_widths if x["attrW"] >= 1200 and x["natW"] >= 1200]) >= 8
     )
     page.locator(".app-shot-frame img").first.click()
     page.wait_for_timeout(150)
@@ -439,6 +563,34 @@ def run_interactive_desktop_checks(page, base_url: str) -> dict[str, dict[str, o
     page.keyboard.press("Escape")
     page.wait_for_timeout(150)
     lb_closed = not page.locator(".shot-lightbox").is_visible()
+
+    # Switch to Security tab: verify S_3 symmetry, 5-Model Attack-Vector Explorer & gem-supply-chain-vet.webp
+    page.locator('[data-page-cat="security"]').click()
+    page.wait_for_timeout(200)
+    gem_sec_s3 = measure_rule_of_3_geometry(page)
+    sec_panel_vis = page.locator("#sec-gem-security").is_visible()
+    page.locator('[data-vet-model="model_d"]').click()
+    vet_d_badge = page.locator("#vet-l1-badge").inner_text()
+    vet_d_overall = page.locator("#vet-exp-overall").inner_text()
+    page.locator('[data-vet-model="model_b"]').click()
+    vet_b_badge = page.locator("#vet-l1-badge").inner_text()
+    page.locator('[data-vet-model="model_c"]').click()
+    vet_c_l3 = page.locator("#vet-l3-metric").inner_text()
+    sec_shot_ok = page.evaluate("""() => {
+        const img = document.querySelector('#sec-vet-inspector img');
+        return Boolean(img && img.complete && img.naturalWidth >= 1200);
+    }""")
+    sec_ovf = page.evaluate("() => document.documentElement.scrollWidth - document.documentElement.clientWidth")
+
+    # Switch to Install tab: verify OS/Kit tabs, S_3 symmetry, and 41-row CLI drawer
+    page.locator('[data-page-cat="install"]').click()
+    page.wait_for_timeout(200)
+    gem_inst_s3 = measure_rule_of_3_geometry(page)
+    page.locator('[data-gem-os="macos"]').click()
+    macos_visible = page.locator('[data-gem-os-panel="macos"]').is_visible()
+    linux_hidden = not page.locator('[data-gem-os-panel="linux"]').is_visible()
+    page.locator('[data-gem-kit="full"]').click()
+    full_kit_vis = page.locator('[data-gem-kit-panel="full"]').is_visible()
 
     cli_det = page.locator("details#sec-gem-cli-all")
     cli_summ = page.locator("details#sec-gem-cli-all > summary")
@@ -452,15 +604,28 @@ def run_interactive_desktop_checks(page, base_url: str) -> dict[str, dict[str, o
 
     checks["gem_workbench_interactive"] = {
         "passed": (
-            col_black_vis
+            gem_cat_labels == ["Workspace", "Security", "Install"]
+            and gem_ws_s3["pillCount"] == 3
+            and gem_ws_s3["deltaPill"] <= 2.0
+            and gem_ws_s3["s3Score"] >= 0.95
+            and gem_sec_s3["s3Score"] >= 0.95
+            and gem_inst_s3["s3Score"] >= 0.95
+            and col_black_vis
             and col_blue_hid
             and col_pink_vis
             and why_count == 3
             and workflow_count == 4
+            and sec_panel_vis
+            and "11 CRITICAL" in vet_d_badge
+            and "0 TOKENS" in vet_d_overall
+            and "0 CRITICAL FP" in vet_b_badge
+            and "AUROC 1.0000" in vet_c_l3
+            and sec_shot_ok
+            and sec_ovf <= 2
             and macos_visible
             and linux_hidden
             and full_kit_vis
-            and shot_count == 10
+            and shot_count == 11
             and hd_workspace_ok
             and lb_open
             and lb_closed
@@ -469,7 +634,10 @@ def run_interactive_desktop_checks(page, base_url: str) -> dict[str, dict[str, o
             and cli_rows == 41
             and cli_ovf <= 2
         ),
+        "tabs": gem_cat_labels,
+        "s3": {"workspace": gem_ws_s3, "security": gem_sec_s3, "install": gem_inst_s3},
         "col_tour": [col_black_vis, col_blue_hid, col_pink_vis],
+        "vet_explorer": [vet_d_badge, vet_d_overall, vet_b_badge, vet_c_l3, sec_shot_ok],
         "why_count": why_count,
         "workflow_count": workflow_count,
         "shot_count": shot_count,
@@ -573,7 +741,9 @@ def main() -> int:
                         if not mob_opt or mob_opt["count"] != 3 or not mob_opt["topsIncreasing"] or not mob_opt["imgsOk"]:
                             failures.append(f"mobile /: option cards stacking check failed {mob_opt}")
                     if vp_name == "mobile" and route == "/research/":
-                        for did in ("sec-ti-catalog", "sec-omr-archive"):
+                        for cat_key, did in (("benchmarks", "sec-ti-catalog"), ("ledger", "sec-omr-archive")):
+                            page.locator(f'[data-page-cat="{cat_key}"]').click()
+                            page.wait_for_timeout(100)
                             det = page.locator(f"details#{did}")
                             summ = page.locator(f"details#{did} > summary")
                             summ.scroll_into_view_if_needed()
@@ -585,6 +755,13 @@ def main() -> int:
                             if not (mob_open and mob_closed and mob_ovf <= 2):
                                 failures.append(f"mobile /research/ drawer {did} failed: open={mob_open} closed={mob_closed} ovf={mob_ovf}")
                     if vp_name == "mobile" and route == "/gem/":
+                        page.locator('[data-page-cat="security"]').click()
+                        page.wait_for_timeout(120)
+                        mob_sec_ovf = page.evaluate("() => document.documentElement.scrollWidth - document.documentElement.clientWidth")
+                        if mob_sec_ovf > 2:
+                            failures.append(f"mobile /gem/#security overflow {mob_sec_ovf}px")
+                        page.locator('[data-page-cat="install"]').click()
+                        page.wait_for_timeout(120)
                         det = page.locator("details#sec-gem-cli-all")
                         summ = page.locator("details#sec-gem-cli-all > summary")
                         summ.scroll_into_view_if_needed()

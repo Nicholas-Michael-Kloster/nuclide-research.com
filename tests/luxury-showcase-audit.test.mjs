@@ -66,7 +66,8 @@ const EXPECTED_GEM_SHOTS = [
   "gem-column-shuffle.webp",
   "gem-setup-dialog.webp",
   "gem-starter-kits-guides.webp",
-  "gem-dual-layer-inspector.webp"
+  "gem-dual-layer-inspector.webp",
+  "gem-supply-chain-vet.webp"
 ];
 
 const ALLOWED_PUBLIC_REPOS = [
@@ -364,12 +365,33 @@ test("All 29 OMR entries (001-029), 30 Counterexamples (F1-F30), Entry 023/024/0
     assert.equal(txt.includes("Awaiting SHA-384 Seal"), false, `${label} must not contain stale 'Awaiting SHA-384 Seal'`);
   }
 
-  // Milestone 2 checks: MonoLisa CSS stack without bundled MonoLisa fonts, 16/16 TI EdgeAI catalog, OMR archive, and lockstep parity
+  // Milestone 2 + Rule of 3 checks: MonoLisa CSS stack without bundled MonoLisa fonts, Rule of 3 harmonic tokens, 16/16 TI EdgeAI catalog, OMR archive, and lockstep parity
   const cssStr = fs.readFileSync(path.join(REPO_ROOT, "luxury.css"), "utf8");
   assert.ok(/--font-mono:\s*"MonoLisa"/i.test(cssStr), "luxury.css --font-mono must prepend \"MonoLisa\"");
   assert.ok(/tabular-nums\s+slashed-zero/.test(cssStr), "luxury.css must declare tabular-nums slashed-zero");
+  for (const r3Tok of [
+    "--r3-unit: 8px;",
+    "--r3-triad: 24px;",
+    "--r3-ratio: 1.259921;",
+    "--r3-phi: 1.618;",
+    "--rail-max: 1320px;",
+    "--space-grid: var(--r3-triad);",
+    "minmax(0, 31fr) minmax(0, 19fr)"
+  ]) {
+    assert.ok(cssStr.includes(r3Tok), `luxury.css missing Rule of 3 geometric token: ${r3Tok}`);
+  }
   const fontFiles = fs.readdirSync(path.join(REPO_ROOT, "assets/fonts"));
   assert.equal(fontFiles.some((f) => /MonoLisa.*\.woff2/i.test(f)), false, "assets/fonts/ must not contain MonoLisa*.woff2");
+
+  // Exact Rule of 3 subpage category tabs on /research/ and /gem/
+  const resTabLabels = [...researchHtml.matchAll(/<button\b[^>]*data-page-cat="[^"]+"[^>]*>([\s\S]*?)<\/button>/gi)].map((m) =>
+    m[1].replace(/<[^>]+>/g, "").trim()
+  );
+  assert.deepEqual(resTabLabels, ["Overview", "Benchmarks", "Ledger"], "research/index.html must expose exact 3 category tabs");
+  const gemTabLabels = [...gemHtml.matchAll(/<button\b[^>]*data-page-cat="[^"]+"[^>]*>([\s\S]*?)<\/button>/gi)].map((m) =>
+    m[1].replace(/<[^>]+>/g, "").trim()
+  );
+  assert.deepEqual(gemTabLabels, ["Workspace", "Security", "Install"], "gem/index.html must expose exact 3 category tabs");
 
   for (const tok of [
     'class="omr-filtration-svg"',
@@ -454,6 +476,16 @@ test("All 29 OMR entries (001-029), 30 Counterexamples (F1-F30), Entry 023/024/0
     'id="sec-gem-cli-all"',
     'id="sec-gem-why"',
     'id="sec-gem-workflows"',
+    'id="sec-gem-security"',
+    'id="sec-vet-explorer"',
+    'data-vet-model="model_c"',
+    'data-vet-model="model_d"',
+    "a1075d60",
+    "1.0000 AUROC",
+    "F29",
+    "F30",
+    "XK-9417-ORBIT",
+    "Goldwasser",
     'data-gem-col="blue"',
     'data-gem-col="black"',
     'data-gem-col="pink"'
