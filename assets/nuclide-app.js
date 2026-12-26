@@ -493,7 +493,7 @@
   }
 
   function initShotLightbox() {
-    var imgs = document.querySelectorAll(".app-shot-frame img");
+    var imgs = document.querySelectorAll(".app-shot-frame img, .gem-hero-stage-shot img, .gem-spotlight-shot img, .dm-option-media img");
     if (!imgs.length) return;
 
     var overlay = null;
@@ -564,7 +564,7 @@
       (function (img) {
         img.setAttribute("tabindex", "0");
         img.setAttribute("title", "Click to enlarge");
-        var card = img.closest(".shot-card, .gem-workflow-card, .gem-stage-card");
+        var card = img.closest(".shot-card, .gem-workflow-card, .gem-stage-card, .dm-option-card, .gem-hero-stage, .gem-spotlight");
         var h3 = card ? card.querySelector("h3") : null;
         var label = (h3 && h3.textContent) ? h3.textContent.trim() : (img.alt || "Interface view");
         img.addEventListener("click", function () { openImgBox(img.src, label); });
@@ -1404,11 +1404,46 @@
     renderModel("model_c");
   }
 
+  function initHomeHeroStage() {
+    var stage = document.querySelector("[data-gem-hero-stage]");
+    if (!stage) return;
+    var tabs = stage.querySelectorAll("[data-hero-view]");
+    var panels = stage.querySelectorAll("[data-hero-panel]");
+    if (!tabs.length || !panels.length) return;
+
+    function selectHero(key) {
+      for (var i = 0; i < tabs.length; i += 1) {
+        var on = tabs[i].getAttribute("data-hero-view") === key;
+        tabs[i].classList.toggle("is-active", on);
+        tabs[i].setAttribute("aria-selected", on ? "true" : "false");
+      }
+      for (var p = 0; p < panels.length; p += 1) {
+        panels[p].hidden = panels[p].getAttribute("data-hero-panel") !== key;
+      }
+    }
+
+    for (var t = 0; t < tabs.length; t += 1) {
+      (function (btn, idx) {
+        btn.addEventListener("click", function () {
+          selectHero(btn.getAttribute("data-hero-view") || "inspect");
+        });
+        btn.addEventListener("keydown", function (ev) {
+          if (ev.key !== "ArrowRight" && ev.key !== "ArrowLeft") return;
+          ev.preventDefault();
+          var nextIdx = (idx + (ev.key === "ArrowRight" ? 1 : tabs.length - 1)) % tabs.length;
+          tabs[nextIdx].focus();
+          selectHero(tabs[nextIdx].getAttribute("data-hero-view") || "inspect");
+        });
+      })(tabs[t], t);
+    }
+  }
+
   function bootAll() {
     initScrollReveal();
     initPageCategoryTabs();
     initSubpagePills();
     initHomeScrollHeader();
+    initHomeHeroStage();
     initMobileNavDrawer();
     initEditorialShortcuts();
     initCopyHandlers();

@@ -121,7 +121,8 @@ test("Edge router serves all three 1200x630 PNG social cards and rewrites Google
     const out = rewriteSocialHeadHtml(fakeGoogleSitesHtml, routePath);
     assert.equal(out.includes("sitesv-images-rt"), false, `${routePath} must strip bare Google Sites favicon og:image`);
     assert.equal(out.includes('<meta property="og:title" content="Home">'), false, `${routePath} must strip bare Home og:title`);
-    assert.ok(out.includes(`<title>${meta.title}</title>`), `${routePath} missing rewritten title`);
+    const escTitle = meta.title.replaceAll("&", "&amp;");
+    assert.ok(out.includes(`<title>${escTitle}</title>`), `${routePath} missing rewritten title`);
     assert.ok(out.includes(`<meta property="og:image" content="${meta.image}">`), `${routePath} missing rewritten og:image`);
     assert.ok(out.includes(`?v=${SOCIAL_CARD_VERSION}`), `${routePath} og:image must include cache-buster query string`);
     assert.ok(out.includes('<meta name="twitter:card" content="summary_large_image">'), `${routePath} missing twitter:card`);

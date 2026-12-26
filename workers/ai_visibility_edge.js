@@ -16,7 +16,7 @@
 export const INDEXNOW_KEY = "nuclide-indexnow-2026-4a9c7e1b8f0d";
 export const OMR_MIRROR_ORIGIN = "https://omr.nuclide-research.com";
 export const WWW_ORIGIN = "https://www.nuclide-research.com";
-export const SOCIAL_CARD_VERSION = "20261226";
+export const SOCIAL_CARD_VERSION = "20261226b";
 export const DEFAULT_STATIC_MIRROR =
   "https://raw.githubusercontent.com/Nicholas-Michael-Kloster/nuclide-research.com/main";
 
@@ -103,31 +103,31 @@ const SCRIPT_CLOSE_RE = new RegExp("<" + "/script", "gi");
 
 export const ROUTE_SOCIAL_META = Object.freeze({
   "/": Object.freeze({
-    title: "Nuclide Research | Researching LLMs with GEM",
+    title: "GEM by Nuclide Research | Inspect, Operate, Secure",
     description:
-      "Open Weights & Open Security. Measure when AI models are guessing, catch silent errors across independent families, and vet open-weight fine-tunes locally with GEM.",
+      "Every chat box hides when AI is guessing. GEM unites live output optics, your coding agents, a :8790 prompt intercept proxy, 4-layer backdoor vetting, and a machine-native web engine.",
     url: `${WWW_ORIGIN}/`,
     image: `${WWW_ORIGIN}/og-image-1200x630.png?v=${SOCIAL_CARD_VERSION}`,
     imageAlt:
-      "Nuclide Research social card featuring Researching LLMs with GEM, Open Weights & Open Security, and the three-column GEM optical workbench"
+      "GEM by Nuclide Research social card featuring Inspect, Operate, Secure and live glowing caustic output optics beside Claude Code"
   }),
   "/research": Object.freeze({
-    title: "Research | Nuclide Research",
+    title: "GEM Benchmarks & Proofs | Nuclide Research",
     description:
-      "Pre-registered probability optics, 55 SymPy proofs, 32 sealed entries (001-032), 35 counterexamples (F1-F35), and 60 tested checkpoints across text, code, speech, vision, and edge ONNX.",
+      "Verification benchmarks behind GEM: 55 SymPy proofs, 32 SHA-384 sealed entries (001-032), 35 counterexamples (F1-F35), and 60 tested checkpoints across text, code, speech, vision, garak, and edge ONNX.",
     url: `${WWW_ORIGIN}/research/`,
     image: `${WWW_ORIGIN}/og-research-1200x630.png?v=${SOCIAL_CARD_VERSION}`,
     imageAlt:
-      "Nuclide Research Operational Metacognition social card highlighting 55 SymPy proofs, 60 tested models, and Entries 001 to 032 benchmark AUROC"
+      "GEM Benchmarks and Proofs social card highlighting 55 SymPy proofs, 60 tested models, and Entries 028 to 032 verification results"
   }),
   "/gem": Object.freeze({
-    title: "GEM | Nuclide Research",
+    title: "GEM Features & Install | Nuclide Research",
     description:
-      "LLM Research Dashboard giving you frontier insight. Native Linux, macOS, and Windows desktop workbench with live probability optics, Tri-Plane Web Engine, and 4-layer gem-dashboard vet security.",
+      "Inspect, Operate, Secure. Native Linux, macOS, and Windows desktop workbench with live output optics, Tri-Plane Web Engine, :8790 intercept proxy, and 4-layer gem-dashboard vet security.",
     url: `${WWW_ORIGIN}/gem/`,
     image: `${WWW_ORIGIN}/og-gem-1200x630.png?v=${SOCIAL_CARD_VERSION}`,
     imageAlt:
-      "GEM v2.6.2 LLM Research Dashboard social card showing the three-column optical workbench, Tri-Plane Web Engine, and 4-layer gem-dashboard vet supply-chain security"
+      "GEM Features and Install social card showing Inspect, Operate, Secure, the Tri-Plane Web Engine, and 4-layer gem-dashboard vet supply-chain security"
   })
 });
 

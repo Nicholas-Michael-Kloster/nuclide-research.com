@@ -20,6 +20,7 @@ from playwright.sync_api import sync_playwright
 REPO_ROOT = Path(__file__).resolve().parent.parent
 FONT_WOFF2 = REPO_ROOT / "assets" / "fonts" / "google-sans-flex.woff2"
 SHOT_THREE_COL = REPO_ROOT / "assets" / "screenshots" / "gem-three-column.webp"
+SHOT_DUAL_OPTICS = REPO_ROOT / "assets" / "screenshots" / "gem-dual-layer-inspector.webp"
 SHOT_VET = REPO_ROOT / "assets" / "screenshots" / "gem-supply-chain-vet.webp"
 ART_LANDSCAPE = REPO_ROOT / "assets" / "art" / "story-science-landscape.webp"
 ART_RIDGES = REPO_ROOT / "assets" / "art" / "story-ti-ridges.webp"
@@ -143,7 +144,8 @@ h1.gem-h1 {
   gap: 4px;
 }
 .blue { color: #60A5FA; }
-.amp { color: #E5E7EB; font-weight: 400; margin: 0 3px; }
+.white { color: #F8F9FA; }
+.amp { color: #6B7280; font-weight: 400; margin: 0 5px; }
 .pink { color: #F472B6; }
 .dek {
   font-size: 18px;
@@ -427,32 +429,32 @@ def _build_home_html(font_uri: str, shot_uri: str) -> str:
           <span class="route-tag">GEM v2.6.2</span>
         </div>
         <div class="copy-stack">
-          <h1>Researching LLMs with GEM</h1>
-          <div class="motto"><span class="blue">Open Weights</span> <span class="amp">&amp;</span> <span class="pink">Open Security</span></div>
-          <p class="dek">Measure when AI models are guessing, catch silent errors across independent families, and vet open-weight fine-tunes locally.</p>
+          <h1 class="gem-h1">GEM</h1>
+          <div class="motto"><span class="blue">Inspect</span> <span class="amp">&middot;</span> <span class="white">Operate</span> <span class="amp">&middot;</span> <span class="pink">Secure</span></div>
+          <p class="dek">Every chat box hides when AI is guessing. Live output optics, shared coding agents, :8790 prompt interception, backdoor vetting, and a machine-native web engine.</p>
           <div class="chips">
-            <span class="chip"><span class="dot dot-blue"></span>60 Tested Models</span>
-            <span class="chip"><span class="dot dot-white"></span>32 Sealed Entries</span>
-            <span class="chip"><span class="dot dot-pink"></span>4-Layer Backdoor Vetting</span>
+            <span class="chip"><span class="dot dot-blue"></span>Linux · macOS · Windows</span>
+            <span class="chip"><span class="dot dot-white"></span>Tri-Plane Web Engine</span>
+            <span class="chip"><span class="dot dot-pink"></span>215/215 Tests Pass</span>
           </div>
         </div>
         <div class="domain-bar">
           <span class="domain-host">www.nuclide-research.com</span>
-          <span>SHA-384 Verified · Offline Reproducible</span>
+          <span>63,766 ev/s SHA-384 WAL · 46 CLI Commands</span>
         </div>
       </div>
       <div class="right-col">
         <div class="stage-frame">
           <div class="frame-chrome">
             <div class="frame-bars"><span class="bar-b"></span><span class="bar-k"></span><span class="bar-p"></span></div>
-            <span class="frame-title">GEM v2.6.2 · Tri-Plane Optical Workbench</span>
+            <span class="frame-title">GEM v2.6.2 · Shared Agent Terminal + Caustic Optics</span>
           </div>
           <div class="frame-media">
             <img src="{shot_uri}" alt="">
           </div>
           <div class="frame-foot">
-            <span><strong>Shared Terminal</strong> + Live Probability Optics</span>
-            <span class="badge-pill">Linux · macOS · Win</span>
+            <span><strong>Claude Code / agy / Codex</strong> + Live Output Optics</span>
+            <span class="badge-pill">Native · Local-First</span>
           </div>
         </div>
       </div>
@@ -468,16 +470,16 @@ def _build_research_html(font_uri: str, art_uri: str) -> str:
         <div class="brand-row">
           {_gem_emblem_svg(34)}
           <span class="brand-name">Nuclide Research</span>
-          <span class="route-tag">Research Ledger</span>
+          <span class="route-tag">GEM Benchmarks</span>
         </div>
         <div class="copy-stack">
-          <h1>Operational Metacognition</h1>
+          <h1>Benchmarks &amp; Proofs</h1>
           <div class="motto"><span class="blue">55 SymPy Proofs</span> <span class="amp">&middot;</span> <span class="pink">60 Tested Models</span></div>
-          <p class="dek">Pre-registered probability optics, cross-family conformal routing, and 35 honest counterexamples across text, code, speech, vision, and edge ONNX.</p>
+          <p class="dek">Pre-registered verification behind GEM: 32 SHA-384 sealed studies and 35 logged counterexamples (F1-F35) across text, code, speech, vision, garak, and edge ONNX.</p>
           <div class="chips">
-            <span class="chip"><span class="dot dot-blue"></span>32 Sealed Entries</span>
-            <span class="chip"><span class="dot dot-white"></span>F1-F35 Counterexamples</span>
-            <span class="chip"><span class="dot dot-pink"></span>Zero-Logprob VPIN</span>
+            <span class="chip"><span class="dot dot-blue"></span>81:0 Local · 32:2 Cloud</span>
+            <span class="chip"><span class="dot dot-white"></span>F1-F35 Logged Limits</span>
+            <span class="chip"><span class="dot dot-pink"></span>1.0000 Backdoor AUROC</span>
           </div>
         </div>
         <div class="domain-bar">
@@ -489,7 +491,7 @@ def _build_research_html(font_uri: str, art_uri: str) -> str:
         <div class="stage-frame">
           <div class="frame-chrome">
             <div class="frame-bars"><span class="bar-b"></span><span class="bar-k"></span><span class="bar-p"></span></div>
-            <span class="frame-title">SEALED EMPIRICAL RECORD · ENTRIES 001-032</span>
+            <span class="frame-title">VERIFIED RECORD BEHIND GEM · ENTRIES 001-032</span>
           </div>
           <div class="res-art-top">
             <img src="{art_uri}" alt="">
@@ -497,24 +499,24 @@ def _build_research_html(font_uri: str, art_uri: str) -> str:
           <div class="res-proof-rows">
             <div class="proof-row row-pink">
               <div class="proof-label">
+                <span class="proof-kicker">Entry 032 · NVIDIA garak v0.18.0</span>
+                <span class="proof-name">3-Family Defense Lift (23:0 Holm)</span>
+              </div>
+              <span class="proof-val">42.9% -&gt; 96.0%</span>
+            </div>
+            <div class="proof-row row-blue">
+              <div class="proof-label">
                 <span class="proof-kicker">Entry 029 · Open-Weight Security</span>
                 <span class="proof-name">Cross-Family Tool VPIN (336 Runs)</span>
               </div>
               <span class="proof-val">1.0000 AUROC</span>
             </div>
-            <div class="proof-row row-blue">
+            <div class="proof-row row-white">
               <div class="proof-label">
                 <span class="proof-kicker">Entry 028 · TI EdgeAI ONNX</span>
                 <span class="proof-name">18 Official Edge-Camera Models</span>
               </div>
               <span class="proof-val">0.9475 AUROC</span>
-            </div>
-            <div class="proof-row row-white">
-              <div class="proof-label">
-                <span class="proof-kicker">Entry 027 · Non-MCQ Free-Form</span>
-                <span class="proof-name">GSM8K + HumanEval (0 Logprobs)</span>
-              </div>
-              <span class="proof-val">0.9182 AUROC</span>
             </div>
           </div>
         </div>
@@ -534,16 +536,13 @@ def _build_gem_html(font_uri: str, shot_uri: str, vet_uri: str) -> str:
           <span class="route-tag">GEM v2.6.2</span>
         </div>
         <div class="copy-stack">
-          <h1 class="gem-h1">GEM</h1>
-          <div class="motto motto-stack">
-            <span class="blue">LLM Research Dashboard</span>
-            <span class="pink">Giving You Frontier Insight</span>
-          </div>
-          <p class="dek">Native desktop workbench streaming live probability optics beside your everyday terminal, with 4-layer open-weight fine-tune backdoor vetting.</p>
+          <h1 class="gem-h1">GEM Features</h1>
+          <div class="motto"><span class="blue">Inspect</span> <span class="amp">&middot;</span> <span class="white">Operate</span> <span class="amp">&middot;</span> <span class="pink">Secure</span></div>
+          <p class="dek">Native desktop workbench streaming live output optics beside your terminal, with the Tri-Plane Web Engine, :8790 intercept proxy, and 4-layer fine-tune backdoor vetting.</p>
           <div class="chips">
-            <span class="chip"><span class="dot dot-blue"></span>Workspace &amp; Optics</span>
+            <span class="chip"><span class="dot dot-blue"></span>15 Live Views</span>
             <span class="chip"><span class="dot dot-pink"></span>gem-dashboard vet</span>
-            <span class="chip"><span class="dot dot-white"></span>215/215 Tests Pass</span>
+            <span class="chip"><span class="dot dot-white"></span>46 CLI Commands</span>
           </div>
         </div>
         <div class="domain-bar">
@@ -610,11 +609,12 @@ def _launch_chromium(p):
 def render_all() -> None:
     font_uri = _b64_uri(FONT_WOFF2, "font/woff2")
     shot_uri = _b64_uri(SHOT_THREE_COL, "image/webp")
+    dual_uri = _b64_uri(SHOT_DUAL_OPTICS, "image/webp")
     vet_uri = _b64_uri(SHOT_VET, "image/webp")
     art_uri = _b64_uri(ART_LANDSCAPE, "image/webp")
 
     specs = [
-        ("og-image-1200x630.png", _build_home_html(font_uri, shot_uri)),
+        ("og-image-1200x630.png", _build_home_html(font_uri, dual_uri)),
         ("og-research-1200x630.png", _build_research_html(font_uri, art_uri)),
         ("og-gem-1200x630.png", _build_gem_html(font_uri, shot_uri, vet_uri)),
     ]

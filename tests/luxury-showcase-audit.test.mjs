@@ -46,9 +46,9 @@ const DELETED_LEGACY_PATHS = [
 ];
 
 const EXPECTED_NAV = [
-  "Home",
-  "Research",
-  "GEM"
+  "GEM",
+  "Features",
+  "Benchmarks"
 ];
 
 const REQUIRED_CONSTITUTIONAL =
@@ -70,7 +70,8 @@ const EXPECTED_GEM_SHOTS = [
   "gem-supply-chain-vet.webp",
   "gem-baobab-sunburst.webp",
   "gem-explain-anything.webp",
-  "gem-gemz-rome-os.webp"
+  "gem-gemz-rome-os.webp",
+  "gem-web-engine.webp"
 ];
 
 const ALLOWED_PUBLIC_REPOS = [
@@ -128,7 +129,7 @@ test("Clean-slate 3-route OMR + GEM structure: exact HTML routes, all retired pa
 
   const shotsDir = path.join(REPO_ROOT, "assets", "screenshots");
   const actualShots = fs.readdirSync(shotsDir).sort();
-  assert.deepEqual(actualShots, [...EXPECTED_GEM_SHOTS].sort(), "assets/screenshots must contain strictly the 14 GEM v2.6.2 WebP views");
+  assert.deepEqual(actualShots, [...EXPECTED_GEM_SHOTS].sort(), "assets/screenshots must contain strictly the 15 GEM v2.6.2 WebP views");
   for (const shot of EXPECTED_GEM_SHOTS) {
     assert.ok(fs.statSync(path.join(shotsDir, shot)).size > 1000, `GEM view ${shot} is unexpectedly small`);
   }
@@ -461,18 +462,20 @@ test("All 29 OMR entries (001-029), 30 Counterexamples (F1-F30), Entry 023/024/0
   const featuredCeMatch = appJs.match(/var FEATURED_CE\s*=\s*\{([\s\S]*?)\};/);
   assert.ok(featuredCeMatch && /\bF29\s*:\s*true\b/.test(featuredCeMatch[1]) && /\bF30\s*:\s*true\b/.test(featuredCeMatch[1]) && /\bF31\s*:\s*true\b/.test(featuredCeMatch[1]) && /\bF32\s*:\s*true\b/.test(featuredCeMatch[1]) && /\bF33\s*:\s*true\b/.test(featuredCeMatch[1]) && /\bF34\s*:\s*true\b/.test(featuredCeMatch[1]) && /\bF35\s*:\s*true\b/.test(featuredCeMatch[1]), "assets/nuclide-app.js FEATURED_CE must include F29-F35");
 
-  assert.ok(homeHtml.includes("assets/screenshots/gem-three-column.webp"), "index.html missing Meet GEM spotlight view");
-  assert.ok(homeHtml.includes("Browse Model Registry"), "index.html missing Browse Model Registry link");
+  assert.ok(homeHtml.includes("assets/screenshots/gem-dual-layer-inspector.webp"), "index.html missing Hero Stage GEM view");
+  assert.ok(homeHtml.includes("assets/screenshots/gem-web-engine.webp"), "index.html missing GEM Web Engine spotlight view");
+  assert.ok(homeHtml.includes("View Benchmarks &amp; Proofs"), "index.html missing Benchmarks & Proofs verification link");
 
   for (const tok of [
     "Everyone uses AI. Now everyone can shape AI.",
-    "LLM Research Dashboard",
-    "Giving You Frontier Insight",
+    "Inspect",
+    "Operate",
+    "Secure",
     "data-gem-os=\"linux\"",
     "data-gem-os=\"macos\"",
     "data-gem-os=\"windows\"",
     "data-copy-prompt=\"install\"",
-    "143/143 PASS",
+    "215/215 PASS",
     "gem-dashboard vet",
     "gem-dashboard preempt",
     "Dual-Layer Diagnostic Inspector",
@@ -481,6 +484,7 @@ test("All 29 OMR entries (001-029), 30 Counterexamples (F1-F30), Entry 023/024/0
     "GUARD.ACC",
     "63,766.4 ev/s",
     "assets/screenshots/gem-three-column.webp",
+    "assets/screenshots/gem-web-engine.webp",
     "v2.6.2",
     "os-download-grid",
     "os-svg-linux",
@@ -596,7 +600,7 @@ test("All 3 HTML pages preserve v52-editorial Obsidian Dark design system, stric
   }
 });
 
-test("Homepage / preserves Obsidian Dark hero, floating switcher/drawer, 4-card GEM/OMR systems carousel, 3-card research feed, zero ellipses/ultra-media, and inline SVG visuals", () => {
+test("Homepage / preserves Obsidian Dark GEM product launch layout, interactive Blue/Black/Pink stage, 7 live GEM views, 2x2 feature bento, 4-OS download band, and zero forbidden phrasing", () => {
   const homeHtml = fs.readFileSync(path.join(REPO_ROOT, "index.html"), "utf8");
   const cssStr = fs.readFileSync(path.join(REPO_ROOT, "luxury.css"), "utf8");
   for (const tok of [
@@ -605,36 +609,36 @@ test("Homepage / preserves Obsidian Dark hero, floating switcher/drawer, 4-card 
     "data-eco-menu",
     "data-nav-drawer",
     "dm-hero-fullbleed",
-    "Researching LLMs with GEM",
-    "Explore GEM",
-    "Read research",
+    "data-gem-hero-stage",
+    'data-hero-view="inspect"',
+    'data-hero-view="operate"',
+    'data-hero-view="secure"',
+    "Download GEM v2.6.2",
+    "Explore All 15 Views",
     "dm-option-cards",
     "opt-blue",
     "opt-black",
     "opt-pink",
-    "assets/art/opt-blue-hypercube.webp",
-    "assets/art/opt-black-phase-field.webp",
-    "assets/art/opt-pink-spiral.webp",
-    "assets/art/story-ti-ridges.webp",
-    "assets/art/story-freeform-constellation.webp",
-    "assets/art/story-science-landscape.webp",
+    "assets/screenshots/gem-dual-layer-inspector.webp",
+    "assets/screenshots/gem-explain-anything.webp",
+    "assets/screenshots/gem-supply-chain-vet.webp",
+    "assets/screenshots/gem-baobab-sunburst.webp",
+    "assets/screenshots/gem-column-shuffle.webp",
+    "assets/screenshots/gem-frontier-lab.webp",
+    "assets/screenshots/gem-web-engine.webp",
     "motto-blue",
+    "motto-black",
     "motto-pink",
-    "Open Weights",
-    "Open Security",
-    "32 pre-registered entries",
-    "35 counterexamples logged",
+    "Inspect",
+    "Operate",
+    "Secure",
     "dm-systems-track",
-    "dm-research-feed",
+    "sec-home-download",
+    "os-download-grid",
+    "gem-proof-bar",
     "dm-footer"
   ]) {
     assert.ok(homeHtml.includes(tok), `index.html missing required token: ${tok}`);
-  }
-
-  const feedMatch = homeHtml.match(/<div class="dm-research-feed">([\s\S]*?)<\/div><\/div><\/section>/);
-  assert.ok(feedMatch, "index.html missing .dm-research-feed");
-  for (const entryLabel of ["Entry 032", "Entry 031", "Entry 029"]) {
-    assert.ok(feedMatch[1].includes(entryLabel), `dm-research-feed missing ${entryLabel}`);
   }
 
   for (const [label, txt] of [["luxury.css", cssStr]]) {
@@ -647,7 +651,10 @@ test("Homepage / preserves Obsidian Dark hero, floating switcher/drawer, 4-card 
     ["free tag", /\(free\)/i],
     ["open prefix fluff", /\bopen\s+(?:tools|papers|research|software|downloads|hardware)\b/i],
     ["screenshots label", /\bscreenshots\b/i],
-    ["pretentious jargon", /\b(?:compendium|corpora?|treatise|inventory|telemetry|artifacts?)\b/i]
+    ["pretentious jargon", /\b(?:compendium|corpora?|treatise|inventory|telemetry|artifacts?)\b/i],
+    ["retired motto", /\bOpen\s+Security\b/i],
+    ["retired lockup", /Giving\s+You\s+Frontier\s+Insight/i],
+    ["informal slang", /\b(?:confident\s+bluffs?|plain-English|Live\s+Confidence\s+Meter)\b/i]
   ];
   for (const rel of EXPECTED_HTML_PAGES) {
     const htmlStr = fs.readFileSync(path.join(REPO_ROOT, rel), "utf8");

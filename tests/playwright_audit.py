@@ -20,7 +20,7 @@ ROUTES = [
     ("research", "/research/"),
     ("gem", "/gem/"),
 ]
-EXPECTED_NAV = ["Home", "Research", "GEM"]
+EXPECTED_NAV = ["GEM", "Features", "Benchmarks"]
 VIEWPORTS = [
     ("desktop", 1440, 900),
     ("mobile", 390, 844),
@@ -73,6 +73,7 @@ def measure_rule_of_3_geometry(page) -> dict[str, object]:
 
         const triadSelectors = [
             '.dm-option-cards',
+            '.os-quick-strip',
             '.dm-research-feed',
             '.how-steps-grid',
             '.gem-why-grid',
@@ -197,12 +198,21 @@ def run_interactive_desktop_checks(page, base_url: str) -> dict[str, dict[str, o
             railDeltaPx: Math.abs(hdrLeft - contLeft),
             chartPlaceholderCount: document.querySelectorAll('.dm-hero-specimen-svg, .dm-sys-svg, .dm-res-svg').length,
             sysMaxWords: sysTaglines.length ? Math.max(...sysTaglines) : 99,
-            researchCount: document.querySelectorAll('.dm-research-feed .dm-res-card').length,
-            resMaxWords: resTitles.length ? Math.max(...resTitles) : 99,
+            heroStageWidth: document.querySelector('.gem-hero-stage-shot img')?.naturalWidth || 0,
+            osDownloadCount: document.querySelectorAll('#sec-home-download .os-card').length,
             spotlightWidth: document.querySelector('.gem-spotlight-shot img')?.naturalWidth || 0,
             footerVisible: Boolean(document.querySelector('footer.dm-footer')),
         };
     }""")
+
+    # Verify Interactive Blue / Black / Pink Hero Stage tab switching
+    page.locator('[data-hero-view="operate"]').click()
+    hero_op_vis = page.locator('[data-hero-panel="operate"]').is_visible()
+    hero_in_hid = not page.locator('[data-hero-panel="inspect"]').is_visible()
+    page.locator('[data-hero-view="secure"]').click()
+    hero_sec_vis = page.locator('[data-hero-panel="secure"]').is_visible()
+    page.locator('[data-hero-view="inspect"]').click()
+    hero_in_back = page.locator('[data-hero-panel="inspect"]').is_visible()
 
     page.locator("[data-eco-toggle]").click()
     eco_open = page.locator("[data-eco-menu]").is_visible()
@@ -227,7 +237,7 @@ def run_interactive_desktop_checks(page, base_url: str) -> dict[str, dict[str, o
             and home_state["surface"] == "gemma-dark"
             and home_state["bodyBg"] == "rgb(11, 11, 13)"
             and home_state["brandText"] == "Nuclide Research"
-            and home_state["h1Text"] == "Researching LLMs with GEM"
+            and home_state["h1Text"] == "GEM"
             and home_state["heroParas"] == 0
             and home_state["heroBadges"] == 0
             and home_state["ellipseCount"] == 0
@@ -244,9 +254,10 @@ def run_interactive_desktop_checks(page, base_url: str) -> dict[str, dict[str, o
             and home_state["railDeltaPx"] <= 2
             and home_state["chartPlaceholderCount"] == 0
             and home_state["sysMaxWords"] <= 7
-            and home_state["researchCount"] == 3
-            and home_state["resMaxWords"] <= 9
+            and home_state["heroStageWidth"] >= 1200
+            and home_state["osDownloadCount"] == 4
             and home_state["spotlightWidth"] >= 1200
+            and hero_op_vis and hero_in_hid and hero_sec_vis and hero_in_back
             and home_state["footerVisible"]
             and eco_open and eco_items == 3 and eco_ext == 0 and eco_closed
             and drawer_open and drawer_rows == 2 and drawer_ext == 0 and drawer_sub and drawer_closed
@@ -669,7 +680,7 @@ def run_interactive_desktop_checks(page, base_url: str) -> dict[str, dict[str, o
             and macos_visible
             and linux_hidden
             and full_kit_vis
-            and shot_count == 14
+            and shot_count == 15
             and hd_workspace_ok
             and lb_open
             and lb_closed
