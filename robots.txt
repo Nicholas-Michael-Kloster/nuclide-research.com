@@ -39,6 +39,9 @@ User-agent: Applebot-Extended
 Allow: /
 Disallow: /tools/
 
+User-agent: Twitterbot
+Allow: /
+
 User-agent: *
 Allow: /
 Disallow: /tools/

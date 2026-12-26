@@ -2246,14 +2246,14 @@ def body_gem(ctx: Ctx) -> str:
         f'<a class="dm-outline-pill" href="{esc(GEM_REPO)}/blob/main/AGENT_QUICKSTART.md" target="_blank" rel="noopener noreferrer">AGENT_QUICKSTART.md</a>'
         f'<a class="dm-outline-pill" href="{esc(GEM_REPO)}/blob/main/RELEASE_NOTES.md" target="_blank" rel="noopener noreferrer">RELEASE_NOTES.md</a>'
         "</div>",
-        meta="46 Subcommands · 14 Proofs · 209/209 PASS",
+        meta="46 Subcommands · 14 Proofs · 215/215 PASS",
         hid="gem-cli-all",
     )
 
     perf_table = _render_table(
         ["Verification Check", "Measured Result"],
         [
-            [("Unit & integration test suite (v2.6.1)", False), ("209/209 PASS across all test suites (0 skipped; Burp engines, Dual-Monitor Pop-Out CLI, Tri-Plane GEM Web Engine, Web Compiler, Merkle Diff, Live Brave Pilot, Repeater, Garak Fuzzer, Linux GTK3, Qt6, macOS Swift, Windows WPF, Dual-Layer Inspector, 4-layer vetter, cot_preempt)", True)],
+            [("Unit & integration test suite (v2.6.1)", False), ("215/215 PASS across all test suites (0 skipped; Burp engines, Dual-Monitor Pop-Out CLI, Tri-Plane GEM Web Engine, Gateway Wire Pipe, 9-Sister Honeycomb Petals & Roundtable Diff, Co-Pilot Glass, SHA-384 Audit Macros, Live Brave Pilot, Repeater, Garak Fuzzer, Linux GTK3, Qt6, macOS Swift, Windows WPF, Dual-Layer Inspector, 4-layer vetter, cot_preempt)", True)],
             [("Stress Tier 1 (50,000 rows, 4 writers)", False), ("63,766.4 ev/s SQLite WAL throughput; 0.008 ms lookup p95; 0 sync errors", True)],
             [("Stress Tier 2 (mid-write crash fuzz)", False), ("recovered=True; rotating .bak preserved; SHA-384 hash chain intact", True)],
             [("Stress Tier 3 (20,000-row live GTK3 burst)", False), ("27.185 ms tick p95; 0.0 MB RSS delta under bounded 64 KB frame cap", True)],
@@ -3721,7 +3721,7 @@ def render_repo_page(slug: str, path: str, active_nav: str, title: str, desc: st
     up = ctx.up
     canon = f"{CANON_WWW}/{'' if slug == 'home' else slug + '/'}"
     og_file, og_alt = SOCIAL_CARDS.get(slug, SOCIAL_CARDS["home"])
-    og_img_url = f"{CANON_WWW}/{og_file}"
+    og_img_url = f"{CANON_WWW}/{og_file}?v=20261226"
     jsonld_str = safe_jsonld(build_route_jsonld(slug, title, desc, today))
 
     head = (
@@ -3893,6 +3893,9 @@ def write_robots_and_ai_discovery(today: str) -> None:
     for bot in AI_CRAWLER_AGENTS:
         rob_lines.extend([f"User-agent: {bot}", "Allow: /", "Disallow: /tools/", ""])
     rob_lines.extend([
+        "User-agent: Twitterbot",
+        "Allow: /",
+        "",
         "User-agent: *",
         "Allow: /",
         "Disallow: /tools/",

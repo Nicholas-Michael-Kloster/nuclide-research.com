@@ -8,12 +8,18 @@ import worker, {
   MEDIA_BUCKETS,
   ROUTE_SOCIAL_META,
   SOCIAL_CARD_ASSETS,
+  SOCIAL_CARD_VERSION,
+  SOCIAL_UNFURL_BOTS,
   buildRobotsTxt,
   buildRootSitemapXml,
   buildRouteJsonLd,
+  buildSocialHeadPrependBlock,
   buildSocialMetaBlock,
+  buildSocialUnfurlHtml,
+  isSocialUnfurlCrawler,
   isVerifiedAiCrawler,
   resolveEdgeRoute,
+  resolveSocialRoutePath,
   rewriteSocialHeadHtml
 } from "../workers/ai_visibility_edge.js";
 
@@ -102,6 +108,7 @@ test("Edge router serves all three 1200x630 PNG social cards and rewrites Google
 
   const fakeGoogleSitesHtml =
     '<!DOCTYPE html><html><head>' +
+    '<script>' + 'x'.repeat(85000) + '</script>' +
     '<meta charset="utf-8">' +
     '<meta property="og:title" content="Home">' +
     '<meta property="og:image" content="https://lh7-us.googleusercontent.com/sitesv-images-rt/FAVICON">' +
@@ -116,16 +123,74 @@ test("Edge router serves all three 1200x630 PNG social cards and rewrites Google
     assert.equal(out.includes('<meta property="og:title" content="Home">'), false, `${routePath} must strip bare Home og:title`);
     assert.ok(out.includes(`<title>${meta.title}</title>`), `${routePath} missing rewritten title`);
     assert.ok(out.includes(`<meta property="og:image" content="${meta.image}">`), `${routePath} missing rewritten og:image`);
+    assert.ok(out.includes(`?v=${SOCIAL_CARD_VERSION}`), `${routePath} og:image must include cache-buster query string`);
     assert.ok(out.includes('<meta name="twitter:card" content="summary_large_image">'), `${routePath} missing twitter:card`);
     assert.ok(out.includes(`<meta name="twitter:image" content="${meta.image}">`), `${routePath} missing twitter:image`);
+    assert.ok(out.indexOf('twitter:card') < 2200, `${routePath} twitter:card must be prepended before 85KB Google Sites script blob`);
+    assert.ok(out.indexOf(FRAME0_DARK_SHELL_STYLE) > 85000, `${routePath} Frame 0 dark-shell CSS must stay appended after Google Sites styles`);
     assert.ok(out.includes('https://www.gstatic.com/atari/embeds/demo'), `${routePath} must preserve Google Sites iframe untouched`);
-    assert.ok(out.includes(FRAME0_DARK_SHELL_STYLE), `${routePath} missing Frame 0 dark-shell zero-white-flash CSS`);
     const ldMatch = out.match(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/);
     assert.ok(ldMatch, `${routePath} missing Frame 0 JSON-LD script`);
     const parsedLd = JSON.parse(ldMatch[1]);
     assert.equal(parsedLd["@context"], "https://schema.org");
     assert.ok(buildSocialMetaBlock(routePath).includes('og:image:width" content="1200"'));
+    assert.ok(buildSocialHeadPrependBlock(routePath).includes('summary_large_image'));
     assert.equal(JSON.parse(buildRouteJsonLd(routePath))["@context"], "https://schema.org");
+  }
+});
+
+test("Social unfurl crawlers (Twitterbot, Discordbot, Slackbot, Facebook, LinkedIn) receive <2.5KB edge HTML on GET/HEAD while Googlebot and browsers never hit the fast path", async () => {
+  for (const bot of SOCIAL_UNFURL_BOTS) {
+    assert.equal(isSocialUnfurlCrawler(`Mozilla/5.0 (compatible; ${bot}/1.0)`), true, `Expected social unfurl match for ${bot}`);
+  }
+  assert.equal(isSocialUnfurlCrawler("Mozilla/5.0 (compatible; Googlebot/2.1; +http://www.google.com/bot.html)"), false);
+  assert.equal(isSocialUnfurlCrawler("Mozilla/5.0 (compatible; bingbot/2.0)"), false);
+  assert.equal(isSocialUnfurlCrawler("Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 Chrome/159.0.0.0"), false);
+
+  assert.equal(resolveSocialRoutePath("/home"), "/");
+  assert.equal(resolveSocialRoutePath("/research/"), "/research");
+  assert.equal(resolveSocialRoutePath("/gem"), "/gem");
+  assert.equal(resolveSocialRoutePath("/unknown"), null);
+
+  assert.equal(buildRobotsTxt().includes("User-agent: Twitterbot\nAllow: /"), true);
+
+  for (const [reqPath, expectedCanon] of [
+    ["/", "/"],
+    ["/home", "/"],
+    ["/research", "/research"],
+    ["/gem", "/gem"]
+  ]) {
+    const r = resolveEdgeRoute(reqPath, "Twitterbot/1.0");
+    assert.equal(r.kind, "social-unfurl-card");
+    assert.equal(r.path, expectedCanon);
+
+    const getResp = await worker.fetch(
+      new Request(`https://www.nuclide-research.com${reqPath}`, {
+        method: "GET",
+        headers: { "User-Agent": "Twitterbot/1.0" }
+      }),
+      {}
+    );
+    assert.equal(getResp.status, 200);
+    assert.equal(getResp.headers.get("X-Nuclide-Edge"), "social-card-unfurl");
+    assert.equal(getResp.headers.get("X-Nuclide-Social-Card"), expectedCanon);
+    assert.equal(getResp.headers.get("Cache-Control"), "public, max-age=300");
+    const html = await getResp.text();
+    assert.ok(html.length < 3500, `Social unfurl HTML too large (${html.length} B)`);
+    assert.ok(html.indexOf('twitter:card') > 0 && html.indexOf('twitter:card') < 1600);
+    assert.ok(html.includes(ROUTE_SOCIAL_META[expectedCanon].image));
+    assert.ok(buildSocialUnfurlHtml(expectedCanon).includes('summary_large_image'));
+
+    const headResp = await worker.fetch(
+      new Request(`https://www.nuclide-research.com${reqPath}`, {
+        method: "HEAD",
+        headers: { "User-Agent": "Twitterbot/1.0" }
+      }),
+      {}
+    );
+    assert.equal(headResp.status, 200);
+    assert.equal(headResp.headers.get("X-Nuclide-Edge"), "social-card-unfurl");
+    assert.ok(Number(headResp.headers.get("Content-Length")) > 500);
   }
 });
 

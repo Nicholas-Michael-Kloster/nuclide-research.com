@@ -424,7 +424,7 @@ def _build_home_html(font_uri: str, shot_uri: str) -> str:
         <div class="brand-row">
           {_gem_emblem_svg(34)}
           <span class="brand-name">Nuclide Research</span>
-          <span class="route-tag">GEM v2.6.0</span>
+          <span class="route-tag">GEM v2.6.1</span>
         </div>
         <div class="copy-stack">
           <h1>Researching LLMs with GEM</h1>
@@ -432,7 +432,7 @@ def _build_home_html(font_uri: str, shot_uri: str) -> str:
           <p class="dek">Measure when AI models are guessing, catch silent errors across independent families, and vet open-weight fine-tunes locally.</p>
           <div class="chips">
             <span class="chip"><span class="dot dot-blue"></span>60 Tested Models</span>
-            <span class="chip"><span class="dot dot-white"></span>29 Sealed Entries</span>
+            <span class="chip"><span class="dot dot-white"></span>32 Sealed Entries</span>
             <span class="chip"><span class="dot dot-pink"></span>4-Layer Backdoor Vetting</span>
           </div>
         </div>
@@ -445,7 +445,7 @@ def _build_home_html(font_uri: str, shot_uri: str) -> str:
         <div class="stage-frame">
           <div class="frame-chrome">
             <div class="frame-bars"><span class="bar-b"></span><span class="bar-k"></span><span class="bar-p"></span></div>
-            <span class="frame-title">GEM v2.6.0 · Burp-Style 50/50 Optical Workbench</span>
+            <span class="frame-title">GEM v2.6.1 · Tri-Plane Optical Workbench</span>
           </div>
           <div class="frame-media">
             <img src="{shot_uri}" alt="">
@@ -472,11 +472,11 @@ def _build_research_html(font_uri: str, art_uri: str) -> str:
         </div>
         <div class="copy-stack">
           <h1>Operational Metacognition</h1>
-          <div class="motto"><span class="blue">52 SymPy Proofs</span> <span class="amp">&middot;</span> <span class="pink">60 Tested Models</span></div>
-          <p class="dek">Pre-registered probability optics, cross-family conformal routing, and 30 honest counterexamples across text, code, speech, vision, and edge ONNX.</p>
+          <div class="motto"><span class="blue">55 SymPy Proofs</span> <span class="amp">&middot;</span> <span class="pink">60 Tested Models</span></div>
+          <p class="dek">Pre-registered probability optics, cross-family conformal routing, and 35 honest counterexamples across text, code, speech, vision, and edge ONNX.</p>
           <div class="chips">
-            <span class="chip"><span class="dot dot-blue"></span>29 Sealed Entries</span>
-            <span class="chip"><span class="dot dot-white"></span>F1-F30 Counterexamples</span>
+            <span class="chip"><span class="dot dot-blue"></span>32 Sealed Entries</span>
+            <span class="chip"><span class="dot dot-white"></span>F1-F35 Counterexamples</span>
             <span class="chip"><span class="dot dot-pink"></span>Zero-Logprob VPIN</span>
           </div>
         </div>
@@ -489,7 +489,7 @@ def _build_research_html(font_uri: str, art_uri: str) -> str:
         <div class="stage-frame">
           <div class="frame-chrome">
             <div class="frame-bars"><span class="bar-b"></span><span class="bar-k"></span><span class="bar-p"></span></div>
-            <span class="frame-title">SEALED EMPIRICAL RECORD · ENTRIES 001-029</span>
+            <span class="frame-title">SEALED EMPIRICAL RECORD · ENTRIES 001-032</span>
           </div>
           <div class="res-art-top">
             <img src="{art_uri}" alt="">
@@ -531,7 +531,7 @@ def _build_gem_html(font_uri: str, shot_uri: str, vet_uri: str) -> str:
         <div class="brand-row">
           {_gem_emblem_svg(34)}
           <span class="brand-name">Nuclide Research</span>
-          <span class="route-tag">GEM v2.6.0</span>
+          <span class="route-tag">GEM v2.6.1</span>
         </div>
         <div class="copy-stack">
           <h1 class="gem-h1">GEM</h1>
@@ -543,7 +543,7 @@ def _build_gem_html(font_uri: str, shot_uri: str, vet_uri: str) -> str:
           <div class="chips">
             <span class="chip"><span class="dot dot-blue"></span>Workspace &amp; Optics</span>
             <span class="chip"><span class="dot dot-pink"></span>gem-dashboard vet</span>
-            <span class="chip"><span class="dot dot-white"></span>143/143 Tests Pass</span>
+            <span class="chip"><span class="dot dot-white"></span>215/215 Tests Pass</span>
           </div>
         </div>
         <div class="domain-bar">

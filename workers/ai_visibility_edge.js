@@ -16,6 +16,7 @@
 export const INDEXNOW_KEY = "nuclide-indexnow-2026-4a9c7e1b8f0d";
 export const OMR_MIRROR_ORIGIN = "https://omr.nuclide-research.com";
 export const WWW_ORIGIN = "https://www.nuclide-research.com";
+export const SOCIAL_CARD_VERSION = "20261226";
 export const DEFAULT_STATIC_MIRROR =
   "https://raw.githubusercontent.com/Nicholas-Michael-Kloster/nuclide-research.com/main";
 
@@ -29,6 +30,25 @@ export const AI_CRAWLERS = Object.freeze([
   "Applebot-Extended"
 ]);
 
+export const SOCIAL_UNFURL_BOTS = Object.freeze([
+  "Twitterbot",
+  "facebookexternalhit",
+  "Facebot",
+  "LinkedInBot",
+  "Discordbot",
+  "Slackbot",
+  "WhatsApp",
+  "TelegramBot",
+  "Pinterestbot",
+  "Bluesky",
+  "Mastodon",
+  "SkypeUriPreview",
+  "Embedly",
+  "Iframely",
+  "vkShare",
+  "bitlybot"
+]);
+
 export const ALL_ROBOTS_BOTS = Object.freeze([
   "OAI-SearchBot",
   "GPTBot",
@@ -38,7 +58,8 @@ export const ALL_ROBOTS_BOTS = Object.freeze([
   "PerplexityBot",
   "Google-Extended",
   "Googlebot",
-  "Applebot-Extended"
+  "Applebot-Extended",
+  "Twitterbot"
 ]);
 
 export const CANONICAL_HTML_ROUTES = Object.freeze({
@@ -86,28 +107,32 @@ export const ROUTE_SOCIAL_META = Object.freeze({
     description:
       "Open Weights & Open Security. Measure when AI models are guessing, catch silent errors across independent families, and vet open-weight fine-tunes locally with GEM.",
     url: `${WWW_ORIGIN}/`,
-    image: `${WWW_ORIGIN}/og-image-1200x630.png`,
+    image: `${WWW_ORIGIN}/og-image-1200x630.png?v=${SOCIAL_CARD_VERSION}`,
     imageAlt:
       "Nuclide Research social card featuring Researching LLMs with GEM, Open Weights & Open Security, and the three-column GEM optical workbench"
   }),
   "/research": Object.freeze({
     title: "Research | Nuclide Research",
     description:
-      "Pre-registered probability optics, 52 SymPy proofs, 29 sealed entries, 30 counterexamples (F1-F30), and 60 tested checkpoints across text, code, speech, vision, and edge ONNX.",
+      "Pre-registered probability optics, 55 SymPy proofs, 32 sealed entries (001-032), 35 counterexamples (F1-F35), and 60 tested checkpoints across text, code, speech, vision, and edge ONNX.",
     url: `${WWW_ORIGIN}/research/`,
-    image: `${WWW_ORIGIN}/og-research-1200x630.png`,
+    image: `${WWW_ORIGIN}/og-research-1200x630.png?v=${SOCIAL_CARD_VERSION}`,
     imageAlt:
-      "Nuclide Research Operational Metacognition social card highlighting 52 SymPy proofs, 60 tested models, and Entries 027 to 029 benchmark AUROC"
+      "Nuclide Research Operational Metacognition social card highlighting 55 SymPy proofs, 60 tested models, and Entries 001 to 032 benchmark AUROC"
   }),
   "/gem": Object.freeze({
     title: "GEM | Nuclide Research",
     description:
-      "LLM Research Dashboard giving you frontier insight. Native Linux, macOS, and Windows desktop workbench with live probability optics, shared terminal, and 4-layer gem-dashboard vet security.",
+      "LLM Research Dashboard giving you frontier insight. Native Linux, macOS, and Windows desktop workbench with live probability optics, Tri-Plane Web Engine, and 4-layer gem-dashboard vet security.",
     url: `${WWW_ORIGIN}/gem/`,
-    image: `${WWW_ORIGIN}/og-gem-1200x630.png`,
+    image: `${WWW_ORIGIN}/og-gem-1200x630.png?v=${SOCIAL_CARD_VERSION}`,
     imageAlt:
-      "GEM v2.6.0 LLM Research Dashboard social card showing the Burp-style 50/50 optical workbench, dual-monitor pop-out GEM CLI, and 4-layer gem-dashboard vet supply-chain security"
+      "GEM v2.6.1 LLM Research Dashboard social card showing the three-column optical workbench, Tri-Plane Web Engine, and 4-layer gem-dashboard vet supply-chain security"
   })
+});
+
+export const SOCIAL_ROUTE_ALIASES = Object.freeze({
+  "/home": "/"
 });
 
 export const ROOT_DISCOVERY_MAP = Object.freeze({
@@ -144,6 +169,19 @@ export function normalizePathname(pathname) {
   if (!pathname || pathname === "/") return "/";
   const trimmed = pathname.replace(/\/+$/, "");
   return trimmed || "/";
+}
+
+export function resolveSocialRoutePath(pathname) {
+  const norm = normalizePathname(pathname);
+  const mapped = SOCIAL_ROUTE_ALIASES[norm] || norm;
+  return Object.prototype.hasOwnProperty.call(ROUTE_SOCIAL_META, mapped) ? mapped : null;
+}
+
+export function isSocialUnfurlCrawler(userAgent) {
+  if (!userAgent) return false;
+  const uaLower = String(userAgent).toLowerCase();
+  if (uaLower.includes("googlebot") || uaLower.includes("bingbot")) return false;
+  return SOCIAL_UNFURL_BOTS.some((bot) => uaLower.includes(bot.toLowerCase()));
 }
 
 function escapeAttr(val) {
@@ -199,15 +237,14 @@ export function buildRouteJsonLd(routePath) {
   return JSON.stringify(payload).replace(SCRIPT_CLOSE_RE, "<\\" + "/script");
 }
 
-export function buildSocialMetaBlock(routePath) {
-  const norm = normalizePathname(routePath);
+export function buildSocialHeadPrependBlock(routePath) {
+  const norm = resolveSocialRoutePath(routePath) || "/";
   const meta = ROUTE_SOCIAL_META[norm] || ROUTE_SOCIAL_META["/"];
   const t = escapeAttr(meta.title);
   const d = escapeAttr(meta.description);
   const u = escapeAttr(meta.url);
   const img = escapeAttr(meta.image);
   const alt = escapeAttr(meta.imageAlt);
-  const jsonLd = buildRouteJsonLd(norm);
   return [
     `<title>${t}</title>`,
     `<meta name="description" content="${d}">`,
@@ -227,15 +264,42 @@ export function buildSocialMetaBlock(routePath) {
     `<meta name="twitter:title" content="${t}">`,
     `<meta name="twitter:description" content="${d}">`,
     `<meta name="twitter:image" content="${img}">`,
-    `<meta name="twitter:image:alt" content="${alt}">`,
+    `<meta name="twitter:image:alt" content="${alt}">`
+  ].join("\n");
+}
+
+export function buildSocialHeadAppendBlock(routePath) {
+  const norm = resolveSocialRoutePath(routePath) || "/";
+  const jsonLd = buildRouteJsonLd(norm);
+  return [
     FRAME0_DARK_SHELL_STYLE,
     `<script type="application/ld+json">${jsonLd}${SCRIPT_CLOSE_TAG}`
   ].join("\n");
 }
 
+export function buildSocialMetaBlock(routePath) {
+  return `${buildSocialHeadPrependBlock(routePath)}\n${buildSocialHeadAppendBlock(routePath)}`;
+}
+
+export function buildSocialUnfurlHtml(routePath) {
+  const norm = resolveSocialRoutePath(routePath) || "/";
+  const meta = ROUTE_SOCIAL_META[norm] || ROUTE_SOCIAL_META["/"];
+  const t = escapeAttr(meta.title);
+  const d = escapeAttr(meta.description);
+  const u = escapeAttr(meta.url);
+  const prepend = buildSocialHeadPrependBlock(norm);
+  const jsonLd = buildRouteJsonLd(norm);
+  return (
+    '<!DOCTYPE html>\n<html lang="en">\n<head>\n<meta charset="utf-8">\n' +
+    `${prepend}\n` +
+    `<script type="application/ld+json">${jsonLd}${SCRIPT_CLOSE_TAG}\n` +
+    `</head>\n<body>\n<main><h1>${t}</h1><p>${d}</p><p><a href="${u}">${u}</a></p></main>\n</body>\n</html>\n`
+  );
+}
+
 export function rewriteSocialHeadHtml(html, routePath) {
-  const norm = normalizePathname(routePath);
-  if (!Object.prototype.hasOwnProperty.call(ROUTE_SOCIAL_META, norm)) {
+  const norm = resolveSocialRoutePath(routePath);
+  if (!norm) {
     return html;
   }
   let cleaned = String(html);
@@ -244,11 +308,19 @@ export function rewriteSocialHeadHtml(html, routePath) {
   cleaned = cleaned.replace(/<meta\b[^>]*\bname=["'](?:twitter:[^"']*|description)["'][^>]*>/gi, "");
   cleaned = cleaned.replace(/<meta\b[^>]*\bitemprop=["'](?:name|url|image|imageUrl|thumbnailUrl)["'][^>]*>/gi, "");
   cleaned = cleaned.replace(/<link\b[^>]*\brel=["']canonical["'][^>]*>/gi, "");
-  const block = buildSocialMetaBlock(norm);
-  if (/<\/head>/i.test(cleaned)) {
-    return cleaned.replace(/<\/head>/i, `${block}\n</head>`);
+  const prependBlock = buildSocialHeadPrependBlock(norm);
+  const appendBlock = buildSocialHeadAppendBlock(norm);
+  if (/<head\b[^>]*>/i.test(cleaned)) {
+    cleaned = cleaned.replace(/<head\b[^>]*>/i, (m) => `${m}\n${prependBlock}`);
+  } else {
+    cleaned = `${prependBlock}\n${cleaned}`;
   }
-  return `${block}\n${cleaned}`;
+  if (/<\/head>/i.test(cleaned)) {
+    cleaned = cleaned.replace(/<\/head>/i, `${appendBlock}\n</head>`);
+  } else {
+    cleaned = `${cleaned}\n${appendBlock}`;
+  }
+  return cleaned;
 }
 
 export function isVerifiedAiCrawler(userAgent) {
@@ -333,6 +405,10 @@ export function resolveEdgeRoute(pathname, userAgent, env = {}) {
   if (Object.prototype.hasOwnProperty.call(ROOT_DISCOVERY_MAP, norm)) {
     return { kind: "discovery", path: norm, spec: ROOT_DISCOVERY_MAP[norm] };
   }
+  const socialRoute = resolveSocialRoutePath(norm);
+  if (socialRoute && isSocialUnfurlCrawler(userAgent)) {
+    return { kind: "social-unfurl-card", path: socialRoute };
+  }
   const enablePreRender = String(env.ENABLE_BOT_PRE_RENDER || "false").toLowerCase() === "true";
   if (
     enablePreRender &&
@@ -362,9 +438,11 @@ function withSecurityHeaders(headers, edgeTag, cacheSeconds = 3600) {
 }
 
 function applySocialCardRewriter(response, routePath) {
+  const socialRoute = resolveSocialRoutePath(routePath) || "/";
   const headers = new Headers(response.headers);
-  headers.set("X-Nuclide-Social-Card", routePath);
-  const block = buildSocialMetaBlock(routePath);
+  headers.set("X-Nuclide-Social-Card", socialRoute);
+  const prependBlock = buildSocialHeadPrependBlock(socialRoute);
+  const appendBlock = buildSocialHeadAppendBlock(socialRoute);
   if (typeof HTMLRewriter !== "undefined") {
     const cleanResp = new Response(response.body, {
       status: response.status,
@@ -382,14 +460,15 @@ function applySocialCardRewriter(response, routePath) {
       .on('head link[rel="canonical"]', { element(el) { el.remove(); } })
       .on("head", {
         element(el) {
-          el.append(block, { html: true });
+          el.prepend(prependBlock, { html: true });
+          el.append(appendBlock, { html: true });
         }
       })
       .transform(cleanResp);
   }
   return response.text().then(
     (html) =>
-      new Response(rewriteSocialHeadHtml(html, routePath), {
+      new Response(rewriteSocialHeadHtml(html, socialRoute), {
         status: response.status,
         statusText: response.statusText,
         headers
@@ -443,16 +522,42 @@ export default {
       return new Response("Not Found", { status: 404 });
     }
 
+    if (route.kind === "social-unfurl-card") {
+      const body = buildSocialUnfurlHtml(route.path);
+      const byteLen = new TextEncoder().encode(body).byteLength;
+      const respHeaders = withSecurityHeaders(
+        {
+          "Content-Type": "text/html; charset=utf-8",
+          "Content-Length": String(byteLen),
+          "Vary": "User-Agent",
+          "X-Nuclide-Social-Card": route.path
+        },
+        "social-card-unfurl",
+        300
+      );
+      return new Response(request.method === "HEAD" ? null : body, {
+        status: 200,
+        headers: respHeaders
+      });
+    }
+
     if (route.kind === "social-card") {
       const cardResp = await fetch(route.upstream, { cf: { cacheTtl: 86400 } });
       if (cardResp.ok) {
+        const cardHeaders = withSecurityHeaders(
+          {
+            "Content-Type": "image/png",
+            "Access-Control-Allow-Origin": "*",
+            "Cross-Origin-Resource-Policy": "cross-origin"
+          },
+          "social-card-asset",
+          86400
+        );
+        const cl = cardResp.headers.get("Content-Length");
+        if (cl) cardHeaders.set("Content-Length", cl);
         return new Response(request.method === "HEAD" ? null : cardResp.body, {
           status: 200,
-          headers: withSecurityHeaders(
-            { "Content-Type": "image/png" },
-            "social-card-asset",
-            86400
-          )
+          headers: cardHeaders
         });
       }
     }
@@ -507,13 +612,14 @@ export default {
 
     const originResp = await fetch(request);
     const contentType = originResp.headers.get("content-type") || "";
+    const socialRoute = resolveSocialRoutePath(route.path);
     if (
       request.method === "GET" &&
       originResp.ok &&
       contentType.toLowerCase().includes("text/html") &&
-      Object.prototype.hasOwnProperty.call(ROUTE_SOCIAL_META, route.path)
+      socialRoute
     ) {
-      return applySocialCardRewriter(originResp, route.path);
+      return applySocialCardRewriter(originResp, socialRoute);
     }
     return originResp;
   }

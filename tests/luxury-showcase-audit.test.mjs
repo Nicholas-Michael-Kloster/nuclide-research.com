@@ -582,8 +582,9 @@ test("All 3 HTML pages preserve v52-editorial Obsidian Dark design system, stric
         : rel === "gem/index.html"
           ? "https://www.nuclide-research.com/og-gem-1200x630.png"
           : "https://www.nuclide-research.com/og-image-1200x630.png";
-    assert.ok(htmlStr.includes(`<meta property="og:image" content="${expectedOg}">`), `${rel} missing canonical og:image ${expectedOg}`);
-    assert.ok(htmlStr.includes(`<meta name="twitter:image" content="${expectedOg}">`), `${rel} missing canonical twitter:image ${expectedOg}`);
+    const ogEsc = expectedOg.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+    assert.ok(new RegExp(`<meta property="og:image" content="${ogEsc}(?:\\?v=[0-9a-zA-Z_-]+)?">`).test(htmlStr), `${rel} missing canonical og:image ${expectedOg}`);
+    assert.ok(new RegExp(`<meta name="twitter:image" content="${ogEsc}(?:\\?v=[0-9a-zA-Z_-]+)?">`).test(htmlStr), `${rel} missing canonical twitter:image ${expectedOg}`);
 
     const navMatch = htmlStr.match(/<nav\b[^>]*class=["'][^"']*\bsite-nav\b[^"']*["'][^>]*>([\s\S]*?)<\/nav>/i);
     assert.ok(navMatch, `${rel} missing primary <nav>`);
