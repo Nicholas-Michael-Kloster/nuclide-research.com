@@ -16,7 +16,8 @@
 export const INDEXNOW_KEY = "nuclide-indexnow-2026-4a9c7e1b8f0d";
 export const OMR_MIRROR_ORIGIN = "https://omr.nuclide-research.com";
 export const WWW_ORIGIN = "https://www.nuclide-research.com";
-export const SOCIAL_CARD_VERSION = "20261226b";
+export const SOCIAL_CARD_VERSION = "20261226c";
+export const SAFE_VERSION_RE = /^[a-z0-9._-]{1,32}$/i;
 export const DEFAULT_STATIC_MIRROR =
   "https://raw.githubusercontent.com/Nicholas-Michael-Kloster/nuclide-research.com/main";
 
@@ -165,6 +166,11 @@ export const ROOT_DISCOVERY_MAP = Object.freeze({
   }
 });
 
+export function appendVersionQuery(upstreamUrl, rawVersion, fallbackVersion = "") {
+  const candidate = rawVersion && SAFE_VERSION_RE.test(rawVersion) ? rawVersion : fallbackVersion;
+  return candidate ? `${upstreamUrl}?v=${encodeURIComponent(candidate)}` : upstreamUrl;
+}
+
 export function normalizePathname(pathname) {
   if (!pathname || pathname === "/") return "/";
   const trimmed = pathname.replace(/\/+$/, "");
@@ -255,6 +261,7 @@ export function buildSocialHeadPrependBlock(routePath) {
     `<meta property="og:description" content="${d}">`,
     `<meta property="og:url" content="${u}">`,
     `<meta property="og:image" content="${img}">`,
+    `<meta property="og:image:secure_url" content="${img}">`,
     `<meta property="og:image:type" content="image/png">`,
     `<meta property="og:image:width" content="1200">`,
     `<meta property="og:image:height" content="630">`,
@@ -489,7 +496,8 @@ export default {
       const reqHeaders = new Headers();
       const rangeHdr = request.headers.get("Range");
       if (rangeHdr) reqHeaders.set("Range", rangeHdr);
-      const mediaResp = await fetch(route.upstream, {
+      const mediaUpstream = appendVersionQuery(route.upstream, url.searchParams.get("v"));
+      const mediaResp = await fetch(mediaUpstream, {
         headers: reqHeaders,
         cf: { cacheTtl: 86400 }
       });
@@ -543,7 +551,12 @@ export default {
     }
 
     if (route.kind === "social-card") {
-      const cardResp = await fetch(route.upstream, { cf: { cacheTtl: 86400 } });
+      const cardUpstream = appendVersionQuery(
+        route.upstream,
+        url.searchParams.get("v"),
+        SOCIAL_CARD_VERSION
+      );
+      const cardResp = await fetch(cardUpstream, { cf: { cacheTtl: 86400 } });
       if (cardResp.ok) {
         const cardHeaders = withSecurityHeaders(
           {

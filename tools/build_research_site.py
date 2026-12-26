@@ -3760,7 +3760,7 @@ def render_repo_page(slug: str, path: str, active_nav: str, title: str, desc: st
     up = ctx.up
     canon = f"{CANON_WWW}/{'' if slug == 'home' else slug + '/'}"
     og_file, og_alt = SOCIAL_CARDS.get(slug, SOCIAL_CARDS["home"])
-    og_img_url = f"{CANON_WWW}/{og_file}?v=20261226b"
+    og_img_url = f"{CANON_WWW}/{og_file}?v=20261226c"
     jsonld_str = safe_jsonld(build_route_jsonld(slug, title, desc, today))
 
     head = (

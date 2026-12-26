@@ -10,6 +10,7 @@ import worker, {
   SOCIAL_CARD_ASSETS,
   SOCIAL_CARD_VERSION,
   SOCIAL_UNFURL_BOTS,
+  appendVersionQuery,
   buildRobotsTxt,
   buildRootSitemapXml,
   buildRouteJsonLd,
@@ -124,6 +125,7 @@ test("Edge router serves all three 1200x630 PNG social cards and rewrites Google
     const escTitle = meta.title.replaceAll("&", "&amp;");
     assert.ok(out.includes(`<title>${escTitle}</title>`), `${routePath} missing rewritten title`);
     assert.ok(out.includes(`<meta property="og:image" content="${meta.image}">`), `${routePath} missing rewritten og:image`);
+    assert.ok(out.includes(`<meta property="og:image:secure_url" content="${meta.image}">`), `${routePath} missing rewritten og:image:secure_url`);
     assert.ok(out.includes(`?v=${SOCIAL_CARD_VERSION}`), `${routePath} og:image must include cache-buster query string`);
     assert.ok(out.includes('<meta name="twitter:card" content="summary_large_image">'), `${routePath} missing twitter:card`);
     assert.ok(out.includes(`<meta name="twitter:image" content="${meta.image}">`), `${routePath} missing twitter:image`);
@@ -244,4 +246,14 @@ test("First-party /media/* edge routes strictly allowlist screenshots, art, and 
       `Disallowed media path must not resolve as first-party-media: ${badPath}`
     );
   }
+});
+
+test("Upstream version query forwarding cache-busts warm Cloudflare PoPs while rejecting unsafe tokens", () => {
+  const base = "https://raw.githubusercontent.com/Nicholas-Michael-Kloster/nuclide-research.com/main/og-image-1200x630.png";
+  assert.equal(SOCIAL_CARD_VERSION, "20261226c");
+  assert.equal(appendVersionQuery(base, "20261226c", SOCIAL_CARD_VERSION), `${base}?v=20261226c`);
+  assert.equal(appendVersionQuery(base, null, SOCIAL_CARD_VERSION), `${base}?v=${SOCIAL_CARD_VERSION}`);
+  assert.equal(appendVersionQuery(base, "../bad&x=1", SOCIAL_CARD_VERSION), `${base}?v=${SOCIAL_CARD_VERSION}`);
+  assert.equal(appendVersionQuery(base, "bad token", ""), base);
+  assert.equal(appendVersionQuery(base, "2937eae5"), `${base}?v=2937eae5`);
 });
