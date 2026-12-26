@@ -53,6 +53,33 @@ export const SOCIAL_CARD_ASSETS = Object.freeze({
   "/og-gem-1200x630.png": "og-gem-1200x630.png"
 });
 
+export const MEDIA_BUCKETS = Object.freeze({
+  "/media/screenshots/": Object.freeze({
+    dir: "assets/screenshots",
+    exts: Object.freeze({ webp: "image/webp" })
+  }),
+  "/media/art/": Object.freeze({
+    dir: "assets/art",
+    exts: Object.freeze({ webp: "image/webp" })
+  }),
+  "/media/demos/": Object.freeze({
+    dir: "assets/media",
+    exts: Object.freeze({
+      webp: "image/webp",
+      webm: "video/webm",
+      mp4: "video/mp4"
+    })
+  })
+});
+
+export const SAFE_MEDIA_FILENAME_RE = /^[a-z0-9][a-z0-9._-]{0,80}\.(webp|webm|mp4)$/;
+
+export const FRAME0_DARK_SHELL_STYLE =
+  '<style id="nuclide-dark-shell">html,body,.M63kCb,.N63NQ,.yDmH0d,.tyJCtd{background:#0B0B0D!important;color:#F8F9FA!important;}</style>';
+
+const SCRIPT_CLOSE_TAG = "<" + "/script>";
+const SCRIPT_CLOSE_RE = new RegExp("<" + "/script", "gi");
+
 export const ROUTE_SOCIAL_META = Object.freeze({
   "/": Object.freeze({
     title: "Nuclide Research | Researching LLMs with GEM",
@@ -127,6 +154,51 @@ function escapeAttr(val) {
     .replace(/>/g, "&gt;");
 }
 
+export function buildRouteJsonLd(routePath) {
+  const norm = normalizePathname(routePath);
+  const meta = ROUTE_SOCIAL_META[norm] || ROUTE_SOCIAL_META["/"];
+  const org = {
+    "@type": "ResearchOrganization",
+    name: "Nuclide Research",
+    url: `${WWW_ORIGIN}/`,
+    logo: `${WWW_ORIGIN}/og-image-1200x630.png`,
+    sameAs: ["https://github.com/Nicholas-Michael-Kloster"]
+  };
+  let payload;
+  if (norm === "/gem") {
+    payload = {
+      "@context": "https://schema.org",
+      "@type": "SoftwareApplication",
+      name: "GEM",
+      applicationCategory: "DeveloperApplication",
+      operatingSystem: "Linux, macOS, Windows",
+      softwareVersion: "2.6.0",
+      url: meta.url,
+      image: meta.image,
+      description: meta.description,
+      publisher: org
+    };
+  } else if (norm === "/research") {
+    payload = {
+      "@context": "https://schema.org",
+      "@type": "Dataset",
+      name: "Operational Metacognition Research Benchmarks & Formal Proofs",
+      url: meta.url,
+      image: meta.image,
+      description: meta.description,
+      creator: org,
+      isAccessibleForFree: true
+    };
+  } else {
+    payload = {
+      "@context": "https://schema.org",
+      ...org,
+      description: meta.description
+    };
+  }
+  return JSON.stringify(payload).replace(SCRIPT_CLOSE_RE, "<\\" + "/script");
+}
+
 export function buildSocialMetaBlock(routePath) {
   const norm = normalizePathname(routePath);
   const meta = ROUTE_SOCIAL_META[norm] || ROUTE_SOCIAL_META["/"];
@@ -135,6 +207,7 @@ export function buildSocialMetaBlock(routePath) {
   const u = escapeAttr(meta.url);
   const img = escapeAttr(meta.image);
   const alt = escapeAttr(meta.imageAlt);
+  const jsonLd = buildRouteJsonLd(norm);
   return [
     `<title>${t}</title>`,
     `<meta name="description" content="${d}">`,
@@ -154,7 +227,9 @@ export function buildSocialMetaBlock(routePath) {
     `<meta name="twitter:title" content="${t}">`,
     `<meta name="twitter:description" content="${d}">`,
     `<meta name="twitter:image" content="${img}">`,
-    `<meta name="twitter:image:alt" content="${alt}">`
+    `<meta name="twitter:image:alt" content="${alt}">`,
+    FRAME0_DARK_SHELL_STYLE,
+    `<script type="application/ld+json">${jsonLd}${SCRIPT_CLOSE_TAG}`
   ].join("\n");
 }
 
@@ -226,8 +301,29 @@ export function buildRootSitemapXml(lastmod = "2026-12-25") {
 
 export function resolveEdgeRoute(pathname, userAgent, env = {}) {
   const norm = normalizePathname(pathname);
+  const mirrorBase = (env.STATIC_MIRROR_ORIGIN || DEFAULT_STATIC_MIRROR).replace(/\/+$/, "");
+  for (const [prefix, bucket] of Object.entries(MEDIA_BUCKETS)) {
+    if (norm.startsWith(prefix)) {
+      const filename = norm.slice(prefix.length);
+      if (
+        !filename.includes("/") &&
+        !filename.includes("..") &&
+        !filename.includes("%")
+      ) {
+        const m = SAFE_MEDIA_FILENAME_RE.exec(filename);
+        if (m && Object.prototype.hasOwnProperty.call(bucket.exts, m[1])) {
+          return {
+            kind: "first-party-media",
+            path: norm,
+            contentType: bucket.exts[m[1]],
+            upstream: `${mirrorBase}/${bucket.dir}/${filename}`
+          };
+        }
+      }
+      return { kind: "origin-passthrough", path: norm };
+    }
+  }
   if (Object.prototype.hasOwnProperty.call(SOCIAL_CARD_ASSETS, norm)) {
-    const mirrorBase = (env.STATIC_MIRROR_ORIGIN || DEFAULT_STATIC_MIRROR).replace(/\/+$/, "");
     return {
       kind: "social-card",
       path: norm,
@@ -309,6 +405,43 @@ export default {
     const url = new URL(request.url);
     const ua = request.headers.get("User-Agent") || "";
     const route = resolveEdgeRoute(url.pathname, ua, env);
+
+    if (route.kind === "first-party-media") {
+      const reqHeaders = new Headers();
+      const rangeHdr = request.headers.get("Range");
+      if (rangeHdr) reqHeaders.set("Range", rangeHdr);
+      const mediaResp = await fetch(route.upstream, {
+        headers: reqHeaders,
+        cf: { cacheTtl: 86400 }
+      });
+      if (mediaResp.ok || mediaResp.status === 206) {
+        const hasVersion = url.searchParams.has("v");
+        const respHeaders = withSecurityHeaders(
+          {
+            "Content-Type": route.contentType,
+            "Access-Control-Allow-Origin": "*",
+            "Accept-Ranges": "bytes"
+          },
+          "first-party-media",
+          hasVersion ? 31536000 : 86400
+        );
+        respHeaders.set(
+          "Cache-Control",
+          hasVersion
+            ? "public, max-age=31536000, immutable"
+            : "public, max-age=86400, stale-while-revalidate=604800"
+        );
+        const cr = mediaResp.headers.get("Content-Range");
+        if (cr) respHeaders.set("Content-Range", cr);
+        const cl = mediaResp.headers.get("Content-Length");
+        if (cl) respHeaders.set("Content-Length", cl);
+        return new Response(request.method === "HEAD" ? null : mediaResp.body, {
+          status: mediaResp.status,
+          headers: respHeaders
+        });
+      }
+      return new Response("Not Found", { status: 404 });
+    }
 
     if (route.kind === "social-card") {
       const cardResp = await fetch(route.upstream, { cf: { cacheTtl: 86400 } });

@@ -3,11 +3,14 @@ import assert from "node:assert/strict";
 import worker, {
   AI_CRAWLERS,
   ALL_ROBOTS_BOTS,
+  FRAME0_DARK_SHELL_STYLE,
   INDEXNOW_KEY,
+  MEDIA_BUCKETS,
   ROUTE_SOCIAL_META,
   SOCIAL_CARD_ASSETS,
   buildRobotsTxt,
   buildRootSitemapXml,
+  buildRouteJsonLd,
   buildSocialMetaBlock,
   isVerifiedAiCrawler,
   resolveEdgeRoute,
@@ -116,6 +119,53 @@ test("Edge router serves all three 1200x630 PNG social cards and rewrites Google
     assert.ok(out.includes('<meta name="twitter:card" content="summary_large_image">'), `${routePath} missing twitter:card`);
     assert.ok(out.includes(`<meta name="twitter:image" content="${meta.image}">`), `${routePath} missing twitter:image`);
     assert.ok(out.includes('https://www.gstatic.com/atari/embeds/demo'), `${routePath} must preserve Google Sites iframe untouched`);
+    assert.ok(out.includes(FRAME0_DARK_SHELL_STYLE), `${routePath} missing Frame 0 dark-shell zero-white-flash CSS`);
+    const ldMatch = out.match(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/);
+    assert.ok(ldMatch, `${routePath} missing Frame 0 JSON-LD script`);
+    const parsedLd = JSON.parse(ldMatch[1]);
+    assert.equal(parsedLd["@context"], "https://schema.org");
     assert.ok(buildSocialMetaBlock(routePath).includes('og:image:width" content="1200"'));
+    assert.equal(JSON.parse(buildRouteJsonLd(routePath))["@context"], "https://schema.org");
+  }
+});
+
+test("First-party /media/* edge routes strictly allowlist screenshots, art, and demos while rejecting traversal and non-media extensions", () => {
+  assert.ok(Object.keys(MEDIA_BUCKETS).includes("/media/screenshots/"));
+  assert.ok(Object.keys(MEDIA_BUCKETS).includes("/media/art/"));
+  assert.ok(Object.keys(MEDIA_BUCKETS).includes("/media/demos/"));
+
+  const shot = resolveEdgeRoute("/media/screenshots/gem-three-column.webp", "Mozilla/5.0");
+  assert.equal(shot.kind, "first-party-media");
+  assert.equal(shot.contentType, "image/webp");
+  assert.ok(shot.upstream.endsWith("/assets/screenshots/gem-three-column.webp"));
+
+  const art = resolveEdgeRoute("/media/art/opt-blue-hypercube.webp", "Mozilla/5.0");
+  assert.equal(art.kind, "first-party-media");
+  assert.equal(art.contentType, "image/webp");
+  assert.ok(art.upstream.endsWith("/assets/art/opt-blue-hypercube.webp"));
+
+  const demoWebp = resolveEdgeRoute("/media/demos/gem-fuzzer-repeater-loop.webp", "Mozilla/5.0");
+  assert.equal(demoWebp.kind, "first-party-media");
+  assert.equal(demoWebp.contentType, "image/webp");
+  assert.ok(demoWebp.upstream.endsWith("/assets/media/gem-fuzzer-repeater-loop.webp"));
+
+  const demoWebm = resolveEdgeRoute("/media/demos/gem-loop.webm", "Mozilla/5.0");
+  assert.equal(demoWebm.kind, "first-party-media");
+  assert.equal(demoWebm.contentType, "video/webm");
+
+  for (const badPath of [
+    "/media/screenshots/../index.html",
+    "/media/screenshots/%2e%2e/index.html",
+    "/media/screenshots/sub/foo.webp",
+    "/media/screenshots/evil.js",
+    "/media/screenshots/evil.mp4",
+    "/media/demos/evil.html",
+    "/media/unknown/foo.webp"
+  ]) {
+    assert.equal(
+      resolveEdgeRoute(badPath, "Mozilla/5.0").kind,
+      "origin-passthrough",
+      `Disallowed media path must not resolve as first-party-media: ${badPath}`
+    );
   }
 });
