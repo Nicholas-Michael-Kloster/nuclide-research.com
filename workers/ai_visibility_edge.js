@@ -127,7 +127,7 @@ export const ROUTE_SOCIAL_META = Object.freeze({
     url: `${WWW_ORIGIN}/gem/`,
     image: `${WWW_ORIGIN}/og-gem-1200x630.png?v=${SOCIAL_CARD_VERSION}`,
     imageAlt:
-      "GEM v2.6.1 LLM Research Dashboard social card showing the three-column optical workbench, Tri-Plane Web Engine, and 4-layer gem-dashboard vet supply-chain security"
+      "GEM v2.6.2 LLM Research Dashboard social card showing the three-column optical workbench, Tri-Plane Web Engine, and 4-layer gem-dashboard vet supply-chain security"
   })
 });
 
@@ -210,7 +210,7 @@ export function buildRouteJsonLd(routePath) {
       name: "GEM",
       applicationCategory: "DeveloperApplication",
       operatingSystem: "Linux, macOS, Windows",
-      softwareVersion: "2.6.0",
+      softwareVersion: "2.6.2",
       url: meta.url,
       image: meta.image,
       description: meta.description,

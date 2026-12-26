@@ -128,7 +128,7 @@ test("Clean-slate 3-route OMR + GEM structure: exact HTML routes, all retired pa
 
   const shotsDir = path.join(REPO_ROOT, "assets", "screenshots");
   const actualShots = fs.readdirSync(shotsDir).sort();
-  assert.deepEqual(actualShots, [...EXPECTED_GEM_SHOTS].sort(), "assets/screenshots must contain strictly the 14 GEM v2.6.0 WebP views");
+  assert.deepEqual(actualShots, [...EXPECTED_GEM_SHOTS].sort(), "assets/screenshots must contain strictly the 14 GEM v2.6.2 WebP views");
   for (const shot of EXPECTED_GEM_SHOTS) {
     assert.ok(fs.statSync(path.join(shotsDir, shot)).size > 1000, `GEM view ${shot} is unexpectedly small`);
   }
@@ -481,7 +481,7 @@ test("All 29 OMR entries (001-029), 30 Counterexamples (F1-F30), Entry 023/024/0
     "GUARD.ACC",
     "63,766.4 ev/s",
     "assets/screenshots/gem-three-column.webp",
-    "v2.6.0",
+    "v2.6.2",
     "os-download-grid",
     "os-svg-linux",
     "os-svg-macos",

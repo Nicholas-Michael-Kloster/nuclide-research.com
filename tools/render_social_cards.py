@@ -424,7 +424,7 @@ def _build_home_html(font_uri: str, shot_uri: str) -> str:
         <div class="brand-row">
           {_gem_emblem_svg(34)}
           <span class="brand-name">Nuclide Research</span>
-          <span class="route-tag">GEM v2.6.1</span>
+          <span class="route-tag">GEM v2.6.2</span>
         </div>
         <div class="copy-stack">
           <h1>Researching LLMs with GEM</h1>
@@ -445,7 +445,7 @@ def _build_home_html(font_uri: str, shot_uri: str) -> str:
         <div class="stage-frame">
           <div class="frame-chrome">
             <div class="frame-bars"><span class="bar-b"></span><span class="bar-k"></span><span class="bar-p"></span></div>
-            <span class="frame-title">GEM v2.6.1 · Tri-Plane Optical Workbench</span>
+            <span class="frame-title">GEM v2.6.2 · Tri-Plane Optical Workbench</span>
           </div>
           <div class="frame-media">
             <img src="{shot_uri}" alt="">
@@ -531,7 +531,7 @@ def _build_gem_html(font_uri: str, shot_uri: str, vet_uri: str) -> str:
         <div class="brand-row">
           {_gem_emblem_svg(34)}
           <span class="brand-name">Nuclide Research</span>
-          <span class="route-tag">GEM v2.6.1</span>
+          <span class="route-tag">GEM v2.6.2</span>
         </div>
         <div class="copy-stack">
           <h1 class="gem-h1">GEM</h1>
