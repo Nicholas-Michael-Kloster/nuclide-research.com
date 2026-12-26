@@ -1,10 +1,10 @@
 {
   "contract": "nuclide-site-integrity/v1",
   "site_name": "nuclide-research.com",
-  "generated_at": "2026-12-26T23:08:34Z",
+  "generated_at": "2026-12-26T23:10:29Z",
   "hash_algorithm": "SHA-384",
-  "file_count": 92,
-  "merkle_root_sha384": "fbb07a4b2814322f4f0482ed0d046d8c903a58adec0d68b3a9164f5b92e7da2ad2f72a3c1a2d19e74a61773dc0e214be",
+  "file_count": 91,
+  "merkle_root_sha384": "5131e1b47576ad7971674633529fc7b6da47871c41e3d5cdd5e5e05424208125e30422d46630ac4b7725e9181a631885",
   "security_audit": {
     "external_cdn_refs": [],
     "inline_event_handlers": [],
@@ -37,17 +37,10 @@
     },
     {
       "path": ".gitignore",
-      "size_bytes": 189,
-      "sha256": "74990e2b9410922cc5bc838e306886c167be2866558fe97763b7b7091fce714c",
-      "sha384": "c6989b13279a6279947397a683b2725827ce56fd711f7768f2a6dad01e9e324d3cabfa9db98f047c58f3cfca040e5079",
-      "sri": "sha384-xpibEyeaYnmUc5emg7JyWCfOVv1xH3do8qba0B6eMk08q/qduY8EfFjzz8oEDlB5"
-    },
-    {
-      "path": ".wrangler/cache/wrangler-account.json",
-      "size_bytes": 122,
-      "sha256": "4d26653a13dca51c3f4ff703883be236bdddd8504c0c1a43a79c176d3edbeb71",
-      "sha384": "f7327f36b98b484e758eded39377b6601a2c4224991dd570c3df0c736007b838cba91ed8cf735e6f45aa2deeb84b0434",
-      "sri": "sha384-9zJ/NrmLSE51jt7Tk3e2YBosQiSZHdVww98Mc2AHuDjLqR7Yz3Neb0WqLe64SwQ0"
+      "size_bytes": 200,
+      "sha256": "467c1c5d78a5fadb3d833a1f85cae8ddb465fa848247796b2f737507c07a9675",
+      "sha384": "ad4704311f78131b417e6a44645141b1a69f81174f693f3b2803cec83dd9376ec1c8fd5e70061fe3f7f49fd1991ddfbd",
+      "sri": "sha384-rUcEMR94ExtBfmpEZFFBsaafgRdPaT87KAPOyD3ZN27ByP1ecAYf4/f0n9GZHd+9"
     },
     {
       "path": "README.md",
@@ -562,10 +555,10 @@
     },
     {
       "path": "reseal.py",
-      "size_bytes": 7641,
-      "sha256": "5d6c77930f931b800391fa214438076e417889200d3fd867d71fdab263c7d728",
-      "sha384": "04c3bd0eb3dc42bd2c1004b0fecf051c0dcba01621de4019cee03e12d68cb11588fbabb073f2f0ff4a4e0179d1915fe1",
-      "sri": "sha384-BMO9DrPcQr0sEASw/s8FHA3LoBYh3kAZzuA+EtaMsRWI+6uwc/Lw/0pOAXnRkV/h"
+      "size_bytes": 7654,
+      "sha256": "655b67737405a67efc91e2dca50c2ccddc95a82aad0c9f0e52196d82d505421e",
+      "sha384": "6438fb9451b2e64ec629cdf298b406c84dc01bb87f25824a40e448ac2de7a90ffe4703c2edb287b0c5b8b02f4b13e623",
+      "sri": "sha384-ZDj7lFGy5k7GKc3ymLQGyE3AG7h/JYJKQORIrC3nqQ/+RwPC7bKHsMW4sC9LE+Yj"
     },
     {
       "path": "research/index.html",
