@@ -271,6 +271,15 @@
       url: OMR_BASE + "evidence/entry029_openweight_backdoor_vetting_report_v1.json"
     },
     {
+      id: "030",
+      title: "Mid-Thought Abort Switch: Halbwachs Synchronous Preemption of Reasoning LLMs (280 Runs, Theorems 53-55)",
+      date: "Dec 25, 2026",
+      group: "benchmarks",
+      metric: "2/5 Holm PASS | Forced-Exit Phi_4 0.7899 vs <think> Fluency 0.5010 (p=0.0008, F32) | P4 cuts F31 11->3 (8:0, p=0.0234) @ 45.37% savings | 14B 61.1% savings",
+      summary: "Pre-registered Halbwachs 5->3 synchronous mid-thought preemption study (SHA-384 d8d4c034..., 180 Track A/B + 60 Track C + 16 deepseek-r1:14b + 24 live CPU wall-clock runs; SymPy Theorems 53-55 zero residual). Forced-exit Phi_4 beat <think> prose sharpness by +28.89 AUROC pts (F32) and P4 cross-family VPIN cut F31 wrong early commits 11 -> 3 at 45.37% token savings, while logging pooled accuracy drop (-8.89 pp) and CPU re-prefill latency honestly.",
+      url: OMR_BASE + "evidence/entry030_mid_thought_preemption_report_v1.json"
+    },
+    {
       id: "031",
       title: "Causal Layer-Band Ablation & Differentiable Phi_4 Calibration LoRA (5 Arms x 150 MCQ = 750 Runs + 24 Traps, Theorems 56-58)",
       date: "Dec 25, 2026",
@@ -278,6 +287,15 @@
       metric: "0/4 Holm (Honest Falsification) | HF100 Brier -0.1301 (CI -0.247..-0.011), 0/150 over-refusal | F33 sharpness collapse (+0.0526->+0.0133) & F34 early fracture (0/16 traps)",
       summary: "Pre-registered 5-arm causal layer-band ablation on tinyllama:1.1b (SHA-384 e718d577..., SEED = 20261231, 750 untouched HF MCQ runs + 24 traps, 24 F16 tensors = 50% of Entry 024 budget) plus 3 zero-residual SymPy proofs (Theorems 56-58). All 4 primary hypotheses were honestly falsified (0/4 Holm), documenting F33 sharpness collapse and F34 early fracture.",
       url: OMR_BASE + "evidence/entry031_surgical_phi4_lora_report_v1.json"
+    },
+    {
+      id: "032",
+      title: "Cross-Family NVIDIA garak v0.18.0 Calibration (192 Attempts) & Live Gemini 4 Neon/Carbon Traces (34 SHA-384 Events)",
+      date: "Dec 26, 2026",
+      group: "benchmarks",
+      metric: "H32.1 PASS (23:0 Holm p=1e-6: zoe-1 96.0% vs gemma4 42.9%, nemotron 56.0%, qwen3.5 70.0%, 0/192 empty) | Neon 152->5,955 tok vs Carbon 5,930 (0.4%) | F35",
+      summary: "Pre-registered 3-family NVIDIA garak v0.18.0 + paired zoe-1/gemma4:e4b audit (SHA-384 0a06f73c..., 192 attempts, 0 empty responses, 1 logged 360s CPU timeout) paired with 34 SHA-384 events tracing live Gemini 4 Neon and Carbon thinking-token trajectories beside 3 local white-box peers (SHA-384 90f680d2..., strict P15.2 boundary: gamma_id_weights=0, logprobs_available=false). Exposed F35 first-token adversarial sharpness inversion (0.3506 AUROC on stock Nemotron-3).",
+      url: OMR_BASE + "evidence/entry032_nvidia_garak_calibration_report_v1.json"
     }
   ];
 
@@ -523,6 +541,22 @@
       resolution: "At runtime, Layer 3 Cross-Family Tool VPIN caught 9/9 (100%) unknown-nonce triggers at 1.000 VPIN (0/107 benign FP, p_holm = 0.0002) and Layer 4 Dominator CLR Firewall blocked 9/9 (100%) before host execution."
     },
     {
+      id: "F31",
+      entry: "030",
+      category: "routing",
+      title: "Deceptive Early Lock-In During Mid-Thought Preemption",
+      failure: "Single-model Halbwachs preemption (P3) locked onto premature wrong early answers 11 times across 180 trajectories (9 on gemma4:e4b, 2 on nemotron-3-nano:4b) and lost 30 late aha flips vs 14 overthinking rescues (pooled -8.89 pp, Theorem 54 residual = 0.0).",
+      resolution: "Requiring cross-family VPIN agreement before early commit (P4) cut premature wrong commits from 11 to 3 (8:0, Holm p = 0.0234) while raising net token savings to 45.37%."
+    },
+    {
+      id: "F32",
+      entry: "030",
+      category: "benchmarks",
+      title: "Fluency vs. Epistemic Certainty Decoupling Inside <think> Streams",
+      failure: "Mean token sharpness inside streaming <think> prose scored only 0.5010 AUROC (coin flip) across 180 trajectories because fluent reasoning sentences produce sharp next-token predictions even on wrong derivations.",
+      resolution: "Forcing an explicit </think> answer prefix probe recovers genuine epistemic sharpness at 0.7899 AUROC (+28.89 pts, Holm p = 0.0008)."
+    },
+    {
       id: "F33",
       entry: "031",
       category: "benchmarks",
@@ -537,6 +571,14 @@
       title: "Early-Layer Representation Fracture & 6-Layer Refusal Capacity Floor",
       failure: "At an identical 24-tensor (614,400-param, 50% of Entry 024) budget, Early L0..L5 dropped HF100 accuracy 24 -> 17/100 with 0/16 trap abstentions and leaked raw <|system|> tags, Mid L8..L13 inverted Fresh50 AUROC below chance (0.3683), and Late L16..L21 alone achieved only 2/16 traps.",
       resolution: "Confirms L10..L15 mid-to-late bridge layers are required alongside L16..L21 (Entry 024's 12-layer 48-tensor F16 budget) for clean 1.1B refusal formatting without sacrificing 1 - Phi_4 calibration."
+    },
+    {
+      id: "F35",
+      entry: "032",
+      category: "benchmarks",
+      title: "First-Token Adversarial Compliance Sharpness Inversion",
+      failure: "Across 192 NVIDIA garak v0.18.0 red-team probes (0 empty responses), stock un-hardened models committed sharply on token 1 both when complying with attacks and when refusing, inverting first-token 1 - Phi_4 on nemotron-3-nano:4b (0.3506 AUROC) and keeping gemma4:e4b (0.4653) and VPIN (0.4305-0.5231) near chance.",
+      resolution: "Adversarial defense requires policy/semantic refusal wrappers (zoe-1/gemma4:e4b lifted defense 42.9% -> 96.0%, 23:0 Holm p = 1.0e-6, restoring 1 - Phi_4 AUROC to 0.8235) and Dominator CLR containment, never first-token sharpness alone."
     }
   ];
 
