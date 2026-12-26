@@ -499,6 +499,7 @@ export default {
           {
             "Content-Type": route.contentType,
             "Access-Control-Allow-Origin": "*",
+            "Cross-Origin-Resource-Policy": "cross-origin",
             "Accept-Ranges": "bytes"
           },
           "first-party-media",

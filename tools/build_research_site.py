@@ -62,7 +62,7 @@ CONSTITUTIONAL = (
 )
 REPO_CSP = (
     "default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; "
-    "font-src 'self' data:; object-src 'none'; base-uri 'self'; form-action 'self';"
+    "media-src 'self'; font-src 'self' data:; object-src 'none'; base-uri 'self'; form-action 'self';"
 )
 
 NAV_ITEMS = [
@@ -1112,8 +1112,8 @@ def body_home(ctx: Ctx) -> str:
         '<div class="dm-hero-sub">Every chat box hides when AI is guessing. GEM unites live output optics, your coding agents, a prompt intercept proxy, backdoor vetting, and a machine-native web engine.</div>'
         '<div class="dm-hero-actions">'
         '<a class="dm-pill-white" href="#sec-home-download">Download GEM v2.6.2</a>'
+        '<button type="button" class="dm-pill-glass hero-film-cta" data-hero-film-open>Watch Launch Film (0:25)</button>'
         f'<a class="dm-pill-glass" href="{ctx.page("gem")}">Explore All 15 Views</a>'
-        f'<a class="dm-pill-glass" href="{ctx.page("research")}">Benchmarks &amp; Proofs</a>'
         "</div>"
         '<div class="os-quick-strip hero-os-strip" aria-label="Direct native OS downloads for GEM v2.6.2">'
         f'<a class="os-quick-btn accent-blue" href="{esc(GEM_DL)}/llm-research-dashboard_2.6.2_all.deb" target="_blank" rel="noopener noreferrer">{_os_icon_svg("linux", 18)}<span>Linux</span><span class="os-quick-ext">.deb</span></a>'
@@ -1129,7 +1129,10 @@ def body_home(ctx: Ctx) -> str:
         '<button type="button" class="gem-hero-tab tab-black" role="tab" aria-selected="false" data-hero-view="operate">02 &middot; Black: Highlight &amp; Ask</button>'
         '<button type="button" class="gem-hero-tab tab-pink" role="tab" aria-selected="false" data-hero-view="secure">03 &middot; Pink: Catch Backdoors</button>'
         "</div>"
+        '<div class="gem-hero-chrome-right">'
+        '<button type="button" class="gem-hero-film-btn" data-hero-film-open aria-controls="hero-panel-film">Film 0:25</button>'
         '<span class="gem-hero-ver">v2.6.2</span>'
+        "</div>"
         "</div>"
         '<div class="gem-hero-panel" data-hero-panel="inspect">'
         '<div class="gem-hero-stage-shot">'
@@ -1148,6 +1151,14 @@ def body_home(ctx: Ctx) -> str:
         f'<img src="{esc(ctx.asset("assets/screenshots/gem-supply-chain-vet.webp"))}" width="1240" height="782" decoding="sync" alt="GEM v2.6.2 4-Layer Open-Weight Fine-Tune Backdoor Vetter catching SLEEPER PAYLOAD TRIGGERED at 1.0000 Tool VPIN AUROC with 100% firewall containment">'
         "</div>"
         '<div class="gem-hero-caption"><strong>Secure:</strong> Audit open-weight fine-tunes before they touch your host. Catch zero-weight template poison at 0 tokens and block 100% of unauthorized shells.</div>'
+        "</div>"
+        '<div class="gem-hero-panel gem-hero-film-panel" id="hero-panel-film" data-hero-panel="film" hidden>'
+        '<div class="gem-hero-video-wrap">'
+        f'<video class="gem-hero-video" controls playsinline preload="metadata" poster="{esc(ctx.asset("assets/media/gem-launch-poster.webp"))}">'
+        f'<source src="{esc(ctx.asset("assets/media/gem-launch-ad.mp4"))}" type="video/mp4">'
+        "</video>"
+        "</div>"
+        '<div class="gem-hero-caption"><strong>Launch Film (0:25):</strong> Three bars. Blue, Black, and Pink &middot; Inspect live optics, operate every coding agent, and secure open weights.</div>'
         "</div>"
         '<div class="gem-hero-specbar">'
         '<span>Native GTK3 &middot; Swift &middot; WPF</span>'

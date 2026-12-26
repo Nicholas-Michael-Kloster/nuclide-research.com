@@ -219,6 +219,16 @@ test("First-party /media/* edge routes strictly allowlist screenshots, art, and 
   assert.equal(demoWebm.kind, "first-party-media");
   assert.equal(demoWebm.contentType, "video/webm");
 
+  const demoMp4 = resolveEdgeRoute("/media/demos/gem-launch-ad.mp4", "Mozilla/5.0");
+  assert.equal(demoMp4.kind, "first-party-media");
+  assert.equal(demoMp4.contentType, "video/mp4");
+  assert.ok(demoMp4.upstream.endsWith("/assets/media/gem-launch-ad.mp4"));
+
+  const demoPoster = resolveEdgeRoute("/media/demos/gem-launch-poster.webp", "Mozilla/5.0");
+  assert.equal(demoPoster.kind, "first-party-media");
+  assert.equal(demoPoster.contentType, "image/webp");
+  assert.ok(demoPoster.upstream.endsWith("/assets/media/gem-launch-poster.webp"));
+
   for (const badPath of [
     "/media/screenshots/../index.html",
     "/media/screenshots/%2e%2e/index.html",

@@ -205,14 +205,23 @@ def run_interactive_desktop_checks(page, base_url: str) -> dict[str, dict[str, o
         };
     }""")
 
-    # Verify Interactive Blue / Black / Pink Hero Stage tab switching
+    # Verify Interactive Blue / Black / Pink Hero Stage tab switching + 25s Launch Film panel
     page.locator('[data-hero-view="operate"]').click()
     hero_op_vis = page.locator('[data-hero-panel="operate"]').is_visible()
     hero_in_hid = not page.locator('[data-hero-panel="inspect"]').is_visible()
     page.locator('[data-hero-view="secure"]').click()
     hero_sec_vis = page.locator('[data-hero-panel="secure"]').is_visible()
+    page.locator('.gem-hero-film-btn[data-hero-film-open]').click()
+    page.wait_for_timeout(350)
+    hero_film_vis = page.locator('[data-hero-panel="film"]').is_visible()
+    hero_film_ok = page.evaluate("""() => {
+        const v = document.querySelector('.gem-hero-video');
+        const s = v ? v.querySelector('source') : null;
+        return Boolean(v && s && (s.getAttribute('src') || '').includes('gem-launch-ad.mp4') && !v.error);
+    }""")
     page.locator('[data-hero-view="inspect"]').click()
     hero_in_back = page.locator('[data-hero-panel="inspect"]').is_visible()
+    hero_film_paused = page.evaluate("() => Boolean(document.querySelector('.gem-hero-video')?.paused)")
 
     page.locator("[data-eco-toggle]").click()
     eco_open = page.locator("[data-eco-menu]").is_visible()
@@ -257,7 +266,7 @@ def run_interactive_desktop_checks(page, base_url: str) -> dict[str, dict[str, o
             and home_state["heroStageWidth"] >= 1200
             and home_state["osDownloadCount"] == 4
             and home_state["spotlightWidth"] >= 1200
-            and hero_op_vis and hero_in_hid and hero_sec_vis and hero_in_back
+            and hero_op_vis and hero_in_hid and hero_sec_vis and hero_film_vis and hero_film_ok and hero_in_back and hero_film_paused
             and home_state["footerVisible"]
             and eco_open and eco_items == 3 and eco_ext == 0 and eco_closed
             and drawer_open and drawer_rows == 2 and drawer_ext == 0 and drawer_sub and drawer_closed
