@@ -544,9 +544,9 @@ test("All 29 OMR entries (001-029), 30 Counterexamples (F1-F30), Entry 023/024/0
     "entropy", "code-check", "proofs", "stress", "export-csv", "compare", "preregister",
     "sweep", "stats", "bundle", "audit", "eval", "zoe-status", "zoe-ask",
     "sisters", "setup", "guides", "optimize", "frontier", "coprocessor", "absorb",
-    "pin", "seismograph", "vet", "preempt", "browser", "agy", "doctor"
+    "pin", "seismograph", "vet", "preempt", "browser", "browser-window", "web", "agy", "doctor"
   ];
-  assert.deepEqual(cliCmds, expectedCliCmds, "#sec-gem-cli-all must contain all 44 grounded CLI subcommands");
+  assert.deepEqual(cliCmds, expectedCliCmds, "#sec-gem-cli-all must contain all 46 grounded CLI subcommands");
 });
 
 test("All 3 HTML pages preserve v52-editorial Obsidian Dark design system, strict CSP, zero inline code, and exact 3-item primary nav", () => {

@@ -2227,30 +2227,33 @@ def body_gem(ctx: Ctx) -> str:
             [("vet", True), ("Supply Chain", False), ("4-layer open-weight fine-tune backdoor vetter (GGUF/SVD, fuzzer, Tool VPIN, Dominator CLR)", False)],
             [("preempt", True), ("Reasoning", False), ("Halbwachs 5-state synchronous mid-thought preemption over <think> streams (forced-exit probes + VPIN_k)", False)],
             [("browser", True), ("Live Browser", False), ("Control Brave via Zoe Native Browser Pilot (:8781) + Two-Lane Sandbox Onboarding (216 bookmarks, 11 credential files blocked)", False)],
+            [("browser-window", True), ("Tri-Plane Web", False), ("Standalone GEM Web Engine (com.nuclide.gem.browser) with Blue Graph, Black WebKit2GTK viewport, Pink Wire/Zoe optics, and Z2 dock icon", False)],
+            [("web", True), ("Web Compiler", False), ("0-cookie Read-Plane compiler: compile, parallel A_tau/Phi_4 wavefront, contradiction matrix, and SHA-384 Merkle semantic diffs", False)],
             [("agy", True), ("Hosted Reasoning", False), ("Live Gemini 4 Carbon/Neon thinking-token traces, effort sweeps, and local white-box peer pairing (P15.2 gamma_id_weights=0)", False)],
             [("doctor", True), ("Diagnostics", False), ("Check OS, GUI backend (GTK3/Qt6), models, credentials, and Halbwachs kernel", False)],
         ],
     )
     all_cli_drawer = dm_drawer(
-        "Complete 44-Command CLI Reference (src/caustic/cli.py)",
+        "Complete 46-Command CLI Reference (src/caustic/cli.py)",
         "<p>Every <code>gem-dashboard</code> (and <code>caustic</code>) subcommand parsed in <code>src/caustic/cli.py</code> across GEM <code>v2.6.0</code> / <code>v2.6.1</code>:</p>"
         + all_cli_table
         + '<div class="cta-row mt-14">'
         f'<a class="dm-outline-pill" href="{esc(GEM_REPO)}/blob/main/src/caustic/cli.py" target="_blank" rel="noopener noreferrer">src/caustic/cli.py</a>'
+        f'<a class="dm-outline-pill" href="{esc(GEM_REPO)}/blob/main/src/caustic/web_compiler.py" target="_blank" rel="noopener noreferrer">src/caustic/web_compiler.py</a>'
         f'<a class="dm-outline-pill" href="{esc(GEM_REPO)}/blob/main/src/caustic/data/gem_functiongemma_lora_r8.npz" target="_blank" rel="noopener noreferrer">gem_functiongemma_lora_r8.npz (1.41 MB)</a>'
         f'<a class="dm-outline-pill" href="{esc(GEM_REPO)}/tree/main/proofs" target="_blank" rel="noopener noreferrer">14 SymPy proofs/</a>'
         f'<a class="dm-outline-pill" href="{esc(GEM_REPO)}/blob/main/evidence/synchronous_observer_bisimulation_v1.json" target="_blank" rel="noopener noreferrer">synchronous_observer_bisimulation_v1.json</a>'
         f'<a class="dm-outline-pill" href="{esc(GEM_REPO)}/blob/main/AGENT_QUICKSTART.md" target="_blank" rel="noopener noreferrer">AGENT_QUICKSTART.md</a>'
         f'<a class="dm-outline-pill" href="{esc(GEM_REPO)}/blob/main/RELEASE_NOTES.md" target="_blank" rel="noopener noreferrer">RELEASE_NOTES.md</a>'
         "</div>",
-        meta="44 Subcommands · 14 Proofs · 151+ Tests",
+        meta="46 Subcommands · 14 Proofs · 209/209 PASS",
         hid="gem-cli-all",
     )
 
     perf_table = _render_table(
         ["Verification Check", "Measured Result"],
         [
-            [("Unit & integration test suite (v2.6.0)", False), ("143/143 PASS across 22 test suites (0 skipped; Burp engines, Dual-Monitor Pop-Out CLI, Live Brave Pilot, Repeater, Garak Fuzzer, Linux GTK3, Qt6, macOS Swift, Windows WPF, Dual-Layer Inspector, 4-layer vetter, cot_preempt)", True)],
+            [("Unit & integration test suite (v2.6.1)", False), ("209/209 PASS across all test suites (0 skipped; Burp engines, Dual-Monitor Pop-Out CLI, Tri-Plane GEM Web Engine, Web Compiler, Merkle Diff, Live Brave Pilot, Repeater, Garak Fuzzer, Linux GTK3, Qt6, macOS Swift, Windows WPF, Dual-Layer Inspector, 4-layer vetter, cot_preempt)", True)],
             [("Stress Tier 1 (50,000 rows, 4 writers)", False), ("63,766.4 ev/s SQLite WAL throughput; 0.008 ms lookup p95; 0 sync errors", True)],
             [("Stress Tier 2 (mid-write crash fuzz)", False), ("recovered=True; rotating .bak preserved; SHA-384 hash chain intact", True)],
             [("Stress Tier 3 (20,000-row live GTK3 burst)", False), ("27.185 ms tick p95; 0.0 MB RSS delta under bounded 64 KB frame cap", True)],
