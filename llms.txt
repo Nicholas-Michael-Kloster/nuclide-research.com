@@ -2,7 +2,7 @@
 
 > Public research portal focused strictly on Researching LLMs with GEM: Operational Metacognition Research (v2.14.0) and GEM (v2.6.0) by Nicholas Michael Kloster. Zero items for sale; advisory computational research only.
 
-- Last Updated: 2026-12-25
+- Last Updated: 2026-12-26
 - Canonical Portal: https://www.nuclide-research.com/
 - Operational Metacognition Research: https://github.com/Nicholas-Michael-Kloster/Operational-Metacognition-Research
 - GEM (LLM-Research-Dashboard): https://github.com/Nicholas-Michael-Kloster/LLM-Research-Dashboard

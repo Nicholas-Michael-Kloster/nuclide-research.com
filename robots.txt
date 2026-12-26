@@ -1,5 +1,5 @@
 # Nuclide Research - AI Crawler & Search Access Policy
-# Last Updated: 2026-12-25
+# Last Updated: 2026-12-26
 # AI Discovery Index: https://www.nuclide-research.com/llms.txt
 # Full LLM Context:   https://www.nuclide-research.com/llms-full.txt
 
