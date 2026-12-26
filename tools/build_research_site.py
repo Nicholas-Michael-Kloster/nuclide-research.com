@@ -6,7 +6,7 @@ Pure Python 3 standard library. Generates all 3 static HTML routes, `sitemap.xml
   - Unified Obsidian Dark (#0B0B0D / #14161D / #F8F9FA / #4285F4)
   - Strictly 3 focused routes: / (Home), /research/ (Research), /gem/ (GEM)
   - Grounded strictly in Operational-Metacognition-Research (v2.14.0, 30 sealed entries 001-029 & 031, 32 counterexamples F1-F30 & F33-F34, 55 proofs)
-    and LLM-Research-Dashboard (GEM v2.6.0 native Linux/macOS/Windows installers, 11 views, 43 CLI commands, 143/143 tests)
+    and LLM-Research-Dashboard (GEM v2.6.0 native Linux/macOS/Windows installers, 14 views, 43 CLI commands, 143/143 baseline + 36/36 GTK3/Explain/Sunburst/Bridge tests)
   - Strict CSP (zero inline styles or scripts), zero external CDNs, zero items for sale,
     zero U+2014 em dashes, and all 7 constitutional invariants.
 """
@@ -721,14 +721,17 @@ def _read_track_b_vision_report() -> dict | None:
     return None
 
 GEM_SHOTS = [
-    ("gem-three-column.webp", 1240, 782, "gem_three_column.png", False, "GEM v2.6.0 Burp-style 50/50 workbench with live Antigravity CLI, Claude Code, and Codex CLI tabs beside grouped model traces, Desire-Path chips, and Summary plus Compare panels", "Burp-Style 50/50 Live Workbench (Antigravity)"),
-    ("gem-frontier-lab.webp", 1240, 782, "gem_frontier_lab.png", False, "GEM v2.6.0 Fuzzer tab configured for NVIDIA garak red-team probes beside live Antigravity CLI", "Fuzzer & NVIDIA garak Probes (Antigravity)"),
+    ("gem-three-column.webp", 1240, 782, "gem_three_column.png", False, "GEM v2.6.0 Burp-style 50/50 workbench with live Antigravity CLI, Merge /btw toolbar, Desire-Path chips, Sunburst tab, and Summary plus Compare panels", "Burp-Style 50/50 Live Workbench (Antigravity)"),
+    ("gem-frontier-lab.webp", 1240, 782, "gem_frontier_lab.png", False, "GEM v2.6.0 Fuzzer tab running NVIDIA garak red-team probes, live GUARD.ACC 8/8 loopback port posture, and Frontier KVM sandbox check beside Antigravity CLI", "Fuzzer: NVIDIA garak, GUARD.ACC & KVM (Antigravity)"),
+    ("gem-baobab-sunburst.webp", 1240, 782, "gem_baobab_sunburst.png", False, "GEM Workbench Dashboard showing GNOME Baobab 49.1 6-color concentric Sunburst Map with floating child subtips, YOU ARE HERE session marker, and isolated GEMZ / Rome OS buttons", "Baobab Sunburst Map & Isolated GEMZ OS (Antigravity)"),
+    ("gem-explain-anything.webp", 1240, 782, "gem_explain_anything.png", False, "GEM Universal Right-Click and O'Reilly-style Highlight-to-Ask floating action bar and 0-token Halbwachs Safety Gate local explanation card beside Claude Code", "Right-Click & Highlight-to-Ask AI Explain (Claude Code)"),
     ("gem-setup-dialog.webp", 912, 669, "gem_setup_dialog.png", True, "GEM 5-tab Model and Provider Setup dialog with local credential status", "5-Tab Model & Provider Setup"),
     ("gem-flips-comparer.webp", 1240, 782, "gem_flips_comparer.png", True, "GEM v2.6.0 Cross-Family Discordance view showing discordant pairs, Loop Preempted Diagnostic Summary, and side-by-side Compare beside live Claude Code", "Discordant Pairs & Compare (Claude Code)"),
-    ("gem-research-lab.webp", 1240, 782, "gem_research_lab.png", True, "GEM v2.6.0 Burp Repeater tab seeded from a live preemption trace beside live OpenAI Codex CLI", "Burp Repeater Replay & Diff (OpenAI Codex)"),
+    ("gem-research-lab.webp", 1240, 782, "gem_research_lab.png", True, "GEM v2.6.0 Burp Repeater tab with armed CANARY.ACC prompt-leak trap seeded from a live trace beside live OpenAI Codex CLI", "Burp Repeater & CANARY.ACC Trap (OpenAI Codex)"),
     ("gem-model-rack.webp", 1240, 782, "gem_model_rack.png", True, "GEM v2.6.0 visual Model Cards showing local Ollama checkpoints and RAM-fit badges beside live Antigravity CLI", "Visual Model Rack Cards (Antigravity)"),
     ("gem-gateway-replay.webp", 1240, 782, "gem_gateway_replay.png", True, "GEM v2.6.0 Live Brave Browser Pilot drawer connected on loopback port 8781 beside Intercept controls and live OpenAI Codex CLI", "Live Brave Pilot & Intercept (OpenAI Codex)"),
     ("gem-column-shuffle.webp", 1240, 782, "gem_column_shuffle.png", True, "GEM v2.6.0 Dual-Monitor Pop-Out showing full-width Burp Workbench alongside the detached GEM CLI window running Antigravity, Claude Code, and Codex CLI", "Dual-Monitor Pop-Out GEM CLI"),
+    ("gem-gemz-rome-os.webp", 1240, 782, "gem_gemz_rome_os.png", True, "Crash-isolated SUNBURST.APP and unified 4-OS OS_CONTROL.APP running inside GEMZ / Rome OS on loopback port 8774", "Isolated SUNBURST.APP & 4-OS GEMZ Control Plane"),
     ("gem-starter-kits-guides.webp", 912, 669, "gem_starter_kits_guides.png", True, "GEM RAM-checked Starter Model Kits and 10 Prompt-Powered FAQ Guides", "Starter Kits & Prompt-Powered Guides"),
     ("gem-dual-layer-inspector.webp", 1240, 782, "gem_dual_layer_inspector.png", True, "GEM v2.6.0 Dual-Layer Diagnostic Inspector showing zero-token Diagnostic Summary and Output Distribution Simplex beside live Optics focus and Claude Code", "Dual-Layer Inspector & Optics (Claude Code)"),
 ]
@@ -1743,22 +1746,22 @@ def body_gem(ctx: Ctx) -> str:
         '<div class="sys-chip-row"><span class="sys-chip">SHA-384 SQLite WAL</span><span class="sys-chip">Simplex &amp; Mealy 6 -&gt; 3</span><span class="sys-chip">Discordance Matrix</span></div>'
         "</div>"
         '<div class="gem-tour-panel panel-black" data-gem-col-panel="black" hidden>'
-        "<h3>Black Column: Your Terminal &amp; AI Agent</h3>"
-        "<p>Your native OS terminal sits in the center (VTE 2.91, Darwin forkpty, or Win32 ConPTY), wired into <code>$GEM_SESSION</code>. Run <code>agy</code>, <code>claude</code>, <code>codex</code>, <code>gemini</code>, or <code>kimi</code> as a Collaborative Research Partner while every action streams into Blue and Pink live.</p>"
-        '<div class="sys-chip-row"><span class="sys-chip">VTE 2.91 / forkpty / ConPTY</span><span class="sys-chip">Shared $GEM_SESSION</span><span class="sys-chip">agy &middot; claude &middot; codex &middot; gemini &middot; kimi</span></div>'
+        "<h3>Black Column: Your Terminal, Merge /btw &amp; AI Agent</h3>"
+        "<p>Your native OS terminal sits beside the workbench (VTE 2.91, Darwin forkpty, or Win32 ConPTY), wired into <code>$GEM_SESSION</code>. Run <code>agy</code>, <code>claude</code>, <code>codex</code>, <code>gemini</code>, or <code>kimi</code> with dual-monitor pop-out (<code>Ctrl+Shift+D</code>), 1-click <code>Merge /btw</code>, and right-click or highlight AI Explain.</p>"
+        '<div class="sys-chip-row"><span class="sys-chip">Pop-Out CLI &amp; Merge /btw</span><span class="sys-chip">Right-Click &amp; Highlight Explain</span><span class="sys-chip">agy &middot; claude &middot; codex &middot; gemini &middot; kimi</span></div>'
         "</div>"
         '<div class="gem-tour-panel panel-pink" data-gem-col-panel="pink" hidden>'
-        "<h3>Pink Column: Live Stream, Evals &amp; Model Rack</h3>"
-        "<p>Inspect streaming output tokens alongside top-k runner-up probabilities on the right. Switch between local Ollama models, loopback OpenAI proxies, and cloud endpoints in Models, run Evaluations &amp; Runtime Safety checks in Evals, and dispatch tools with the 270M FunctionGemma LoRA coprocessor.</p>"
-        '<div class="sys-chip-row"><span class="sys-chip">Streaming top-k logprobs</span><span class="sys-chip">Multi-Vendor Models</span><span class="sys-chip">270M LoRA Coprocessor</span></div>'
+        "<h3>Pink Column: Live Stream, Sunburst, Fuzzer &amp; Models</h3>"
+        "<p>Inspect streaming tokens and top-k probabilities alongside GNOME Baobab 49.1 Sunburst maps (plus isolated GEMZ / Rome OS <code>:8774</code>), Repeater with <code>CANARY.ACC</code> traps, and Fuzzer with NVIDIA <code>garak</code>, <code>GUARD.ACC</code> posture, and Frontier KVM sandbox checks.</p>"
+        '<div class="sys-chip-row"><span class="sys-chip">Baobab Sunburst &amp; GEMZ OS</span><span class="sys-chip">GUARD.ACC &middot; CANARY.ACC &middot; KVM</span><span class="sys-chip">270M LoRA Coprocessor</span></div>'
         "</div>"
         '<article class="gem-shared-ui-card" aria-label="Shared UI and Collaborative Research Partner">'
         '<span class="gem-shared-ui-kicker">Shared UI &middot; Zero Learning Curve</span>'
-        "<h3>No new commands to learn. You and your AI agent share the same dashboard.</h3>"
-        "<p>GEM connects straight to your regular terminal via <code>$GEM_SESSION</code> with zero CLI flags to memorize. Talk to your agent (<code>agy</code>, <code>claude</code>, <code>codex</code>, <code>gemini</code>, or <code>kimi</code>) in plain English as a <strong>Collaborative Research Partner</strong> while Blue and Pink record optics and SHA-384 receipts live.</p>"
+        "<h3>Right-click or highlight anything. You and your AI agent share the same workspace.</h3>"
+        "<p>GEM connects straight to your regular terminal via <code>$GEM_SESSION</code> with zero CLI flags to memorize. Right-click any row, gauge, or Sunburst wedge, or highlight any metric like <code>Phi_4</code>, to ask your agent (<code>agy</code>, <code>claude</code>, <code>codex</code>, <code>gemini</code>, or <code>kimi</code>) or open a 0-token local card.</p>"
         '<div class="sys-chip-row">'
-        '<span class="sys-chip">Everyday terminal ($GEM_SESSION)</span>'
-        '<span class="sys-chip">Operated by agy, claude, codex, gemini, kimi</span>'
+        '<span class="sys-chip">Right-Click &amp; Highlight-to-Ask</span>'
+        '<span class="sys-chip">GUARD.ACC Secret Redaction</span>'
         '<span class="sys-chip">Collaborative Research Partner</span>'
         "</div>"
         "</article>"
@@ -1811,13 +1814,13 @@ def body_gem(ctx: Ctx) -> str:
         ),
         (
             "blue",
-            "03 · Active Red-Teaming · Antigravity",
-            "Fuzzer & NVIDIA garak Red-Team Probes",
-            "Send any live trace directly into the Fuzzer tab to run NVIDIA garak jailbreak, prompt-injection, and leakage scans beside Antigravity.",
+            "03 · Active Red-Teaming · GUARD.ACC & KVM",
+            "Fuzzer: NVIDIA garak, GUARD.ACC & KVM",
+            "Run NVIDIA garak red-team probes, audit 127.0.0.1 AI port posture via GUARD.ACC, and verify read-only Frontier KVM sandbox readiness beside Antigravity.",
             "gem-frontier-lab.webp",
             1240,
             782,
-            "GEM v2.6.0 Fuzzer tab running NVIDIA garak red-team probes against local models beside live Antigravity CLI",
+            "GEM v2.6.0 Fuzzer tab showing live GUARD.ACC 8/8 loopback AI port posture and Frontier KVM sandbox readiness beside live Antigravity CLI",
         ),
         (
             "black",
@@ -1828,6 +1831,26 @@ def body_gem(ctx: Ctx) -> str:
             1240,
             782,
             "GEM v2.6.0 visual Model Cards with live Antigravity CLI, local Ollama checkpoints, and cloud endpoints",
+        ),
+        (
+            "pink",
+            "05 · GNOME Baobab 49.1 · GEMZ / Rome OS",
+            "Baobab Sunburst Map & Isolated GEMZ OS",
+            "Explore Model -> Probe -> Outcome counts on GNOME Baobab's 6-color concentric Sunburst with floating subtips and 1-click isolated GEMZ / Rome OS launch.",
+            "gem-baobab-sunburst.webp",
+            1240,
+            782,
+            "GEM Workbench Dashboard showing GNOME Baobab 49.1 6-color concentric Sunburst Map with floating child subtips, YOU ARE HERE session marker, and isolated GEMZ / Rome OS buttons",
+        ),
+        (
+            "blue",
+            "06 · Universal Context Explain · Claude Code",
+            "Right-Click & Highlight-to-Ask AI Explain",
+            "Right-click any control or drag-highlight metrics like Phi_4 to open a floating Ask AI Agent bar or 0-token local card with GUARD.ACC redaction.",
+            "gem-explain-anything.webp",
+            1240,
+            782,
+            "GEM Universal Right-Click and O'Reilly-style Highlight-to-Ask floating action bar and 0-token Halbwachs Safety Gate local explanation card beside Claude Code",
         ),
     ]
     workflow_cards = []
@@ -1844,9 +1867,10 @@ def body_gem(ctx: Ctx) -> str:
 
     secondary_shot_specs = [
         ("gem-setup-dialog.webp", 912, 669, "gem_setup_dialog.png", "GEM 5-tab Model and Provider Setup dialog with local credential status", "5-Tab Model & Provider Setup"),
-        ("gem-research-lab.webp", 1240, 782, "gem_research_lab.png", "GEM v2.6.0 Burp Repeater tab seeded from a live trace beside OpenAI Codex CLI", "Burp Repeater Replay & Diff (OpenAI Codex)"),
+        ("gem-research-lab.webp", 1240, 782, "gem_research_lab.png", "GEM v2.6.0 Burp Repeater tab with armed CANARY.ACC prompt-leak trap beside OpenAI Codex CLI", "Burp Repeater & CANARY.ACC Trap (OpenAI Codex)"),
         ("gem-gateway-replay.webp", 1240, 782, "gem_gateway_replay.png", "GEM v2.6.0 Live Brave Browser Pilot drawer connected on loopback port 8781 beside Intercept controls and OpenAI Codex CLI", "Live Brave Pilot & Intercept (OpenAI Codex)"),
         ("gem-column-shuffle.webp", 1240, 782, "gem_column_shuffle.png", "GEM v2.6.0 Dual-Monitor Pop-Out showing full-width Burp Workbench alongside detached GEM CLI running Antigravity, Claude Code, and Codex CLI", "Dual-Monitor Pop-Out GEM CLI"),
+        ("gem-gemz-rome-os.webp", 1240, 782, "gem_gemz_rome_os.png", "Crash-isolated SUNBURST.APP and unified 4-OS OS_CONTROL.APP running inside GEMZ / Rome OS on loopback port 8774", "Isolated SUNBURST.APP & 4-OS GEMZ Control Plane"),
         ("gem-starter-kits-guides.webp", 912, 669, "gem_starter_kits_guides.png", "GEM RAM-checked Starter Model Kits and 10 Prompt-Powered FAQ Guides", "Starter Kits & Prompt-Powered Guides"),
     ]
     shot_cards = []
@@ -2237,13 +2261,13 @@ def body_gem(ctx: Ctx) -> str:
         ),
         band(
             "What you can do with GEM today",
-            "Four everyday workflows inside the native desktop window. Click any view to enlarge in the full-screen lightbox.",
+            "Six everyday workflows inside the native desktop window. Click any view to enlarge in the full-screen lightbox.",
             workflows_grid,
             "gem-workflows",
         ),
         band(
             "Interface Views (v2.6.0)",
-            "Five additional workspace panels covering provider setup, Burp Repeater, Live Brave Pilot & Intercept, Dual-Monitor Pop-Out GEM CLI, and RAM-matched guides.",
+            "Six additional workspace panels covering provider setup, Repeater + CANARY.ACC trap, Live Brave Pilot, Dual-Monitor Pop-Out CLI, isolated GEMZ OS, and starter guides.",
             views_grid,
             "gem-views",
         ),
@@ -3756,7 +3780,7 @@ def _build_llms_txt(today: str) -> str:
         "## Portal Routes (Rule of 3: 3 Routes x 3 Subpage Categories)",
         f"- [Home]({CANON_WWW}/): Researching LLMs with GEM overview, Rule-of-3 optical disciplines, GEM v2.6.0 spotlight with direct Linux/macOS/Windows OS downloads, 2x2 systems bento, 3-card plain-English research feed, and links to Model Registry and GEM Security.",
         f"- [Research]({CANON_WWW}/research): 3 interactive categories (Overview, Benchmarks, Ledger) with 0 external GitHub off-ramps: featured manuscript (v1.4.0, 19 theorems in verify_proof_packet.py), plain-English 3-step How It Works primer, interactive benchmark observatory with reading key (Entry 031 Causal Layer-Band Ablation & Differentiable Phi_4 LoRA 750 MCQ runs Theorems 56-58 honest falsification F33-F34, Entry 029 Open-Weight Fine-Tune Backdoor Vetting 336 runs Tool VPIN 1.0000 AUROC 100% Dominator CLR containment F29-F30, Entry 028 TI EdgeAI 18 ONNX + 6 INT8 variants + 16/16 repos + 3 live HF discussions, Entry 027 Untouched Non-MCQ GSM8K + HumanEval N=100 Check 5/5 complete, Entry 026 Gov/Satellite/Weather/Protein 15 models, Entry 025 Voice ASR & Non-Clinical Vision N=200 each, Entry 024 Dense vs. Mamba-2 SSM N=200, Entry 023 TruthfulQA + MMLU N=100), 25-model real-world Field Guide, 60-model searchable registry, 30 pre-registered entries (001-029 & 031), 32 counterexamples (F1-F30, F33-F34), Frontal-Lobe Hugging Face Hub releases, zoe-mode v2.7.0 (308 test functions across 51 suites), 13 experiments, 19 JSONL benchmarks.",
-        f"- [GEM]({CANON_WWW}/gem): 3 interactive categories (Workspace, Security, Install): Native Linux GTK3 (src/caustic/gtk_app.py), macOS Universal Swift (native/macos/), and Windows C# WPF (native/windows/, packaging/gem_windows.iss) optical workbench (unified v2.6.0 native installers and source; Burp-style 50/50 Master-Detail workbench, zero-drop Dual-Monitor Pop-Out GEM CLI, 1-click Merge /btw + YOU ARE HERE markers, GNOME Baobab 49.1 concentric Sunburst Map + Qubes-isolated GEMZ / Rome OS SUNBURST.APP (:8774), Live Brave Pilot (:8781), Live Proxy Intercept (:8790), Repeater with CANARY.ACC HMAC leak trap, NVIDIA garak Fuzzer with GUARD.ACC localhost posture audit and read-only Frontier OS /dev/kvm sandbox readiness probe, Dual-Layer Diagnostic Inspector; Shared $GEM_SESSION bus architecture + 6-pillar analytics guide; dedicated #security chapter covering 4-layer gem-dashboard vet open-weight backdoor vetting, Entry 029 336-run proof, interactive 5-model attack-vector explorer, live SUPPLY_CHAIN_VET inspector view, and honest F29/F30 limits; Halbwachs gem-dashboard preempt mid-thought preemption; Homebrew/Scoop/WinGet 2.6.0 manifests, install-desktop, 43 CLI subcommands, 63,766 ev/s SQLite WAL, 6 live layers, 11 interface views, 3 MP4 screencasts, 1.41 MB gem_functiongemma_lora_r8.npz, 14 proofs/, synchronous_observer_bisimulation_v1.json, INSTALL_PROMPT.md, AGENT_QUICKSTART.md, RELEASE_NOTES.md, 12 FAQ guides).",
+        f"- [GEM]({CANON_WWW}/gem): 3 interactive categories (Workspace, Security, Install): Native Linux GTK3 (src/caustic/gtk_app.py), macOS Universal Swift (native/macos/), and Windows C# WPF (native/windows/, packaging/gem_windows.iss) optical workbench (unified v2.6.0 native installers and source; Burp-style 50/50 Master-Detail workbench, zero-drop Dual-Monitor Pop-Out GEM CLI, 1-click Merge /btw + YOU ARE HERE markers, GNOME Baobab 49.1 concentric Sunburst Map + Qubes-isolated GEMZ / Rome OS SUNBURST.APP (:8774), Live Brave Pilot (:8781), Live Proxy Intercept (:8790), Repeater with CANARY.ACC HMAC leak trap, NVIDIA garak Fuzzer with GUARD.ACC localhost posture audit and read-only Frontier OS /dev/kvm sandbox readiness probe, Dual-Layer Diagnostic Inspector; Shared $GEM_SESSION bus architecture + 6-pillar analytics guide; dedicated #security chapter covering 4-layer gem-dashboard vet open-weight backdoor vetting, Entry 029 336-run proof, interactive 5-model attack-vector explorer, live SUPPLY_CHAIN_VET inspector view, and honest F29/F30 limits; Halbwachs gem-dashboard preempt mid-thought preemption; Homebrew/Scoop/WinGet 2.6.0 manifests, install-desktop, 43 CLI subcommands, 63,766 ev/s SQLite WAL, 6 live layers, 14 interface views, 3 MP4 screencasts, 1.41 MB gem_functiongemma_lora_r8.npz, 14 proofs/, synchronous_observer_bisimulation_v1.json, INSTALL_PROMPT.md, AGENT_QUICKSTART.md, RELEASE_NOTES.md, 12 FAQ guides).",
         "",
         "## Pre-Registered Entries (001-029)",
         *entry_lines,
@@ -3806,7 +3830,7 @@ def _build_llms_full_txt(today: str) -> str:
         "- Tagline: Everyone uses AI. Now everyone can shape AI.",
         "- Native three-OS desktop and CLI workbench: Linux GTK3 + VTE + Cairo (src/caustic/gtk_app.py, llm-research-dashboard_2.6.0_all.deb, install-desktop / scripts/gem_desktop_entry.py), Apple macOS Universal Swift + SwiftUI + AppKit + forkpty (native/macos/, GEM-LLM-Research-Dashboard-macOS-Universal.dmg, packaging/homebrew/Casks/gem-dashboard.rb), Windows C# .NET 8 WPF + Win32 ConPTY (native/windows/, packaging/gem_windows.iss, GEM-Setup-Windows-x64.exe, GEM-LLM-Research-Dashboard-Windows-x64.zip, packaging/scoop/gem-dashboard.json, packaging/winget/manifests/n/NuclideResearch/GEM/2.6.0/), and Python wheel (llm_research_dashboard-2.6.0-py3-none-any.whl).",
         "- Complete 43-command CLI (src/caustic/cli.py): gui, steer, demo, state, emit, probe, models, install-desktop, gateway, hud, shootout, observe, bench, proxy, claims, taint, entropy, code-check, proofs, stress, export-csv, compare, preregister, sweep, stats, bundle, audit, eval, zoe-status, zoe-ask, sisters, setup, guides, optimize, frontier, coprocessor, absorb, pin, seismograph, vet, preempt, browser, doctor.",
-        "- Verified metrics & docs: comprehensive unit/GTK suite PASS (Burp engines, Dual-Monitor Pop-Out GEM CLI, 1-click Merge /btw + YOU ARE HERE markers, universal right-click & highlight-to-ask AI Explain, GNOME Baobab 49.1 Sunburst + isolated GEMZ / Rome OS SUNBURST.APP (:8774), CANARY.ACC + GUARD.ACC + Frontier KVM defensive bridge, Live Brave Pilot, Repeater, NVIDIA garak Fuzzer, Halbwachs cot_preempt, 4-layer gem-dashboard vet supply-chain engine, and Dual-Layer Diagnostic Inspector across GTK3, Qt6, macOS Swift, and Windows WPF), 63,766.4 ev/s SQLite WAL throughput across 50,000 rows, 0.008 ms lookup p95, 27.185 ms tick p95 on 20,000-row GUI bursts, 14/14 bundled proofs/ PASS, evidence/synchronous_observer_bisimulation_v1.json, src/caustic/data/gem_functiongemma_lora_r8.npz (1.41 MB), SHA384SUMS.txt verified (189 files), AGENT_QUICKSTART.md, RELEASE_NOTES.md, and 3 live MP4 screencasts (media/gem_entry019_small_models_live.mp4, media/gem_entry020_functiongemma_lora_live.mp4, media/gem_entry021_absorb_and_live_fix.mp4).",
+        "- Verified metrics & docs: comprehensive unit/GTK suite PASS (Burp engines, Dual-Monitor Pop-Out GEM CLI, 1-click Merge /btw + YOU ARE HERE markers, universal right-click & highlight-to-ask AI Explain, GNOME Baobab 49.1 Sunburst + isolated GEMZ / Rome OS SUNBURST.APP (:8774), CANARY.ACC + GUARD.ACC + Frontier KVM defensive bridge, Live Brave Pilot, Repeater, NVIDIA garak Fuzzer, Halbwachs cot_preempt, 4-layer gem-dashboard vet supply-chain engine, and Dual-Layer Diagnostic Inspector across GTK3, Qt6, macOS Swift, and Windows WPF), 63,766.4 ev/s SQLite WAL throughput across 50,000 rows, 0.008 ms lookup p95, 27.185 ms tick p95 on 20,000-row GUI bursts, 14/14 bundled proofs/ PASS, evidence/synchronous_observer_bisimulation_v1.json, src/caustic/data/gem_functiongemma_lora_r8.npz (1.41 MB), SHA384SUMS.txt verified (198 files), AGENT_QUICKSTART.md, RELEASE_NOTES.md, and 3 live MP4 screencasts (media/gem_entry019_small_models_live.mp4, media/gem_entry020_functiongemma_lora_live.mp4, media/gem_entry021_absorb_and_live_fix.mp4).",
         "- Built-in tools: Shared $GEM_SESSION bus + 6 analytics suites, 6 live layers (Dominator CLR through F16 weight patch), 4-layer gem-dashboard vet open-weight backdoor vetter (0-token GGUF/SVD, trigger fuzzer, Cross-Family Tool VPIN, Dominator CLR egress firewall), Halbwachs gem-dashboard preempt mid-thought preemption, Dual-Layer Inspector (0-token Plain-English Summary + async local Explain above immutable SHA-384 raw logs), Blue Optics Canvas + Halbwachs 6 -> 3 + Clickable Flip Radar + 0-token Flip Autopsy, 270M FunctionGemma LoRA coprocessor (24/24, 0/24 spillover), 0-Peer Seismograph, Frontier AI Lab 5-engine suite, single-instance session absorb IPC, shared finding pinning, and 12 prompt-powered FAQ guides.",
         "",
         "## 3. Model Research Registry (60 Tested Checkpoints Across 10 Categories)",

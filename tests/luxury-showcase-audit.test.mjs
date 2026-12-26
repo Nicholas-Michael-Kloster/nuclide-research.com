@@ -67,7 +67,10 @@ const EXPECTED_GEM_SHOTS = [
   "gem-setup-dialog.webp",
   "gem-starter-kits-guides.webp",
   "gem-dual-layer-inspector.webp",
-  "gem-supply-chain-vet.webp"
+  "gem-supply-chain-vet.webp",
+  "gem-baobab-sunburst.webp",
+  "gem-explain-anything.webp",
+  "gem-gemz-rome-os.webp"
 ];
 
 const ALLOWED_PUBLIC_REPOS = [
@@ -125,7 +128,7 @@ test("Clean-slate 3-route OMR + GEM structure: exact HTML routes, all retired pa
 
   const shotsDir = path.join(REPO_ROOT, "assets", "screenshots");
   const actualShots = fs.readdirSync(shotsDir).sort();
-  assert.deepEqual(actualShots, [...EXPECTED_GEM_SHOTS].sort(), "assets/screenshots must contain strictly the 9 GEM v2.4.0 WebP views");
+  assert.deepEqual(actualShots, [...EXPECTED_GEM_SHOTS].sort(), "assets/screenshots must contain strictly the 14 GEM v2.6.0 WebP views");
   for (const shot of EXPECTED_GEM_SHOTS) {
     assert.ok(fs.statSync(path.join(shotsDir, shot)).size > 1000, `GEM view ${shot} is unexpectedly small`);
   }
@@ -468,6 +471,9 @@ test("All 29 OMR entries (001-029), 30 Counterexamples (F1-F30), Entry 023/024/0
     "gem-dashboard vet",
     "gem-dashboard preempt",
     "Dual-Layer Diagnostic Inspector",
+    "Baobab Sunburst",
+    "Highlight-to-Ask",
+    "GUARD.ACC",
     "63,766.4 ev/s",
     "assets/screenshots/gem-three-column.webp",
     "v2.6.0",

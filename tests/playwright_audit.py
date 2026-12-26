@@ -658,7 +658,7 @@ def run_interactive_desktop_checks(page, base_url: str) -> dict[str, dict[str, o
             and col_blue_hid
             and col_pink_vis
             and why_count == 3
-            and workflow_count == 4
+            and workflow_count == 6
             and sec_panel_vis
             and "11 CRITICAL" in vet_d_badge
             and "0 TOKENS" in vet_d_overall
@@ -669,7 +669,7 @@ def run_interactive_desktop_checks(page, base_url: str) -> dict[str, dict[str, o
             and macos_visible
             and linux_hidden
             and full_kit_vis
-            and shot_count == 11
+            and shot_count == 14
             and hd_workspace_ok
             and lb_open
             and lb_closed
