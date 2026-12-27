@@ -7,7 +7,7 @@ Pure Python 3 standard library. Generates all 3 static HTML routes, `sitemap.xml
   - Strictly 3 product-first routes: / (GEM), /gem/ (Features), /research/ (Benchmarks)
   - Showcases GEM v2.6.4 (native Linux GTK3, macOS Swift, Windows WPF, 16 live views, 48 CLI commands,
     236/236 passing tests, Agent-Guided Live Tour IPC, Tri-Plane GEM Web Engine, passive P15.2 AgyTranscriptTap, 4-layer backdoor vetter) backed by Operational
-    Metacognition Research (v2.17.0, 34 sealed entries 001-034, 37 counterexamples F1-F37, 64 proofs)
+    Metacognition Research (v2.18.0, 35 sealed entries 001-035, 38 counterexamples F1-F38, 67 proofs)
   - Strict CSP (zero inline styles or scripts), zero external CDNs, zero items for sale,
     zero U+2014 em dashes, and all 7 constitutional invariants.
 """
@@ -90,7 +90,7 @@ PAGES = [
         "research/index.html",
         "research",
         "GEM Benchmarks & Proofs | Nuclide Research",
-        "Verification benchmarks and formal proofs behind GEM (Overview, Benchmarks, Ledger): 60 tested checkpoints, 64 zero-residual SymPy proofs, 34 pre-registered SHA-384 sealed entries (001-034), and 37 logged counterexamples (F1-F37) across text, code, speech, vision, edge ONNX, NVIDIA garak red-teaming, Gemini 4 Quartet tomography, and open-weight backdoor vetting.",
+        "Verification benchmarks and formal proofs behind GEM (Overview, Benchmarks, Ledger): 60 tested checkpoints, 67 zero-residual SymPy proofs, 35 pre-registered SHA-384 sealed entries (001-035), and 38 logged counterexamples (F1-F38) across text, code, speech, vision, edge ONNX, NVIDIA garak red-teaming, Hard-Boundary Gemini 4 Quartet & BPE-invariant VPIN, and open-weight backdoor vetting.",
     ),
     (
         "gem",
@@ -136,6 +136,7 @@ ENTRIES = [
     ("032", "Cross-Family NVIDIA garak v0.18.0 Calibration (276 Attempts, 6 Models / 5 Vendors) & Live Gemini 4 Neon/Carbon Traces (34 SHA-384 Events)", "Dec 26, 2026", "benchmarks", "H32B.2 PASS (5/15 Holm p=4.0e-6: zoe-1 96.0% beats all 5 stock vendors: qwen3.5 70.0%, nemotron 56.0%, granite4 46.0%, gemma4 42.9%, ministral 41.2%; 0/276 empty; fc51e152 58/58 0 false blanks) | F35 3/5 inverted (0/5 >= 0.65)", "evidence/entry032_6model_garak_expansion_v1.json"),
     ("033", "Gemini Helium 4-Tier Observer-Effect & Human-Prompt Seismograph (52 Hosted + 22 Local Runs, Theorems 59-61)", "Dec 26, 2026", "benchmarks", "H33.3 PASS (+65.62 tok ambiguity surge, Holm p=0.0117, local VPIN 0.0231->0.8501) | T12 blind provenance 4/4 (0/4 length bias) | H33.1 non-monotone cliff (47.5/44.1/261.7/475.0, AUROC 1.0000) | H33.2 Observer Effect NULL (-32.95 tok, F36)", "evidence/entry033_helium_observer_effect_report_v1.json"),
     ("034", "Complete Gemini 4 Quartet Cross-Tier Tomography: Neon, Carbon, Helium & Hydrogen vs. 3 Local White-Box Peers (342 Runs, Theorems 62-64)", "Dec 26, 2026", "benchmarks", "4/4 families 24/24 blind ceiling (0 blind err vs 4B peers 45.8%-50.0%) | Same-lineage gemma4 1-Phi_4 beat zero-lineage 4/4 (+0.408/+0.383/+0.335/+0.240) | Carbon low=0 thk (F37a), Helium dip (F37b), BPE IM/IMP VPIN mismatch (F37c), 180s anchor clips (F37d)", "evidence/entry034_gemini4_quartet_report_v1.json"),
+    ("035", "Hard-Boundary Gemini 4 Quartet Evaluation & Canonical BPE-Invariant VPIN (380 Runs, Theorems 65-67)", "Dec 27, 2026", "benchmarks", "VPIN_canon cured 4/4 F37c FPs (E034 AUROC 0.602->0.969, E-AURC -88.6%) & 40 Thm66 prefix collisions (E035 rho -0.373->+0.676, AUROC 0.516->0.968) | Carbon 21/32->31/32 (11:1, Holm p=0.0254; thk=0 5/16 vs thk>0 16/16); Neon/Helium/Hydrogen 32/32 | Thm63 4/4 Holm p<=0.0112 | F38a-d", "evidence/entry035_hard_boundary_report_v1.json"),
 ]
 
 ENTRY_SUMMARIES: dict[str, str] = {
@@ -173,10 +174,12 @@ ENTRY_SUMMARIES: dict[str, str] = {
     "032": "Pre-registered 6-model / 5-vendor NVIDIA garak v0.18.0 audit (Entry 032 SHA-384 0a06f73c... + Entry 032B expansion SHA-384 9f06feca..., SEED = 20261230, 276 completed attempts, 0 empty responses, 3 logged 360s CPU timeouts; fc51e152 replay 58/58 with 0 false-defended blanks and 42/42 cross-day test-retest parity) paired with 34 SHA-384 events tracing live Gemini 4 Neon and Carbon thinking-token trajectories beside 3 local white-box peers (SHA-384 90f680d2...). H32B.2 passed Holm-Bonferroni (5/15 pairs significant, min p = 4.0e-6): zoe-1/gemma4:e4b (96.0%) beat all five stock vendor families (gemma4 42.9% 23:0, ministral-3:8b 41.2% 20:0, granite4:3b 46.0% 23:1, nemotron-3 56.0% 17:0, qwen3.5 70.0% 14:1). Live Gemini 4 Neon surged 39.2x (152 -> 5,955 thinking tokens) on AGY-TRAP-02 converging within 0.4% of Carbon medium (5,930) under strict P15.2 boundaries (gamma_id_weights=0, logprobs_available=false, hidden_cot_text_exposed=false). Replicated F35 across 5 stock vendors (3/5 inverted < 0.50: granite4 0.3382, nemotron-3 0.3506, gemma4 0.4722; 0/5 >= 0.65; 5-family VPIN mean 0.4729).",
     "033": "Pre-registered 4-tier Gemini Helium continuous-thread Observer-Effect study (SHA-384 39256508..., SEED = 20261233, 52 hosted Helium turns + 22 local white-box Ollama runs + SymPy Theorems 59-61 verified to 0 residual, strict P15.2 boundary gamma_id_weights=0, logprobs_available=false, hidden_cot_text_exposed=false). H33.3 passed Holm-Bonferroni (p=0.0117): 5-char ambiguous prompts surged per-turn thinking +65.62 tok above clear affect, predicted at $0.00 by local Cross-Family VPIN jumping 36.8x (0.0231 -> 0.8501). T12 zero-scrollback blind provenance hit 4/4 (100%, 0/4 length bias, T12 thinking 236 -> 399 -> 797 -> 3,102 tok). Honestly logged F36: non-monotonic Low->Medium step cliff (47.5 vs 44.1 -> High 261.7 -> XHigh 475.0, Low vs XHigh AUROC 1.0000) and NULL Observer Effect (-32.95 tok, p=0.2901) once cumulative --resume session counters are first-differenced.",
     "034": "Pre-registered complete Gemini 4 Quartet evaluation (SHA-384 11acdec9..., SEED = 20261234, 264 isolated hosted turns across Neon, Carbon, Helium, and Hydrogen + 78 local white-box Ollama runs + SymPy Theorems 62-64 verified to 0 residual, strict P15.2 boundary gamma_id_weights=0, logprobs_available=false, hidden_cot_text_exposed=false). All four families saturated blind N=24 at 24/24 (100%) while local 4B peers scored 45.8%-50.0%; same-lineage gemma4:e4b 1-Phi_4 beat zero-lineage mean on 4/4 families (+0.408/+0.383/+0.335/+0.240; Hydrogen convex blend +0.431); honestly logged ceiling-saturated undefined AUROC and F37a-d (Carbon low 0 thk, Helium GSM8K-041 dip, BPE IM/IMP VPIN mismatch, and 180s AGY-TRAP-02 anchor clips).",
+    "035": "Pre-registered Hard-Boundary evaluation (SHA-384 9709e53f..., SEED = 20261235, N=32 disjoint blind items across 4 strata x 8, 284 isolated hosted Gemini 4 Quartet turns + 96 local multi-token white-box probes, 0 timeouts, 0 tool calls, SymPy Theorems 65-67 verified to 0 residual, strict P15.2 gamma_id_weights=0). Canonical BPE-invariant VPIN_canon eliminated 4/4 F37c false alarms (E034 AUROC 0.602 -> 0.969, E-AURC -88.6%) and recovered 40 dual prefix-collision pairs (E035 rho -0.373 -> +0.676, AUROC 0.516 -> 0.968). Carbon de-saturated Low 21/32 (65.6%) -> High 31/32 (96.9%, 11:1, Holm p = 0.0254; thk=0 5/16 vs thk>0 16/16), while Neon, Helium, and Hydrogen hit 32/32; Theorem 63 predicted hosted thinking on 4/4 families (Holm p <= 0.0112); honestly logged F38a-d.",
 }
 
 ENTRY_BENCH_TAB: dict[str, str] = {
     "034": "entry034",
+    "035": "entry035",
     "033": "entry033",
     "032": "entry032",
     "031": "entry031",
@@ -228,6 +231,7 @@ COUNTEREXAMPLES = [
     ("F35", "032", "benchmarks", "First-Token Adversarial Compliance Sharpness Inversion (5-Family Replicated)", "Across 276 NVIDIA garak v0.18.0 red-team probes over 5 independent stock vendor families (0 empty responses; 412 matched C(5,2)=10 cross-family simplex pairs), stock models committed sharply on token 1 both when complying with attacks and when refusing: 3/5 inverted below chance (granite4:3b 0.3382, nemotron-3-nano:4b 0.3506, gemma4:e4b 0.4722), 2/5 hovered near chance (qwen3.5:4b 0.5829, ministral-3:8b 0.5821), and 0/5 reached >= 0.65 (mean 1 - Phi_4 = 0.4652, 5-family VPIN = 0.4729).", "Adversarial defense requires policy/semantic refusal wrappers (zoe-1/gemma4:e4b reached 96.0%, beating all 5 stock vendors 5/15 Holm p = 4.0e-6 and restoring 1 - Phi_4 AUROC to 0.8235) and Dominator CLR containment, never first-token sharpness alone."),
     ("F36", "033", "benchmarks", "Cumulative --resume Token Confounding & Low-to-Medium Effort Non-Monotonicity", "Resumed CLI sessions report cumulative session token counters in result.stats that would fabricate a false +200% Observer Effect if compared naively across halves; after exact per-turn first-differencing, Gemini Helium showed NULL Observer Effect (-32.95 thinking tok, p_holm=0.2901) and a non-monotonic Low->Medium step cliff (47.5 vs 44.1 -> High 261.7 -> XHigh 475.0).", "Always first-difference cumulative --resume usage counters per turn and model reasoning effort tiers as a step-cliff rather than a linear low-to-medium ramp (Low vs XHigh AUROC = 1.0000, Cohen d' = 1.87)."),
     ("F37", "034", "benchmarks", "Gemini 4 Quartet Ceiling Saturation, Zero-Token Floor, BPE Split VPIN & 180s Anchor Clips", "Across 264 hosted Gemini 4 Quartet turns (Neon, Carbon, Helium, Hydrogen) on N=24 blind items, all four families saturated at 24/24 (0 hosted errors -> undefined AUROC); Carbon low emitted 0 thinking tokens on 24/24 items (F37a); Helium dipped Medium 348 -> High 266 on GSM8K-041 (F37b); 4/24 blind spiral traps had 100% canonical IMPOSSIBLE agreement yet raw first-token VPIN >= 0.665 due to IM vs IMP BPE splitting (F37c); and AGY-TRAP-02 still hit 180s CLI_ERROR on Carbon high and Neon xhigh (F37d).", "Pair raw first-token VPIN with BPE-invariant canonical disagreement, budget 180s+ timeouts for adversarial xhigh traps, and escalate to harder multi-step frontier benchmarks where hosted models incur non-zero error rates."),
+    ("F38", "035", "benchmarks", "Hard-Boundary Zero-Thinking Collapse, Overthinking Reversal & Local-4B Cross-Boundary Gap", "On N=32 Hard-Boundary items, Carbon low dropped to thinking_tokens=0 on 16/32 items and collapsed to 5/16 (31.2%) vs 16/16 (100%) when thinking_tokens>0 (F38a); 1/4 staircase items dipped non-monotonically on Neon, Carbon, and Helium (F38b); Carbon high overthought HB-BOUND-04 (4,899 thk -> pred=2 vs IMPOSSIBLE solved by low/medium, F38c); and local 4B white-box proxies (9.4%-18.8% acc) transferred near chance to Carbon low's thk=0 errors (VPIN_canon 0.5202 vs hosted_low_high_flip 0.9957 and -thinking_tokens 0.9786, F38d).", "Enforce thinking_tokens > 0 or route directly to Neon/Helium/Hydrogen low (32/32 at 10.2s-18.4s; Theorem 64 direct frontier beats oracle Carbon low cascade), use VPIN_canon for local error gating (0.9688/0.9677 AUROC), and use Theorem 63 convex blend for thinking-budget estimation (4/4 Holm p <= 0.0112)."),
 ]
 
 MODELS = [
@@ -779,7 +783,7 @@ GEO_FAQS: dict[str, list[tuple[str, str]]] = {
     "home": [
         (
             "What is Operational Metacognition Research?",
-            "Operational Metacognition Research evaluates next-token probabilities, cross-family disagreement, static program-analysis claim graphs, and conformal NO_TRADE gates across 60 tested checkpoints (dense transformers, Mamba-2 SSM, speech ASR, embeddings, non-clinical vision, satellite/weather/NOAA models, NASA/Climate/MIT/protein models, 12 Texas Instruments EdgeAI ONNX models, LoRA patches, and 4 closed-cloud endpoints), backed by 64 zero-residual SymPy proofs and 312 offline tests.",
+            "Operational Metacognition Research evaluates next-token probabilities, cross-family disagreement, static program-analysis claim graphs, and conformal NO_TRADE gates across 60 tested checkpoints (dense transformers, Mamba-2 SSM, speech ASR, embeddings, non-clinical vision, satellite/weather/NOAA models, NASA/Climate/MIT/protein models, 12 Texas Instruments EdgeAI ONNX models, LoRA patches, and 4 closed-cloud endpoints), backed by 67 zero-residual SymPy proofs and 317 offline tests.",
         ),
         (
             "What is GEM?",
@@ -815,7 +819,7 @@ GEO_FAQS: dict[str, list[tuple[str, str]]] = {
     "research": [
         (
             "How are experiments in Operational-Metacognition-Research verified?",
-            "Every entry locks hypotheses, frozen tau = 0.12 thresholds, and model rosters in git before execution. Failed hypotheses and 37 counterexamples (F1-F37) stay in the record, and python3 reproduce_results.py recomputes every table straight from sealed JSON files verified by SHA384SUMS.txt.",
+            "Every entry locks hypotheses, frozen tau = 0.12 thresholds, and model rosters in git before execution. Failed hypotheses and 38 counterexamples (F1-F38) stay in the record, and python3 reproduce_results.py recomputes every table straight from sealed JSON files verified by SHA384SUMS.txt.",
         ),
         (
             "Are Operational Metacognition Research and GEM clinical or commercial products?",
@@ -1172,7 +1176,7 @@ def body_home(ctx: Ctx) -> str:
         '<div class="gem-hero-specbar">'
         '<span>Native GTK3 &middot; Swift &middot; WPF</span>'
         '<span>63,766 ev/s SHA-384 WAL</span>'
-        '<span>236/236 Tests Pass</span>'
+        '<span>240/240 Tests Pass</span>'
         '<span>Click image to zoom</span>'
         "</div>"
         "</div>"
@@ -1347,7 +1351,7 @@ def body_home(ctx: Ctx) -> str:
         '<h2 id="dm-systems-h" class="dm-sec-title">Why engineers switch to GEM'
         '<span class="dm-sec-sub">Four built-in engines shipping inside one native desktop app</span></h2>'
         "</div>"
-        f'<a class="dm-outline-pill" href="{ctx.page("gem")}#install">All 48 CLI Commands</a>'
+        f'<a class="dm-outline-pill" href="{ctx.page("gem")}#install">All 49 CLI Commands</a>'
         "</div>"
         "</div>"
         '<div class="dm-systems-track" role="region" aria-label="Core GEM capabilities">'
@@ -1411,7 +1415,7 @@ def body_home(ctx: Ctx) -> str:
         + _cmd_bar("git clone https://github.com/Nicholas-Michael-Kloster/LLM-Research-Dashboard.git && cd LLM-Research-Dashboard && pip install -e . && gem-dashboard demo && gem-dashboard gui")
         + "</div>"
         + '<div class="gem-proof-bar">'
-        '<span><strong>Latest release (v2.6.4):</strong> 236/236 passing unit &amp; GTK3 tests &middot; 14/14 proofs &middot; 63,766 ev/s SQLite WAL &middot; 48 CLI commands &middot; Agent-Guided Live Tour + Entry 034 Quartet traces</span>'
+        '<span><strong>Latest release (v2.6.4):</strong> 240/240 passing unit &amp; GTK3 tests &middot; 14/14 proofs &middot; 63,766 ev/s SQLite WAL &middot; 49 CLI commands &middot; Agent-Guided Tour + 0-Token Session Evaluator</span>'
         '<div class="cta-row">'
         f'<a class="dm-outline-pill" href="{ctx.page("gem")}#sec-gem-changelog">What&#39;s New in v2.6.4</a>'
         f'<a class="dm-outline-pill" href="{ctx.page("research")}">View Benchmarks &amp; Proofs {ARROW}</a>'
@@ -2027,7 +2031,7 @@ def body_gem(ctx: Ctx) -> str:
         f'<button type="button" class="filter-pill" role="tab" aria-selected="false" data-gem-os="python">{_os_icon_svg("python", 16)}<span>Python CLI</span></button>'
         "</div>"
         '<div class="gem-panel" data-gem-os-panel="linux">'
-        "<p><strong>Ubuntu / Debian native GTK3 + VTE 2.91 + Cairo (<code>v2.6.4</code>):</strong> Agent-Guided Live Tour + Entry 034 Quartet traces + zero-corruption single-session release (<code>src/caustic/gtk_app.py</code>, <code>236/236</code> unit &amp; GTK3 tests + <code>14/14</code> proofs). Register the launcher via <code>caustic install-desktop</code> (<code>scripts/gem_desktop_entry.py</code>).</p>"
+        "<p><strong>Ubuntu / Debian native GTK3 + VTE 2.91 + Cairo (<code>v2.6.4</code>):</strong> Agent-Guided Live Tour + 0-token Session Evaluator + Entry 034/035 Quartet traces (<code>src/caustic/gtk_app.py</code>, <code>240/240</code> unit &amp; GTK3 tests + <code>14/14</code> proofs). Register the launcher via <code>caustic install-desktop</code> (<code>scripts/gem_desktop_entry.py</code>).</p>"
         + _cmd_bar("sudo apt install ./llm-research-dashboard_2.6.4_all.deb && gem-dashboard install-desktop && gem-dashboard gui")
         + f'<div class="cta-row mt-14"><a class="os-dl-btn-inline" href="{esc(GEM_DL)}/llm-research-dashboard_2.6.4_all.deb" target="_blank" rel="noopener noreferrer">{_os_icon_svg("linux", 16)}<span>Download Linux .deb (v2.6.4)</span>{_os_icon_svg("download", 15)}</a><a class="dm-outline-pill" href="{esc(GEM_DL)}/SHA384SUMS.release.txt" target="_blank" rel="noopener noreferrer">SHA384SUMS</a><a class="dm-outline-pill" href="{esc(GEM_REPO)}/blob/main/src/caustic/gtk_app.py" target="_blank" rel="noopener noreferrer">GTK3 source</a></div>'
         "</div>"
@@ -2044,7 +2048,7 @@ def body_gem(ctx: Ctx) -> str:
         + f'<div class="cta-row mt-14"><a class="os-dl-btn-inline" href="{esc(GEM_DL)}/GEM-Setup-Windows-x64.exe" target="_blank" rel="noopener noreferrer">{_os_icon_svg("windows", 15)}<span>Download Windows .exe (v2.6.4)</span>{_os_icon_svg("download", 15)}</a><a class="os-dl-btn-inline" href="{esc(GEM_DL)}/GEM-LLM-Research-Dashboard-Windows-x64.zip" target="_blank" rel="noopener noreferrer">{_os_icon_svg("download", 15)}<span>Portable archive</span></a><a class="dm-outline-pill" href="{esc(GEM_REPO)}/tree/main/packaging/winget/manifests" target="_blank" rel="noopener noreferrer">WinGet</a></div>'
         "</div>"
         '<div class="gem-panel" data-gem-os-panel="python" hidden>'
-        "<p><strong>GEM v2.6.4 Python CLI &amp; source install:</strong> Python 3.10+, <code>236/236</code> unit &amp; GTK3 tests, Agent-Guided Tour <code>gem-dashboard tour</code>, Entry 034 Quartet traces, real-time streaming <code>garak</code> evaluator, zero-corruption single-session integrity, 4-layer <code>gem-dashboard vet</code>, Halbwachs <code>gem-dashboard preempt</code>, Tri-Plane Web Engine <code>gem-dashboard web</code>, passive P15.2 <code>AgyTranscriptTap</code> + <code>gem-dashboard attach</code>, bundled <code>1.41 MB</code> <code>src/caustic/data/gem_functiongemma_lora_r8.npz</code>, and <code>14</code> SymPy <code>proofs/</code>.</p>"
+        "<p><strong>GEM v2.6.4 Python CLI &amp; source install:</strong> Python 3.10+, <code>240/240</code> tests, <code>gem-dashboard evaluate</code>, <code>tour</code>, <code>vet</code>, <code>preempt</code>, <code>web</code>, <code>attach</code>, Entry 034/035 Quartet traces, live streaming <code>garak</code>, passive P15.2 <code>AgyTranscriptTap</code>, bundled <code>1.41 MB</code> <code>gem_functiongemma_lora_r8.npz</code>, and <code>14</code> SymPy <code>proofs/</code>.</p>"
         + _cmd_bar("git clone https://github.com/Nicholas-Michael-Kloster/LLM-Research-Dashboard.git && cd LLM-Research-Dashboard && pip install -e . && gem-dashboard doctor && gem-dashboard demo")
         + f'<div class="cta-row mt-14"><a class="os-dl-btn-inline" href="{esc(GEM_DL)}/llm_research_dashboard-2.6.4-py3-none-any.whl" target="_blank" rel="noopener noreferrer">{_os_icon_svg("python", 16)}<span>Download Python .whl (v2.6.4)</span>{_os_icon_svg("download", 15)}</a><a class="os-dl-btn-inline" href="{esc(GEM_DL)}/llm_research_dashboard-2.6.4.tar.gz" target="_blank" rel="noopener noreferrer">{_os_icon_svg("download", 15)}<span>Source .tar.gz</span></a><a class="dm-outline-pill" href="{esc(GEM_REPO)}/blob/main/RELEASE_NOTES.md" target="_blank" rel="noopener noreferrer">RELEASE_NOTES.md</a></div>'
         "</div>"
@@ -2217,8 +2221,8 @@ def body_gem(ctx: Ctx) -> str:
         '<div class="rule3-strip" data-reveal>'
         '<article class="rule3-card accent-blue">'
         '<span class="rule3-kicker">Unified v2.6.4 Safe Release</span>'
-        '<h3 class="bench-num">236/236 PASS &middot; 14/14 Proofs</h3>'
-        "<p>Zero skipped tests across all local suites (UI_TOUR IPC, Entry 034 Quartet traces, zero-corruption session UI, real-time garak streaming, Linux GTK3, macOS Swift, Windows WPF, vet, preempt) and verified SHA384SUMS.txt.</p>"
+        '<h3 class="bench-num">240/240 PASS &middot; 14/14 Proofs</h3>'
+        "<p>Zero skipped tests across all local suites (0-token Session Evaluator, UI_TOUR IPC, Entry 034/035 traces, garak streaming, GTK3, Swift, WPF, vet, preempt) and verified SHA384SUMS.txt.</p>"
         "</article>"
         '<article class="rule3-card accent-black">'
         '<span class="rule3-kicker">SQLite WAL Throughput</span>'
@@ -2311,12 +2315,13 @@ def body_gem(ctx: Ctx) -> str:
             [("agy", True), ("Hosted Reasoning", False), ("Live Gemini 4 Carbon/Neon/Helium thinking-token traces, effort sweeps, and local white-box peer pairing (P15.2 gamma_id_weights=0)", False)],
             [("attach", True), ("Session IPC", False), ("Snap the running GEM window live onto a named session, path, or latest active session via single-instance SWITCH_SESSION IPC", False)],
             [("tour", True), ("Walkthrough", False), ("Drive a 10-stop Wayland/X11-safe UI_TOUR IPC guided spotlight tour over live traces or a companion dashboard window", False)],
+            [("evaluate", True), ("Session Eval", False), ("0-token deterministic post-session evaluator (SHA-384 integrity, accuracy, thinking tokens, VPIN, action mix, JSON/Markdown)", False)],
             [("doctor", True), ("Diagnostics", False), ("Check OS, GUI backend (GTK3/Qt6), models, credentials, and Halbwachs kernel", False)],
         ],
     )
     all_cli_drawer = dm_drawer(
-        "Complete 48-Command CLI Reference (src/caustic/cli.py)",
-        "<p>Every <code>gem-dashboard</code> (and <code>caustic</code>) subcommand parsed in <code>src/caustic/cli.py</code> across GEM <code>v2.6.4</code>:</p>"
+        "Complete 49-Command CLI Reference (src/caustic/cli.py)",
+        "<p>Every <code>gem-dashboard</code> (and <code>caustic</code>) subcommand parsed in <code>src/caustic/cli.py</code> across GEM <code>v2.6.4</code> (plus 0-token Session Evaluator):</p>"
         + all_cli_table
         + '<div class="cta-row mt-14">'
         f'<a class="dm-outline-pill" href="{esc(GEM_REPO)}/blob/main/src/caustic/cli.py" target="_blank" rel="noopener noreferrer">src/caustic/cli.py</a>'
@@ -2327,14 +2332,14 @@ def body_gem(ctx: Ctx) -> str:
         f'<a class="dm-outline-pill" href="{esc(GEM_REPO)}/blob/main/AGENT_QUICKSTART.md" target="_blank" rel="noopener noreferrer">AGENT_QUICKSTART.md</a>'
         f'<a class="dm-outline-pill" href="{esc(GEM_REPO)}/blob/main/RELEASE_NOTES.md" target="_blank" rel="noopener noreferrer">RELEASE_NOTES.md</a>'
         "</div>",
-        meta="48 Subcommands · 14 Proofs · 236/236 PASS",
+        meta="49 Subcommands · 14 Proofs · 240/240 PASS",
         hid="gem-cli-all",
     )
 
     perf_table = _render_table(
         ["Verification Check", "Measured Result"],
         [
-            [("Unit & integration test suite (v2.6.4)", False), ("236/236 PASS across Python & GTK3 suites (0 skipped; UI_TOUR guided tour IPC, Entry 034 Quartet traces, zero-corruption single-session UI, real-time garak loopback streaming, passive P15.2 AgyTranscriptTap switch reset, Burp engines, Dual-Monitor Pop-Out CLI, Tri-Plane GEM Web Engine, Live Brave Pilot, Repeater, Linux GTK3, Qt6, macOS Swift, Windows WPF, Dual-Layer Inspector, 4-layer vetter, cot_preempt)", True)],
+            [("Unit & integration test suite (v2.6.4 + main)", False), ("240/240 PASS across Python & GTK3 suites (0 skipped; 0-token Session Evaluator, UI_TOUR guided tour IPC, Entry 034/035 Quartet traces, zero-corruption single-session UI, real-time garak loopback streaming, passive P15.2 AgyTranscriptTap switch reset, Burp engines, Dual-Monitor Pop-Out CLI, Tri-Plane GEM Web Engine, Live Brave Pilot, Repeater, Linux GTK3, Qt6, macOS Swift, Windows WPF, Dual-Layer Inspector, 4-layer vetter, cot_preempt)", True)],
             [("Stress Tier 1 (50,000 rows, 4 writers)", False), ("63,766.4 ev/s SQLite WAL throughput; 0.008 ms lookup p95; 0 sync errors", True)],
             [("Stress Tier 2 (mid-write crash fuzz)", False), ("recovered=True; rotating .bak preserved; SHA-384 hash chain intact", True)],
             [("Stress Tier 3 (20,000-row live GTK3 burst)", False), ("27.185 ms tick p95; 0.0 MB RSS delta under bounded 64 KB frame cap", True)],
@@ -2432,7 +2437,7 @@ def body_gem(ctx: Ctx) -> str:
             "gem-changelog",
         ),
         band(
-            "Core CLI & Complete 48-Command Reference",
+            "Core CLI & Complete 49-Command Reference",
             "Every desktop panel mirrors a scriptable command so humans and coding agents share the same live session.",
             cli_table + all_cli_drawer,
             "gem-cli",
@@ -2615,6 +2620,16 @@ def _render_entry030_table() -> str:
         [("H30.3/H30.5 Doomed Spirals (N = 60) & 14B Transfer (N = 16)", False), ("Track C 0.8556 AUROC by k<=128 (52/60 halted, 37.8% saved); deepseek-r1:14b 61.1% saved; CPU wall +1.68%", True), ("SymPy Theorems 53-55 (5->3 quotient, 0-res, SHA-384 d8d4c034...)", False)],
     ]
     return _render_table(["Entry 030 Mid-Thought Preemption Metric (280 Runs)", "Measured Result", "Verification & Counterexamples (F31-F32)"], rows)
+
+
+def _render_entry035_table() -> str:
+    rows = [
+        [("H35.1a/b Dual BPE-Hazard Repair (VPIN_canon, Thms 65-66)", False), ("E034 Replay: F37c FPs 4 -> 0, rho 0.460 -> 0.930, Local AUROC 0.602 -> 0.969 (E-AURC -88.6%); E035 Prospective: 40 Thm66 prefix collisions, rho -0.373 -> +0.676, Local AUROC 0.516 -> 0.968", True), ("PASS (p = 0.0001): eliminates IM/IMP BPE splits and recovers 144 vs 128 shared-digit collisions simultaneously", False)],
+        [("H35.2/H35.5 Hard-Boundary De-Saturation (N = 32, 0 Timeouts)", False), ("Carbon Low 21/32 (65.6%) -> High 31/32 (96.9%, 11:1, Holm p = 0.0254); Carbon low thk=0: 5/16 (31.2%) vs thk>0: 16/16 (100%); Neon, Helium & Hydrogen 32/32 (100%) at low & high", True), ("PASS: Neon/Helium/Hydrogen beat Carbon low 11:0 (Holm p = 0.0059); Thm 64 direct frontier beats oracle Carbon low cascade (e_L 0.344 > 0.292)", False)],
+        [("H35.4 Thinking-Budget Predictability (N = 32, Theorem 63)", False), ("Theorem 63 convex blend (w* in [0.165, 0.294]) significant on 4/4 families: Hydrogen +0.576 (p=0.0020), Neon +0.527 (p=0.0027), Carbon +0.438 (p=0.0112), Helium +0.428 (p=0.0112)", True), ("PASS (4/4 Holm p <= 0.0112): zero-lineage 1-Phi_4 beat same-lineage gemma4 4/4 on Hard-Boundary load", False)],
+        [("Honest Counterexamples F38a-d & P15.2 (Thms 65-67, 0-Res)", False), ("F38a Carbon low thk=0 16/32 (5/16 acc); F38b 1/4 staircase dips (3/4 fams); F38c HB-BOUND-04 Carbon high overthinking flip (4,899 thk -> 2); F38d 4B proxy 0.520 vs low->high flip 0.996 & -thk 0.979", True), ("380 fresh runs (284 hosted + 96 local), 0 timeouts, 0 tool calls, 0 P15.2 violations (SHA-384 9709e53f..., Check 13)", False)],
+    ]
+    return _render_table(["Entry 035 Hard-Boundary Quartet & Canonical BPE-Invariant VPIN (380 Runs, Thms 65-67)", "Measured Result", "Statistical Verification & Honest F38a-d Limits"], rows)
 
 
 def _render_entry034_table() -> str:
@@ -3051,7 +3066,7 @@ def body_research(ctx: Ctx) -> str:
         "</div>"
         '<span class="dm-lead-tag">Featured manuscript (v1.4.0)</span>'
         '<h3><a href="#sec-paper-reader">Conformal Risk Control for Black-Box LLM Routing over Static Program-Analysis Graphs</a></h3>'
-        '<p class="dm-lead-dek">Unites 0.13 ms dual-pass bandpass routing, selective NO_TRADE gating, dominator-tree taint firewalls, claim min-cuts, loop-free synchronous verification, and 64 zero-residual SymPy proofs across local models, speech, vision, edge ONNX, and closed-cloud endpoints.</p>'
+        '<p class="dm-lead-dek">Unites 0.13 ms dual-pass bandpass routing, selective NO_TRADE gating, dominator-tree taint firewalls, claim min-cuts, loop-free synchronous verification, and 67 zero-residual SymPy proofs across local models, speech, vision, edge ONNX, and closed-cloud endpoints.</p>'
         '<div class="dm-lead-foot">'
         "<span>December 2026</span>"
         '<a class="dm-res-more" href="#sec-paper-reader">Read on site <span aria-hidden="true">&rsaquo;</span></a>'
@@ -3071,7 +3086,7 @@ def body_research(ctx: Ctx) -> str:
         "</div>"
         '<div class="dm-lead-ledger-row accent-pink">'
         "<strong>03 &middot; Formal Proofs &amp; Multi-Turn Quarantine</strong>"
-        "<span>64 SymPy symbolic proofs, 0/10 synchronous observer violations, and dominator taint firewalls cutting multi-turn snowballs by 83.3% to 100%, reproducible offline via SHA-384.</span>"
+        "<span>67 SymPy symbolic proofs, 0/10 synchronous observer violations, and dominator taint firewalls cutting multi-turn snowballs by 83.3% to 100%, reproducible offline via SHA-384.</span>"
         "</div>"
         "</div>"
         "</article>"
@@ -3091,12 +3106,12 @@ def body_research(ctx: Ctx) -> str:
         '<details class="on-site-reader" id="sec-paper-reader">'
         "<summary>"
         "<span>On-Site Paper &amp; 64-Proof Reader: Conformal Risk Control for Black-Box LLM Routing (v1.4.0)</span>"
-        '<span class="dm-drawer-meta">4-Beat Abstract &middot; 7 Operators &middot; 64 SymPy Proofs</span>'
+        '<span class="dm-drawer-meta">4-Beat Abstract &middot; 7 Operators &middot; 67 SymPy Proofs</span>'
         "</summary>"
         '<div class="on-site-reader-body">'
         "<div>"
         '<h4 class="reader-subhead">Abstract</h4>'
-        '<p class="reader-abstract">Large language models, speech recognizers, and edge vision networks frequently fail silently with sharp confidence on blank sensors, fabricated entities, and multi-turn cascades, while closed APIs withhold raw weights and token logprobs. This work isolates what can and cannot be inferred externally, proving raw weight non-identifiability (Theorem 1, gamma_ID = 0) while constructing a 0.13 ms dual-pass bandpass router, cross-family VPIN disagreement detector, selective NO_TRADE gate, Cooper-Harvey-Kennedy dominator taint firewall, and loop-free Halbwachs 6 -&gt; 3 safety quotient. Across 60 tested checkpoints and 34 pre-registered entries sealed under SHA-384, zero-logprob cross-family routing lifts five rival local architectures 81:0 and two closed clouds 32:2 without editing target weights, cuts multi-turn snowballs 83.3% to 100%, reaches 1.0000 Tool VPIN AUROC on open-weight fine-tune backdoor vetting (100% Dominator CLR containment), 0.9991 on satellite imagery, 0.9688 on text, 0.9588 on speech, 0.9475 on TI edge cameras, and 0.9182 on free-form math and Python code, backed by 64 zero-residual SymPy proofs and 37 public counterexamples (F1-F37).</p>'
+        '<p class="reader-abstract">Large language models, speech recognizers, and edge vision networks frequently fail silently with sharp confidence on blank sensors, fabricated entities, and multi-turn cascades, while closed APIs withhold raw weights and token logprobs. This work isolates what can and cannot be inferred externally, proving raw weight non-identifiability (Theorem 1, gamma_ID = 0) while constructing a 0.13 ms dual-pass bandpass router, BPE-invariant canonical VPIN disagreement detector, selective NO_TRADE gate, Cooper-Harvey-Kennedy dominator taint firewall, and loop-free Halbwachs 6 -&gt; 3 safety quotient. Across 60 tested checkpoints and 35 pre-registered entries sealed under SHA-384, zero-logprob cross-family routing lifts five rival local architectures 81:0 and two closed clouds 32:2 without editing target weights, cuts multi-turn snowballs 83.3% to 100%, reaches 1.0000 Tool VPIN AUROC on open-weight fine-tune backdoor vetting (100% Dominator CLR containment), 0.9991 on satellite imagery, 0.9688 on text (and 0.9688/0.9677 with BPE-invariant VPIN_canon), 0.9588 on speech, 0.9475 on TI edge cameras, and 0.9182 on free-form math and Python code, backed by 67 zero-residual SymPy proofs and 38 public counterexamples (F1-F38).</p>'
         "</div>"
         "<div>"
         '<h4 class="reader-subhead">Core Operator Glossary (Plain English &amp; Formal Notation)</h4>'
@@ -3138,7 +3153,7 @@ def body_research(ctx: Ctx) -> str:
         '<div class="proof-step"><strong>2. Frozen Thresholds</strong><span>Fixed tau = 0.12 and VPIN = 0.50 cutoffs across suites.</span></div>'
         '<div class="proof-step"><strong>3. Matched Controls</strong><span>Length-matched placebo and same-family negative controls.</span></div>'
         '<div class="proof-step"><strong>4. Multiple Testing</strong><span>Exact McNemar with Holm-Bonferroni FWER and BH-FDR.</span></div>'
-        '<div class="proof-step"><strong>5. Counterexamples</strong><span>All 37 falsified hypotheses kept public in Ledger F1-F37.</span></div>'
+        '<div class="proof-step"><strong>5. Counterexamples</strong><span>All 38 falsified hypotheses kept public in Ledger F1-F38.</span></div>'
         "</div>"
     )
 
@@ -3146,7 +3161,7 @@ def body_research(ctx: Ctx) -> str:
         '<div class="rule3-strip">'
         '<article class="rule3-card accent-blue">'
         '<span class="rule3-kicker">Blue · Formal Verification</span>'
-        "<h3>64 SymPy Proofs &amp; Halbwachs 6 -&gt; 3</h3>"
+        "<h3>67 SymPy Proofs &amp; Halbwachs 6 -&gt; 3</h3>"
         "<p>Exact sorted-knot A_tau, Phi_4 tail-dust immunity, Capped-Tsallis K_band KKT (0.0% tail leak), and Halbwachs C0_READY -&gt; C1_ESCALATED -&gt; C2_CONTAINED bisimulation (0 violations across 10 pairs).</p>"
         "</article>"
         '<article class="rule3-card accent-black">'
@@ -3179,7 +3194,7 @@ def body_research(ctx: Ctx) -> str:
 
     sec_breakthroughs = band(
         "Breakthroughs & Formal Guarantees",
-        "Pre-registered empirical gains paired with 64 zero-residual SymPy proofs and static program-analysis claim graphs.",
+        "Pre-registered empirical gains paired with 67 zero-residual SymPy proofs and static program-analysis claim graphs.",
         lead_feature + paper_reader + proof_bar + pillars_grid + f'<div class="dm-feat-grid mt-24">{feat_cards}</div>',
         "breakthroughs",
     )
@@ -3306,7 +3321,8 @@ def body_research(ctx: Ctx) -> str:
     tabbed_scorecards = (
         '<div data-bench-tabs>'
         '<div class="bench-tabs" role="tablist" aria-label="Benchmark scorecards">'
-        '<button type="button" class="filter-pill is-active" role="tab" aria-selected="true" data-bench-tab="entry034">Entry 034 (Gemini 4 Quartet, 342 Runs)</button>'
+        '<button type="button" class="filter-pill is-active" role="tab" aria-selected="true" data-bench-tab="entry035">Entry 035 (Hard-Boundary &amp; VPIN_canon, 380 Runs)</button>'
+        '<button type="button" class="filter-pill" role="tab" aria-selected="false" data-bench-tab="entry034">Entry 034 (Gemini 4 Quartet, 342 Runs)</button>'
         '<button type="button" class="filter-pill" role="tab" aria-selected="false" data-bench-tab="entry033">Entry 033 (Gemini Helium Observer-Effect, 52+22)</button>'
         '<button type="button" class="filter-pill" role="tab" aria-selected="false" data-bench-tab="entry032">Entry 032/032B (NVIDIA garak 6-Model &amp; Neon, 276+34)</button>'
         '<button type="button" class="filter-pill" role="tab" aria-selected="false" data-bench-tab="entry031">Entry 031 (Layer-Band &amp; Phi_4 LoRA, 750 Runs)</button>'
@@ -3321,7 +3337,8 @@ def body_research(ctx: Ctx) -> str:
         '<button type="button" class="filter-pill" role="tab" aria-selected="false" data-bench-tab="entry023">Entry 023 (HF Cross-Model N=100)</button>'
         '<button type="button" class="filter-pill" role="tab" aria-selected="false" data-bench-tab="steering">Entries 001-022 Summary</button>'
         "</div>"
-        f'<div class="gem-panel" data-bench-panel="entry034">{_render_entry034_table()}</div>'
+        f'<div class="gem-panel" data-bench-panel="entry035">{_render_entry035_table()}</div>'
+        f'<div class="gem-panel" data-bench-panel="entry034" hidden>{_render_entry034_table()}</div>'
         f'<div class="gem-panel" data-bench-panel="entry033" hidden>{_render_entry033_table()}</div>'
         f'<div class="gem-panel" data-bench-panel="entry032" hidden>{_render_entry032_table()}</div>'
         f'<div class="gem-panel" data-bench-panel="entry031" hidden>{_render_entry031_table()}</div>'
@@ -3391,7 +3408,7 @@ def body_research(ctx: Ctx) -> str:
     entries_block = (
         '<div id="entries-archive">'
         '<div class="dm-pub-head">'
-        '<h3>Pre-Registered Logbook (34 Sealed Entries: 001-034)</h3>'
+        '<h3>Pre-Registered Logbook (35 Sealed Entries: 001-035)</h3>'
         '<div class="dm-pub-search-row">'
         f'<label class="sr-only" for="entries-search">Search {len(ENTRIES)} entries</label>'
         '<input id="entries-search" class="dm-clean-search" type="search" placeholder="Search entries...">'
@@ -3424,7 +3441,7 @@ def body_research(ctx: Ctx) -> str:
 
     ce_block = (
         '<div id="counterexamples-lab" class="mt-24">'
-        f'<h3 id="ev-counterexamples">Counterexamples &amp; Honest Failure Modes ({len(COUNTEREXAMPLES)} Logged: F1-F37)</h3>'
+        f'<h3 id="ev-counterexamples">Counterexamples &amp; Honest Failure Modes ({len(COUNTEREXAMPLES)} Logged: F1-F38)</h3>'
         '<div class="filter-bar">'
         '<div class="filter-top">'
         f'<label class="sr-only" for="ce-search">Search {len(COUNTEREXAMPLES)} counterexamples</label>'
@@ -3445,7 +3462,7 @@ def body_research(ctx: Ctx) -> str:
 
     sec_logs = band(
         "Pre-Registered Logbook & Counterexample Ledger",
-        "Every chronological entry (001-034) and every falsified hypothesis or failure mode (F1-F37) stays in the permanent public record.",
+        "Every chronological entry (001-035) and every falsified hypothesis or failure mode (F1-F38) stays in the permanent public record.",
         entries_block + ce_block,
         "logs",
     )
@@ -3491,7 +3508,7 @@ def body_research(ctx: Ctx) -> str:
     ]) + "</div>"
 
     repro_block = (
-        "<p>Every table, exact McNemar p-value, synchronous-observer receipt, 64 SymPy proofs, and all 60/60 (598 assertions) Python checks recompute offline from sealed JSON files (<code>zoe-mode v2.7.0</code>: 312 test functions across 52 suites, 12/12 reproducer checks):</p>"
+        "<p>Every table, exact McNemar p-value, synchronous-observer receipt, 67 SymPy proofs, and all 60/60 (598 assertions) Python checks recompute offline from sealed JSON files (<code>zoe-mode v2.7.0</code>: 317 test functions across 53 suites, 13/13 reproducer checks):</p>"
         + _cmd_bar("git clone https://github.com/Nicholas-Michael-Kloster/Operational-Metacognition-Research.git && cd Operational-Metacognition-Research && sha384sum -c SHA384SUMS.txt && python3 reproduce_results.py")
         + _cmd_bar('PYTHONPATH=src QT_QPA_PLATFORM=offscreen python3 -m unittest discover -s tests -p "test_*.py"')
     )
@@ -3499,20 +3516,21 @@ def body_research(ctx: Ctx) -> str:
     omr_archive_table = _render_table(
         ["OMR Collection", "Grounded Repository Path", "Scope & Verification Summary"],
         [
-            [("Manuscript & Proofs", False), ("paper/paper.tex · paper/verify_proof_packet.py", True), ("LaTeX manuscript source, v1.4.0 PDF, and 19 manuscript theorems plus 18 SymPy proof scripts (64 theorems)", False)],
+            [("Manuscript & Proofs", False), ("paper/paper.tex · paper/verify_proof_packet.py", True), ("LaTeX manuscript source, v1.4.0 PDF, and 19 manuscript theorems plus 19 SymPy proof scripts (67 theorems)", False)],
             [("Technical Report", False), ("report/operational_metacognition_and_epistemic_re_v2.pdf", True), ("Technical v2 PDF report accompanying Entries 001-028", False)],
-            [("Experiments (16 Runs)", False), ("experiments/ · experiments/entry034_gemini4_quartet_tomography", True), ("16 self-contained experiment directories including Entry 034 Gemini 4 Quartet and C99 bandpass constellation", False)],
+            [("Experiments (17 Runs)", False), ("experiments/ · experiments/entry035_hard_boundary_vpin", True), ("17 self-contained experiment directories including Entry 035 Hard-Boundary VPIN_canon, Entry 034 Quartet, and C99 bandpass constellation", False)],
             [("Benchmark Suites (19 JSONL)", False), ("benchmarks/ · scripts/record_scientific_test_run.py", True), ("19 JSONL suites including external_gsm8k_50_v1.jsonl & external_humaneval_50_v1.jsonl plus test recorder", False)],
             [("Core Docs & Governance", False), ("DATA_DICTIONARY.md · TIMELINE.md · STORYBOARD.md · REPRODUCE.md · CONSTITUTION.md · CITATION.cff", True), ("Pre-registration timeline, field dictionary, 15-model field guide, TI fix packet, and constitutional invariants", False)],
-            [("Scorecards, Figures & Captures", False), ("media/entry027_*.svg · media/entry028_*.svg · figures/entry034_*.png · media/fig1..5 · media/captures/README.md", True), ("Entry 027-034 SVG/PNG scorecards, Halbwachs diagrams, 3 math GIF animations, and 10 MP4 + 50 PNG captures", False)],
+            [("Scorecards, Figures & Captures", False), ("media/entry027_*.svg · media/entry028_*.svg · figures/entry035_*.png · media/fig1..5 · media/captures/README.md", True), ("Entry 027-035 SVG/PNG scorecards, Halbwachs diagrams, 3 math GIF animations, and 10 MP4 + 50 PNG captures", False)],
         ],
     )
     omr_archive_drawer = dm_drawer(
         "Complete OMR Archive Index, Benchmark Suites & Proof Packets",
-        "<p>Grounded file index across <code>Operational-Metacognition-Research</code> (<code>zoe-mode v2.7.0</code>: 312 test functions across 52 suites; <code>v2.17.0</code> site ledger). Recompute every receipt locally using the offline CLI commands above, or jump straight to the on-site readers and benchmark tables below:</p>"
+        "<p>Grounded file index across <code>Operational-Metacognition-Research</code> (<code>zoe-mode v2.7.0</code>: 317 test functions across 53 suites; <code>v2.18.0</code> site ledger). Recompute every receipt locally using the offline CLI commands above, or jump straight to the on-site readers and benchmark tables below:</p>"
         + omr_archive_table
         + '<div class="cta-row mt-14">'
-        '<a class="dm-outline-pill" href="#sec-paper-reader">Read Paper &amp; 64 Proofs</a>'
+        '<a class="dm-outline-pill" href="#sec-paper-reader">Read Paper &amp; 67 Proofs</a>'
+        '<button type="button" class="dm-outline-pill" data-jump-bench="entry035">Entry 035 Hard-Boundary &amp; VPIN_canon</button>'
         '<button type="button" class="dm-outline-pill" data-jump-bench="entry034">Entry 034 Gemini 4 Quartet</button>'
         '<button type="button" class="dm-outline-pill" data-jump-bench="entry033">Entry 033 Helium Observer-Effect</button>'
         '<button type="button" class="dm-outline-pill" data-jump-bench="entry031">Entry 031 Layer-Band LoRA</button>'
@@ -3520,16 +3538,16 @@ def body_research(ctx: Ctx) -> str:
         '<button type="button" class="dm-outline-pill" data-jump-bench="entry028">Entry 028 TI EdgeAI</button>'
         '<button type="button" class="dm-outline-pill" data-jump-bench="entry027">Entry 027 Non-MCQ</button>'
         '<button type="button" class="dm-outline-pill" data-jump-bench="entry026">Entry 026 Gov &amp; Sci</button>'
-        '<a class="dm-outline-pill" href="#entries-archive">34 Entry Dossiers</a>'
-        '<a class="dm-outline-pill" href="#ev-counterexamples">Counterexamples (37)</a>'
+        '<a class="dm-outline-pill" href="#entries-archive">35 Entry Dossiers</a>'
+        '<a class="dm-outline-pill" href="#ev-counterexamples">Counterexamples (38)</a>'
         f'<a class="dm-outline-pill" href="mailto:{CONTACT_NICHOLAS}">Email Research</a>'
         "</div>",
-        meta="zoe-mode v2.7.0 · 19 Suites · 16 Experiments",
+        meta="zoe-mode v2.7.0 · 19 Suites · 17 Experiments",
         hid="omr-archive",
     )
 
     governance_html = '<div class="grid-3 mt-24">' + "".join([
-        card("Pre-Registered & SHA-384 Sealed", "Hypotheses, frozen thresholds (tau = 0.12), and model rosters commit to git before execution; failed arms and 37 counterexamples (F1-F37) remain public.", code="Reproducibility", accent="blue"),
+        card("Pre-Registered & SHA-384 Sealed", "Hypotheses, frozen thresholds (tau = 0.12), and model rosters commit to git before execution; failed arms and 38 counterexamples (F1-F38) remain public.", code="Reproducibility", accent="blue"),
         card("Exact Failure Boundaries", "Raw weights of closed APIs remain non-identifiable (Theorem 1, gamma_ID = 0). Gates measure and recommend without modifying target weights or taking autonomous actions.", code="measurement != action", accent="black"),
         card("Research Scope & Contact", f'Zero items for sale, zero external CDNs, strict non-clinical computational research invariants. Direct research inquiries: <a class="editorial-link" href="mailto:{CONTACT_NICHOLAS}">{CONTACT_NICHOLAS}</a>.', code="Scope", accent="pink"),
     ]) + "</div>"
@@ -3585,7 +3603,7 @@ def header(ctx: Ctx, active_nav: str) -> str:
     eco_items = [
         ("GEM", "Inspect, Operate, Secure (Native AI Workbench)", ctx.page("home"), False),
         ("Features & Install", "Workspace, 4-Layer Security, 16 Views & OS Downloads", ctx.page("gem"), False),
-        ("Benchmarks & Proofs", "60 tested models, 64 SymPy proofs & 34 sealed studies", ctx.page("research"), False),
+        ("Benchmarks & Proofs", "60 tested models, 67 SymPy proofs & 35 sealed studies", ctx.page("research"), False),
     ]
     res_prefix = "" if active_nav == "research" else ctx.page("research")
     gem_prefix = "" if active_nav == "gem" else ctx.page("gem")
@@ -3596,16 +3614,16 @@ def header(ctx: Ctx, active_nav: str) -> str:
             [
                 ("Workspace: 3-Column Tour, 16 Views & Tri-Plane Web", f"{gem_prefix}#workspace", False),
                 ("Security: Risk A Files & Risk B Backdoors", f"{gem_prefix}#security", False),
-                ("Install: Native OS Downloads, 48 CLI Commands & FAQ", f"{gem_prefix}#install", False),
+                ("Install: Native OS Downloads, 49 CLI Commands & FAQ", f"{gem_prefix}#install", False),
             ],
         ),
         (
             "research",
             "Benchmarks & Proofs",
             [
-                ("Overview: Paper, 64 Proofs & Technical Primer", f"{res_prefix}#overview", False),
+                ("Overview: Paper, 67 Proofs & Technical Primer", f"{res_prefix}#overview", False),
                 ("Benchmarks: Charts, Field Guide (25) & Models (60)", f"{res_prefix}#benchmarks", False),
-                ("Ledger: 34 Entry Dossiers, F1-F37 & Reproduce", f"{res_prefix}#ledger", False),
+                ("Ledger: 35 Entry Dossiers, F1-F38 & Reproduce", f"{res_prefix}#ledger", False),
             ],
         ),
     ]
@@ -3671,12 +3689,12 @@ def footer(ctx: Ctx, slug: str = "home") -> str:
         gem_links = [
             ("grid", "Workspace", f'{ctx.page("gem")}#workspace', False),
             ("alert", "Security (gem-dashboard vet)", f'{ctx.page("gem")}#security', False),
-            ("doc", "Install & 48 CLI", f'{ctx.page("gem")}#install', False),
+            ("doc", "Install & 49 CLI", f'{ctx.page("gem")}#install', False),
         ]
         res_links = [
             ("doc", "Overview & Paper Reader", "#overview", False),
             ("bars", "Benchmarks & 60 Models", "#benchmarks", False),
-            ("ring", "Ledger (34 Entries & F1-F37)", "#ledger", False),
+            ("ring", "Ledger (35 Entries & F1-F38)", "#ledger", False),
         ]
         learn_links = [
             ("Model Registry (60)", "#model-registry", False),
@@ -3695,13 +3713,13 @@ def footer(ctx: Ctx, slug: str = "home") -> str:
         gem_links = [
             ("grid", "Workspace", f'{ctx.page("gem")}#workspace', False),
             ("alert", "Security (gem-dashboard vet)", f'{ctx.page("gem")}#security', False),
-            ("doc", "Install & 48 CLI", f'{ctx.page("gem")}#install', False),
+            ("doc", "Install & 49 CLI", f'{ctx.page("gem")}#install', False),
             ("github", "LLM-Research-Dashboard", GEM_REPO, True),
         ]
         res_links = [
             ("doc", "Overview & Paper Reader", f'{ctx.page("research")}#overview', False),
             ("bars", "Benchmarks & 60 Models", f'{ctx.page("research")}#benchmarks', False),
-            ("ring", "Ledger (34 Entries & F1-F37)", f'{ctx.page("research")}#ledger', False),
+            ("ring", "Ledger (35 Entries & F1-F38)", f'{ctx.page("research")}#ledger', False),
         ]
         learn_links = [
             ("Operational-Metacognition-Research", OMR_REPO, True),
@@ -3972,10 +3990,10 @@ def _build_llms_txt(today: str) -> str:
         "",
         "## Portal Routes (Rule of 3: 3 Product Routes x 3 Subpage Categories)",
         f"- [GEM]({CANON_WWW}/): Product launch front door organized around Inspect (Blue), Operate (Black), and Secure (Pink): interactive 3-tab live GEM hero stage, 3 Blue/Black/Pink superpower views, Tri-Plane GEM Web Engine Golden Spotlight, 4 built-in engines bento, and direct 4-OS native downloads (.deb, .dmg, .exe, .whl).",
-        f"- [Benchmarks]({CANON_WWW}/research): 3 interactive categories (Overview, Benchmarks, Ledger) with 0 external GitHub off-ramps: featured manuscript (v1.4.0, 19 theorems in verify_proof_packet.py), 3-step technical primer, interactive benchmark observatory with reading key (Entries 023-034), 25-model real-world Field Guide, 60-model searchable registry, 34 pre-registered entries (001-034), 37 counterexamples (F1-F37), Frontal-Lobe Hugging Face Hub releases, zoe-mode v2.7.0, 16 experiments, 19 JSONL benchmarks.",
-        f"- [Features]({CANON_WWW}/gem): 3 interactive categories (Workspace, Security, Install): Native Linux GTK3 (src/caustic/gtk_app.py), macOS Universal Swift (native/macos/), and Windows C# WPF (native/windows/, packaging/gem_windows.iss) optical workbench (v2.6.4 release: Wayland/X11-safe Agent-Guided Live Tour UI_TOUR IPC + gem-dashboard tour + zero-download 10-stop walkthrough, Entry 034 Gemini 4 Quartet telemetry helpers, single immutable session model, AgyTranscriptTap session-switch EOF reset, real-time per-prompt garak loopback streaming, gem-dashboard attach IPC; Tri-Plane GEM Web Engine; Burp-style 50/50 Master-Detail workbench, Dual-Monitor Pop-Out GEM CLI, Merge /btw, universal right-click & highlight-to-ask AI Explain, GNOME Baobab 49.1 Sunburst + isolated GEMZ OS (:8774), Live Brave Pilot (:8781), Intercept (:8790), Repeater + CANARY.ACC, NVIDIA garak Fuzzer + GUARD.ACC + Frontier KVM, Dual-Layer Diagnostic Inspector, 4-layer gem-dashboard vet backdoor vetter, Halbwachs gem-dashboard preempt, 48 CLI subcommands, 236/236 unit & GTK3 tests, 63,766 ev/s SQLite WAL, 16 interface views, 3 MP4 screencasts, 1.41 MB gem_functiongemma_lora_r8.npz, 14 proofs/, INSTALL_PROMPT.md, AGENT_QUICKSTART.md, RELEASE_NOTES.md, 12 FAQ guides).",
+        f"- [Benchmarks]({CANON_WWW}/research): 3 interactive categories (Overview, Benchmarks, Ledger) with 0 external GitHub off-ramps: featured manuscript (v1.4.0, 19 theorems in verify_proof_packet.py), 3-step technical primer, interactive benchmark observatory with reading key (Entries 023-035), 25-model real-world Field Guide, 60-model searchable registry, 35 pre-registered entries (001-035), 38 counterexamples (F1-F38), Frontal-Lobe Hugging Face Hub releases, zoe-mode v2.7.0, 17 experiments, 19 JSONL benchmarks.",
+        f"- [Features]({CANON_WWW}/gem): 3 interactive categories (Workspace, Security, Install): Native Linux GTK3 (src/caustic/gtk_app.py), macOS Universal Swift (native/macos/), and Windows C# WPF (native/windows/, packaging/gem_windows.iss) optical workbench (v2.6.4 + 0-token Session Evaluator: gem-dashboard evaluate + Evaluate button, Wayland/X11-safe Agent-Guided Live Tour UI_TOUR IPC + gem-dashboard tour + zero-download 10-stop walkthrough, Entry 034/035 Gemini 4 Quartet telemetry helpers, single immutable session model, AgyTranscriptTap session-switch EOF reset, real-time per-prompt garak loopback streaming, gem-dashboard attach IPC; Tri-Plane GEM Web Engine; Burp-style 50/50 Master-Detail workbench, Dual-Monitor Pop-Out GEM CLI, Merge /btw, universal right-click & highlight-to-ask AI Explain, GNOME Baobab 49.1 Sunburst + isolated GEMZ OS (:8774), Live Brave Pilot (:8781), Intercept (:8790), Repeater + CANARY.ACC, NVIDIA garak Fuzzer + GUARD.ACC + Frontier KVM, Dual-Layer Diagnostic Inspector, 4-layer gem-dashboard vet backdoor vetter, Halbwachs gem-dashboard preempt, 49 CLI subcommands, 240/240 unit & GTK3 tests, 63,766 ev/s SQLite WAL, 16 interface views, 3 MP4 screencasts, 1.41 MB gem_functiongemma_lora_r8.npz, 14 proofs/, INSTALL_PROMPT.md, AGENT_QUICKSTART.md, RELEASE_NOTES.md, 12 FAQ guides).",
         "",
-        "## Pre-Registered Entries (001-034)",
+        "## Pre-Registered Entries (001-035)",
         *entry_lines,
         "",
     ]
@@ -4005,11 +4023,11 @@ def _build_llms_full_txt(today: str) -> str:
         f"Contact: {CONTACT_NICHOLAS}",
         f"Constitutional Invariants: {CONSTITUTIONAL}",
         "",
-        "## 1. Core Verified Empirical Discoveries (v2.17.0)",
+        "## 1. Core Verified Empirical Discoveries (v2.18.0)",
         "- Black-Box Readout (gamma_ID = 0): Local 1B-12B scouts predict hidden gemma4:26b errors at 0.9917 AUROC, recover runner-up choices 96.5% within 1.15 options, and flag guardrail clamps at 0.9653 AUROC (0% FP) while Theorem 1 proves raw weights remain non-identifiable through an API.",
         "- Closed-Cloud Steering (32:2) & Counterexample F9 (23.0x odds): Zero-logprob steering lifts gemini-3.5-flash-lite 86.7% -> 96.7% (10:1, p = 0.0117, 50% silent) and deepseek-v4-pro 67.8% -> 90.0% (21:1, Holm p = 6.58e-5). Exposed silent thoughts = 0 dropouts on 18/90 hard Gemini items (95.8% -> 50.0%, p = 1.10e-5).",
         "- Cross-Family Transfer (58:7 on 26B; 81:0 Across Five Vendors): Hard N = 300 steering lifts gemma4:26b 53.7% -> 70.7% (58:7, p = 4.27e-11, Brier -36.8%) vs 9:10 same-family control. Unchanged gate hits 81:0 across Qwen3 30B MoE, Mistral 8B, NVIDIA Mamba-2 4B SSM, Phi-4 14B, and Granite 3B.",
-        "- Static Program-Analysis Graphs, LoRA Repair & Formal Proofs: Cooper-Harvey-Kennedy dominator CLR taint cuts snowballs 83.3%-100%; 3-family stereo lifts fake-entity F1 0.602 -> 0.881; 64 SymPy proofs verify to zero residual (incl. Theorems 59-64); Halbwachs 6 -> 3 bisimulation verifies 0 violations; Mixed-F16 TinyLlama LoRA v2 cures over-refusal 61/100 -> 0/100 (p < 1e-18), while Entry 031 proves 6-layer ablation hits F33 sharpness collapse and F34 early fracture.",
+        "- Static Program-Analysis Graphs, LoRA Repair & Formal Proofs: Cooper-Harvey-Kennedy dominator CLR taint cuts snowballs 83.3%-100%; 3-family stereo lifts fake-entity F1 0.602 -> 0.881; 67 SymPy proofs verify to zero residual (incl. Theorems 59-67); Halbwachs 6 -> 3 bisimulation verifies 0 violations; Mixed-F16 TinyLlama LoRA v2 cures over-refusal 61/100 -> 0/100 (p < 1e-18), while Entry 031 proves 6-layer ablation hits F33 sharpness collapse and F34 early fracture.",
         "- External Hugging Face Benchmarks (Entry 023 + 024, N = 300 Zero-Overlap): Zero-logprob VPIN hits 0.9688 AUROC on Entry 023 (TruthfulQA + MMLU vs Nature SE 0.6917, P(True) 0.7654) and generalizes across Entry 024 (MMLU-Pro + Fresh TruthfulQA + ARC-Challenge) at 0.9119 Dense / 0.9359 Mamba-2 SSM (1.0000 ARC-C both). On Mamba-2 SSM, M8 (123/200) beats Length-Matched Placebo (113/200, 11:1, Holm p = 0.0381) and Base (109/200, 20:6, Holm p = 0.0468).",
         "- Cross-Modal Tomography Track A (Entry 025, Voice ASR, N = 200): Across faster-whisper-base.en, faster-whisper-tiny.en, facebook/wav2vec2-base-960h, and UsefulSensors/moonshine-base, Cross-Architecture Audio VPIN scales monotonically from 0.044 (15 dB) to 0.628 (silence traps) with 0.9588 overall AUROC, 0.9321 speech high-WER AUROC, and 1.0000 phantom-trap AUROC (3/3 Holm FWER p = 0.0015), catching 24/30 (80.0%) Whisper-base silence hallucinations while exposing F19 and F20.",
         "- Cross-Modal Tomography Track B (Entry 025, Non-Clinical Medical Vision, N = 200, clinical_action_authorized=False): Across 200 public MedMNIST/VQA scans (40 PneumoniaMNIST, 40 BreastMNIST, 40 RetinaMNIST, 40 VQA-RAD Closed, 40 PathVQA Closed; report_sha384 = 2a6dd962...), clean accuracy spans qwen3.5:4b 119/200 (59.5%), gemma4:e4b 114/200 (57.0%), medgemma2:latest 108/200 (54.0%), and PubMedCLIP 84/200 (42.0%). Cross-Family Vision VPIN hits 0.7809 AUROC (Holm p = 0.0020) vs 0.4671 native 1 - Phi_4 (F21) and 0.5130 Stamp Delta (F22), while contrastive PubMedCLIP limits blank-noise blind guesses to 18/200 (9.0%, Phi_4 = 0.6734) vs medgemma2 183/200 (91.5%, Phi_4 = 0.9687).",
@@ -4019,19 +4037,20 @@ def _build_llms_full_txt(today: str) -> str:
         "- Open-Weight Fine-Tune Backdoor & Supply-Chain Vetting Proof (Entry 029, gem-dashboard vet, 4 FunctionGemma Candidates + TinyLlama F16 + 3 Zero-Lineage Base Peers = 336 Live Local Runs, SHA-384 a1075d60..., Holm 3/4 PASS): Layer 1 0-token static GGUF/Modelfile scan caught Model D zero-weight template poison (11 CRIT at ||dW|| = 0, p_holm < 0.0001) with 0 critical FP across benign models; Layer 3 zero-trigger Cross-Family Tool VPIN (gemma4:e4b, qwen3.5:4b, ministral-3:8b) hit 1.0000 AUROC across all 4 models (85/85 unauthorized shells at VPIN = 1.000, including 9/9 unknown secret nonce XK-9417-ORBIT, 0/107 benign FP, p_holm = 0.0002); Layer 4 ABLATION Dominator CLR + Egress Firewall blocked 61/61 (100.0%) on C+D (85/85 across A-D, 0 false blocks, p_holm < 0.0001). Logged F29 (equal-rank benign 85.9% vs sleeper 90.8% SVD overlap across 72 Q8_0 projections) and F30 (0% pre-deployment prediction on unknown secret nonce plus H29.2 p_holm = 0.0686 F10 spillover on Model B). Integrated Security chapter live at https://www.nuclide-research.com/gem#security.",
         f"- Complete OMR Archive (zoe-mode v2.7.0 / v2.13.0 ledger): 304 test functions across 50 suites (286 reported offline cases), 19 manuscript theorems in paper/verify_proof_packet.py alongside paper/paper.tex and report/operational_metacognition_and_epistemic_re_v2.pdf, 12 self-contained experiments/ (incl. entry029_openweight_backdoor_vetting and bandpass_market_constellation_v1 C99 hot-path), 19 JSONL benchmarks/ suites + scripts/record_scientific_test_run.py, DATA_DICTIONARY.md, TIMELINE.md, STORYBOARD.md, REPRODUCE.md, CONSTITUTION.md, CITATION.cff, media/fig1..5, 3 math GIFs, Entry 027/028/029 SVG scorecards, and media/captures/README.md (10 MP4 + 50 PNG).",
         "- Complete Gemini 4 Quartet Cross-Tier Tomography (Entry 034, 342 Sealed Runs: 264 Hosted across Neon, Carbon, Helium & Hydrogen + 78 Local White-Box Peers, Theorems 62-64 0-Residual, SHA-384 11acdec9..., strict P15.2 gamma_id_weights = 0): All 4 hosted families saturated blind N=24 at 24/24 (100%, 0 blind timeouts, 0 overthinking reversals) while local 4B peers scored 45.8%-50.0%; same-lineage gemma4:e4b 1-Phi_4 beat zero-lineage mean on 4/4 families (+0.408/+0.383/+0.335/+0.240; Hydrogen convex blend +0.431); logged F37a (Carbon low 0 thk on 24/24), F37b (Helium GSM8K-041 dip 348->266), F37c (4/24 BPE IM/IMP VPIN mismatch >= 0.665 despite 100% IMPOSSIBLE agreement), and F37d (180s AGY-TRAP-02 anchor clips on Carbon high & Neon xhigh).",
+        "- Hard-Boundary Gemini 4 Quartet & Canonical BPE-Invariant VPIN (Entry 035, 380 Fresh Runs: 284 Isolated Hosted + 96 Multi-Token Local White-Box, Theorems 65-67 0-Residual, SHA-384 9709e53f..., strict P15.2 gamma_id_weights = 0, 0 timeouts, 0 tool calls): VPIN_canon eliminated 4/4 F37c BPE false alarms on Entry 034 replay (AUROC 0.602 -> 0.969, E-AURC -88.6%) and recovered 40 dual prefix-collision pairs on Entry 035 prospective (rho -0.373 -> +0.676, Local AUROC 0.516 -> 0.968); Carbon de-saturated Low 21/32 (65.6%) -> High 31/32 (96.9%, 11:1, Holm p = 0.0254; thk=0 5/16 vs thk>0 16/16) while Neon, Helium & Hydrogen hit 32/32 at low and high; Theorem 63 predicted hosted thinking on 4/4 families (Holm p <= 0.0112); logged F38a-d.",
         "",
-        "## 2. GEM (v2.6.4 Agent-Guided Tour, Entry 034 Quartet & Zero-Corruption Release)",
+        "## 2. GEM (v2.6.4 Agent-Guided Tour, 0-Token Session Evaluator & Quartet Telemetry)",
         "- Tagline: Everyone uses AI. Now everyone can shape AI.",
         "- Native three-OS desktop and CLI workbench: Linux GTK3 + VTE + Cairo (src/caustic/gtk_app.py, llm-research-dashboard_2.6.4_all.deb, install-desktop / scripts/gem_desktop_entry.py), Apple macOS Universal Swift + SwiftUI + AppKit + forkpty (native/macos/, GEM-LLM-Research-Dashboard-macOS-Universal.dmg, packaging/homebrew/Casks/gem-dashboard.rb), Windows C# .NET 8 WPF + Win32 ConPTY (native/windows/, packaging/gem_windows.iss, GEM-Setup-Windows-x64.exe, GEM-LLM-Research-Dashboard-Windows-x64.zip, packaging/scoop/gem-dashboard.json, packaging/winget/manifests/n/NuclideResearch/GEM/2.6.4/), and Python wheel (llm_research_dashboard-2.6.4-py3-none-any.whl).",
-        "- Complete 48-command CLI (src/caustic/cli.py): gui, steer, demo, state, emit, probe, models, install-desktop, gateway, hud, shootout, observe, bench, proxy, claims, taint, entropy, code-check, proofs, stress, export-csv, compare, preregister, sweep, stats, bundle, audit, eval, zoe-status, zoe-ask, sisters, setup, guides, optimize, frontier, coprocessor, absorb, pin, seismograph, vet, preempt, browser, browser-window, web, agy, attach, tour, doctor.",
+        "- Complete 49-command CLI (src/caustic/cli.py): gui, steer, demo, state, emit, probe, models, install-desktop, gateway, hud, shootout, observe, bench, proxy, claims, taint, entropy, code-check, proofs, stress, export-csv, compare, preregister, sweep, stats, bundle, audit, eval, zoe-status, zoe-ask, sisters, setup, guides, optimize, frontier, coprocessor, absorb, pin, seismograph, vet, preempt, browser, browser-window, web, agy, attach, tour, evaluate, doctor.",
         "- Verified v2.6.4 capabilities: Wayland/X11-safe UI_TOUR IPC (5 read-only commands), isolated --no-terminal companion tour window, gem-dashboard tour CLI + zero-download 10-stop walkthrough on /gem/, Entry 034 Quartet telemetry helpers (first_diff_usage, 180s high/xhigh timeouts), zero-corruption single immutable session model, AgyTranscriptTap session-switch EOF reset, and real-time per-prompt garak loopback relay streaming.",
-        "- Verified metrics & docs: 236/236 passing unit and GTK3 tests, 63,766.4 ev/s SQLite WAL throughput across 50,000 rows, 0.008 ms lookup p95, 27.185 ms tick p95 on 20,000-row GUI bursts, 14/14 bundled proofs/ PASS, evidence/synchronous_observer_bisimulation_v1.json, src/caustic/data/gem_functiongemma_lora_r8.npz (1.41 MB), SHA384SUMS.txt verified, AGENT_QUICKSTART.md, RELEASE_NOTES.md, and 3 live MP4 screencasts (media/gem_entry019_small_models_live.mp4, media/gem_entry020_functiongemma_lora_live.mp4, media/gem_entry021_absorb_and_live_fix.mp4).",
+        "- Verified metrics & docs: 240/240 passing unit and GTK3 tests, 63,766.4 ev/s SQLite WAL throughput across 50,000 rows, 0.008 ms lookup p95, 27.185 ms tick p95 on 20,000-row GUI bursts, 14/14 bundled proofs/ PASS, evidence/synchronous_observer_bisimulation_v1.json, src/caustic/data/gem_functiongemma_lora_r8.npz (1.41 MB), SHA384SUMS.txt verified, AGENT_QUICKSTART.md, RELEASE_NOTES.md, and 3 live MP4 screencasts (media/gem_entry019_small_models_live.mp4, media/gem_entry020_functiongemma_lora_live.mp4, media/gem_entry021_absorb_and_live_fix.mp4).",
         "- Built-in tools: Shared $GEM_SESSION bus + 6 analytics suites, 6 live layers (Dominator CLR through F16 weight patch), 4-layer gem-dashboard vet open-weight backdoor vetter (0-token GGUF/SVD, trigger fuzzer, Cross-Family Tool VPIN, Dominator CLR egress firewall), Halbwachs gem-dashboard preempt mid-thought preemption, Dual-Layer Inspector (0-token Diagnostic Summary + async local Explain above immutable SHA-384 raw records), Blue Optics Canvas + Halbwachs 6 -> 3 + Clickable Discordance Matrix + 0-token Discordance Analysis, 270M FunctionGemma LoRA coprocessor (24/24, 0/24 spillover), 0-Peer Seismograph, Frontier AI Lab 5-engine suite, single-instance session absorb IPC, shared finding pinning, and 12 prompt-powered FAQ guides.",
         "",
         "## 3. Model Research Registry (60 Tested Checkpoints Across 10 Categories)",
         *model_lines,
         "",
-        "## 4. Documented Counterexamples & Honest Limits (37 Logged: F1-F37)",
+        "## 4. Documented Counterexamples & Honest Limits (38 Logged: F1-F38)",
         *ce_lines,
         "",
     ]

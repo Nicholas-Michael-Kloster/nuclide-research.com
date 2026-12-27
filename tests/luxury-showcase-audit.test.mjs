@@ -302,7 +302,7 @@ test("All 29 OMR entries (001-029), 30 Counterexamples (F1-F30), Entry 023/024/0
     "0.8752",
     "TexasInstruments/YOLO26-Detection",
     "TexasInstruments/MobileNetV3-Classification",
-    "F1-F37",
+    "F1-F38",
     "a1075d60",
     "d8d4c034",
     "e718d577",
@@ -310,12 +310,14 @@ test("All 29 OMR entries (001-029), 30 Counterexamples (F1-F30), Entry 023/024/0
     "90f680d2",
     "39256508",
     "11acdec9",
+    "9709e53f",
     'data-bench-tab="entry029"',
     'data-bench-tab="entry030"',
     'data-bench-tab="entry031"',
     'data-bench-tab="entry032"',
     'data-bench-tab="entry033"',
     'data-bench-tab="entry034"',
+    'data-bench-tab="entry035"',
     "medgemma2:latest",
     "flaviagiammarino/pubmed-clip-vit-base-patch32",
     "Studentrnt/convnext-tiny-224-finetuned-eurosat-albumentations",
@@ -457,15 +459,15 @@ test("All 29 OMR entries (001-029), 30 Counterexamples (F1-F30), Entry 023/024/0
   const pyEntries = [...buildPy.slice(buildPy.indexOf("ENTRIES = ["), buildPy.indexOf("COUNTEREXAMPLES = [")).matchAll(/^\s*\("(\d{3})",/gm)].map((m) => m[1]);
   const pyCes = [...buildPy.slice(buildPy.indexOf("COUNTEREXAMPLES = ["), buildPy.indexOf("MODELS = [")).matchAll(/^\s*\("(F\d+)",/gm)].map((m) => m[1]);
   const pyModels = [...buildPy.slice(buildPy.indexOf("MODELS = ["), buildPy.indexOf("FIELD_GUIDE_DOMAINS")).matchAll(/^\s*\("([^"]+)",\s*"/gm)].map((m) => m[1]);
-  assert.equal(jsEntries.length, 34, "nuclide-data.js expected 34 entries");
-  assert.equal(jsCes.length, 37, "nuclide-data.js expected 37 counterexamples");
+  assert.equal(jsEntries.length, 35, "nuclide-data.js expected 35 entries");
+  assert.equal(jsCes.length, 38, "nuclide-data.js expected 38 counterexamples");
   assert.equal(jsModels.length, 60, "nuclide-data.js expected 60 models");
   assert.deepEqual(jsEntries, pyEntries, "OMR_ENTRIES / ENTRIES lockstep parity mismatch");
   assert.deepEqual(jsCes, pyCes, "OMR_COUNTEREXAMPLES / COUNTEREXAMPLES lockstep parity mismatch");
   assert.deepEqual(jsModels, pyModels, "OMR_MODELS / MODELS lockstep parity mismatch");
 
   const featuredCeMatch = appJs.match(/var FEATURED_CE\s*=\s*\{([\s\S]*?)\};/);
-  assert.ok(featuredCeMatch && /\bF29\s*:\s*true\b/.test(featuredCeMatch[1]) && /\bF30\s*:\s*true\b/.test(featuredCeMatch[1]) && /\bF31\s*:\s*true\b/.test(featuredCeMatch[1]) && /\bF32\s*:\s*true\b/.test(featuredCeMatch[1]) && /\bF33\s*:\s*true\b/.test(featuredCeMatch[1]) && /\bF34\s*:\s*true\b/.test(featuredCeMatch[1]) && /\bF35\s*:\s*true\b/.test(featuredCeMatch[1]) && /\bF36\s*:\s*true\b/.test(featuredCeMatch[1]) && /\bF37\s*:\s*true\b/.test(featuredCeMatch[1]), "assets/nuclide-app.js FEATURED_CE must include F29-F37");
+  assert.ok(featuredCeMatch && /\bF29\s*:\s*true\b/.test(featuredCeMatch[1]) && /\bF30\s*:\s*true\b/.test(featuredCeMatch[1]) && /\bF31\s*:\s*true\b/.test(featuredCeMatch[1]) && /\bF32\s*:\s*true\b/.test(featuredCeMatch[1]) && /\bF33\s*:\s*true\b/.test(featuredCeMatch[1]) && /\bF34\s*:\s*true\b/.test(featuredCeMatch[1]) && /\bF35\s*:\s*true\b/.test(featuredCeMatch[1]) && /\bF36\s*:\s*true\b/.test(featuredCeMatch[1]) && /\bF37\s*:\s*true\b/.test(featuredCeMatch[1]) && /\bF38\s*:\s*true\b/.test(featuredCeMatch[1]), "assets/nuclide-app.js FEATURED_CE must include F29-F38");
 
   assert.ok(homeHtml.includes("assets/screenshots/gem-dual-layer-inspector.webp"), "index.html missing Hero Stage GEM view");
   assert.ok(homeHtml.includes("assets/screenshots/gem-web-engine.webp"), "index.html missing GEM Web Engine spotlight view");
@@ -480,7 +482,8 @@ test("All 29 OMR entries (001-029), 30 Counterexamples (F1-F30), Entry 023/024/0
     "data-gem-os=\"macos\"",
     "data-gem-os=\"windows\"",
     "data-copy-prompt=\"install\"",
-    "236/236 PASS",
+    "240/240 PASS",
+    "gem-dashboard evaluate",
     "gem-dashboard vet",
     "gem-dashboard preempt",
     "gem-dashboard tour",
@@ -557,9 +560,9 @@ test("All 29 OMR entries (001-029), 30 Counterexamples (F1-F30), Entry 023/024/0
     "entropy", "code-check", "proofs", "stress", "export-csv", "compare", "preregister",
     "sweep", "stats", "bundle", "audit", "eval", "zoe-status", "zoe-ask",
     "sisters", "setup", "guides", "optimize", "frontier", "coprocessor", "absorb",
-    "pin", "seismograph", "vet", "preempt", "browser", "browser-window", "web", "agy", "attach", "tour", "doctor"
+    "pin", "seismograph", "vet", "preempt", "browser", "browser-window", "web", "agy", "attach", "tour", "evaluate", "doctor"
   ];
-  assert.deepEqual(cliCmds, expectedCliCmds, "#sec-gem-cli-all must contain all 48 grounded CLI subcommands");
+  assert.deepEqual(cliCmds, expectedCliCmds, "#sec-gem-cli-all must contain all 49 grounded CLI subcommands");
 });
 
 test("All 3 HTML pages preserve v52-editorial Obsidian Dark design system, strict CSP, zero inline code, and exact 3-item primary nav", () => {
