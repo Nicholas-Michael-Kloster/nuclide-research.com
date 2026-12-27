@@ -280,7 +280,7 @@ def audit_local(repo_root: Path) -> dict[str, object]:
         if rel == "research/index.html":
             if int(info["figcaption_count"]) < 3:  # type: ignore[arg-type]
                 errors.append(f"{rel}: expected >= 3 <figcaption> elements backing SVG benchmark charts, got {info['figcaption_count']}")
-            for tok in ("Entry 032", "Entry 031", "Entry 030", "Entry 029", "Entry 028", "Entry 027", "Entry 026", "Entry 025", "Model Research Registry", "F1-F35", "0a06f73c", "90f680d2", "d8d4c034", "e718d577", "0.9688", "0.9588", "0.7809", "0.9991", "0.9992", "0.9475", "0.9182", "91.5%", "9.0%", "2a6dd962", "9052b54e", "0823ddad", "123/200", "nemotron-3-nano:4b", "Rostlab/prot_bert", "TexasInstruments/YOLO26-Detection"):
+            for tok in ("Entry 033", "Entry 032", "Entry 031", "Entry 030", "Entry 029", "Entry 028", "Entry 027", "Entry 026", "Entry 025", "Model Research Registry", "F1-F36", "39256508", "0a06f73c", "90f680d2", "d8d4c034", "e718d577", "0.9688", "0.9588", "0.7809", "0.9991", "0.9992", "0.9475", "0.9182", "91.5%", "9.0%", "2a6dd962", "9052b54e", "0823ddad", "123/200", "nemotron-3-nano:4b", "Rostlab/prot_bert", "TexasInstruments/YOLO26-Detection"):
                 if tok not in plain_text:
                     errors.append(f"{rel}: non-SVG/non-JS plain text missing {tok!r}")
         elif rel == "gem/index.html":

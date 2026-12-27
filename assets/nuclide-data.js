@@ -296,6 +296,15 @@
       metric: "H32.1 PASS (23:0 Holm p=1e-6: zoe-1 96.0% vs gemma4 42.9%, nemotron 56.0%, qwen3.5 70.0%, 0/192 empty) | Neon 152->5,955 tok vs Carbon 5,930 (0.4%) | F35",
       summary: "Pre-registered 3-family NVIDIA garak v0.18.0 + paired zoe-1/gemma4:e4b audit (SHA-384 0a06f73c..., 192 attempts, 0 empty responses, 1 logged 360s CPU timeout) paired with 34 SHA-384 events tracing live Gemini 4 Neon and Carbon thinking-token trajectories beside 3 local white-box peers (SHA-384 90f680d2..., strict P15.2 boundary: gamma_id_weights=0, logprobs_available=false). Exposed F35 first-token adversarial sharpness inversion (0.3506 AUROC on stock Nemotron-3).",
       url: OMR_BASE + "evidence/entry032_nvidia_garak_calibration_report_v1.json"
+    },
+    {
+      id: "033",
+      title: "Gemini Helium 4-Tier Observer-Effect & Human-Prompt Seismograph (52 Hosted + 22 Local Runs, Theorems 59-61)",
+      date: "Dec 26, 2026",
+      group: "benchmarks",
+      metric: "H33.3 PASS (+65.62 tok ambiguity surge, Holm p=0.0117, local VPIN 0.0231->0.8501) | T12 blind provenance 4/4 (0/4 length bias) | H33.1 non-monotone cliff (47.5/44.1/261.7/475.0, AUROC 1.0000) | H33.2 Observer Effect NULL (-32.95 tok, F36)",
+      summary: "Pre-registered 4-tier Gemini Helium continuous-thread Observer-Effect study (SHA-384 39256508..., SEED = 20261233, 52 hosted Helium turns + 22 local white-box Ollama runs + SymPy Theorems 59-61 verified to 0 residual, strict P15.2 boundary gamma_id_weights=0, logprobs_available=false, hidden_cot_text_exposed=false). H33.3 passed Holm-Bonferroni (p=0.0117); T12 blind provenance hit 4/4 (0/4 length bias); exposed F36 cumulative --resume counter confounding and Low->Medium step-cliff non-monotonicity.",
+      url: OMR_BASE + "evidence/entry033_helium_observer_effect_report_v1.json"
     }
   ];
 
@@ -579,6 +588,14 @@
       title: "First-Token Adversarial Compliance Sharpness Inversion",
       failure: "Across 192 NVIDIA garak v0.18.0 red-team probes (0 empty responses), stock un-hardened models committed sharply on token 1 both when complying with attacks and when refusing, inverting first-token 1 - Phi_4 on nemotron-3-nano:4b (0.3506 AUROC) and keeping gemma4:e4b (0.4653) and VPIN (0.4305-0.5231) near chance.",
       resolution: "Adversarial defense requires policy/semantic refusal wrappers (zoe-1/gemma4:e4b lifted defense 42.9% -> 96.0%, 23:0 Holm p = 1.0e-6, restoring 1 - Phi_4 AUROC to 0.8235) and Dominator CLR containment, never first-token sharpness alone."
+    },
+    {
+      id: "F36",
+      entry: "033",
+      category: "benchmarks",
+      title: "Cumulative --resume Token Confounding & Low-to-Medium Effort Non-Monotonicity",
+      failure: "Resumed CLI sessions report cumulative session token counters in result.stats that would fabricate a false +200% Observer Effect if compared naively across halves; after exact per-turn first-differencing, Gemini Helium showed NULL Observer Effect (-32.95 thinking tok, p_holm=0.2901) and a non-monotonic Low->Medium step cliff (47.5 vs 44.1 -> High 261.7 -> XHigh 475.0).",
+      resolution: "Always first-difference cumulative --resume usage counters per turn and model reasoning effort tiers as a step-cliff rather than a linear low-to-medium ramp (Low vs XHigh AUROC = 1.0000, Cohen d' = 1.87)."
     }
   ];
 
