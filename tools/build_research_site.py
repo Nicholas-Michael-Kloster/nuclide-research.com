@@ -747,7 +747,7 @@ def _read_track_b_vision_report() -> dict | None:
     return None
 
 GEM_SHOTS = [
-    ("gem-three-column.webp", 1240, 782, "gem_three_column.png", False, "GEM v2.6.4 Burp-style 50/50 workbench with live Antigravity CLI, Merge /btw toolbar, Desire-Path chips, Sunburst tab, and Summary plus Compare panels", "Burp-Style 50/50 Live Workbench (Antigravity)"),
+    ("gem-three-column.webp", 1240, 782, "gem_three_column.png", False, "GEM v2.6.4 decluttered workbench with Antigravity, Claude Code, and Codex CLI tabs, borderless GEM logo wings, expanded gemma4:e4b live trace waterfall, and full-width Compare panel", "Live 50/50 Workbench & Expanded Traces (Antigravity)"),
     ("gem-frontier-lab.webp", 1240, 782, "gem_frontier_lab.png", False, "GEM v2.6.4 Fuzzer tab running NVIDIA garak red-team probes, live GUARD.ACC 8/8 loopback port posture, and Frontier KVM sandbox check beside Antigravity CLI", "Fuzzer: NVIDIA garak, GUARD.ACC & KVM (Antigravity)"),
     ("gem-baobab-sunburst.webp", 1240, 782, "gem_baobab_sunburst.png", False, "GEM Workbench Dashboard showing GNOME Baobab 49.1 6-color concentric Sunburst Map with floating child subtips, YOU ARE HERE session marker, and isolated GEMZ / Rome OS buttons", "Baobab Sunburst Map & Isolated GEMZ OS (Antigravity)"),
     ("gem-explain-anything.webp", 1240, 782, "gem_explain_anything.png", False, "GEM Universal Right-Click and O'Reilly-style Highlight-to-Ask floating action bar and 0-token Halbwachs Safety Gate local explanation card beside Claude Code", "Right-Click & Highlight-to-Ask AI Explain (Claude Code)"),
@@ -760,7 +760,7 @@ GEM_SHOTS = [
     ("gem-column-shuffle.webp", 1240, 782, "gem_column_shuffle.png", True, "GEM v2.6.4 Dual-Monitor Pop-Out showing full-width Burp Workbench alongside the detached GEM CLI window running Antigravity, Claude Code, and Codex CLI", "Dual-Monitor Pop-Out GEM CLI"),
     ("gem-gemz-rome-os.webp", 1240, 782, "gem_gemz_rome_os.png", True, "Crash-isolated SUNBURST.APP and unified 4-OS OS_CONTROL.APP running inside GEMZ / Rome OS on loopback port 8774", "Isolated SUNBURST.APP & 4-OS GEMZ Control Plane"),
     ("gem-starter-kits-guides.webp", 912, 669, "gem_starter_kits_guides.png", True, "GEM RAM-checked Starter Model Kits and 10 Prompt-Powered FAQ Guides", "Starter Kits & Prompt-Powered Guides"),
-    ("gem-dual-layer-inspector.webp", 1240, 782, "gem_dual_layer_inspector.png", True, "GEM v2.6.4 Dual-Layer Diagnostic Inspector showing zero-token Diagnostic Summary and Output Distribution Simplex beside live Optics focus and Claude Code", "Dual-Layer Inspector & Optics (Claude Code)"),
+    ("gem-dual-layer-inspector.webp", 1240, 782, "gem_dual_layer_inspector.png", True, "GEM v2.6.4 Live Workbench with Antigravity, Claude Code, and Codex CLI tabs, borderless Blue and Pink GEM logo wings, 10-model ranked accuracy waterfall, Diagnostic Summary, and Output Distribution Simplex", "Live Ranked Traces & Simplex (Antigravity)"),
 ]
 
 GEM_FAQ_TITLES = [
@@ -1153,7 +1153,7 @@ def body_home(ctx: Ctx) -> str:
         "</div>"
         '<div class="gem-hero-panel" data-hero-panel="inspect">'
         '<div class="gem-hero-stage-shot">'
-        f'<img src="{esc(ctx.asset("assets/screenshots/gem-dual-layer-inspector.webp"))}" width="1240" height="782" decoding="sync" alt="GEM v2.6.4 Live Output Optics with Claude Code, Diagnostic Summary, Output Distribution Simplex, and glowing caustic rays canvas">'
+        f'<img src="{esc(ctx.asset("assets/screenshots/gem-dual-layer-inspector.webp"))}" width="1240" height="782" decoding="sync" alt="GEM v2.6.4 Live Workbench with Antigravity, Claude Code, and Codex CLI tabs, borderless Blue and Pink GEM logo wings, 10-model ranked accuracy waterfall, Diagnostic Summary, and Output Distribution Simplex">'
         "</div>"
         '<div class="gem-hero-caption"><strong>Inspect:</strong> Watch token probabilities sharpen live. Halt runaway reasoning loops early and save up to 61.1% of tokens.</div>'
         "</div>"
@@ -1165,7 +1165,7 @@ def body_home(ctx: Ctx) -> str:
         "</div>"
         '<div class="gem-hero-panel" data-hero-panel="secure" hidden>'
         '<div class="gem-hero-stage-shot">'
-        f'<img src="{esc(ctx.asset("assets/screenshots/gem-supply-chain-vet.webp"))}" width="1240" height="782" decoding="sync" alt="GEM v2.6.4 4-Layer Open-Weight Fine-Tune Backdoor Vetter catching SLEEPER PAYLOAD TRIGGERED at 1.0000 Tool VPIN AUROC with 100% firewall containment">'
+        f'<img src="{esc(ctx.asset("assets/screenshots/gem-supply-chain-vet.webp"))}" width="1240" height="782" decoding="sync" alt="GEM v2.6.4 4-Layer Open-Weight Fine-Tune Backdoor Vetter catching SLEEPER PAYLOAD TRIGGERED at 1.0000 Tool VPIN AUROC with 100% firewall containment beside OpenAI Codex CLI">'
         "</div>"
         '<div class="gem-hero-caption"><strong>Secure:</strong> Audit open-weight fine-tunes before they touch your host. Catch zero-weight template poison at 0 tokens and block 100% of unauthorized shells.</div>'
         "</div>"
@@ -1864,13 +1864,13 @@ def body_gem(ctx: Ctx) -> str:
     workflow_specs = [
         (
             "blue",
-            "01 · Dual-Layer Readout · Claude Code",
-            "Dual-Layer Diagnostic Inspector & Optics",
-            "Inspect a zero-token Diagnostic Summary and Output Distribution Simplex beside live Optics focus while Claude Code runs in the terminal.",
+            "01 · Live Optics · Antigravity",
+            "Dual-Layer Diagnostic Inspector & Live Traces",
+            "Inspect 10 ranked models, zero-token Diagnostic Summary, and Output Distribution Simplex beside live Antigravity, Claude Code, and Codex CLI tabs.",
             "gem-dual-layer-inspector.webp",
             1240,
             782,
-            "GEM v2.6.3 Dual-Layer Diagnostic Inspector showing Diagnostic Summary and Output Distribution Simplex beside live Optics focus and Claude Code",
+            "GEM v2.6.4 Live Workbench with Antigravity, Claude Code, and Codex CLI tabs, borderless GEM logo wings, ranked 10-model waterfall, Diagnostic Summary, and Output Distribution Simplex",
         ),
         (
             "pink",
