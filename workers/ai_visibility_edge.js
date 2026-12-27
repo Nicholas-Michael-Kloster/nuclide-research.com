@@ -16,7 +16,7 @@
 export const INDEXNOW_KEY = "nuclide-indexnow-2026-4a9c7e1b8f0d";
 export const OMR_MIRROR_ORIGIN = "https://omr.nuclide-research.com";
 export const WWW_ORIGIN = "https://www.nuclide-research.com";
-export const SOCIAL_CARD_VERSION = "20261227b";
+export const SOCIAL_CARD_VERSION = "20261227c";
 export const SAFE_VERSION_RE = /^[a-z0-9._-]{1,32}$/i;
 export const DEFAULT_STATIC_MIRROR =
   "https://raw.githubusercontent.com/Nicholas-Michael-Kloster/nuclide-research.com/main";
@@ -77,7 +77,8 @@ export const SOCIAL_CARD_ASSETS = Object.freeze({
   "/og-research-1200x630.png": "og-research-1200x630.png",
   "/og-gem-1200x630.png": "og-gem-1200x630.png",
   "/og-bicameral-os-1200x630.png": "og-bicameral-os-1200x630.png",
-  "/og-entry037-1200x630.png": "og-entry037-1200x630.png"
+  "/og-entry037-1200x630.png": "og-entry037-1200x630.png",
+  "/og-entry038-1200x630.png": "og-entry038-1200x630.png"
 });
 
 export const MEDIA_BUCKETS = Object.freeze({
@@ -109,31 +110,31 @@ const SCRIPT_CLOSE_RE = new RegExp("<" + "/script", "gi");
 
 export const ROUTE_SOCIAL_META = Object.freeze({
   "/": Object.freeze({
-    title: "GEM v2.7.0 by Nuclide Research | Inspect, Operate, Secure",
+    title: "GEM v2.7.0 | AI OS on Your Intel Laptop CPU",
     description:
-      "Local desktop workbench and Bicameral Synchronous OS: 0.38 us Core-3 C99 safety gate, 11 ASan-verified kernels, 77 CLI commands, 418/418 passing tests, and 60-second gem-dashboard os-llm --quickstart.",
+      "Hardware-isolated AI operating system and 35-app desktop workstation on your Intel laptop CPU: 0.38 us C gate, 12 models with 0 swap, 2.17 MB HF LoRA, and 60s quickstart.",
     url: `${WWW_ORIGIN}/`,
     image: `${WWW_ORIGIN}/og-image-1200x630.png?v=${SOCIAL_CARD_VERSION}`,
     imageAlt:
-      "GEM v2.7.0 by Nuclide Research social card featuring Inspect, Operate, Secure, 418/418 passing tests, 77 CLI commands, and live output optics"
+      "GEM v2.7.0 social card: Intel CPU AI OS, 0.38 us C gate, 12 models with zero swap, and 2.17 MB HF LoRA"
   }),
   "/research": Object.freeze({
     title: "GEM Benchmarks & Proofs | Nuclide Research",
     description:
-      "Verification benchmarks behind GEM: 76 zero-residual SymPy proofs, 38 SHA-384 sealed entries (001-038), 41 counterexamples (F1-F41), and 60 tested checkpoints including PTQ cliffs, F40a/F40b mitigation, and RRR sleep.",
+      "76 zero-residual SymPy proofs, 38 SHA-384 sealed studies, 41 counterexamples, and 62 tested models including 94.7% quantization cliff detection and 4.1x lower memory error.",
     url: `${WWW_ORIGIN}/research/`,
     image: `${WWW_ORIGIN}/og-research-1200x630.png?v=${SOCIAL_CARD_VERSION}`,
     imageAlt:
-      "GEM Benchmarks and Proofs social card highlighting 76 SymPy proofs, 60 tested models, and Entries 001 to 038 verification results"
+      "GEM Benchmarks and Proofs social card: 76 SymPy proofs, 62 tested models, and Entries 001 to 038"
   }),
   "/gem": Object.freeze({
-    title: "GEM v2.7.0 Features & Install | Nuclide Research",
+    title: "GEM v2.7.0 Features & 60s CPU Setup | Nuclide Research",
     description:
-      "Inspect, Operate, Secure. Bicameral Synchronous OS workbench with 77 CLI commands, 11 zero-heap C99 kernels, 60-second --quickstart + HF 2.17 MB LoRA, gem-dashboard vet, and ptq-audit.",
+      "Inspect, Operate, Secure. Intel CPU AI OS and 35-app native workstation with 78 CLI commands, 11 C99 kernels, 2.17 MB HF LoRA, charts, PDF briefs, slides, and backdoor vetting.",
     url: `${WWW_ORIGIN}/gem/`,
     image: `${WWW_ORIGIN}/og-gem-1200x630.png?v=${SOCIAL_CARD_VERSION}`,
     imageAlt:
-      "GEM v2.7.0 Features and Install social card showing Inspect, Operate, Secure, 418/418 tests, 77 CLI commands, and 4-layer gem-dashboard vet security"
+      "GEM v2.7.0 Features social card: 421/421 tests, 78 CLI commands, and 4-layer backdoor vetting"
   })
 });
 
@@ -142,26 +143,26 @@ export const DEEP_LINK_ROUTES = Object.freeze({
     parentPath: "/gem",
     tab: "workspace",
     target: "sec-gem-bicameral",
-    title: "GEM v2.7.0 Bicameral Synchronous OS | Nuclide Research",
+    title: "Hardware-Isolated AI OS on Your Intel CPU | GEM v2.7.0",
     description:
-      "Local models propose OS calls behind a 0.38 us Core-3 C99 hardware-interlock gate (11 ASan-verified kernels, 12 models at 0 swap, 24 Draughts bitboard capabilities). Try in 60s via gem-dashboard os-llm --quickstart.",
+      "Core 0 isolates the OS, Cores 1-2 pack 12 live local AI models (0 swap) plus our 2.17 MB HF LoRA, and Core 3 runs a 0.38 us C safety kernel. Try in 60 seconds.",
     url: `${WWW_ORIGIN}/gem/bicameral-os`,
     image: `${WWW_ORIGIN}/og-bicameral-os-1200x630.png?v=${SOCIAL_CARD_VERSION}`,
     imageAlt:
-      "GEM v2.7.0 Bicameral Synchronous OS social card highlighting 0.38 us Core-3 C99 gate, 12 models with 0 swap, 24 capabilities, and 60s --quickstart"
+      "GEM v2.7.0 Intel CPU AI OS social card: 0.38 us C99 gate, 12 live models with 0 swap, and 2.17 MB HF LoRA"
   }),
   "/research/entry-038": Object.freeze({
     parentPath: "/research",
     tab: "benchmarks",
     benchTab: "entry038",
     target: "sec-benchmarks",
-    title: "Entry 038: F40a/F40b Mitigation, Core-3 Silicon & RRR Sleep | Nuclide Research",
+    title: "Stop Silent 2-Bit Collapse & Memory Decay | Nuclide Research",
     description:
-      "Base-free cross-family D_JS>=0.25 lifts F40a abrupt-flip AUROC from 0.7645 to 0.9538 (18/19 caught), Pareto gating cuts F40b false passes 3->0, Core-3 C99 holds 0.385 us p99 under 64 MiB DRAM load, and RRR cuts memory error propagation 4.1x.",
+      "Catches 94.7% of abrupt quantization cliffs (0.9538 AUROC) without 16-bit weights, cuts 2-bit false passes 3 to 0, holds 0.385 us C gate latency, and cuts memory errors 4.1x.",
     url: `${WWW_ORIGIN}/research/entry-038`,
-    image: `${WWW_ORIGIN}/og-research-1200x630.png?v=${SOCIAL_CARD_VERSION}`,
+    image: `${WWW_ORIGIN}/og-entry038-1200x630.png?v=${SOCIAL_CARD_VERSION}`,
     imageAlt:
-      "Entry 038 social card highlighting 76 SymPy proofs, F40a/F40b mitigation, 0.385 us Core-3 silicon latency, and bounded RRR sleep consolidation"
+      "Quantization and memory study social card: 0.9538 AUROC, 3 to 0 false passes, 0.385 us gate, 4.1x safer memory"
   }),
   "/research/entry-037": Object.freeze({
     parentPath: "/research",

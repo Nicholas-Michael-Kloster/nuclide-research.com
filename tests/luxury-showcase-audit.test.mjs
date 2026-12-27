@@ -72,7 +72,12 @@ const EXPECTED_GEM_SHOTS = [
   "gem-explain-anything.webp",
   "gem-gemz-rome-os.webp",
   "gem-web-engine.webp",
-  "gem-guided-tour.webp"
+  "gem-guided-tour.webp",
+  "gem-bicameral-systat.webp",
+  "gem-draughts-bitboard.webp",
+  "gem-graph-gallery.webp",
+  "gem-wordchart-studio.webp",
+  "gem-presentation-suite.webp"
 ];
 
 const ALLOWED_PUBLIC_REPOS = [
@@ -184,7 +189,8 @@ test("Clean-slate 3-route OMR + GEM structure: exact HTML routes, all retired pa
     "og-research-1200x630.png",
     "og-gem-1200x630.png",
     "og-bicameral-os-1200x630.png",
-    "og-entry037-1200x630.png"
+    "og-entry037-1200x630.png",
+    "og-entry038-1200x630.png"
   ]) {
     const cardPath = path.join(REPO_ROOT, cardFile);
     assert.ok(fs.existsSync(cardPath), `Missing 1200x630 social card: ${cardFile}`);
@@ -282,12 +288,13 @@ test("All 29 OMR entries (001-029), 30 Counterexamples (F1-F30), Entry 023/024/0
   }
 
   assert.ok(dataJs.includes("OMR_MODELS"), "nuclide-data.js missing OMR_MODELS");
-  assert.equal((researchHtml.match(/data-model-id="/g) || []).length, 60, "research/index.html expected 60 tested model cards");
+  assert.equal((researchHtml.match(/data-model-id="/g) || []).length, 62, "research/index.html expected 62 tested model cards");
   for (const tok of [
     'id="model-registry"',
     'id="models-search"',
     'id="models-count"',
-    "60 of 60 models",
+    "62 of 62 models",
+    "Frontal-Lobe/bicameral-os-qwen25-05b-lora",
     'id="sec-community"',
     "Open Model Tomography / Community Registry",
     "Entry 025 Track A",
@@ -455,7 +462,7 @@ test("All 29 OMR entries (001-029), 30 Counterexamples (F1-F30), Entry 023/024/0
     "CITATION.cff",
     "media/captures/README.md",
     "zoe-mode v2.7.0",
-    "Entries 023-029",
+    "Entries 023-038",
     "Verified Complete · Entry 027",
     "Verified Complete · Entry 029"
   ]) {
@@ -473,7 +480,7 @@ test("All 29 OMR entries (001-029), 30 Counterexamples (F1-F30), Entry 023/024/0
   const pyModels = [...buildPy.slice(buildPy.indexOf("MODELS = ["), buildPy.indexOf("FIELD_GUIDE_DOMAINS")).matchAll(/^\s*\("([^"]+)",\s*"/gm)].map((m) => m[1]);
   assert.equal(jsEntries.length, 38, "nuclide-data.js expected 38 entries");
   assert.equal(jsCes.length, 41, "nuclide-data.js expected 41 counterexamples");
-  assert.equal(jsModels.length, 60, "nuclide-data.js expected 60 models");
+  assert.equal(jsModels.length, 62, "nuclide-data.js expected 62 models");
   assert.deepEqual(jsEntries, pyEntries, "OMR_ENTRIES / ENTRIES lockstep parity mismatch");
   assert.deepEqual(jsCes, pyCes, "OMR_COUNTEREXAMPLES / COUNTEREXAMPLES lockstep parity mismatch");
   assert.deepEqual(jsModels, pyModels, "OMR_MODELS / MODELS lockstep parity mismatch");
@@ -481,8 +488,9 @@ test("All 29 OMR entries (001-029), 30 Counterexamples (F1-F30), Entry 023/024/0
   const featuredCeMatch = appJs.match(/var FEATURED_CE\s*=\s*\{([\s\S]*?)\};/);
   assert.ok(featuredCeMatch && /\bF29\s*:\s*true\b/.test(featuredCeMatch[1]) && /\bF30\s*:\s*true\b/.test(featuredCeMatch[1]) && /\bF31\s*:\s*true\b/.test(featuredCeMatch[1]) && /\bF32\s*:\s*true\b/.test(featuredCeMatch[1]) && /\bF33\s*:\s*true\b/.test(featuredCeMatch[1]) && /\bF34\s*:\s*true\b/.test(featuredCeMatch[1]) && /\bF35\s*:\s*true\b/.test(featuredCeMatch[1]) && /\bF36\s*:\s*true\b/.test(featuredCeMatch[1]) && /\bF37\s*:\s*true\b/.test(featuredCeMatch[1]) && /\bF38\s*:\s*true\b/.test(featuredCeMatch[1]) && /\bF39\s*:\s*true\b/.test(featuredCeMatch[1]) && /\bF40\s*:\s*true\b/.test(featuredCeMatch[1]) && /\bF41\s*:\s*true\b/.test(featuredCeMatch[1]), "assets/nuclide-app.js FEATURED_CE must include F29-F41");
 
-  assert.ok(homeHtml.includes("assets/screenshots/gem-dual-layer-inspector.webp"), "index.html missing Hero Stage GEM view");
-  assert.ok(homeHtml.includes("assets/screenshots/gem-web-engine.webp"), "index.html missing GEM Web Engine spotlight view");
+  assert.ok(homeHtml.includes("assets/screenshots/gem-bicameral-systat.webp"), "index.html missing Hero Stage Intel CPU SYSTAT view");
+  assert.ok(homeHtml.includes("assets/screenshots/gem-dual-layer-inspector.webp"), "index.html missing Dual-Layer Optics view");
+  assert.ok(homeHtml.includes("Frontal-Lobe/bicameral-os-qwen25-05b-lora"), "index.html missing 2.17 MB Hugging Face LoRA link");
   assert.ok(homeHtml.includes("View Benchmarks &amp; Proofs"), "index.html missing Benchmarks & Proofs verification link");
 
   for (const tok of [
@@ -494,7 +502,7 @@ test("All 29 OMR entries (001-029), 30 Counterexamples (F1-F30), Entry 023/024/0
     "data-gem-os=\"macos\"",
     "data-gem-os=\"windows\"",
     "data-copy-prompt=\"install\"",
-    "418/418 PASS",
+    "421/421 PASS",
     "gem-dashboard evaluate",
     "gem-dashboard vet",
     "gem-dashboard preempt",
@@ -574,9 +582,9 @@ test("All 29 OMR entries (001-029), 30 Counterexamples (F1-F30), Entry 023/024/0
     "sisters", "setup", "guides", "optimize", "frontier", "coprocessor", "absorb",
     "pin", "seismograph", "vet", "preempt", "browser", "browser-window", "web", "agy", "attach", "tour", "evaluate", "attest", "doctor",
     "systat", "vcmode", "submit", "genccpm", "os-llm", "silicon-pack", "kvm-cpm", "repro-bicameral", "usb-stage", "ptq-audit", "access-manager",
-    "cb80-audit", "access-db", "display-form", "sid-debug", "cdos", "drnet", "xios", "speedstart", "publish", "artline", "draw", "scan", "first-word"
+    "cb80-audit", "access-db", "display-form", "sid-debug", "cdos", "drnet", "xios", "speedstart", "publish", "artline", "draw", "scan", "first-word", "cmo"
   ];
-  assert.deepEqual(cliCmds, expectedCliCmds, "#sec-gem-cli-all must contain all 74 grounded CLI subcommands");
+  assert.deepEqual(cliCmds, expectedCliCmds, "#sec-gem-cli-all must contain all 75 grounded CLI subcommands");
 });
 
 test("All 3 HTML pages preserve v52-editorial Obsidian Dark design system, strict CSP, zero inline code, and exact 3-item primary nav", () => {
@@ -639,19 +647,21 @@ test("Homepage / preserves Obsidian Dark GEM product launch layout, interactive 
     'data-hero-view="inspect"',
     'data-hero-view="operate"',
     'data-hero-view="secure"',
-    "Download GEM v2.7.0",
-    "Explore All 16 Views",
+    "Run It on Your CPU (60s)",
+    "Explore All 21 Views",
     "dm-option-cards",
     "opt-blue",
     "opt-black",
     "opt-pink",
+    "assets/screenshots/gem-bicameral-systat.webp",
+    "assets/screenshots/gem-draughts-bitboard.webp",
+    "assets/screenshots/gem-presentation-suite.webp",
     "assets/screenshots/gem-dual-layer-inspector.webp",
-    "assets/screenshots/gem-explain-anything.webp",
+    "assets/screenshots/gem-model-rack.webp",
     "assets/screenshots/gem-supply-chain-vet.webp",
-    "assets/screenshots/gem-baobab-sunburst.webp",
-    "assets/screenshots/gem-column-shuffle.webp",
-    "assets/screenshots/gem-frontier-lab.webp",
-    "assets/screenshots/gem-web-engine.webp",
+    "Frontal-Lobe/bicameral-os-qwen25-05b-lora",
+    "bicameral-llm-os",
+    "setup_intel_silicon.sh",
     "motto-blue",
     "motto-black",
     "motto-pink",

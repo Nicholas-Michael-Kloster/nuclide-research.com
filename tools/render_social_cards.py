@@ -21,6 +21,7 @@ REPO_ROOT = Path(__file__).resolve().parent.parent
 FONT_WOFF2 = REPO_ROOT / "assets" / "fonts" / "google-sans-flex.woff2"
 SHOT_THREE_COL = REPO_ROOT / "assets" / "screenshots" / "gem-three-column.webp"
 SHOT_DUAL_OPTICS = REPO_ROOT / "assets" / "screenshots" / "gem-dual-layer-inspector.webp"
+SHOT_BICAMERAL = REPO_ROOT / "assets" / "screenshots" / "gem-bicameral-systat.webp"
 SHOT_VET = REPO_ROOT / "assets" / "screenshots" / "gem-supply-chain-vet.webp"
 ART_LANDSCAPE = REPO_ROOT / "assets" / "art" / "story-science-landscape.webp"
 ART_RIDGES = REPO_ROOT / "assets" / "art" / "story-ti-ridges.webp"
@@ -431,35 +432,35 @@ def _build_home_html(font_uri: str, shot_uri: str) -> str:
         <div class="brand-row">
           {_gem_emblem_svg(34)}
           <span class="brand-name">Nuclide Research</span>
-          <span class="route-tag">GEM v2.7.0 · Bicameral OS</span>
+          <span class="route-tag">GEM v2.7.0 · Intel CPU AI OS</span>
         </div>
         <div class="copy-stack">
           <h1 class="gem-h1">GEM</h1>
           <div class="motto"><span class="blue">Inspect</span> <span class="amp">&middot;</span> <span class="white">Operate</span> <span class="amp">&middot;</span> <span class="pink">Secure</span></div>
-          <p class="dek">Local desktop workbench and 10-pillar Bicameral OS: live output optics, 25 us C99 safety gate, :8790 prompt interception, 4-layer backdoor vetting, and PTQ calibration auditing.</p>
+          <p class="dek">Hardware-isolated AI operating system and 35-app desktop workstation on your 4-core Intel laptop CPU: 0.38 us C safety gate, 12 live models with zero swap, and 2.17 MB Hugging Face LoRA.</p>
           <div class="chips">
-            <span class="chip"><span class="dot dot-blue"></span>348/348 Tests Pass</span>
-            <span class="chip"><span class="dot dot-white"></span>60 CLI Commands</span>
+            <span class="chip"><span class="dot dot-blue"></span>421/421 Tests Pass</span>
+            <span class="chip"><span class="dot dot-white"></span>78 CLI · 35 Apps</span>
             <span class="chip"><span class="dot dot-pink"></span>12 Models · 0 Swap</span>
           </div>
         </div>
         <div class="domain-bar">
           <span class="domain-host">www.nuclide-research.com</span>
-          <span>63.7k ev/s WAL · 25.4 us C99 Gate</span>
+          <span>0.38 us C99 Gate · 60s Quickstart</span>
         </div>
       </div>
       <div class="right-col">
         <div class="stage-frame">
           <div class="frame-chrome">
             <div class="frame-bars"><span class="bar-b"></span><span class="bar-k"></span><span class="bar-p"></span></div>
-            <span class="frame-title">GEM v2.7.0 · Shared Agent Terminal + Caustic Optics</span>
+            <span class="frame-title">GEM v2.7.0 · Intel CPU SYSTAT + 1-Bit Logic Trace</span>
           </div>
           <div class="frame-media">
             <img src="{shot_uri}" alt="">
           </div>
           <div class="frame-foot">
-            <span><strong>Claude Code / agy / Codex</strong> + Live Output Optics</span>
-            <span class="badge-pill">Native · Local-First</span>
+            <span><strong>Core 0 OS · Cores 1-2 AI · Core 3 C Gate</strong></span>
+            <span class="badge-pill">2.17 MB HF LoRA</span>
           </div>
         </div>
       </div>
@@ -608,21 +609,21 @@ def _build_bicameral_os_html(font_uri: str, shot_uri: str) -> str:
         <div class="brand-row">
           {_gem_emblem_svg(34)}
           <span class="brand-name">Nuclide Research</span>
-          <span class="route-tag">GEM v2.7.0 · Bicameral OS</span>
+          <span class="route-tag">GEM v2.7.0 · Intel CPU AI OS</span>
         </div>
         <div class="copy-stack">
-          <h1>Bicameral GEM OS</h1>
-          <div class="motto"><span class="blue">0.38 us C99 Gate</span> <span class="amp">&middot;</span> <span class="pink">12 Models · 0 Swap</span></div>
-          <p class="dek">Local models propose OS calls while a zero-heap C99 hardware-interlock gate checks taint, deadlock cycles, and cross-family divergence before execution. Try in 60s via gem-dashboard os-llm --quickstart.</p>
+          <h1>AI OS on Your CPU</h1>
+          <div class="motto"><span class="blue">0.38 us C Gate</span> <span class="amp">&middot;</span> <span class="pink">12 Models · 0 Swap</span></div>
+          <p class="dek">Core 0 runs an isolated OS enclave, Cores 1-2 run 12 live local AI models plus our 2.17 MB Hugging Face LoRA, and Core 3 checks every command in 0.38 microseconds. Try it in 60 seconds.</p>
           <div class="chips">
             <span class="chip"><span class="dot dot-blue"></span>11 C99 Kernels (ASan OK)</span>
-            <span class="chip"><span class="dot dot-white"></span>24 Capabilities (Draughts)</span>
-            <span class="chip"><span class="dot dot-pink"></span>77 CLI · 418/418 PASS</span>
+            <span class="chip"><span class="dot dot-white"></span>2.17 MB HF LoRA</span>
+            <span class="chip"><span class="dot dot-pink"></span>78 CLI · 421/421 PASS</span>
           </div>
         </div>
         <div class="domain-bar">
           <span class="domain-host">nuclide-research.com/gem/bicameral-os</span>
-          <span>i5-1145G7 · 6-Thm Preprint</span>
+          <span>12-Page Paper · 60s Quickstart</span>
         </div>
       </div>
       <div class="right-col">
@@ -630,37 +631,100 @@ def _build_bicameral_os_html(font_uri: str, shot_uri: str) -> str:
           <div class="stage-frame">
             <div class="frame-chrome">
               <div class="frame-bars"><span class="bar-b"></span><span class="bar-k"></span><span class="bar-p"></span></div>
-              <span class="frame-title">WILLOW COVE SILICON PROOF · UNCONTENDED</span>
+              <span class="frame-title">4-CORE INTEL CPU PARTITION · ZERO SWAP</span>
             </div>
             <div class="res-proof-rows">
               <div class="proof-row row-blue">
                 <div class="proof-label">
-                  <span class="proof-kicker">Core 3 · Zero-Heap C99 Gate (25.4 us Full)</span>
-                  <span class="proof-name">Halbwachs + CERN FFTV + FlexOS ISR/ASR</span>
+                  <span class="proof-kicker">Core 3 · Zero-Heap C Safety Kernel</span>
+                  <span class="proof-name">11 C99 Modules + CERN Spiral Loop Killer</span>
                 </div>
                 <span class="proof-val">0.385 us</span>
               </div>
               <div class="proof-row row-pink">
                 <div class="proof-label">
-                  <span class="proof-kicker">Iris Xe Vulkan0 + AVX-512 · max-pack-12</span>
-                  <span class="proof-name">12 Local Models (10 Chat logprobs=16)</span>
+                  <span class="proof-kicker">Cores 1 &amp; 2 · Local AI Models (16 GB RAM)</span>
+                  <span class="proof-name">12 Live Models + 85.8% Shared KV Memory</span>
                 </div>
                 <span class="proof-val">0 Swap</span>
               </div>
               <div class="proof-row row-white">
                 <div class="proof-label">
-                  <span class="proof-kicker">Pillar 7 · Draughts 32-Square Bitboard</span>
-                  <span class="proof-name">5 Trunks + 16 F16 LoRAs (85.8% KV Dedup)</span>
+                  <span class="proof-kicker">Hugging Face · Frontal-Lobe Open Weights</span>
+                  <span class="proof-name">16-Bit LoRA (99.996% Align · 100% Syntax)</span>
                 </div>
-                <span class="proof-val">24 Active</span>
+                <span class="proof-val">2.17 MB</span>
               </div>
               <div class="proof-row row-blue">
                 <div class="proof-label">
-                  <span class="proof-kicker">Core 0 · EPT-Isolated KVM Enclave</span>
-                  <span class="proof-name">CP/M-86 Real Mode + FlexOS 386/286</span>
+                  <span class="proof-kicker">Core 0 · Hardware VT-x OS Enclave</span>
+                  <span class="proof-name">2 MiB Memory Page · Host Drive Untouched</span>
                 </div>
                 <span class="proof-val">/boot Safe</span>
               </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div></body></html>"""
+
+
+def _build_entry038_html(font_uri: str, art_uri: str) -> str:
+    css = BASE_CSS.replace("__FONT_URI__", font_uri)
+    return f"""<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><style>{css}</style></head><body>
+    <div class="canvas">
+      <div class="top-rail"></div>
+      <div class="left-col">
+        <div class="brand-row">
+          {_gem_emblem_svg(34)}
+          <span class="brand-name">Nuclide Research</span>
+          <span class="route-tag">Quantization &amp; Memory Study</span>
+        </div>
+        <div class="copy-stack">
+          <h1>Stop Silent 2-Bit Collapse</h1>
+          <div class="motto"><span class="blue">0.9538 AUROC</span> <span class="amp">&middot;</span> <span class="pink">4.1x Lower Memory Error</span></div>
+          <p class="dek">Across 1,080 quantization runs, 2-bit models kept 100% safety refusals while accuracy crashed from 80% to 33%. Our base-free detector catches 94.7% of abrupt cliffs and cuts false passes from 3 to 0.</p>
+          <div class="chips">
+            <span class="chip"><span class="dot dot-blue"></span>76 Machine-Checked Proofs</span>
+            <span class="chip"><span class="dot dot-white"></span>0.385 us Core-3 Gate</span>
+            <span class="chip"><span class="dot dot-pink"></span>3 -&gt; 0 False Passes</span>
+          </div>
+        </div>
+        <div class="domain-bar">
+          <span class="domain-host">nuclide-research.com/research/entry-038</span>
+          <span>SHA-384 Sealed · 62 Models</span>
+        </div>
+      </div>
+      <div class="right-col">
+        <div class="stage-frame">
+          <div class="frame-chrome">
+            <div class="frame-bars"><span class="bar-b"></span><span class="bar-k"></span><span class="bar-p"></span></div>
+            <span class="frame-title">VERIFIED RESULTS · 1,080 RUNS &amp; 500 MEMORY CYCLES</span>
+          </div>
+          <div class="res-art-top">
+            <img src="{art_uri}" alt="">
+          </div>
+          <div class="res-proof-rows">
+            <div class="proof-row row-pink">
+              <div class="proof-label">
+                <span class="proof-kicker">Base-Free Cross-Family Cliff Detector</span>
+                <span class="proof-name">18 of 19 Abrupt Quantization Flips Caught</span>
+              </div>
+              <span class="proof-val">0.9538 AUROC</span>
+            </div>
+            <div class="proof-row row-blue">
+              <div class="proof-label">
+                <span class="proof-kicker">Joint Safety-Utility Pareto Gate</span>
+                <span class="proof-name">Stops Broken 2-Bit Models Faking Safety</span>
+              </div>
+              <span class="proof-val">3 -&gt; 0 FP</span>
+            </div>
+            <div class="proof-row row-white">
+              <div class="proof-label">
+                <span class="proof-kicker">Bounded Sleep Memory Consolidation</span>
+                <span class="proof-name">Cuts Long-Term Error Propagation 41.3% -&gt; 10.0%</span>
+              </div>
+              <span class="proof-val">4.1x Safer</span>
             </div>
           </div>
         </div>
@@ -747,15 +811,17 @@ def render_all() -> None:
     font_uri = _b64_uri(FONT_WOFF2, "font/woff2")
     shot_uri = _b64_uri(SHOT_THREE_COL, "image/webp")
     dual_uri = _b64_uri(SHOT_DUAL_OPTICS, "image/webp")
+    bicameral_uri = _b64_uri(SHOT_BICAMERAL, "image/webp")
     vet_uri = _b64_uri(SHOT_VET, "image/webp")
     art_uri = _b64_uri(ART_LANDSCAPE, "image/webp")
 
     specs = [
-        ("og-image-1200x630.png", _build_home_html(font_uri, dual_uri)),
+        ("og-image-1200x630.png", _build_home_html(font_uri, bicameral_uri)),
         ("og-research-1200x630.png", _build_research_html(font_uri, art_uri)),
         ("og-gem-1200x630.png", _build_gem_html(font_uri, shot_uri, vet_uri)),
-        ("og-bicameral-os-1200x630.png", _build_bicameral_os_html(font_uri, dual_uri)),
+        ("og-bicameral-os-1200x630.png", _build_bicameral_os_html(font_uri, bicameral_uri)),
         ("og-entry037-1200x630.png", _build_entry037_html(font_uri, art_uri)),
+        ("og-entry038-1200x630.png", _build_entry038_html(font_uri, art_uri)),
     ]
 
     with sync_playwright() as p:

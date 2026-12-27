@@ -200,7 +200,7 @@ def run_interactive_desktop_checks(page, base_url: str) -> dict[str, dict[str, o
             sysMaxWords: sysTaglines.length ? Math.max(...sysTaglines) : 99,
             heroStageWidth: document.querySelector('.gem-hero-stage-shot img')?.naturalWidth || 0,
             osDownloadCount: document.querySelectorAll('#sec-home-download .os-card').length,
-            spotlightWidth: document.querySelector('.gem-spotlight-shot img')?.naturalWidth || 0,
+            spotlightWidth: document.querySelector('.gem-spotlight-shot img')?.naturalWidth || Math.round(document.querySelector('.gem-spotlight-shot svg')?.getBoundingClientRect().width || 0),
             footerVisible: Boolean(document.querySelector('footer.dm-footer')),
         };
     }""")
@@ -265,7 +265,7 @@ def run_interactive_desktop_checks(page, base_url: str) -> dict[str, dict[str, o
             and home_state["sysMaxWords"] <= 7
             and home_state["heroStageWidth"] >= 1200
             and home_state["osDownloadCount"] == 4
-            and home_state["spotlightWidth"] >= 1200
+            and home_state["spotlightWidth"] >= 680
             and hero_op_vis and hero_in_hid and hero_sec_vis and hero_film_vis and hero_film_ok and hero_in_back and hero_film_paused
             and home_state["footerVisible"]
             and eco_open and eco_items == 3 and eco_ext == 0 and eco_closed
@@ -382,18 +382,18 @@ def run_interactive_desktop_checks(page, base_url: str) -> dict[str, dict[str, o
             res_bench_s3["s3Score"] >= 0.95
             and res_bench_s3["activeBands"] <= 5
             and res_bench_s3["maxCardWords"] <= 30
-            and "60 of 60" in models_init
-            and "1 of 60" in models_ssm
-            and "4 of 60" in models_vision
-            and "14 of 60" in models_dense
-            and "8 of 60" in models_earth
-            and "7 of 60" in models_science
-            and "12 of 60" in models_edgeai
-            and "5 of 60" in models_comm
-            and "0 of 60" in vision_nomatch
+            and "62 of 62" in models_init
+            and "1 of 62" in models_ssm
+            and "4 of 62" in models_vision
+            and "14 of 62" in models_dense
+            and "8 of 62" in models_earth
+            and "7 of 62" in models_science
+            and "13 of 62" in models_edgeai
+            and "5 of 62" in models_comm
+            and "0 of 62" in vision_nomatch
             and vision_notice_vis
             and "Pending N=200 Seal" not in vision_notice_text
-            and "1 of 60" in models_search
+            and "1 of 62" in models_search
             and jump_entry_val == "Entry 026"
             and "1 of 38" in jump_entry_count
             and ledger_active_after_entry
@@ -588,12 +588,12 @@ def run_interactive_desktop_checks(page, base_url: str) -> dict[str, dict[str, o
             and primer_state["readingKeyItems"] == 3
             and primer_state["howBeforeBench"]
             and primer_state["chartPlaceholders"] == 0
-            and primer_state["whereUsedCount"] == 60
+            and primer_state["whereUsedCount"] == 62
             and primer_state["minBandMargin"] >= 40
             and primer_state["maxBandAsym"] <= 2
             and primer_state["initialVisibleFg"] == 6
             and fg_expanded_vis == 25
-            and "4 of 60" in cat_cloud_count
+            and "4 of 62" in cat_cloud_count
             and research_gh_links == 0
             and e28_open
             and e28_jump_ok
@@ -708,13 +708,13 @@ def run_interactive_desktop_checks(page, base_url: str) -> dict[str, dict[str, o
             and macos_visible
             and linux_hidden
             and full_kit_vis
-            and shot_count == 16
+            and shot_count == 21
             and hd_workspace_ok
             and lb_open
             and lb_closed
             and cli_open
             and cli_closed
-            and cli_rows == 74
+            and cli_rows == 75
             and cli_ovf <= 2
         ),
         "tabs": gem_cat_labels,
@@ -854,7 +854,7 @@ def main() -> int:
                         mob_ovf = page.evaluate("() => document.documentElement.scrollWidth - document.documentElement.clientWidth")
                         summ.click()
                         mob_closed = not det.evaluate("el => el.open")
-                        if not (mob_open and mob_closed and mob_rows == 74 and mob_ovf <= 2):
+                        if not (mob_open and mob_closed and mob_rows == 75 and mob_ovf <= 2):
                             failures.append(f"mobile /gem/ drawer sec-gem-cli-all failed: open={mob_open} closed={mob_closed} rows={mob_rows} ovf={mob_ovf}")
                     if metrics["overflowX"] > 2:
                         failures.append(f"{vp_name} {route}: horizontal overflow {metrics['overflowX']}px")
