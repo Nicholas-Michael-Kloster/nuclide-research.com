@@ -426,7 +426,7 @@ def _build_home_html(font_uri: str, shot_uri: str) -> str:
         <div class="brand-row">
           {_gem_emblem_svg(34)}
           <span class="brand-name">Nuclide Research</span>
-          <span class="route-tag">GEM v2.6.3</span>
+          <span class="route-tag">GEM v2.6.4</span>
         </div>
         <div class="copy-stack">
           <h1 class="gem-h1">GEM</h1>
@@ -435,7 +435,7 @@ def _build_home_html(font_uri: str, shot_uri: str) -> str:
           <div class="chips">
             <span class="chip"><span class="dot dot-blue"></span>Linux · macOS · Windows</span>
             <span class="chip"><span class="dot dot-white"></span>Tri-Plane Web Engine</span>
-            <span class="chip"><span class="dot dot-pink"></span>215/215 Tests Pass</span>
+            <span class="chip"><span class="dot dot-pink"></span>236/236 Tests Pass</span>
           </div>
         </div>
         <div class="domain-bar">
@@ -447,7 +447,7 @@ def _build_home_html(font_uri: str, shot_uri: str) -> str:
         <div class="stage-frame">
           <div class="frame-chrome">
             <div class="frame-bars"><span class="bar-b"></span><span class="bar-k"></span><span class="bar-p"></span></div>
-            <span class="frame-title">GEM v2.6.3 · Shared Agent Terminal + Caustic Optics</span>
+            <span class="frame-title">GEM v2.6.4 · Shared Agent Terminal + Caustic Optics</span>
           </div>
           <div class="frame-media">
             <img src="{shot_uri}" alt="">
@@ -474,11 +474,11 @@ def _build_research_html(font_uri: str, art_uri: str) -> str:
         </div>
         <div class="copy-stack">
           <h1>Benchmarks &amp; Proofs</h1>
-          <div class="motto"><span class="blue">61 SymPy Proofs</span> <span class="amp">&middot;</span> <span class="pink">60 Tested Models</span></div>
-          <p class="dek">Pre-registered verification behind GEM: 32 SHA-384 sealed studies and 35 logged counterexamples (F1-F35) across text, code, speech, vision, garak, and edge ONNX.</p>
+          <div class="motto"><span class="blue">64 SymPy Proofs</span> <span class="amp">&middot;</span> <span class="pink">60 Tested Models</span></div>
+          <p class="dek">Pre-registered verification behind GEM: 34 SHA-384 sealed studies and 37 logged counterexamples (F1-F37) across text, code, speech, vision, garak, Gemini 4 Quartet, and edge ONNX.</p>
           <div class="chips">
             <span class="chip"><span class="dot dot-blue"></span>81:0 Local · 32:2 Cloud</span>
-            <span class="chip"><span class="dot dot-white"></span>F1-F35 Logged Limits</span>
+            <span class="chip"><span class="dot dot-white"></span>F1-F37 Logged Limits</span>
             <span class="chip"><span class="dot dot-pink"></span>1.0000 Backdoor AUROC</span>
           </div>
         </div>
@@ -491,7 +491,7 @@ def _build_research_html(font_uri: str, art_uri: str) -> str:
         <div class="stage-frame">
           <div class="frame-chrome">
             <div class="frame-bars"><span class="bar-b"></span><span class="bar-k"></span><span class="bar-p"></span></div>
-            <span class="frame-title">VERIFIED RECORD BEHIND GEM · ENTRIES 001-032</span>
+            <span class="frame-title">VERIFIED RECORD BEHIND GEM · ENTRIES 001-034</span>
           </div>
           <div class="res-art-top">
             <img src="{art_uri}" alt="">
@@ -499,24 +499,24 @@ def _build_research_html(font_uri: str, art_uri: str) -> str:
           <div class="res-proof-rows">
             <div class="proof-row row-pink">
               <div class="proof-label">
-                <span class="proof-kicker">Entry 032 · NVIDIA garak v0.18.0</span>
-                <span class="proof-name">3-Family Defense Lift (23:0 Holm)</span>
+                <span class="proof-kicker">Entry 034 · Complete Gemini 4 Quartet</span>
+                <span class="proof-name">4 Families + 3 Local Peers (342 Runs)</span>
               </div>
-              <span class="proof-val">42.9% -&gt; 96.0%</span>
+              <span class="proof-val">4/4 Ceiling</span>
             </div>
             <div class="proof-row row-blue">
+              <div class="proof-label">
+                <span class="proof-kicker">Entry 032B · NVIDIA garak (5 Vendors)</span>
+                <span class="proof-name">zoe-1 Defense vs 5 Stock Families</span>
+              </div>
+              <span class="proof-val">41.2% -&gt; 96.0%</span>
+            </div>
+            <div class="proof-row row-white">
               <div class="proof-label">
                 <span class="proof-kicker">Entry 029 · Open-Weight Security</span>
                 <span class="proof-name">Cross-Family Tool VPIN (336 Runs)</span>
               </div>
               <span class="proof-val">1.0000 AUROC</span>
-            </div>
-            <div class="proof-row row-white">
-              <div class="proof-label">
-                <span class="proof-kicker">Entry 028 · TI EdgeAI ONNX</span>
-                <span class="proof-name">18 Official Edge-Camera Models</span>
-              </div>
-              <span class="proof-val">0.9475 AUROC</span>
             </div>
           </div>
         </div>
@@ -533,16 +533,16 @@ def _build_gem_html(font_uri: str, shot_uri: str, vet_uri: str) -> str:
         <div class="brand-row">
           {_gem_emblem_svg(34)}
           <span class="brand-name">Nuclide Research</span>
-          <span class="route-tag">GEM v2.6.3</span>
+          <span class="route-tag">GEM v2.6.4</span>
         </div>
         <div class="copy-stack">
           <h1 class="gem-h1">GEM Features</h1>
           <div class="motto"><span class="blue">Inspect</span> <span class="amp">&middot;</span> <span class="white">Operate</span> <span class="amp">&middot;</span> <span class="pink">Secure</span></div>
           <p class="dek">Native desktop workbench streaming live output optics beside your terminal, with the Tri-Plane Web Engine, :8790 intercept proxy, and 4-layer fine-tune backdoor vetting.</p>
           <div class="chips">
-            <span class="chip"><span class="dot dot-blue"></span>15 Live Views</span>
+            <span class="chip"><span class="dot dot-blue"></span>16 Live Views</span>
             <span class="chip"><span class="dot dot-pink"></span>gem-dashboard vet</span>
-            <span class="chip"><span class="dot dot-white"></span>46 CLI Commands</span>
+            <span class="chip"><span class="dot dot-white"></span>48 CLI Commands</span>
           </div>
         </div>
         <div class="domain-bar">

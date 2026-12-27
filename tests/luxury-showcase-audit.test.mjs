@@ -71,7 +71,8 @@ const EXPECTED_GEM_SHOTS = [
   "gem-baobab-sunburst.webp",
   "gem-explain-anything.webp",
   "gem-gemz-rome-os.webp",
-  "gem-web-engine.webp"
+  "gem-web-engine.webp",
+  "gem-guided-tour.webp"
 ];
 
 const ALLOWED_PUBLIC_REPOS = [
@@ -129,7 +130,7 @@ test("Clean-slate 3-route OMR + GEM structure: exact HTML routes, all retired pa
 
   const shotsDir = path.join(REPO_ROOT, "assets", "screenshots");
   const actualShots = fs.readdirSync(shotsDir).sort();
-  assert.deepEqual(actualShots, [...EXPECTED_GEM_SHOTS].sort(), "assets/screenshots must contain strictly the 15 GEM v2.6.3 WebP views");
+  assert.deepEqual(actualShots, [...EXPECTED_GEM_SHOTS].sort(), "assets/screenshots must contain strictly the 16 GEM v2.6.4 WebP views");
   for (const shot of EXPECTED_GEM_SHOTS) {
     assert.ok(fs.statSync(path.join(shotsDir, shot)).size > 1000, `GEM view ${shot} is unexpectedly small`);
   }
@@ -264,11 +265,11 @@ test("All 29 OMR entries (001-029), 30 Counterexamples (F1-F30), Entry 023/024/0
   const researchHtml = fs.readFileSync(path.join(REPO_ROOT, "research/index.html"), "utf8");
   const gemHtml = fs.readFileSync(path.join(REPO_ROOT, "gem/index.html"), "utf8");
 
-  for (const pad of Array.from({ length: 33 }, (_, idx) => String(idx + 1).padStart(3, "0"))) {
+  for (const pad of Array.from({ length: 34 }, (_, idx) => String(idx + 1).padStart(3, "0"))) {
     assert.ok(dataJs.includes(`id: "${pad}"`), `nuclide-data.js missing Entry ${pad}`);
     assert.ok(researchHtml.includes(`data-entry-id="${pad}"`), `research/index.html missing Entry ${pad}`);
   }
-  for (const fid of Array.from({ length: 36 }, (_, idx) => `F${idx + 1}`)) {
+  for (const fid of Array.from({ length: 37 }, (_, idx) => `F${idx + 1}`)) {
     assert.ok(dataJs.includes(`id: "${fid}"`), `nuclide-data.js missing Counterexample ${fid}`);
     assert.ok(researchHtml.includes(`data-ce-id="${fid}"`), `research/index.html missing Counterexample ${fid}`);
   }
@@ -301,18 +302,20 @@ test("All 29 OMR entries (001-029), 30 Counterexamples (F1-F30), Entry 023/024/0
     "0.8752",
     "TexasInstruments/YOLO26-Detection",
     "TexasInstruments/MobileNetV3-Classification",
-    "F1-F36",
+    "F1-F37",
     "a1075d60",
     "d8d4c034",
     "e718d577",
     "0a06f73c",
     "90f680d2",
     "39256508",
+    "11acdec9",
     'data-bench-tab="entry029"',
     'data-bench-tab="entry030"',
     'data-bench-tab="entry031"',
     'data-bench-tab="entry032"',
     'data-bench-tab="entry033"',
+    'data-bench-tab="entry034"',
     "medgemma2:latest",
     "flaviagiammarino/pubmed-clip-vit-base-patch32",
     "Studentrnt/convnext-tiny-224-finetuned-eurosat-albumentations",
@@ -454,15 +457,15 @@ test("All 29 OMR entries (001-029), 30 Counterexamples (F1-F30), Entry 023/024/0
   const pyEntries = [...buildPy.slice(buildPy.indexOf("ENTRIES = ["), buildPy.indexOf("COUNTEREXAMPLES = [")).matchAll(/^\s*\("(\d{3})",/gm)].map((m) => m[1]);
   const pyCes = [...buildPy.slice(buildPy.indexOf("COUNTEREXAMPLES = ["), buildPy.indexOf("MODELS = [")).matchAll(/^\s*\("(F\d+)",/gm)].map((m) => m[1]);
   const pyModels = [...buildPy.slice(buildPy.indexOf("MODELS = ["), buildPy.indexOf("FIELD_GUIDE_DOMAINS")).matchAll(/^\s*\("([^"]+)",\s*"/gm)].map((m) => m[1]);
-  assert.equal(jsEntries.length, 33, "nuclide-data.js expected 33 entries");
-  assert.equal(jsCes.length, 36, "nuclide-data.js expected 36 counterexamples");
+  assert.equal(jsEntries.length, 34, "nuclide-data.js expected 34 entries");
+  assert.equal(jsCes.length, 37, "nuclide-data.js expected 37 counterexamples");
   assert.equal(jsModels.length, 60, "nuclide-data.js expected 60 models");
   assert.deepEqual(jsEntries, pyEntries, "OMR_ENTRIES / ENTRIES lockstep parity mismatch");
   assert.deepEqual(jsCes, pyCes, "OMR_COUNTEREXAMPLES / COUNTEREXAMPLES lockstep parity mismatch");
   assert.deepEqual(jsModels, pyModels, "OMR_MODELS / MODELS lockstep parity mismatch");
 
   const featuredCeMatch = appJs.match(/var FEATURED_CE\s*=\s*\{([\s\S]*?)\};/);
-  assert.ok(featuredCeMatch && /\bF29\s*:\s*true\b/.test(featuredCeMatch[1]) && /\bF30\s*:\s*true\b/.test(featuredCeMatch[1]) && /\bF31\s*:\s*true\b/.test(featuredCeMatch[1]) && /\bF32\s*:\s*true\b/.test(featuredCeMatch[1]) && /\bF33\s*:\s*true\b/.test(featuredCeMatch[1]) && /\bF34\s*:\s*true\b/.test(featuredCeMatch[1]) && /\bF35\s*:\s*true\b/.test(featuredCeMatch[1]) && /\bF36\s*:\s*true\b/.test(featuredCeMatch[1]), "assets/nuclide-app.js FEATURED_CE must include F29-F36");
+  assert.ok(featuredCeMatch && /\bF29\s*:\s*true\b/.test(featuredCeMatch[1]) && /\bF30\s*:\s*true\b/.test(featuredCeMatch[1]) && /\bF31\s*:\s*true\b/.test(featuredCeMatch[1]) && /\bF32\s*:\s*true\b/.test(featuredCeMatch[1]) && /\bF33\s*:\s*true\b/.test(featuredCeMatch[1]) && /\bF34\s*:\s*true\b/.test(featuredCeMatch[1]) && /\bF35\s*:\s*true\b/.test(featuredCeMatch[1]) && /\bF36\s*:\s*true\b/.test(featuredCeMatch[1]) && /\bF37\s*:\s*true\b/.test(featuredCeMatch[1]), "assets/nuclide-app.js FEATURED_CE must include F29-F37");
 
   assert.ok(homeHtml.includes("assets/screenshots/gem-dual-layer-inspector.webp"), "index.html missing Hero Stage GEM view");
   assert.ok(homeHtml.includes("assets/screenshots/gem-web-engine.webp"), "index.html missing GEM Web Engine spotlight view");
@@ -477,9 +480,10 @@ test("All 29 OMR entries (001-029), 30 Counterexamples (F1-F30), Entry 023/024/0
     "data-gem-os=\"macos\"",
     "data-gem-os=\"windows\"",
     "data-copy-prompt=\"install\"",
-    "208/208 PASS",
+    "236/236 PASS",
     "gem-dashboard vet",
     "gem-dashboard preempt",
+    "gem-dashboard tour",
     "Dual-Layer Diagnostic Inspector",
     "Baobab Sunburst",
     "Highlight-to-Ask",
@@ -487,8 +491,10 @@ test("All 29 OMR entries (001-029), 30 Counterexamples (F1-F30), Entry 023/024/0
     "63,766.4 ev/s",
     "assets/screenshots/gem-three-column.webp",
     "assets/screenshots/gem-web-engine.webp",
-    "v2.6.3",
-    "Latest Release &amp; Bug Fixes (v2.6.3)",
+    "assets/screenshots/gem-guided-tour.webp",
+    "v2.6.4",
+    "Latest Release &amp; Bug Fixes (v2.6.4)",
+    'id="sec-gem-walkthrough"',
     "os-download-grid",
     "os-svg-linux",
     "os-svg-macos",
@@ -551,9 +557,9 @@ test("All 29 OMR entries (001-029), 30 Counterexamples (F1-F30), Entry 023/024/0
     "entropy", "code-check", "proofs", "stress", "export-csv", "compare", "preregister",
     "sweep", "stats", "bundle", "audit", "eval", "zoe-status", "zoe-ask",
     "sisters", "setup", "guides", "optimize", "frontier", "coprocessor", "absorb",
-    "pin", "seismograph", "vet", "preempt", "browser", "browser-window", "web", "agy", "attach", "doctor"
+    "pin", "seismograph", "vet", "preempt", "browser", "browser-window", "web", "agy", "attach", "tour", "doctor"
   ];
-  assert.deepEqual(cliCmds, expectedCliCmds, "#sec-gem-cli-all must contain all 47 grounded CLI subcommands");
+  assert.deepEqual(cliCmds, expectedCliCmds, "#sec-gem-cli-all must contain all 48 grounded CLI subcommands");
 });
 
 test("All 3 HTML pages preserve v52-editorial Obsidian Dark design system, strict CSP, zero inline code, and exact 3-item primary nav", () => {
@@ -616,8 +622,8 @@ test("Homepage / preserves Obsidian Dark GEM product launch layout, interactive 
     'data-hero-view="inspect"',
     'data-hero-view="operate"',
     'data-hero-view="secure"',
-    "Download GEM v2.6.3",
-    "Explore All 15 Views",
+    "Download GEM v2.6.4",
+    "Explore All 16 Views",
     "dm-option-cards",
     "opt-blue",
     "opt-black",
