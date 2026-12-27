@@ -474,7 +474,7 @@ def _build_research_html(font_uri: str, art_uri: str) -> str:
         </div>
         <div class="copy-stack">
           <h1>Benchmarks &amp; Proofs</h1>
-          <div class="motto"><span class="blue">55 SymPy Proofs</span> <span class="amp">&middot;</span> <span class="pink">60 Tested Models</span></div>
+          <div class="motto"><span class="blue">61 SymPy Proofs</span> <span class="amp">&middot;</span> <span class="pink">60 Tested Models</span></div>
           <p class="dek">Pre-registered verification behind GEM: 32 SHA-384 sealed studies and 35 logged counterexamples (F1-F35) across text, code, speech, vision, garak, and edge ONNX.</p>
           <div class="chips">
             <span class="chip"><span class="dot dot-blue"></span>81:0 Local · 32:2 Cloud</span>

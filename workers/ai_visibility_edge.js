@@ -115,11 +115,11 @@ export const ROUTE_SOCIAL_META = Object.freeze({
   "/research": Object.freeze({
     title: "GEM Benchmarks & Proofs | Nuclide Research",
     description:
-      "Verification benchmarks behind GEM: 55 SymPy proofs, 32 SHA-384 sealed entries (001-032), 35 counterexamples (F1-F35), and 60 tested checkpoints across text, code, speech, vision, garak, and edge ONNX.",
+      "Verification benchmarks behind GEM: 61 SymPy proofs, 33 SHA-384 sealed entries (001-033), 36 counterexamples (F1-F36), and 60 tested checkpoints across text, code, speech, vision, garak, and edge ONNX.",
     url: `${WWW_ORIGIN}/research/`,
     image: `${WWW_ORIGIN}/og-research-1200x630.png?v=${SOCIAL_CARD_VERSION}`,
     imageAlt:
-      "GEM Benchmarks and Proofs social card highlighting 55 SymPy proofs, 60 tested models, and Entries 028 to 032 verification results"
+      "GEM Benchmarks and Proofs social card highlighting 61 SymPy proofs, 60 tested models, and Entries 028 to 033 verification results"
   }),
   "/gem": Object.freeze({
     title: "GEM Features & Install | Nuclide Research",
