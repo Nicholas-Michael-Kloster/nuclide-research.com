@@ -1,21 +1,30 @@
 # GEM by Nuclide Research - Inspect, Operate, Secure
 
-> Official product website for GEM (v2.7.0 + 15-Pillar Bicameral OS, native Linux GTK3 .deb, macOS Swift .dmg, Windows WPF .exe) backed by Operational Metacognition Research (v2.21.0) by Nicholas Michael Kloster. Zero items for sale; advisory computational research and developer tooling only.
+> Official product website for GEM (v2.7.0 + 15-Pillar Bicameral OS, native Linux GTK3 .deb, macOS Swift .dmg, Windows WPF .exe) backed by Operational Metacognition Research (v2.23.0, 47 published papers) by Nicholas Michael Kloster. Zero items for sale; advisory computational research and developer tooling only.
 
 - Last Updated: 2026-12-27
 - Canonical Portal: https://www.nuclide-research.com/
+- Publications Library (47 Technical Papers & Audio Overviews): https://papers.nuclide-research.com/
 - Operational Metacognition Research: https://github.com/Nicholas-Michael-Kloster/Operational-Metacognition-Research
 - GEM (LLM-Research-Dashboard): https://github.com/Nicholas-Michael-Kloster/LLM-Research-Dashboard
 - Conformal LLM Routing Paper: https://github.com/Nicholas-Michael-Kloster/conformal-llm-routing
-- Static OMR Mirror: https://omr.nuclide-research.com/
+- Bicameral LLM OS Preprint: https://github.com/Nicholas-Michael-Kloster/bicameral-llm-os
 - Hugging Face Hub: https://huggingface.co/Frontal-Lobe
 - Contact: nicholas@nuclide-research.com
 - Constitutional Invariants: advisory_only=True; clinical_action_authorized=False; cure_claim=False; wet_lab_validation_required=True; sentience_claimed=False; zoe_clone_claimed=False; l5_agi_qualified=False
 
 ## Portal Routes (Rule of 3: 3 Product Routes x 3 Subpage Categories)
-- [GEM](https://www.nuclide-research.com/): Product launch front door organized around Inspect (Blue), Operate (Black), and Secure (Pink): interactive 3-tab live GEM hero stage, 3 Blue/Black/Pink superpower views, Tri-Plane GEM Web Engine Golden Spotlight, 4 built-in engines bento, and direct 4-OS native downloads (.deb, .dmg, .exe, .whl).
-- [Benchmarks](https://www.nuclide-research.com/research): 3 interactive categories (Overview, Benchmarks, Ledger) with 0 external GitHub off-ramps: featured manuscripts (conformal-llm-routing & bicameral-llm-os), 3-step technical primer, interactive benchmark observatory with reading key (Entries 023-038), 25-model real-world Field Guide, 60-model searchable registry, 38 pre-registered entries (001-038), 41 counterexamples (F1-F41), 76 SymPy proofs, Frontal-Lobe Hugging Face Hub releases, zoe-mode v2.7.0, 20 experiments, 19 JSONL benchmarks.
-- [Features](https://www.nuclide-research.com/gem): 3 interactive categories (Workspace, Security, Install): Native Linux GTK3 (src/caustic/gtk_app.py), macOS Universal Swift (native/macos/), and Windows C# WPF (native/windows/, packaging/gem_windows.iss) optical workbench (v2.7.0: 15-Pillar Unified Bicameral GEM OS with 11 zero-heap C99 hardware-interlock kernels mirrored with Zoe/edge_core/c, 0 ABI drift, 60-second gem-dashboard os-llm --quickstart + SHA-384 2.17 MB HF LoRA, Dockerfile.bicameral-repro, scripts/setup_intel_silicon.sh, standalone preprint bicameral-llm-os, 77 CLI subcommands, 418/418 unit & GTK3 tests, 63,766 ev/s SQLite WAL, 26 interface views, 15 proofs/).
+- [GEM](https://www.nuclide-research.com/): Product launch front door organized around Inspect (Blue), Operate (Black), and Secure (Pink): interactive 3-tab live GEM hero stage, 3 Blue/Black/Pink superpower views, Intel CPU silicon partition spotlight, 4 built-in engines bento, and direct 4-OS native downloads (.deb, .dmg, .exe, .whl).
+- [Benchmarks](https://www.nuclide-research.com/research): 3 interactive categories (Overview, Benchmarks, Ledger) with 0 external GitHub off-ramps: 47-paper Publications Library & Audio Overviews hub, featured manuscripts (conformal-llm-routing & bicameral-llm-os), 3-step technical primer, interactive benchmark observatory with reading key (Entries 023-038), 25-model real-world Field Guide, 62-model searchable registry, 38 pre-registered entries (001-038), 41 counterexamples (F1-F41), 76 SymPy proofs, Frontal-Lobe Hugging Face Hub releases, zoe-mode v2.7.0, 20 experiments, 19 JSONL benchmarks.
+- [Features](https://www.nuclide-research.com/gem): 3 interactive categories (Workspace, Security, Install): Native Linux GTK3 (src/caustic/gtk_app.py), macOS Universal Swift (native/macos/), and Windows C# WPF (native/windows/, packaging/gem_windows.iss) optical workbench (v2.7.0: 15-Pillar Unified Bicameral GEM OS with 11 zero-heap C99 hardware-interlock kernels mirrored with Zoe/edge_core/c, 0 ABI drift, 60-second gem-dashboard os-llm --quickstart + SHA-384 2.17 MB HF LoRA, Dockerfile.bicameral-repro, scripts/setup_intel_silicon.sh, standalone preprint bicameral-llm-os, 78 CLI subcommands, 421/421 unit & GTK3 tests, 63,766 ev/s SQLite WAL, 21 interface views, 15 proofs/).
+
+## Publications Library (47 Technical Papers & Audio Overviews)
+- [Full Publications Library (47 Searchable PDFs)](https://papers.nuclide-research.com/): Google Scholar citable catalog with BibTeX and 160+ machine-checked proofs.
+- [Conformal Risk Control for Black-Box LLM Routing (23 pp., 19 Proofs)](https://papers.nuclide-research.com/conformal-llm-routing/): 0.9917 AUROC without logprobs; 81:0 local transfer + 32:2 cloud transfer.
+- [Bicameral Synchronous Control & Quantization Cliffs (12 pp., 6 Proofs)](https://papers.nuclide-research.com/bicameral-llm-os/): 94.7% abrupt cliff detection (0.9538 AUROC), 0.385 us Core-3 gate, 4.1x lower memory error.
+- [Formal Verification of Bounded OS & Graphics Kernels (4 Papers, 24 Proofs)](https://papers.nuclide-research.com/flexos-formal-verification/): Lockstep verification of FlexOS, DR-DOS 3.41, Concurrent CP/M-86, and 15-bit GSX graphics.
+- [Multi-Agent Semantic Collapse & Protocol Soundness (2 Papers, 13 Proofs)](https://papers.nuclide-research.com/cluster-bandpass-kkt-semantic-collapse/): 0.00% multi-LLM tail leak over 300 rounds; protocol verification precision 75.6% -> 94.6%.
+- [Narrated Audio Overviews](https://papers.nuclide-research.com/#audio-overviews): Accessible Volume uncertainty optics, Capped-Tsallis bandpass slating, and Halbwachs synchronous verification.
 
 ## Pre-Registered Entries (001-038)
 - [Entry 001: Foundational Pre-Registration & 250-Question Arena Setup](https://github.com/Nicholas-Michael-Kloster/Operational-Metacognition-Research/blob/main/TIMELINE.md) (Dec 22, 2026; 63/63 integrity tests; frozen tau = 0.12)

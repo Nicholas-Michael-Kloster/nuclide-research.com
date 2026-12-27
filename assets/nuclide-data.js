@@ -953,7 +953,7 @@
     omrRepo: "https://github.com/Nicholas-Michael-Kloster/Operational-Metacognition-Research",
     gemRepo: "https://github.com/Nicholas-Michael-Kloster/LLM-Research-Dashboard",
     paperRepo: "https://github.com/Nicholas-Michael-Kloster/conformal-llm-routing",
-    omrMirror: "https://omr.nuclide-research.com/",
+    papersHub: "https://papers.nuclide-research.com/",
     hfOrg: "https://huggingface.co/Frontal-Lobe",
     entries: OMR_ENTRIES,
     counterexamples: OMR_COUNTEREXAMPLES,

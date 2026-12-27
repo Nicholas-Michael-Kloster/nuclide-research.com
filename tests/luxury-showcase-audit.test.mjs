@@ -190,7 +190,10 @@ test("Clean-slate 3-route OMR + GEM structure: exact HTML routes, all retired pa
     "og-gem-1200x630.png",
     "og-bicameral-os-1200x630.png",
     "og-entry037-1200x630.png",
-    "og-entry038-1200x630.png"
+    "og-entry038-1200x630.png",
+    "og-papers-library-1200x630.png",
+    "og-conformal-routing-1200x630.png",
+    "og-formal-os-1200x630.png"
   ]) {
     const cardPath = path.join(REPO_ROOT, cardFile);
     assert.ok(fs.existsSync(cardPath), `Missing 1200x630 social card: ${cardFile}`);
@@ -228,8 +231,7 @@ test("Zero legacy content bleed, zero GEM Dashboard misnaming, zero sales string
     ["180 tools catalog", /\b180\s+(?:security\s+and\s+AI\s+)?tools\b/i],
     ["LabVIEW case study", /\bLabVIEW\s+8\.2\b/i],
     ["Versal xcvp1802", /\bVersal\s+xcvp1802\b/i],
-    ["RXVM bot study", /\bRXVM\b/],
-    ["papers.nuclide-research.com", /papers\.nuclide-research\.com/i]
+    ["RXVM bot study", /\bRXVM\b/]
   ];
 
   const hygieneForbidden = [
@@ -363,6 +365,13 @@ test("All 29 OMR entries (001-029), 30 Counterexamples (F1-F30), Entry 023/024/0
     'data-fg-filter="protein"',
     "25 of 25 models",
     'id="sec-paper-reader"',
+    'id="sec-publications"',
+    "https://papers.nuclide-research.com/",
+    "https://papers.nuclide-research.com/conformal-llm-routing/",
+    "https://papers.nuclide-research.com/bicameral-llm-os/",
+    "https://papers.nuclide-research.com/flexos-formal-verification/",
+    "https://papers.nuclide-research.com/cluster-bandpass-kkt-semantic-collapse/",
+    "https://papers.nuclide-research.com/#audio-overviews",
     "dm-entry-dossier",
     "story-science-landscape.webp",
     'data-jump-bench="entry028"'
@@ -491,7 +500,13 @@ test("All 29 OMR entries (001-029), 30 Counterexamples (F1-F30), Entry 023/024/0
   assert.ok(homeHtml.includes("assets/screenshots/gem-bicameral-systat.webp"), "index.html missing Hero Stage Intel CPU SYSTAT view");
   assert.ok(homeHtml.includes("assets/screenshots/gem-dual-layer-inspector.webp"), "index.html missing Dual-Layer Optics view");
   assert.ok(homeHtml.includes("Frontal-Lobe/bicameral-os-qwen25-05b-lora"), "index.html missing 2.17 MB Hugging Face LoRA link");
+  assert.ok(homeHtml.includes("https://papers.nuclide-research.com/"), "index.html missing first-party papers.nuclide-research.com library link");
   assert.ok(homeHtml.includes("View Benchmarks &amp; Proofs"), "index.html missing Benchmarks & Proofs verification link");
+
+  const llmsTxt = fs.readFileSync(path.join(REPO_ROOT, "llms.txt"), "utf8");
+  const robotsTxt = fs.readFileSync(path.join(REPO_ROOT, "robots.txt"), "utf8");
+  assert.ok(llmsTxt.includes("https://papers.nuclide-research.com/"), "llms.txt missing papers.nuclide-research.com library link");
+  assert.ok(robotsTxt.includes("Sitemap: https://papers.nuclide-research.com/sitemap.xml"), "robots.txt missing papers.nuclide-research.com sitemap directive");
 
   for (const tok of [
     "Everyone uses AI. Now everyone can shape AI.",

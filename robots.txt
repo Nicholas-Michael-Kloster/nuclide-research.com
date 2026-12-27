@@ -47,3 +47,4 @@ Allow: /
 Disallow: /tools/
 
 Sitemap: https://www.nuclide-research.com/sitemap.xml
+Sitemap: https://papers.nuclide-research.com/sitemap.xml

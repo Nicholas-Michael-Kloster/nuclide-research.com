@@ -78,7 +78,7 @@ test("Synthetic robots.txt, sitemap.xml, and IndexNow responses return valid 200
     assert.ok(robots.includes(`User-agent: ${bot}`), `robots.txt missing ${bot}`);
   }
   assert.ok(robots.includes("Sitemap: https://www.nuclide-research.com/sitemap.xml"));
-  assert.equal(robots.includes("papers.nuclide-research.com"), false, "robots.txt must not reference legacy papers subdomain");
+  assert.ok(robots.includes("Sitemap: https://papers.nuclide-research.com/sitemap.xml"));
 
   const sitemap = buildRootSitemapXml("2026-12-24");
   assert.ok(sitemap.includes("<loc>https://www.nuclide-research.com/gem</loc>"));
@@ -254,8 +254,8 @@ test("First-party /media/* edge routes strictly allowlist screenshots, art, and 
 
 test("Upstream version query forwarding cache-busts warm Cloudflare PoPs while rejecting unsafe tokens", () => {
   const base = "https://raw.githubusercontent.com/Nicholas-Michael-Kloster/nuclide-research.com/main/og-image-1200x630.png";
-  assert.equal(SOCIAL_CARD_VERSION, "20261227c");
-  assert.equal(appendVersionQuery(base, "20261227c", SOCIAL_CARD_VERSION), `${base}?v=20261227c`);
+  assert.equal(SOCIAL_CARD_VERSION, "20261227d");
+  assert.equal(appendVersionQuery(base, "20261227d", SOCIAL_CARD_VERSION), `${base}?v=20261227d`);
   assert.equal(appendVersionQuery(base, null, SOCIAL_CARD_VERSION), `${base}?v=${SOCIAL_CARD_VERSION}`);
   assert.equal(appendVersionQuery(base, "../bad&x=1", SOCIAL_CARD_VERSION), `${base}?v=${SOCIAL_CARD_VERSION}`);
   assert.equal(appendVersionQuery(base, "bad token", ""), base);
@@ -273,7 +273,11 @@ test("First-party claim deep-link routes serve bespoke 1200x630 social cards wit
     ["/research/ptq-audit", "/research", "/og-entry037-1200x630.png"],
     ["/gem/security", "/gem", "/og-gem-1200x630.png"],
     ["/gem/cli", "/gem", "/og-gem-1200x630.png"],
-    ["/research/entry-029", "/research", "/og-research-1200x630.png"]
+    ["/research/entry-029", "/research", "/og-research-1200x630.png"],
+    ["/research/papers", "/research", "/og-papers-library-1200x630.png"],
+    ["/research/conformal-routing", "/research", "/og-conformal-routing-1200x630.png"],
+    ["/research/formal-os", "/research", "/og-formal-os-1200x630.png"],
+    ["/research/audio", "/research", "/og-papers-library-1200x630.png"]
   ]) {
     const deep = resolveDeepLinkRoute(reqPath);
     assert.ok(deep, `Expected deep-link route for ${reqPath}`);

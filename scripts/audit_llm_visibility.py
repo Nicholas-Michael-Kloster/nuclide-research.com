@@ -68,6 +68,7 @@ REQUIRED_OMR_TOKENS = (
     "0.9182",
     "0823ddad",
     "Frontal-Lobe",
+    "https://papers.nuclide-research.com/",
 )
 
 LEGACY_BLEED_RE = re.compile(
@@ -308,6 +309,8 @@ def audit_local(repo_root: Path) -> dict[str, object]:
         missing_bots = [b for b in AI_BOTS if f"User-agent: {b}" not in rob_txt]
         if missing_bots:
             errors.append(f"robots.txt missing AI bot stanzas: {missing_bots}")
+        if "Sitemap: https://papers.nuclide-research.com/sitemap.xml" not in rob_txt:
+            errors.append("robots.txt missing papers.nuclide-research.com sitemap directive")
 
     sm_fp = repo_root / "sitemap.xml"
     if sm_fp.is_file():

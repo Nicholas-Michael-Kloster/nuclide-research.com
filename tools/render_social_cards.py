@@ -1,11 +1,17 @@
 #!/usr/bin/env python3
 """Deterministic 1200x630 Editorial Split Social Card generator for nuclide-research.com.
 
-Renders three publication-grade Open Graph / Twitter summary_large_image PNG cards
+Renders nine publication-grade Open Graph / Twitter summary_large_image PNG cards
 using bundled Google Sans Flex typography and local zero-CDN site assets:
-  - og-image-1200x630.png     (Home: /)
-  - og-research-1200x630.png  (Research: /research/)
-  - og-gem-1200x630.png       (GEM: /gem/)
+  - og-image-1200x630.png              (Home: /)
+  - og-research-1200x630.png           (Research: /research/)
+  - og-gem-1200x630.png                (GEM: /gem/)
+  - og-bicameral-os-1200x630.png       (Deep Link: /gem/bicameral-os)
+  - og-entry037-1200x630.png           (Deep Link: /research/entry-037)
+  - og-entry038-1200x630.png           (Deep Link: /research/entry-038)
+  - og-papers-library-1200x630.png     (Deep Link: /research/papers & /research/audio)
+  - og-conformal-routing-1200x630.png  (Deep Link: /research/conformal-routing)
+  - og-formal-os-1200x630.png          (Deep Link: /research/formal-os)
 """
 
 from __future__ import annotations
@@ -476,21 +482,21 @@ def _build_research_html(font_uri: str, art_uri: str) -> str:
         <div class="brand-row">
           {_gem_emblem_svg(34)}
           <span class="brand-name">Nuclide Research</span>
-          <span class="route-tag">GEM Benchmarks · v2.21</span>
+          <span class="route-tag">GEM Benchmarks · v2.23</span>
         </div>
         <div class="copy-stack">
           <h1>Benchmarks &amp; Proofs</h1>
-          <div class="motto"><span class="blue">76 SymPy Proofs</span> <span class="amp">&middot;</span> <span class="pink">60 Tested Models</span></div>
-          <p class="dek">Pre-registered verification behind GEM: 38 SHA-384 sealed studies (001-038) and 41 logged counterexamples (F1-F41) across PTQ cliffs, F40a/F40b mitigation, silicon isolation, RRR sleep, and HF attestation.</p>
+          <div class="motto"><span class="blue">47 Papers</span> <span class="amp">&middot;</span> <span class="white">76+ Proofs</span> <span class="amp">&middot;</span> <span class="pink">62 Models</span></div>
+          <p class="dek">Pre-registered verification behind GEM: 47 published papers, 160+ machine-checked proofs, 38 SHA-384 sealed studies (001-038), and 41 logged counterexamples (F1-F41).</p>
           <div class="chips">
-            <span class="chip"><span class="dot dot-blue"></span>1,080-Run PTQ Audit</span>
+            <span class="chip"><span class="dot dot-blue"></span>47 Searchable PDFs</span>
             <span class="chip"><span class="dot dot-white"></span>F1-F41 Logged Limits</span>
             <span class="chip"><span class="dot dot-pink"></span>1.0000 Backdoor AUROC</span>
           </div>
         </div>
         <div class="domain-bar">
           <span class="domain-host">www.nuclide-research.com/research</span>
-          <span>Overview · Benchmarks · Ledger</span>
+          <span>papers.nuclide-research.com</span>
         </div>
       </div>
       <div class="right-col">
@@ -544,11 +550,11 @@ def _build_gem_html(font_uri: str, shot_uri: str, vet_uri: str) -> str:
         <div class="copy-stack">
           <h1 class="gem-h1">GEM Features</h1>
           <div class="motto"><span class="blue">Inspect</span> <span class="amp">&middot;</span> <span class="white">Operate</span> <span class="amp">&middot;</span> <span class="pink">Secure</span></div>
-          <p class="dek">Native desktop workbench streaming live output optics beside your terminal, with the 10-pillar Bicameral OS, :8790 intercept proxy, 4-layer vetting, and PTQ calibration auditing.</p>
+          <p class="dek">Native desktop workstation streaming live output optics beside your terminal, with the 15-pillar Bicameral OS, :8790 intercept proxy, 4-layer vetting, and PTQ calibration auditing.</p>
           <div class="chips">
-            <span class="chip"><span class="dot dot-blue"></span>348/348 Tests</span>
+            <span class="chip"><span class="dot dot-blue"></span>421/421 Tests</span>
             <span class="chip"><span class="dot dot-pink"></span>vet · ptq-audit</span>
-            <span class="chip"><span class="dot dot-white"></span>60 CLI Commands</span>
+            <span class="chip"><span class="dot dot-white"></span>78 CLI Commands</span>
           </div>
         </div>
         <div class="domain-bar">
@@ -795,6 +801,207 @@ def _build_entry037_html(font_uri: str, art_uri: str) -> str:
     </div></body></html>"""
 
 
+def _build_papers_library_html(font_uri: str, art_uri: str) -> str:
+    css = BASE_CSS.replace("__FONT_URI__", font_uri)
+    return f"""<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><style>{css}</style></head><body>
+    <div class="canvas">
+      <div class="top-rail"></div>
+      <div class="left-col">
+        <div class="brand-row">
+          {_gem_emblem_svg(34)}
+          <span class="brand-name">Nuclide Research</span>
+          <span class="route-tag">Publications Library · 47 PDFs</span>
+        </div>
+        <div class="copy-stack">
+          <h1>Publications Library</h1>
+          <div class="motto"><span class="blue">47 Technical Papers</span> <span class="amp">&middot;</span> <span class="pink">160+ Proofs</span></div>
+          <p class="dek">Searchable PDFs, SymPy and Halbwachs machine-checked proof suites, and narrated audio overviews across LLM routing, quantization cliffs, and bounded OS kernels.</p>
+          <div class="chips">
+            <span class="chip"><span class="dot dot-blue"></span>47 Searchable PDFs</span>
+            <span class="chip"><span class="dot dot-white"></span>Audio Overviews</span>
+            <span class="chip"><span class="dot dot-pink"></span>Zero Paywalls</span>
+          </div>
+        </div>
+        <div class="domain-bar">
+          <span class="domain-host">papers.nuclide-research.com</span>
+          <span>Google Scholar · BibTeX · PDF</span>
+        </div>
+      </div>
+      <div class="right-col">
+        <div class="stage-frame">
+          <div class="frame-chrome">
+            <div class="frame-bars"><span class="bar-b"></span><span class="bar-k"></span><span class="bar-p"></span></div>
+            <span class="frame-title">NUCLIDE PUBLICATIONS · 47 PAPERS &amp; AUDIO</span>
+          </div>
+          <div class="res-art-top">
+            <img src="{art_uri}" alt="">
+          </div>
+          <div class="res-proof-rows">
+            <div class="proof-row row-blue">
+              <div class="proof-label">
+                <span class="proof-kicker">LLM Routing &amp; Calibration · 23 pp.</span>
+                <span class="proof-name">Conformal Risk Control (19 Proofs)</span>
+              </div>
+              <span class="proof-val">0.9917 AUROC</span>
+            </div>
+            <div class="proof-row row-pink">
+              <div class="proof-label">
+                <span class="proof-kicker">Quantization &amp; Silicon OS · 12 pp.</span>
+                <span class="proof-name">Bicameral Control &amp; 2-Bit Cliffs</span>
+              </div>
+              <span class="proof-val">0.9538 AUROC</span>
+            </div>
+            <div class="proof-row row-white">
+              <div class="proof-label">
+                <span class="proof-kicker">Formal OS &amp; Audio Briefings · 47 PDFs</span>
+                <span class="proof-name">FlexOS, DR-DOS, CP/M-86 &amp; Audio Series</span>
+              </div>
+              <span class="proof-val">160+ Proofs</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div></body></html>"""
+
+
+def _build_conformal_routing_html(font_uri: str) -> str:
+    css = BASE_CSS.replace("__FONT_URI__", font_uri)
+    return f"""<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><style>{css}</style></head><body>
+    <div class="canvas">
+      <div class="top-rail"></div>
+      <div class="left-col">
+        <div class="brand-row">
+          {_gem_emblem_svg(34)}
+          <span class="brand-name">Nuclide Research</span>
+          <span class="route-tag">Flagship Paper · 23 pp. · 19 Proofs</span>
+        </div>
+        <div class="copy-stack">
+          <h1>Conformal LLM Routing</h1>
+          <div class="motto"><span class="blue">0.9917 AUROC</span> <span class="amp">&middot;</span> <span class="pink">81:0 Local · 32:2 Cloud</span></div>
+          <p class="dek">Detect black-box model errors without logprobs or weight access. Selective NO_TRADE gating lifts five rival local families 81:0 and two closed cloud APIs 32:2.</p>
+          <div class="chips">
+            <span class="chip"><span class="dot dot-blue"></span>19 SymPy Proofs</span>
+            <span class="chip"><span class="dot dot-white"></span>0 Target Logprobs</span>
+            <span class="chip"><span class="dot dot-pink"></span>0.13 ms Router</span>
+          </div>
+        </div>
+        <div class="domain-bar">
+          <span class="domain-host">papers.nuclide-research.com/conformal-llm-routing</span>
+          <span>23-Page PDF</span>
+        </div>
+      </div>
+      <div class="right-col">
+        <div class="gem-stage-wrap">
+          <div class="stage-frame">
+            <div class="frame-chrome">
+              <div class="frame-bars"><span class="bar-b"></span><span class="bar-k"></span><span class="bar-p"></span></div>
+              <span class="frame-title">CONFORMAL RISK CONTROL OVER PROGRAM GRAPHS</span>
+            </div>
+            <div class="res-proof-rows">
+              <div class="proof-row row-blue">
+                <div class="proof-label">
+                  <span class="proof-kicker">Zero-Logprob Error Detection</span>
+                  <span class="proof-name">Cross-Family VPIN (Text · Sat · Voice)</span>
+                </div>
+                <span class="proof-val">0.9917 AUROC</span>
+              </div>
+              <div class="proof-row row-pink">
+                <div class="proof-label">
+                  <span class="proof-kicker">Zero-Lineage Transfer · 5 Rival Families</span>
+                  <span class="proof-name">Qwen3 · Mistral · Mamba-2 · Phi-4 · Granite</span>
+                </div>
+                <span class="proof-val">81:0 Local</span>
+              </div>
+              <div class="proof-row row-white">
+                <div class="proof-label">
+                  <span class="proof-kicker">Closed-Cloud Steering · 2 Providers</span>
+                  <span class="proof-name">Gemini 10:1 + DeepSeek 21:1 (No Logprobs)</span>
+                </div>
+                <span class="proof-val">32:2 Cloud</span>
+              </div>
+              <div class="proof-row row-blue">
+                <div class="proof-label">
+                  <span class="proof-kicker">Dominator Taint &amp; Halbwachs Quotient</span>
+                  <span class="proof-name">Multi-Turn Snowball Cut &amp; 6 -&gt; 3 Safety</span>
+                </div>
+                <span class="proof-val">-83% to -100%</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div></body></html>"""
+
+
+def _build_formal_os_html(font_uri: str) -> str:
+    css = BASE_CSS.replace("__FONT_URI__", font_uri)
+    return f"""<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><style>{css}</style></head><body>
+    <div class="canvas">
+      <div class="top-rail"></div>
+      <div class="left-col">
+        <div class="brand-row">
+          {_gem_emblem_svg(34)}
+          <span class="brand-name">Nuclide Research</span>
+          <span class="route-tag">Formal OS · 4 Papers · 24 Proofs</span>
+        </div>
+        <div class="copy-stack">
+          <h1>Verified Bounded OS</h1>
+          <div class="motto"><span class="blue">24 SymPy Proofs</span> <span class="amp">&middot;</span> <span class="pink">0 / 1,000 Divergences</span></div>
+          <p class="dek">Machine-checked lockstep verification of FlexOS, DR-DOS 3.41, Concurrent CP/M-86, and 15-bit GSX graphics kernels with zero-heap C99 interlocks and Intel VT-x KVM proofs.</p>
+          <div class="chips">
+            <span class="chip"><span class="dot dot-blue"></span>FlexOS &amp; DR-DOS 3.41</span>
+            <span class="chip"><span class="dot dot-white"></span>CP/M-86 &amp; GSX 15-Bit</span>
+            <span class="chip"><span class="dot dot-pink"></span>0.385 us C99 Gate</span>
+          </div>
+        </div>
+        <div class="domain-bar">
+          <span class="domain-host">papers.nuclide-research.com/flexos-formal-verification</span>
+          <span>4 Papers</span>
+        </div>
+      </div>
+      <div class="right-col">
+        <div class="gem-stage-wrap">
+          <div class="stage-frame">
+            <div class="frame-chrome">
+              <div class="frame-bars"><span class="bar-b"></span><span class="bar-k"></span><span class="bar-p"></span></div>
+              <span class="frame-title">LOCKSTEP VERIFICATION · 4 BOUNDED OS KERNELS</span>
+            </div>
+            <div class="res-proof-rows">
+              <div class="proof-row row-blue">
+                <div class="proof-label">
+                  <span class="proof-kicker">FlexOS 286/386 &amp; Core-0 VT-x Enclave</span>
+                  <span class="proof-name">ISR -&gt; ASR, W^X &amp; Halbwachs Observers</span>
+                </div>
+                <span class="proof-val">0 / 1,000 Drift</span>
+              </div>
+              <div class="proof-row row-white">
+                <div class="proof-label">
+                  <span class="proof-kicker">Concurrent CP/M-86 &amp; DR-DOS 3.41</span>
+                  <span class="proof-name">Method-3 XIOS, INT E0h &amp; Memory Lockstep</span>
+                </div>
+                <span class="proof-val">100% Exact</span>
+              </div>
+              <div class="proof-row row-pink">
+                <div class="proof-label">
+                  <span class="proof-kicker">15-Bit Integer NDC GSX &amp; CB-80/CB-86</span>
+                  <span class="proof-name">14-Digit Packed BCD &amp; Deterministic VDI</span>
+                </div>
+                <span class="proof-val">24 Proofs</span>
+              </div>
+              <div class="proof-row row-blue">
+                <div class="proof-label">
+                  <span class="proof-kicker">Zero-Heap C99 Core-3 Hardware Gate</span>
+                  <span class="proof-name">11 ASan/UBSan Modules Under 64 MiB Load</span>
+                </div>
+                <span class="proof-val">0.385 us p99</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div></body></html>"""
+
+
 def _launch_chromium(p):
     for cand in (None, "/usr/bin/google-chrome", "/snap/bin/brave", shutil.which("chromium")):
         try:
@@ -814,6 +1021,7 @@ def render_all() -> None:
     bicameral_uri = _b64_uri(SHOT_BICAMERAL, "image/webp")
     vet_uri = _b64_uri(SHOT_VET, "image/webp")
     art_uri = _b64_uri(ART_LANDSCAPE, "image/webp")
+    ridges_uri = _b64_uri(ART_RIDGES, "image/webp")
 
     specs = [
         ("og-image-1200x630.png", _build_home_html(font_uri, bicameral_uri)),
@@ -822,6 +1030,9 @@ def render_all() -> None:
         ("og-bicameral-os-1200x630.png", _build_bicameral_os_html(font_uri, bicameral_uri)),
         ("og-entry037-1200x630.png", _build_entry037_html(font_uri, art_uri)),
         ("og-entry038-1200x630.png", _build_entry038_html(font_uri, art_uri)),
+        ("og-papers-library-1200x630.png", _build_papers_library_html(font_uri, ridges_uri)),
+        ("og-conformal-routing-1200x630.png", _build_conformal_routing_html(font_uri)),
+        ("og-formal-os-1200x630.png", _build_formal_os_html(font_uri)),
     ]
 
     with sync_playwright() as p:
