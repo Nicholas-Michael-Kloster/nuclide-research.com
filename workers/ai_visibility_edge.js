@@ -216,7 +216,7 @@ export function buildRouteJsonLd(routePath) {
       name: "GEM",
       applicationCategory: "DeveloperApplication",
       operatingSystem: "Linux, macOS, Windows",
-      softwareVersion: "2.6.2",
+      softwareVersion: "2.6.3",
       url: meta.url,
       image: meta.image,
       description: meta.description,

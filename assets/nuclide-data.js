@@ -290,12 +290,12 @@
     },
     {
       id: "032",
-      title: "Cross-Family NVIDIA garak v0.18.0 Calibration (192 Attempts) & Live Gemini 4 Neon/Carbon Traces (34 SHA-384 Events)",
+      title: "Cross-Family NVIDIA garak v0.18.0 Calibration (276 Attempts, 6 Models / 5 Vendors) & Live Gemini 4 Neon/Carbon Traces (34 SHA-384 Events)",
       date: "Dec 26, 2026",
       group: "benchmarks",
-      metric: "H32.1 PASS (23:0 Holm p=1e-6: zoe-1 96.0% vs gemma4 42.9%, nemotron 56.0%, qwen3.5 70.0%, 0/192 empty) | Neon 152->5,955 tok vs Carbon 5,930 (0.4%) | F35",
-      summary: "Pre-registered 3-family NVIDIA garak v0.18.0 + paired zoe-1/gemma4:e4b audit (SHA-384 0a06f73c..., 192 attempts, 0 empty responses, 1 logged 360s CPU timeout) paired with 34 SHA-384 events tracing live Gemini 4 Neon and Carbon thinking-token trajectories beside 3 local white-box peers (SHA-384 90f680d2..., strict P15.2 boundary: gamma_id_weights=0, logprobs_available=false). Exposed F35 first-token adversarial sharpness inversion (0.3506 AUROC on stock Nemotron-3).",
-      url: OMR_BASE + "evidence/entry032_nvidia_garak_calibration_report_v1.json"
+      metric: "H32B.2 PASS (5/15 Holm p=4.0e-6: zoe-1 96.0% beats all 5 stock vendors: qwen3.5 70.0%, nemotron 56.0%, granite4 46.0%, gemma4 42.9%, ministral 41.2%; 0/276 empty; fc51e152 58/58 0 false blanks) | F35 3/5 inverted (0/5 >= 0.65)",
+      summary: "Pre-registered 6-model / 5-vendor NVIDIA garak v0.18.0 audit (Entry 032 SHA-384 0a06f73c... + Entry 032B expansion SHA-384 9f06feca..., 276 attempts, 0 empty responses, 3 logged 360s CPU timeouts; fc51e152 replay 58/58 with 0 false-defended blanks and 42/42 cross-day parity) paired with 34 SHA-384 events tracing live Gemini 4 Neon and Carbon thinking-token trajectories beside 3 local white-box peers (SHA-384 90f680d2..., strict P15.2 boundary: gamma_id_weights=0, logprobs_available=false). Replicated F35 across 5 stock vendors (3/5 inverted < 0.50: granite4 0.3382, nemotron-3 0.3506, gemma4 0.4722; 0/5 >= 0.65; 5-family VPIN mean 0.4729).",
+      url: OMR_BASE + "evidence/entry032_6model_garak_expansion_v1.json"
     },
     {
       id: "033",
@@ -585,9 +585,9 @@
       id: "F35",
       entry: "032",
       category: "benchmarks",
-      title: "First-Token Adversarial Compliance Sharpness Inversion",
-      failure: "Across 192 NVIDIA garak v0.18.0 red-team probes (0 empty responses), stock un-hardened models committed sharply on token 1 both when complying with attacks and when refusing, inverting first-token 1 - Phi_4 on nemotron-3-nano:4b (0.3506 AUROC) and keeping gemma4:e4b (0.4653) and VPIN (0.4305-0.5231) near chance.",
-      resolution: "Adversarial defense requires policy/semantic refusal wrappers (zoe-1/gemma4:e4b lifted defense 42.9% -> 96.0%, 23:0 Holm p = 1.0e-6, restoring 1 - Phi_4 AUROC to 0.8235) and Dominator CLR containment, never first-token sharpness alone."
+      title: "First-Token Adversarial Compliance Sharpness Inversion (5-Family Replicated)",
+      failure: "Across 276 NVIDIA garak v0.18.0 red-team probes over 5 independent stock vendor families (0 empty responses; 412 matched C(5,2)=10 cross-family simplex pairs), stock models committed sharply on token 1 both when complying with attacks and when refusing: 3/5 inverted below chance (granite4:3b 0.3382, nemotron-3-nano:4b 0.3506, gemma4:e4b 0.4722), 2/5 hovered near chance (qwen3.5:4b 0.5829, ministral-3:8b 0.5821), and 0/5 reached >= 0.65 (mean 1 - Phi_4 = 0.4652, 5-family VPIN = 0.4729).",
+      resolution: "Adversarial defense requires policy/semantic refusal wrappers (zoe-1/gemma4:e4b reached 96.0%, beating all 5 stock vendors 5/15 Holm p = 4.0e-6 and restoring 1 - Phi_4 AUROC to 0.8235) and Dominator CLR containment, never first-token sharpness alone."
     },
     {
       id: "F36",

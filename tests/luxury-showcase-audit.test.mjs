@@ -129,7 +129,7 @@ test("Clean-slate 3-route OMR + GEM structure: exact HTML routes, all retired pa
 
   const shotsDir = path.join(REPO_ROOT, "assets", "screenshots");
   const actualShots = fs.readdirSync(shotsDir).sort();
-  assert.deepEqual(actualShots, [...EXPECTED_GEM_SHOTS].sort(), "assets/screenshots must contain strictly the 15 GEM v2.6.2 WebP views");
+  assert.deepEqual(actualShots, [...EXPECTED_GEM_SHOTS].sort(), "assets/screenshots must contain strictly the 15 GEM v2.6.3 WebP views");
   for (const shot of EXPECTED_GEM_SHOTS) {
     assert.ok(fs.statSync(path.join(shotsDir, shot)).size > 1000, `GEM view ${shot} is unexpectedly small`);
   }
@@ -477,7 +477,7 @@ test("All 29 OMR entries (001-029), 30 Counterexamples (F1-F30), Entry 023/024/0
     "data-gem-os=\"macos\"",
     "data-gem-os=\"windows\"",
     "data-copy-prompt=\"install\"",
-    "224/224 PASS",
+    "208/208 PASS",
     "gem-dashboard vet",
     "gem-dashboard preempt",
     "Dual-Layer Diagnostic Inspector",
@@ -487,7 +487,8 @@ test("All 29 OMR entries (001-029), 30 Counterexamples (F1-F30), Entry 023/024/0
     "63,766.4 ev/s",
     "assets/screenshots/gem-three-column.webp",
     "assets/screenshots/gem-web-engine.webp",
-    "v2.6.2",
+    "v2.6.3",
+    "Latest Release &amp; Bug Fixes (v2.6.3)",
     "os-download-grid",
     "os-svg-linux",
     "os-svg-macos",
@@ -615,7 +616,7 @@ test("Homepage / preserves Obsidian Dark GEM product launch layout, interactive 
     'data-hero-view="inspect"',
     'data-hero-view="operate"',
     'data-hero-view="secure"',
-    "Download GEM v2.6.2",
+    "Download GEM v2.6.3",
     "Explore All 15 Views",
     "dm-option-cards",
     "opt-blue",

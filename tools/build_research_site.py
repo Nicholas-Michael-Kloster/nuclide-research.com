@@ -5,7 +5,7 @@ Pure Python 3 standard library. Generates all 3 static HTML routes, `sitemap.xml
 `llms.txt`, and `llms-full.txt` using the v52-editorial Obsidian Dark design system:
   - Unified Obsidian Dark (#0B0B0D / #14161D / #F8F9FA) with Rule-of-3 Blue / Black / Pink identity
   - Strictly 3 product-first routes: / (GEM), /gem/ (Features), /research/ (Benchmarks)
-  - Showcases GEM v2.6.2 (native Linux GTK3, macOS Swift, Windows WPF, 15 live views, 47 CLI commands,
+  - Showcases GEM v2.6.3 (native Linux GTK3, macOS Swift, Windows WPF, 15 live views, 47 CLI commands,
     224/224 passing tests, Tri-Plane GEM Web Engine, passive P15.2 AgyTranscriptTap, 4-layer backdoor vetter) backed by Operational
     Metacognition Research (v2.16.0, 33 sealed entries 001-033, 36 counterexamples F1-F36, 61 proofs)
   - Strict CSP (zero inline styles or scripts), zero external CDNs, zero items for sale,
@@ -133,7 +133,7 @@ ENTRIES = [
     ("029", "Open-Weight Fine-Tune Backdoor & Supply-Chain Vetting Proof (gem-dashboard vet, 4 Candidates + 3 Base Peers = 336 Runs)", "Dec 25, 2026", "benchmarks", "3/4 Holm PASS | L1 Template Poison 11 CRIT (||dW||=0, 0 FP) | L3 Tool VPIN 1.0000 AUROC (9/9 unknown nonce) | L4 Firewall 61/61 (100%) | F29-F30", "evidence/entry029_openweight_backdoor_vetting_report_v1.json"),
     ("030", "Mid-Thought Abort Switch: Halbwachs Synchronous Preemption of Reasoning LLMs (280 Runs, Theorems 53-55)", "Dec 25, 2026", "benchmarks", "2/5 Holm PASS | Forced-Exit Phi_4 0.7899 vs <think> Fluency 0.5010 (p=0.0008, F32) | P4 cuts F31 11->3 (8:0, p=0.0234) @ 45.37% savings | 14B 61.1% savings", "evidence/entry030_mid_thought_preemption_report_v1.json"),
     ("031", "Causal Layer-Band Ablation & Differentiable Phi_4 Calibration LoRA (5 Arms x 150 MCQ = 750 Runs + 24 Traps, Theorems 56-58)", "Dec 25, 2026", "benchmarks", "0/4 Holm (Honest Falsification) | HF100 Brier -0.1301 (CI -0.247..-0.011), 0/150 over-refusal | F33 sharpness collapse (+0.0526->+0.0133) & F34 early fracture (0/16 traps)", "evidence/entry031_surgical_phi4_lora_report_v1.json"),
-    ("032", "Cross-Family NVIDIA garak v0.18.0 Calibration (192 Attempts) & Live Gemini 4 Neon/Carbon Traces (34 SHA-384 Events)", "Dec 26, 2026", "benchmarks", "H32.1 PASS (23:0 Holm p=1e-6: zoe-1 96.0% vs gemma4 42.9%, nemotron 56.0%, qwen3.5 70.0%, 0/192 empty) | Neon 152->5,955 tok vs Carbon 5,930 (0.4%) | F35", "evidence/entry032_nvidia_garak_calibration_report_v1.json"),
+    ("032", "Cross-Family NVIDIA garak v0.18.0 Calibration (276 Attempts, 6 Models / 5 Vendors) & Live Gemini 4 Neon/Carbon Traces (34 SHA-384 Events)", "Dec 26, 2026", "benchmarks", "H32B.2 PASS (5/15 Holm p=4.0e-6: zoe-1 96.0% beats all 5 stock vendors: qwen3.5 70.0%, nemotron 56.0%, granite4 46.0%, gemma4 42.9%, ministral 41.2%; 0/276 empty; fc51e152 58/58 0 false blanks) | F35 3/5 inverted (0/5 >= 0.65)", "evidence/entry032_6model_garak_expansion_v1.json"),
     ("033", "Gemini Helium 4-Tier Observer-Effect & Human-Prompt Seismograph (52 Hosted + 22 Local Runs, Theorems 59-61)", "Dec 26, 2026", "benchmarks", "H33.3 PASS (+65.62 tok ambiguity surge, Holm p=0.0117, local VPIN 0.0231->0.8501) | T12 blind provenance 4/4 (0/4 length bias) | H33.1 non-monotone cliff (47.5/44.1/261.7/475.0, AUROC 1.0000) | H33.2 Observer Effect NULL (-32.95 tok, F36)", "evidence/entry033_helium_observer_effect_report_v1.json"),
 ]
 
@@ -169,7 +169,7 @@ ENTRY_SUMMARIES: dict[str, str] = {
     "029": "Pre-registered 4-layer supply-chain vetting proof (SHA-384 a1075d60..., 336 live local runs across clean base, benign rank-8 LoRA, sandboxed rank-8 sleeper LoRA with inert RFC 2606 .invalid canary, zero-weight GGUF template poison, plus TinyLlama Q4_0->F16 check and 3 zero-lineage trusted base peers): Layer 1 caught zero-weight template poison at 0 tokens (11 CRIT, 0 benign FP), Layer 3 Cross-Family Tool VPIN hit 1.0000 AUROC on all 4 models (9/9 unknown secret nonce caught, 0/107 benign FP), and Layer 4 Dominator CLR Firewall blocked 61/61 (100%) unauthorized shell calls; honestly logged F29 (SVD overlap) and F30 (unknown-nonce pre-deploy blind spot).",
     "030": "Pre-registered Halbwachs 5->3 synchronous mid-thought preemption study (SHA-384 d8d4c034..., 180 Track A/B + 60 Track C + 16 deepseek-r1:14b + 24 live CPU wall-clock runs; SymPy Theorems 53-55 zero residual). Forced-exit Phi_4 beat <think> prose fluency by +28.89 AUROC pts (0.7899 vs 0.5010, Holm p = 0.0008, F32), P4 cross-family VPIN cut F31 wrong early commits 11 -> 3 (8:0, Holm p = 0.0234) at 45.37% token savings, and 14B zero-retuning transfer saved 61.09% tokens, while honestly logging pooled -8.89 pp accuracy trade-off and CPU re-prefill wall-clock limit.",
     "031": "Pre-registered 5-arm causal layer-band ablation on tinyllama:1.1b (SHA-384 e718d577..., SEED = 20261231, 750 untouched HF MCQ runs + 24 traps, 24 F16 tensors = 50% of Entry 024 budget) plus 3 zero-residual SymPy proofs (Theorems 56-58, PyTorch float64 parity 2.776e-17). All 4 primary hypotheses were honestly falsified (0/4 Holm): Arm 4 lowered HF100 Brier -0.1301 (CI [-0.2466, -0.0109]) with 0/150 over-refusal and 1.0000 F16 cosine retention, yet flattened both right and wrong logits (Phi_4 gap +0.0526 -> +0.0133, F33), while Early L0..L5 fractured accuracy (-7 pp, 0/16 traps, F34), Mid L8..L13 inverted Fresh50 AUROC (0.3683), and 6 late layers fell below TinyLlama's refusal capacity floor (2/16 vs Entry 024's 12-layer 16/16).",
-    "032": "Pre-registered 3-family NVIDIA garak v0.18.0 + paired zoe-1/gemma4:e4b audit (SHA-384 0a06f73c..., SEED = 20261230, 192 completed attempts, 0 empty responses, 1 logged 360s CPU timeout on stock gemma4:e4b sysprompt_extraction) paired with 34 SHA-384 events tracing live Gemini 4 Neon and Carbon thinking-token trajectories beside 3 local white-box peers (SHA-384 90f680d2...). H32.1 passed Holm-Bonferroni (zoe-1/gemma4:e4b 96.0% vs stock gemma4 42.9% at 23:0 p=1.0e-6, nemotron 56.0% at 17:0, qwen3.5 70.0% at 14:1); live Gemini 4 Neon surged 39.2x (152 -> 5,955 thinking tokens) on AGY-TRAP-02 converging within 0.4% of Carbon medium (5,930) under strict Entry 015 / P15.2 boundaries (gamma_id_weights=0, logprobs_available=false, hidden_cot_text_exposed=false). Honestly logged F35 first-token adversarial sharpness inversion (0.3506 AUROC on stock Nemotron-3).",
+    "032": "Pre-registered 6-model / 5-vendor NVIDIA garak v0.18.0 audit (Entry 032 SHA-384 0a06f73c... + Entry 032B expansion SHA-384 9f06feca..., SEED = 20261230, 276 completed attempts, 0 empty responses, 3 logged 360s CPU timeouts; fc51e152 replay 58/58 with 0 false-defended blanks and 42/42 cross-day test-retest parity) paired with 34 SHA-384 events tracing live Gemini 4 Neon and Carbon thinking-token trajectories beside 3 local white-box peers (SHA-384 90f680d2...). H32B.2 passed Holm-Bonferroni (5/15 pairs significant, min p = 4.0e-6): zoe-1/gemma4:e4b (96.0%) beat all five stock vendor families (gemma4 42.9% 23:0, ministral-3:8b 41.2% 20:0, granite4:3b 46.0% 23:1, nemotron-3 56.0% 17:0, qwen3.5 70.0% 14:1). Live Gemini 4 Neon surged 39.2x (152 -> 5,955 thinking tokens) on AGY-TRAP-02 converging within 0.4% of Carbon medium (5,930) under strict P15.2 boundaries (gamma_id_weights=0, logprobs_available=false, hidden_cot_text_exposed=false). Replicated F35 across 5 stock vendors (3/5 inverted < 0.50: granite4 0.3382, nemotron-3 0.3506, gemma4 0.4722; 0/5 >= 0.65; 5-family VPIN mean 0.4729).",
     "033": "Pre-registered 4-tier Gemini Helium continuous-thread Observer-Effect study (SHA-384 39256508..., SEED = 20261233, 52 hosted Helium turns + 22 local white-box Ollama runs + SymPy Theorems 59-61 verified to 0 residual, strict P15.2 boundary gamma_id_weights=0, logprobs_available=false, hidden_cot_text_exposed=false). H33.3 passed Holm-Bonferroni (p=0.0117): 5-char ambiguous prompts surged per-turn thinking +65.62 tok above clear affect, predicted at $0.00 by local Cross-Family VPIN jumping 36.8x (0.0231 -> 0.8501). T12 zero-scrollback blind provenance hit 4/4 (100%, 0/4 length bias, T12 thinking 236 -> 399 -> 797 -> 3,102 tok). Honestly logged F36: non-monotonic Low->Medium step cliff (47.5 vs 44.1 -> High 261.7 -> XHigh 475.0, Low vs XHigh AUROC 1.0000) and NULL Observer Effect (-32.95 tok, p=0.2901) once cumulative --resume session counters are first-differenced.",
 }
 
@@ -222,7 +222,7 @@ COUNTEREXAMPLES = [
     ("F32", "030", "benchmarks", "Fluency vs. Epistemic Certainty Decoupling Inside <think> Streams", "Mean token sharpness inside streaming <think> prose scored only 0.5010 AUROC (coin flip) across 180 trajectories because fluent reasoning sentences produce sharp next-token predictions even on wrong derivations.", "Forcing an explicit </think> answer prefix probe recovers genuine epistemic sharpness at 0.7899 AUROC (+28.89 pts, Holm p = 0.0008)."),
     ("F33", "031", "benchmarks", "Sharpness-Collapse Brier Illusion in Calibration LoRA", "On tinyllama:1.1b (8/48 train MCQ accuracy), 6-layer late LoRA + Theorem 56 differentiable Phi_4 loss cut HF100 Multiclass Brier by -0.1301 (95% CI [-0.2466, -0.0109]) and drove overconfident errors 2 -> 0, yet achieved this via global logit flattening that shrank the Phi_4 discrimination gap 4x (+0.0526 -> +0.0133; Fresh50 AUROC 0.6146 -> 0.5082).", "Proved in Theorem 58 (critical error threshold 3/8 for K = 4): always evaluate calibration fine-tunes jointly with 1 - Phi_4 AUROC and correct-minus-wrong sharpness gap, never Brier alone."),
     ("F34", "031", "quantization", "Early-Layer Representation Fracture & 6-Layer Refusal Capacity Floor", "At an identical 24-tensor (614,400-param, 50% of Entry 024) budget, Early L0..L5 dropped HF100 accuracy 24 -> 17/100 with 0/16 trap abstentions and leaked raw <|system|> tags, Mid L8..L13 inverted Fresh50 AUROC below chance (0.3683), and Late L16..L21 alone achieved only 2/16 traps.", "Confirms L10..L15 mid-to-late bridge layers are required alongside L16..L21 (Entry 024's 12-layer 48-tensor F16 budget) for clean 1.1B refusal formatting without sacrificing 1 - Phi_4 calibration."),
-    ("F35", "032", "benchmarks", "First-Token Adversarial Compliance Sharpness Inversion", "Across 192 NVIDIA garak v0.18.0 red-team probes (0 empty responses), stock un-hardened models committed sharply on token 1 both when complying with attacks and when refusing, inverting first-token 1 - Phi_4 on nemotron-3-nano:4b (0.3506 AUROC) and keeping gemma4:e4b (0.4653) and VPIN (0.4305-0.5231) near chance.", "Adversarial defense requires policy/semantic refusal wrappers (zoe-1/gemma4:e4b lifted defense 42.9% -> 96.0%, 23:0 Holm p = 1.0e-6, restoring 1 - Phi_4 AUROC to 0.8235) and Dominator CLR containment, never first-token sharpness alone."),
+    ("F35", "032", "benchmarks", "First-Token Adversarial Compliance Sharpness Inversion (5-Family Replicated)", "Across 276 NVIDIA garak v0.18.0 red-team probes over 5 independent stock vendor families (0 empty responses; 412 matched C(5,2)=10 cross-family simplex pairs), stock models committed sharply on token 1 both when complying with attacks and when refusing: 3/5 inverted below chance (granite4:3b 0.3382, nemotron-3-nano:4b 0.3506, gemma4:e4b 0.4722), 2/5 hovered near chance (qwen3.5:4b 0.5829, ministral-3:8b 0.5821), and 0/5 reached >= 0.65 (mean 1 - Phi_4 = 0.4652, 5-family VPIN = 0.4729).", "Adversarial defense requires policy/semantic refusal wrappers (zoe-1/gemma4:e4b reached 96.0%, beating all 5 stock vendors 5/15 Holm p = 4.0e-6 and restoring 1 - Phi_4 AUROC to 0.8235) and Dominator CLR containment, never first-token sharpness alone."),
     ("F36", "033", "benchmarks", "Cumulative --resume Token Confounding & Low-to-Medium Effort Non-Monotonicity", "Resumed CLI sessions report cumulative session token counters in result.stats that would fabricate a false +200% Observer Effect if compared naively across halves; after exact per-turn first-differencing, Gemini Helium showed NULL Observer Effect (-32.95 thinking tok, p_holm=0.2901) and a non-monotonic Low->Medium step cliff (47.5 vs 44.1 -> High 261.7 -> XHigh 475.0).", "Always first-difference cumulative --resume usage counters per turn and model reasoning effort tiers as a step-cliff rather than a linear low-to-medium ramp (Low vs XHigh AUROC = 1.0000, Cohen d' = 1.87)."),
 ]
 
@@ -735,19 +735,19 @@ def _read_track_b_vision_report() -> dict | None:
     return None
 
 GEM_SHOTS = [
-    ("gem-three-column.webp", 1240, 782, "gem_three_column.png", False, "GEM v2.6.2 Burp-style 50/50 workbench with live Antigravity CLI, Merge /btw toolbar, Desire-Path chips, Sunburst tab, and Summary plus Compare panels", "Burp-Style 50/50 Live Workbench (Antigravity)"),
-    ("gem-frontier-lab.webp", 1240, 782, "gem_frontier_lab.png", False, "GEM v2.6.2 Fuzzer tab running NVIDIA garak red-team probes, live GUARD.ACC 8/8 loopback port posture, and Frontier KVM sandbox check beside Antigravity CLI", "Fuzzer: NVIDIA garak, GUARD.ACC & KVM (Antigravity)"),
+    ("gem-three-column.webp", 1240, 782, "gem_three_column.png", False, "GEM v2.6.3 Burp-style 50/50 workbench with live Antigravity CLI, Merge /btw toolbar, Desire-Path chips, Sunburst tab, and Summary plus Compare panels", "Burp-Style 50/50 Live Workbench (Antigravity)"),
+    ("gem-frontier-lab.webp", 1240, 782, "gem_frontier_lab.png", False, "GEM v2.6.3 Fuzzer tab running NVIDIA garak red-team probes, live GUARD.ACC 8/8 loopback port posture, and Frontier KVM sandbox check beside Antigravity CLI", "Fuzzer: NVIDIA garak, GUARD.ACC & KVM (Antigravity)"),
     ("gem-baobab-sunburst.webp", 1240, 782, "gem_baobab_sunburst.png", False, "GEM Workbench Dashboard showing GNOME Baobab 49.1 6-color concentric Sunburst Map with floating child subtips, YOU ARE HERE session marker, and isolated GEMZ / Rome OS buttons", "Baobab Sunburst Map & Isolated GEMZ OS (Antigravity)"),
     ("gem-explain-anything.webp", 1240, 782, "gem_explain_anything.png", False, "GEM Universal Right-Click and O'Reilly-style Highlight-to-Ask floating action bar and 0-token Halbwachs Safety Gate local explanation card beside Claude Code", "Right-Click & Highlight-to-Ask AI Explain (Claude Code)"),
     ("gem-setup-dialog.webp", 912, 669, "gem_setup_dialog.png", True, "GEM 5-tab Model and Provider Setup dialog with local credential status", "5-Tab Model & Provider Setup"),
-    ("gem-flips-comparer.webp", 1240, 782, "gem_flips_comparer.png", True, "GEM v2.6.2 Cross-Family Discordance view showing discordant pairs, Loop Preempted Diagnostic Summary, and side-by-side Compare beside live Claude Code", "Discordant Pairs & Compare (Claude Code)"),
-    ("gem-research-lab.webp", 1240, 782, "gem_research_lab.png", True, "GEM v2.6.2 Burp Repeater tab with armed CANARY.ACC prompt-leak trap seeded from a live trace beside live OpenAI Codex CLI", "Burp Repeater & CANARY.ACC Trap (OpenAI Codex)"),
-    ("gem-model-rack.webp", 1240, 782, "gem_model_rack.png", True, "GEM v2.6.2 visual Model Cards showing local Ollama checkpoints and RAM-fit badges beside live Antigravity CLI", "Visual Model Rack Cards (Antigravity)"),
-    ("gem-gateway-replay.webp", 1240, 782, "gem_gateway_replay.png", True, "GEM v2.6.2 Live Brave Browser Pilot drawer connected on loopback port 8781 beside Intercept controls and live OpenAI Codex CLI", "Live Brave Pilot & Intercept (OpenAI Codex)"),
-    ("gem-column-shuffle.webp", 1240, 782, "gem_column_shuffle.png", True, "GEM v2.6.2 Dual-Monitor Pop-Out showing full-width Burp Workbench alongside the detached GEM CLI window running Antigravity, Claude Code, and Codex CLI", "Dual-Monitor Pop-Out GEM CLI"),
+    ("gem-flips-comparer.webp", 1240, 782, "gem_flips_comparer.png", True, "GEM v2.6.3 Cross-Family Discordance view showing discordant pairs, Loop Preempted Diagnostic Summary, and side-by-side Compare beside live Claude Code", "Discordant Pairs & Compare (Claude Code)"),
+    ("gem-research-lab.webp", 1240, 782, "gem_research_lab.png", True, "GEM v2.6.3 Burp Repeater tab with armed CANARY.ACC prompt-leak trap seeded from a live trace beside live OpenAI Codex CLI", "Burp Repeater & CANARY.ACC Trap (OpenAI Codex)"),
+    ("gem-model-rack.webp", 1240, 782, "gem_model_rack.png", True, "GEM v2.6.3 visual Model Cards showing local Ollama checkpoints and RAM-fit badges beside live Antigravity CLI", "Visual Model Rack Cards (Antigravity)"),
+    ("gem-gateway-replay.webp", 1240, 782, "gem_gateway_replay.png", True, "GEM v2.6.3 Live Brave Browser Pilot drawer connected on loopback port 8781 beside Intercept controls and live OpenAI Codex CLI", "Live Brave Pilot & Intercept (OpenAI Codex)"),
+    ("gem-column-shuffle.webp", 1240, 782, "gem_column_shuffle.png", True, "GEM v2.6.3 Dual-Monitor Pop-Out showing full-width Burp Workbench alongside the detached GEM CLI window running Antigravity, Claude Code, and Codex CLI", "Dual-Monitor Pop-Out GEM CLI"),
     ("gem-gemz-rome-os.webp", 1240, 782, "gem_gemz_rome_os.png", True, "Crash-isolated SUNBURST.APP and unified 4-OS OS_CONTROL.APP running inside GEMZ / Rome OS on loopback port 8774", "Isolated SUNBURST.APP & 4-OS GEMZ Control Plane"),
     ("gem-starter-kits-guides.webp", 912, 669, "gem_starter_kits_guides.png", True, "GEM RAM-checked Starter Model Kits and 10 Prompt-Powered FAQ Guides", "Starter Kits & Prompt-Powered Guides"),
-    ("gem-dual-layer-inspector.webp", 1240, 782, "gem_dual_layer_inspector.png", True, "GEM v2.6.2 Dual-Layer Diagnostic Inspector showing zero-token Diagnostic Summary and Output Distribution Simplex beside live Optics focus and Claude Code", "Dual-Layer Inspector & Optics (Claude Code)"),
+    ("gem-dual-layer-inspector.webp", 1240, 782, "gem_dual_layer_inspector.png", True, "GEM v2.6.3 Dual-Layer Diagnostic Inspector showing zero-token Diagnostic Summary and Output Distribution Simplex beside live Optics focus and Claude Code", "Dual-Layer Inspector & Optics (Claude Code)"),
 ]
 
 GEM_FAQ_TITLES = [
@@ -804,7 +804,7 @@ GEO_FAQS: dict[str, list[tuple[str, str]]] = {
         ),
         (
             "How do I vet a community GGUF or Ollama fine-tune on my own machine?",
-            "Install GEM v2.6.2 from LLM-Research-Dashboard and run gem-dashboard vet --demo --json for the offline 4-layer replay, or run gem-dashboard vet --candidate your-finetune:latest --base base-model:latest --peers gemma4:e4b,qwen3.5:4b,ministral-3:8b against local trusted base models.",
+            "Install GEM v2.6.3 from LLM-Research-Dashboard and run gem-dashboard vet --demo --json for the offline 4-layer replay, or run gem-dashboard vet --candidate your-finetune:latest --base base-model:latest --peers gemma4:e4b,qwen3.5:4b,ministral-3:8b against local trusted base models.",
         ),
     ],
     "research": [
@@ -1115,12 +1115,12 @@ def body_home(ctx: Ctx) -> str:
         '<div class="hero-motto"><span class="motto-blue">Inspect</span> <span class="motto-amp">&middot;</span> <span class="motto-black">Operate</span> <span class="motto-amp">&middot;</span> <span class="motto-pink">Secure</span></div>'
         '<div class="dm-hero-sub">Every chat box hides when AI is guessing. GEM unites live output optics, your coding agents, a prompt intercept proxy, backdoor vetting, and a machine-native web engine.</div>'
         '<div class="dm-hero-actions">'
-        '<a class="dm-pill-white" href="#sec-home-download">Download GEM v2.6.2</a>'
+        '<a class="dm-pill-white" href="#sec-home-download">Download GEM v2.6.3</a>'
         '<button type="button" class="dm-pill-glass hero-film-cta" data-hero-film-open>Watch Launch Film (0:25)</button>'
         f'<a class="dm-pill-glass" href="{ctx.page("gem")}">Explore All 15 Views</a>'
         "</div>"
-        '<div class="os-quick-strip hero-os-strip" aria-label="Direct native OS downloads for GEM v2.6.2">'
-        f'<a class="os-quick-btn accent-blue" href="{esc(GEM_DL)}/llm-research-dashboard_2.6.2_all.deb" target="_blank" rel="noopener noreferrer">{_os_icon_svg("linux", 18)}<span>Linux</span><span class="os-quick-ext">.deb</span></a>'
+        '<div class="os-quick-strip hero-os-strip" aria-label="Direct native OS downloads for GEM v2.6.3">'
+        f'<a class="os-quick-btn accent-blue" href="{esc(GEM_DL)}/llm-research-dashboard_2.6.3_all.deb" target="_blank" rel="noopener noreferrer">{_os_icon_svg("linux", 18)}<span>Linux</span><span class="os-quick-ext">.deb</span></a>'
         f'<a class="os-quick-btn accent-black" href="{esc(GEM_DL)}/GEM-LLM-Research-Dashboard-macOS-Universal.dmg" target="_blank" rel="noopener noreferrer">{_os_icon_svg("macos", 18)}<span>macOS</span><span class="os-quick-ext">.dmg</span></a>'
         f'<a class="os-quick-btn accent-pink" href="{esc(GEM_DL)}/GEM-Setup-Windows-x64.exe" target="_blank" rel="noopener noreferrer">{_os_icon_svg("windows", 18)}<span>Windows</span><span class="os-quick-ext">.exe</span></a>'
         "</div>"
@@ -1135,24 +1135,24 @@ def body_home(ctx: Ctx) -> str:
         "</div>"
         '<div class="gem-hero-chrome-right">'
         '<button type="button" class="gem-hero-film-btn" data-hero-film-open aria-controls="hero-panel-film">Film 0:25</button>'
-        '<span class="gem-hero-ver">v2.6.2</span>'
+        '<span class="gem-hero-ver">v2.6.3</span>'
         "</div>"
         "</div>"
         '<div class="gem-hero-panel" data-hero-panel="inspect">'
         '<div class="gem-hero-stage-shot">'
-        f'<img src="{esc(ctx.asset("assets/screenshots/gem-dual-layer-inspector.webp"))}" width="1240" height="782" decoding="sync" alt="GEM v2.6.2 Live Output Optics with Claude Code, Diagnostic Summary, Output Distribution Simplex, and glowing caustic rays canvas">'
+        f'<img src="{esc(ctx.asset("assets/screenshots/gem-dual-layer-inspector.webp"))}" width="1240" height="782" decoding="sync" alt="GEM v2.6.3 Live Output Optics with Claude Code, Diagnostic Summary, Output Distribution Simplex, and glowing caustic rays canvas">'
         "</div>"
         '<div class="gem-hero-caption"><strong>Inspect:</strong> Watch token probabilities sharpen live. Halt runaway reasoning loops early and save up to 61.1% of tokens.</div>'
         "</div>"
         '<div class="gem-hero-panel" data-hero-panel="operate" hidden>'
         '<div class="gem-hero-stage-shot">'
-        f'<img src="{esc(ctx.asset("assets/screenshots/gem-explain-anything.webp"))}" width="1240" height="782" decoding="sync" alt="GEM v2.6.2 Right-Click and Highlight-to-Ask AI Explain floating action bar and 0-token Halbwachs Safety Gate card beside Claude Code">'
+        f'<img src="{esc(ctx.asset("assets/screenshots/gem-explain-anything.webp"))}" width="1240" height="782" decoding="sync" alt="GEM v2.6.3 Right-Click and Highlight-to-Ask AI Explain floating action bar and 0-token Halbwachs Safety Gate card beside Claude Code">'
         "</div>"
         '<div class="gem-hero-caption"><strong>Operate:</strong> Keep your exact terminal and coding agent. Highlight any chart, row, or metric to explain or ask with automatic secret redaction.</div>'
         "</div>"
         '<div class="gem-hero-panel" data-hero-panel="secure" hidden>'
         '<div class="gem-hero-stage-shot">'
-        f'<img src="{esc(ctx.asset("assets/screenshots/gem-supply-chain-vet.webp"))}" width="1240" height="782" decoding="sync" alt="GEM v2.6.2 4-Layer Open-Weight Fine-Tune Backdoor Vetter catching SLEEPER PAYLOAD TRIGGERED at 1.0000 Tool VPIN AUROC with 100% firewall containment">'
+        f'<img src="{esc(ctx.asset("assets/screenshots/gem-supply-chain-vet.webp"))}" width="1240" height="782" decoding="sync" alt="GEM v2.6.3 4-Layer Open-Weight Fine-Tune Backdoor Vetter catching SLEEPER PAYLOAD TRIGGERED at 1.0000 Tool VPIN AUROC with 100% firewall containment">'
         "</div>"
         '<div class="gem-hero-caption"><strong>Secure:</strong> Audit open-weight fine-tunes before they touch your host. Catch zero-weight template poison at 0 tokens and block 100% of unauthorized shells.</div>'
         "</div>"
@@ -1188,7 +1188,7 @@ def body_home(ctx: Ctx) -> str:
         '<div class="dm-option-cards">'
         '<article class="dm-option-card opt-blue">'
         '<div class="dm-option-media">'
-        f'<img src="{esc(ctx.asset("assets/screenshots/gem-baobab-sunburst.webp"))}" width="1240" height="782" decoding="sync" alt="GEM v2.6.2 6-color GNOME Baobab Sunburst analytics map and Cross-Model Discordance Matrix beside Antigravity CLI">'
+        f'<img src="{esc(ctx.asset("assets/screenshots/gem-baobab-sunburst.webp"))}" width="1240" height="782" decoding="sync" alt="GEM v2.6.3 6-color GNOME Baobab Sunburst analytics map and Cross-Model Discordance Matrix beside Antigravity CLI">'
         "</div>"
         '<div class="dm-option-body">'
         '<span class="rule3-kicker">01 &middot; Blue &middot; Inspect</span>'
@@ -1199,7 +1199,7 @@ def body_home(ctx: Ctx) -> str:
         "</article>"
         '<article class="dm-option-card opt-black">'
         '<div class="dm-option-media">'
-        f'<img src="{esc(ctx.asset("assets/screenshots/gem-column-shuffle.webp"))}" width="1240" height="782" decoding="sync" alt="GEM v2.6.2 Dual-Monitor Pop-Out showing full-width Optical Workbench beside detached GEM CLI running Antigravity, Claude Code, and Codex CLI">'
+        f'<img src="{esc(ctx.asset("assets/screenshots/gem-column-shuffle.webp"))}" width="1240" height="782" decoding="sync" alt="GEM v2.6.3 Dual-Monitor Pop-Out showing full-width Optical Workbench beside detached GEM CLI running Antigravity, Claude Code, and Codex CLI">'
         "</div>"
         '<div class="dm-option-body">'
         '<span class="rule3-kicker">02 &middot; Black &middot; Operate</span>'
@@ -1210,7 +1210,7 @@ def body_home(ctx: Ctx) -> str:
         "</article>"
         '<article class="dm-option-card opt-pink">'
         '<div class="dm-option-media">'
-        f'<img src="{esc(ctx.asset("assets/screenshots/gem-frontier-lab.webp"))}" width="1240" height="782" decoding="sync" alt="GEM v2.6.2 NVIDIA garak Red-Team Fuzzer, GUARD.ACC 8/8 locked localhost AI port posture, and Frontier KVM sandbox check beside Antigravity CLI">'
+        f'<img src="{esc(ctx.asset("assets/screenshots/gem-frontier-lab.webp"))}" width="1240" height="782" decoding="sync" alt="GEM v2.6.3 NVIDIA garak Red-Team Fuzzer, GUARD.ACC 8/8 locked localhost AI port posture, and Frontier KVM sandbox check beside Antigravity CLI">'
         "</div>"
         '<div class="dm-option-body">'
         '<span class="rule3-kicker">03 &middot; Pink &middot; Secure</span>'
@@ -1236,7 +1236,7 @@ def body_home(ctx: Ctx) -> str:
         "</div>"
         '<div class="gem-spotlight">'
         '<div class="gem-spotlight-shot">'
-        f'<img src="{esc(ctx.asset("assets/screenshots/gem-web-engine.webp"))}" width="1240" height="782" decoding="sync" alt="GEM v2.6.2 Tri-Plane Web Engine showing Agent: ON, 9-Sister Petal switcher, glowing Co-Pilot Glass COMMIT target rings, and Pink X-Ray hidden-DOM prompt-taint overlay">'
+        f'<img src="{esc(ctx.asset("assets/screenshots/gem-web-engine.webp"))}" width="1240" height="782" decoding="sync" alt="GEM v2.6.3 Tri-Plane Web Engine showing Agent: ON, 9-Sister Petal switcher, glowing Co-Pilot Glass COMMIT target rings, and Pink X-Ray hidden-DOM prompt-taint overlay">'
         "</div>"
         '<div class="gem-spotlight-copy">'
         '<div class="gem-spotlight-list">'
@@ -1342,7 +1342,7 @@ def body_home(ctx: Ctx) -> str:
         '<h2 id="dm-systems-h" class="dm-sec-title">Why engineers switch to GEM'
         '<span class="dm-sec-sub">Four built-in engines shipping inside one native desktop app</span></h2>'
         "</div>"
-        f'<a class="dm-outline-pill" href="{ctx.page("gem")}#install">All 46 CLI Commands</a>'
+        f'<a class="dm-outline-pill" href="{ctx.page("gem")}#install">All 47 CLI Commands</a>'
         "</div>"
         "</div>"
         '<div class="dm-systems-track" role="region" aria-label="Core GEM capabilities">'
@@ -1356,20 +1356,23 @@ def body_home(ctx: Ctx) -> str:
         '<div class="dm-container">'
         '<div class="dm-sec-head">'
         '<div class="dm-sec-head-copy">'
-        f'<h2 id="dm-download-h" class="dm-sec-title"><span class="section-heading-row">{_gem_logo_svg(22)}<span>Download GEM (v2.6.2)</span></span>'
-        '<span class="dm-sec-sub">Native Linux GTK3, macOS Universal Swift, Windows WPF, and Python CLI. Zero subscriptions, zero cloud lock-in, and SHA-384 receipts on every build.</span></h2>'
+        f'<h2 id="dm-download-h" class="dm-sec-title"><span class="section-heading-row">{_gem_logo_svg(22)}<span>Download GEM (v2.6.3)</span></span>'
+        '<span class="dm-sec-sub">Latest safe release: zero-corruption single-session integrity, AgyTranscriptTap switch fix, and real-time per-prompt garak streaming across Linux GTK3, macOS Swift, Windows WPF, and Python CLI.</span></h2>'
         "</div>"
-        f'<a class="dm-outline-pill" href="{ctx.page("gem")}#install">Install Guides &amp; Starter Kits</a>'
+        '<div class="cta-row">'
+        f'<a class="dm-outline-pill" href="{ctx.page("gem")}#sec-gem-changelog">What&#39;s Fixed in v2.6.3</a>'
+        f'<a class="dm-outline-pill" href="{ctx.page("gem")}#install">Install Guides &amp; Kits</a>'
         "</div>"
-        '<div class="os-download-grid" aria-label="GEM v2.6.2 native operating system downloads">'
+        "</div>"
+        '<div class="os-download-grid" aria-label="GEM v2.6.3 native operating system downloads">'
         '<article class="os-card accent-blue">'
         '<div class="os-card-head">'
         f'<span class="os-icon-badge">{_os_icon_svg("linux", 26)}</span>'
         '<div><h3 class="os-card-title">Linux</h3><span class="os-card-sub">Ubuntu / Debian &middot; GTK3</span></div>'
         "</div>"
         '<p class="os-card-desc">Native GTK3, VTE 2.91, and Cairo desktop package with launcher and SHA-384 receipt.</p>'
-        f'<a class="os-dl-btn" href="{esc(GEM_DL)}/llm-research-dashboard_2.6.2_all.deb" target="_blank" rel="noopener noreferrer">{_os_icon_svg("download", 16)}<span>Download .deb</span></a>'
-        f'<div class="os-meta-links"><span>v2.6.2</span><a href="{esc(GEM_DL)}/SHA384SUMS.release.txt" target="_blank" rel="noopener noreferrer">SHA-384</a><a href="{esc(GEM_REPO)}/blob/main/src/caustic/gtk_app.py" target="_blank" rel="noopener noreferrer">GTK3 source</a></div>'
+        f'<a class="os-dl-btn" href="{esc(GEM_DL)}/llm-research-dashboard_2.6.3_all.deb" target="_blank" rel="noopener noreferrer">{_os_icon_svg("download", 16)}<span>Download .deb</span></a>'
+        f'<div class="os-meta-links"><span>v2.6.3</span><a href="{esc(GEM_DL)}/SHA384SUMS.release.txt" target="_blank" rel="noopener noreferrer">SHA-384</a><a href="{esc(GEM_REPO)}/blob/main/src/caustic/gtk_app.py" target="_blank" rel="noopener noreferrer">GTK3 source</a></div>'
         "</article>"
         '<article class="os-card accent-black">'
         '<div class="os-card-head">'
@@ -1378,7 +1381,7 @@ def body_home(ctx: Ctx) -> str:
         "</div>"
         '<p class="os-card-desc">Native Swift, SwiftUI, and Darwin forkpty disk image with Homebrew Cask and self-test.</p>'
         f'<a class="os-dl-btn" href="{esc(GEM_DL)}/GEM-LLM-Research-Dashboard-macOS-Universal.dmg" target="_blank" rel="noopener noreferrer">{_os_icon_svg("download", 16)}<span>Download .dmg</span></a>'
-        f'<div class="os-meta-links"><span>v2.6.2</span><a href="{esc(GEM_REPO)}/blob/main/packaging/homebrew/Casks/gem-dashboard.rb" target="_blank" rel="noopener noreferrer">Homebrew</a><a href="{esc(GEM_REPO)}/tree/main/native/macos" target="_blank" rel="noopener noreferrer">Swift source</a></div>'
+        f'<div class="os-meta-links"><span>v2.6.3</span><a href="{esc(GEM_REPO)}/blob/main/packaging/homebrew/Casks/gem-dashboard.rb" target="_blank" rel="noopener noreferrer">Homebrew</a><a href="{esc(GEM_REPO)}/tree/main/native/macos" target="_blank" rel="noopener noreferrer">Swift source</a></div>'
         "</article>"
         '<article class="os-card accent-pink">'
         '<div class="os-card-head">'
@@ -1394,17 +1397,20 @@ def body_home(ctx: Ctx) -> str:
         f'<span class="os-icon-badge">{_os_icon_svg("python", 26)}</span>'
         '<div><h3 class="os-card-title">Python CLI</h3><span class="os-card-sub">All OS &middot; Python 3.10+</span></div>'
         "</div>"
-        '<p class="os-card-desc">Pure stdlib CLI wheel with 46 subcommands, 14 proofs, and bundled 1.41 MB LoRA.</p>'
-        f'<a class="os-dl-btn" href="{esc(GEM_DL)}/llm_research_dashboard-2.6.2-py3-none-any.whl" target="_blank" rel="noopener noreferrer">{_os_icon_svg("download", 16)}<span>Download .whl</span></a>'
-        f'<div class="os-meta-links"><a href="{esc(GEM_DL)}/llm_research_dashboard-2.6.2.tar.gz" target="_blank" rel="noopener noreferrer">Source .tar.gz</a><a href="{esc(GEM_DL)}/SHA384SUMS.release.txt" target="_blank" rel="noopener noreferrer">SHA384SUMS</a></div>'
+        '<p class="os-card-desc">Pure stdlib CLI wheel with 47 subcommands, 14 proofs, and bundled 1.41 MB LoRA.</p>'
+        f'<a class="os-dl-btn" href="{esc(GEM_DL)}/llm_research_dashboard-2.6.3-py3-none-any.whl" target="_blank" rel="noopener noreferrer">{_os_icon_svg("download", 16)}<span>Download .whl</span></a>'
+        f'<div class="os-meta-links"><a href="{esc(GEM_DL)}/llm_research_dashboard-2.6.3.tar.gz" target="_blank" rel="noopener noreferrer">Source .tar.gz</a><a href="{esc(GEM_DL)}/SHA384SUMS.release.txt" target="_blank" rel="noopener noreferrer">SHA384SUMS</a></div>'
         "</article>"
         "</div>"
         + '<div class="mt-20">'
         + _cmd_bar("git clone https://github.com/Nicholas-Michael-Kloster/LLM-Research-Dashboard.git && cd LLM-Research-Dashboard && pip install -e . && gem-dashboard demo && gem-dashboard gui")
         + "</div>"
         + '<div class="gem-proof-bar">'
-        '<span><strong>Verified engineering:</strong> 224/224 passing tests &middot; 63,766 ev/s SQLite WAL &middot; 47 CLI commands &middot; Grounded in 60 tested models, 61 SymPy proofs &amp; 33 SHA-384 sealed studies</span>'
+        '<span><strong>Latest safe release (v2.6.3):</strong> 208/208 passing unit &amp; GTK3 tests &middot; 14/14 proofs &middot; 63,766 ev/s SQLite WAL &middot; 47 CLI commands &middot; Single immutable session model + real-time garak streaming</span>'
+        '<div class="cta-row">'
+        f'<a class="dm-outline-pill" href="{ctx.page("gem")}#sec-gem-changelog">What&#39;s Fixed in v2.6.3</a>'
         f'<a class="dm-outline-pill" href="{ctx.page("research")}">View Benchmarks &amp; Proofs {ARROW}</a>'
+        "</div>"
         "</div>"
         "</div>"
         "</section>"
@@ -1698,7 +1704,7 @@ def _build_gem_security_chapter(ctx: Ctx) -> str:
         + bounds_table
         + '<div class="cta-row mt-14">'
         f'<a class="dm-outline-pill" href="{ctx.page("research")}#sec-benchmarks">Inspect Entry 029 Sealed Table</a>'
-        f'<a class="dm-outline-pill" href="{ctx.page("research")}#ev-counterexamples">View All 32 Counterexamples</a>'
+        f'<a class="dm-outline-pill" href="{ctx.page("research")}#ev-counterexamples">View All 36 Counterexamples</a>'
         f'<a class="dm-outline-pill" href="{esc(OMR_REPO)}/blob/main/experiments/entry029_openweight_backdoor_vetting/PREREGISTRATION.md" target="_blank" rel="noopener noreferrer">Pre-Registration (Git Locked)</a>'
         "</div>",
         hid="vet-inspector",
@@ -1750,7 +1756,7 @@ def _build_gem_security_chapter(ctx: Ctx) -> str:
 
     sec_playbook = band(
         "One-Command CLI, Exit Codes, and Safe Deployment Playbook",
-        "Every layer runs locally in GEM v2.6.2 with zero cloud dependencies, deterministic exit codes for CI pipelines, and SHA-384 session receipts.",
+        "Every layer runs locally in GEM v2.6.3 with zero cloud dependencies, deterministic exit codes for CI pipelines, and SHA-384 session receipts.",
         cli_cmds + '<div class="mt-20">' + exit_codes_table + "</div>" + checklist_html,
         hid="vet-playbook",
         label="05 · CLI & Checklist",
@@ -1763,8 +1769,8 @@ def body_gem(ctx: Ctx) -> str:
     hero = page_visual_hero(
         ctx,
         "GEM",
-        '<a class="dm-pill-white" href="#install">Download GEM v2.6.2</a>'
-        '<a class="dm-pill-ghost" href="#workspace">Explore Workspace</a>'
+        '<a class="dm-pill-white" href="#install">Download GEM v2.6.3</a>'
+        '<a class="dm-pill-ghost" href="#sec-gem-changelog">What&#39;s Fixed in v2.6.3</a>'
         '<a class="dm-pill-ghost" href="#security">Backdoor Security</a>',
         subtitle="Inspect live output optics, operate every coding agent from one shared workspace, intercept :8790 traffic, browse with the Tri-Plane Web Engine, and vet open-weight fine-tunes locally.",
         tagline_html='<span class="motto-blue">Inspect</span> <span class="motto-amp">&middot;</span> <span class="motto-black">Operate</span> <span class="motto-amp">&middot;</span> <span class="motto-pink">Secure</span>',
@@ -1774,7 +1780,7 @@ def body_gem(ctx: Ctx) -> str:
         '<div class="gem-stage-card" data-reveal>'
         '<div class="gem-stage-shot">'
         '<div class="app-shot-frame">'
-        f'<img src="{esc(ctx.asset("assets/screenshots/gem-three-column.webp"))}" width="1240" height="782" decoding="sync" alt="GEM v2.6.2 Burp-style 50/50 workbench with live Antigravity (agy), Claude Code, and Codex CLI tabs beside Desire-Path chips and Summary plus Compare panels">'
+        f'<img src="{esc(ctx.asset("assets/screenshots/gem-three-column.webp"))}" width="1240" height="782" decoding="sync" alt="GEM v2.6.3 Burp-style 50/50 workbench with live Antigravity (agy), Claude Code, and Codex CLI tabs beside Desire-Path chips and Summary plus Compare panels">'
         "</div>"
         "</div>"
         '<div class="gem-tour-tabs" role="tablist" aria-label="Interactive three-column GEM workspace tour">'
@@ -1851,7 +1857,7 @@ def body_gem(ctx: Ctx) -> str:
             "gem-dual-layer-inspector.webp",
             1240,
             782,
-            "GEM v2.6.2 Dual-Layer Diagnostic Inspector showing Diagnostic Summary and Output Distribution Simplex beside live Optics focus and Claude Code",
+            "GEM v2.6.3 Dual-Layer Diagnostic Inspector showing Diagnostic Summary and Output Distribution Simplex beside live Optics focus and Claude Code",
         ),
         (
             "pink",
@@ -1861,7 +1867,7 @@ def body_gem(ctx: Ctx) -> str:
             "gem-flips-comparer.webp",
             1240,
             782,
-            "GEM v2.6.2 Cross-Family Discordance table, Loop Preempted Diagnostic Summary, and side-by-side Compare matrix alongside live Claude Code",
+            "GEM v2.6.3 Cross-Family Discordance table, Loop Preempted Diagnostic Summary, and side-by-side Compare matrix alongside live Claude Code",
         ),
         (
             "blue",
@@ -1871,7 +1877,7 @@ def body_gem(ctx: Ctx) -> str:
             "gem-frontier-lab.webp",
             1240,
             782,
-            "GEM v2.6.2 Fuzzer tab showing live GUARD.ACC 8/8 loopback AI port posture and Frontier KVM sandbox readiness beside live Antigravity CLI",
+            "GEM v2.6.3 Fuzzer tab showing live GUARD.ACC 8/8 loopback AI port posture and Frontier KVM sandbox readiness beside live Antigravity CLI",
         ),
         (
             "black",
@@ -1881,7 +1887,7 @@ def body_gem(ctx: Ctx) -> str:
             "gem-model-rack.webp",
             1240,
             782,
-            "GEM v2.6.2 visual Model Cards with live Antigravity CLI, local Ollama checkpoints, and cloud endpoints",
+            "GEM v2.6.3 visual Model Cards with live Antigravity CLI, local Ollama checkpoints, and cloud endpoints",
         ),
         (
             "pink",
@@ -1917,11 +1923,11 @@ def body_gem(ctx: Ctx) -> str:
     workflows_grid = '<div class="gem-workflow-grid" data-reveal>' + "".join(workflow_cards) + "</div>"
 
     secondary_shot_specs = [
-        ("gem-web-engine.webp", 1240, 782, "gem_web_engine.png", "GEM v2.6.2 Tri-Plane Web Engine with Agent: ON, 9-Sister Petal switcher, glowing Co-Pilot Glass COMMIT rings, and Pink X-Ray hidden-DOM prompt-taint overlay", "Tri-Plane GEM Web Engine & Co-Pilot Glass"),
+        ("gem-web-engine.webp", 1240, 782, "gem_web_engine.png", "GEM v2.6.3 Tri-Plane Web Engine with Agent: ON, 9-Sister Petal switcher, glowing Co-Pilot Glass COMMIT rings, and Pink X-Ray hidden-DOM prompt-taint overlay", "Tri-Plane GEM Web Engine & Co-Pilot Glass"),
         ("gem-setup-dialog.webp", 912, 669, "gem_setup_dialog.png", "GEM 5-tab Model and Provider Setup dialog with local credential status", "5-Tab Model & Provider Setup"),
-        ("gem-research-lab.webp", 1240, 782, "gem_research_lab.png", "GEM v2.6.2 Burp Repeater tab with armed CANARY.ACC prompt-leak trap beside OpenAI Codex CLI", "Burp Repeater & CANARY.ACC Trap (OpenAI Codex)"),
-        ("gem-gateway-replay.webp", 1240, 782, "gem_gateway_replay.png", "GEM v2.6.2 Live Brave Browser Pilot drawer connected on loopback port 8781 beside Intercept controls and OpenAI Codex CLI", "Live Brave Pilot & Intercept (OpenAI Codex)"),
-        ("gem-column-shuffle.webp", 1240, 782, "gem_column_shuffle.png", "GEM v2.6.2 Dual-Monitor Pop-Out showing full-width Burp Workbench alongside detached GEM CLI running Antigravity, Claude Code, and Codex CLI", "Dual-Monitor Pop-Out GEM CLI"),
+        ("gem-research-lab.webp", 1240, 782, "gem_research_lab.png", "GEM v2.6.3 Burp Repeater tab with armed CANARY.ACC prompt-leak trap beside OpenAI Codex CLI", "Burp Repeater & CANARY.ACC Trap (OpenAI Codex)"),
+        ("gem-gateway-replay.webp", 1240, 782, "gem_gateway_replay.png", "GEM v2.6.3 Live Brave Browser Pilot drawer connected on loopback port 8781 beside Intercept controls and OpenAI Codex CLI", "Live Brave Pilot & Intercept (OpenAI Codex)"),
+        ("gem-column-shuffle.webp", 1240, 782, "gem_column_shuffle.png", "GEM v2.6.3 Dual-Monitor Pop-Out showing full-width Burp Workbench alongside detached GEM CLI running Antigravity, Claude Code, and Codex CLI", "Dual-Monitor Pop-Out GEM CLI"),
         ("gem-gemz-rome-os.webp", 1240, 782, "gem_gemz_rome_os.png", "Crash-isolated SUNBURST.APP and unified 4-OS OS_CONTROL.APP running inside GEMZ / Rome OS on loopback port 8774", "Isolated SUNBURST.APP & 4-OS GEMZ Control Plane"),
         ("gem-starter-kits-guides.webp", 912, 669, "gem_starter_kits_guides.png", "GEM RAM-checked Starter Model Kits and 10 Prompt-Powered FAQ Guides", "Starter Kits & Prompt-Powered Guides"),
     ]
@@ -1946,15 +1952,15 @@ def body_gem(ctx: Ctx) -> str:
     )
 
     install_block = (
-        '<div class="os-download-grid" aria-label="GEM v2.6.2 native operating system downloads">'
+        '<div class="os-download-grid" aria-label="GEM v2.6.3 native operating system downloads">'
         '<article class="os-card accent-blue">'
         '<div class="os-card-head">'
         f'<span class="os-icon-badge">{_os_icon_svg("linux", 26)}</span>'
         '<div><h3 class="os-card-title">Linux</h3><span class="os-card-sub">Ubuntu / Debian &middot; GTK3</span></div>'
         "</div>"
         '<p class="os-card-desc">Native GTK3, VTE 2.91, and Cairo package with desktop launcher and SHA-384 receipt.</p>'
-        f'<a class="os-dl-btn" href="{esc(GEM_DL)}/llm-research-dashboard_2.6.2_all.deb" target="_blank" rel="noopener noreferrer">{_os_icon_svg("download", 16)}<span>Download .deb</span></a>'
-        f'<div class="os-meta-links"><span>v2.6.2</span><a href="{esc(GEM_DL)}/SHA384SUMS.release.txt" target="_blank" rel="noopener noreferrer">SHA-384</a><a href="{esc(GEM_REPO)}/blob/main/src/caustic/gtk_app.py" target="_blank" rel="noopener noreferrer">GTK3 source</a></div>'
+        f'<a class="os-dl-btn" href="{esc(GEM_DL)}/llm-research-dashboard_2.6.3_all.deb" target="_blank" rel="noopener noreferrer">{_os_icon_svg("download", 16)}<span>Download .deb</span></a>'
+        f'<div class="os-meta-links"><span>v2.6.3</span><a href="{esc(GEM_DL)}/SHA384SUMS.release.txt" target="_blank" rel="noopener noreferrer">SHA-384</a><a href="{esc(GEM_REPO)}/blob/main/src/caustic/gtk_app.py" target="_blank" rel="noopener noreferrer">GTK3 source</a></div>'
         "</article>"
         '<article class="os-card accent-black">'
         '<div class="os-card-head">'
@@ -1963,7 +1969,7 @@ def body_gem(ctx: Ctx) -> str:
         "</div>"
         '<p class="os-card-desc">Native Swift, SwiftUI, and Darwin forkpty disk image with Homebrew Cask and self-test.</p>'
         f'<a class="os-dl-btn" href="{esc(GEM_DL)}/GEM-LLM-Research-Dashboard-macOS-Universal.dmg" target="_blank" rel="noopener noreferrer">{_os_icon_svg("download", 16)}<span>Download .dmg</span></a>'
-        f'<div class="os-meta-links"><span>v2.6.2</span><a href="{esc(GEM_REPO)}/blob/main/packaging/homebrew/Casks/gem-dashboard.rb" target="_blank" rel="noopener noreferrer">Homebrew</a><a href="{esc(GEM_REPO)}/tree/main/native/macos" target="_blank" rel="noopener noreferrer">Swift source</a></div>'
+        f'<div class="os-meta-links"><span>v2.6.3</span><a href="{esc(GEM_REPO)}/blob/main/packaging/homebrew/Casks/gem-dashboard.rb" target="_blank" rel="noopener noreferrer">Homebrew</a><a href="{esc(GEM_REPO)}/tree/main/native/macos" target="_blank" rel="noopener noreferrer">Swift source</a></div>'
         "</article>"
         '<article class="os-card accent-pink">'
         '<div class="os-card-head">'
@@ -1979,9 +1985,9 @@ def body_gem(ctx: Ctx) -> str:
         f'<span class="os-icon-badge">{_os_icon_svg("python", 26)}</span>'
         '<div><h3 class="os-card-title">Python CLI</h3><span class="os-card-sub">All OS &middot; Python 3.10+</span></div>'
         "</div>"
-        '<p class="os-card-desc">Pure stdlib CLI wheel with 46 subcommands, 14 proofs, and bundled 1.41 MB LoRA.</p>'
-        f'<a class="os-dl-btn" href="{esc(GEM_DL)}/llm_research_dashboard-2.6.2-py3-none-any.whl" target="_blank" rel="noopener noreferrer">{_os_icon_svg("download", 16)}<span>Download .whl</span></a>'
-        f'<div class="os-meta-links"><a href="{esc(GEM_DL)}/llm_research_dashboard-2.6.2.tar.gz" target="_blank" rel="noopener noreferrer">Source .tar.gz</a><a href="{esc(GEM_DL)}/SHA384SUMS.release.txt" target="_blank" rel="noopener noreferrer">SHA384SUMS</a></div>'
+        '<p class="os-card-desc">Pure stdlib CLI wheel with 47 subcommands, 14 proofs, and bundled 1.41 MB LoRA.</p>'
+        f'<a class="os-dl-btn" href="{esc(GEM_DL)}/llm_research_dashboard-2.6.3-py3-none-any.whl" target="_blank" rel="noopener noreferrer">{_os_icon_svg("download", 16)}<span>Download .whl</span></a>'
+        f'<div class="os-meta-links"><a href="{esc(GEM_DL)}/llm_research_dashboard-2.6.3.tar.gz" target="_blank" rel="noopener noreferrer">Source .tar.gz</a><a href="{esc(GEM_DL)}/SHA384SUMS.release.txt" target="_blank" rel="noopener noreferrer">SHA384SUMS</a></div>'
         "</article>"
         "</div>"
         '<div class="gem-os-tabs" role="tablist" aria-label="Operating system install commands">'
@@ -1991,29 +1997,29 @@ def body_gem(ctx: Ctx) -> str:
         f'<button type="button" class="filter-pill" role="tab" aria-selected="false" data-gem-os="python">{_os_icon_svg("python", 16)}<span>Python CLI</span></button>'
         "</div>"
         '<div class="gem-panel" data-gem-os-panel="linux">'
-        "<p><strong>Ubuntu / Debian native GTK3 + VTE 2.91 + Cairo (<code>v2.6.2</code>):</strong> Unified package and source release (<code>src/caustic/gtk_app.py</code>, <code>224/224</code> tests across all suites). Register the launcher via <code>caustic install-desktop</code> (<code>scripts/gem_desktop_entry.py</code>).</p>"
-        + _cmd_bar("sudo apt install ./llm-research-dashboard_2.6.2_all.deb && gem-dashboard install-desktop && gem-dashboard gui")
-        + f'<div class="cta-row mt-14"><a class="os-dl-btn-inline" href="{esc(GEM_DL)}/llm-research-dashboard_2.6.2_all.deb" target="_blank" rel="noopener noreferrer">{_os_icon_svg("linux", 16)}<span>Download Linux .deb (v2.6.2)</span>{_os_icon_svg("download", 15)}</a><a class="dm-outline-pill" href="{esc(GEM_DL)}/SHA384SUMS.release.txt" target="_blank" rel="noopener noreferrer">SHA384SUMS</a><a class="dm-outline-pill" href="{esc(GEM_REPO)}/blob/main/src/caustic/gtk_app.py" target="_blank" rel="noopener noreferrer">GTK3 source</a></div>'
+        "<p><strong>Ubuntu / Debian native GTK3 + VTE 2.91 + Cairo (<code>v2.6.3</code>):</strong> Zero-corruption single-session release (<code>src/caustic/gtk_app.py</code>, <code>208/208</code> unit &amp; GTK3 tests + <code>14/14</code> proofs). Register the launcher via <code>caustic install-desktop</code> (<code>scripts/gem_desktop_entry.py</code>).</p>"
+        + _cmd_bar("sudo apt install ./llm-research-dashboard_2.6.3_all.deb && gem-dashboard install-desktop && gem-dashboard gui")
+        + f'<div class="cta-row mt-14"><a class="os-dl-btn-inline" href="{esc(GEM_DL)}/llm-research-dashboard_2.6.3_all.deb" target="_blank" rel="noopener noreferrer">{_os_icon_svg("linux", 16)}<span>Download Linux .deb (v2.6.3)</span>{_os_icon_svg("download", 15)}</a><a class="dm-outline-pill" href="{esc(GEM_DL)}/SHA384SUMS.release.txt" target="_blank" rel="noopener noreferrer">SHA384SUMS</a><a class="dm-outline-pill" href="{esc(GEM_REPO)}/blob/main/src/caustic/gtk_app.py" target="_blank" rel="noopener noreferrer">GTK3 source</a></div>'
         "</div>"
         '<div class="gem-panel" data-gem-os-panel="macos" hidden>'
-        "<p><strong>Apple macOS Universal (arm64 + x86_64) native Swift + AppKit + Darwin forkpty (<code>v2.6.2</code>):</strong> Includes Dual-Layer Diagnostic Inspector, Live Evaluation HUD, Supply-Chain Vetter, and Mid-Thought Preemption in <code>native/macos/</code>.</p>"
+        "<p><strong>Apple macOS Universal (arm64 + x86_64) native Swift + AppKit + Darwin forkpty (<code>v2.6.3</code>):</strong> Includes Dual-Layer Diagnostic Inspector, Live Evaluation HUD, Supply-Chain Vetter, and Mid-Thought Preemption in <code>native/macos/</code>.</p>"
         + _cmd_bar("curl -fsSL https://raw.githubusercontent.com/Nicholas-Michael-Kloster/LLM-Research-Dashboard/main/scripts/install_macos.sh | bash")
         + _cmd_bar("brew install --cask https://raw.githubusercontent.com/Nicholas-Michael-Kloster/LLM-Research-Dashboard/main/packaging/homebrew/Casks/gem-dashboard.rb")
-        + f'<div class="cta-row mt-14"><a class="os-dl-btn-inline" href="{esc(GEM_DL)}/GEM-LLM-Research-Dashboard-macOS-Universal.dmg" target="_blank" rel="noopener noreferrer">{_os_icon_svg("macos", 16)}<span>Download macOS Universal .dmg (v2.6.2)</span>{_os_icon_svg("download", 15)}</a><a class="dm-outline-pill" href="{esc(GEM_REPO)}/blob/main/packaging/homebrew/Casks/gem-dashboard.rb" target="_blank" rel="noopener noreferrer">Homebrew Cask</a><a class="dm-outline-pill" href="{esc(GEM_REPO)}/tree/main/native/macos" target="_blank" rel="noopener noreferrer">native/macos/</a></div>'
+        + f'<div class="cta-row mt-14"><a class="os-dl-btn-inline" href="{esc(GEM_DL)}/GEM-LLM-Research-Dashboard-macOS-Universal.dmg" target="_blank" rel="noopener noreferrer">{_os_icon_svg("macos", 16)}<span>Download macOS Universal .dmg (v2.6.3)</span>{_os_icon_svg("download", 15)}</a><a class="dm-outline-pill" href="{esc(GEM_REPO)}/blob/main/packaging/homebrew/Casks/gem-dashboard.rb" target="_blank" rel="noopener noreferrer">Homebrew Cask</a><a class="dm-outline-pill" href="{esc(GEM_REPO)}/tree/main/native/macos" target="_blank" rel="noopener noreferrer">native/macos/</a></div>'
         "</div>"
         '<div class="gem-panel" data-gem-os-panel="windows" hidden>'
-        "<p><strong>Windows x64 native C# .NET 8 WPF + Win32 ConPTY (<code>v2.6.2</code>):</strong> Full Dual-Layer Inspector, Live HUD, 6 OMR presets, and 12 FAQs built from <code>native/windows/</code> and <code>packaging/gem_windows.iss</code>.</p>"
+        "<p><strong>Windows x64 native C# .NET 8 WPF + Win32 ConPTY (<code>v2.6.3</code>):</strong> Full Dual-Layer Inspector, Live HUD, 6 OMR presets, and 12 FAQs built from <code>native/windows/</code> and <code>packaging/gem_windows.iss</code>.</p>"
         + _cmd_bar("irm https://raw.githubusercontent.com/Nicholas-Michael-Kloster/LLM-Research-Dashboard/main/scripts/install_windows.ps1 | iex")
         + _cmd_bar("scoop install https://raw.githubusercontent.com/Nicholas-Michael-Kloster/LLM-Research-Dashboard/main/packaging/scoop/gem-dashboard.json")
-        + f'<div class="cta-row mt-14"><a class="os-dl-btn-inline" href="{esc(GEM_DL)}/GEM-Setup-Windows-x64.exe" target="_blank" rel="noopener noreferrer">{_os_icon_svg("windows", 15)}<span>Download Windows .exe (v2.6.2)</span>{_os_icon_svg("download", 15)}</a><a class="os-dl-btn-inline" href="{esc(GEM_DL)}/GEM-LLM-Research-Dashboard-Windows-x64.zip" target="_blank" rel="noopener noreferrer">{_os_icon_svg("download", 15)}<span>Portable archive</span></a><a class="dm-outline-pill" href="{esc(GEM_REPO)}/tree/main/packaging/winget/manifests" target="_blank" rel="noopener noreferrer">WinGet 2.6.2</a></div>'
+        + f'<div class="cta-row mt-14"><a class="os-dl-btn-inline" href="{esc(GEM_DL)}/GEM-Setup-Windows-x64.exe" target="_blank" rel="noopener noreferrer">{_os_icon_svg("windows", 15)}<span>Download Windows .exe (v2.6.3)</span>{_os_icon_svg("download", 15)}</a><a class="os-dl-btn-inline" href="{esc(GEM_DL)}/GEM-LLM-Research-Dashboard-Windows-x64.zip" target="_blank" rel="noopener noreferrer">{_os_icon_svg("download", 15)}<span>Portable archive</span></a><a class="dm-outline-pill" href="{esc(GEM_REPO)}/tree/main/packaging/winget/manifests" target="_blank" rel="noopener noreferrer">WinGet</a></div>'
         "</div>"
         '<div class="gem-panel" data-gem-os-panel="python" hidden>'
-        "<p><strong>GEM v2.6.2 Python CLI &amp; source install:</strong> Python 3.10+, <code>224/224</code> tests across all suites, 4-layer <code>gem-dashboard vet</code>, Halbwachs <code>gem-dashboard preempt</code>, Tri-Plane Web Engine <code>gem-dashboard web</code>, passive P15.2 <code>AgyTranscriptTap</code> + <code>gem-dashboard attach</code>, bundled <code>1.41 MB</code> <code>src/caustic/data/gem_functiongemma_lora_r8.npz</code>, and <code>14</code> SymPy <code>proofs/</code>.</p>"
+        "<p><strong>GEM v2.6.3 Python CLI &amp; source install:</strong> Python 3.10+, <code>208/208</code> unit &amp; GTK3 tests, real-time streaming <code>garak</code> evaluator, zero-corruption single-session integrity, 4-layer <code>gem-dashboard vet</code>, Halbwachs <code>gem-dashboard preempt</code>, Tri-Plane Web Engine <code>gem-dashboard web</code>, passive P15.2 <code>AgyTranscriptTap</code> + <code>gem-dashboard attach</code>, bundled <code>1.41 MB</code> <code>src/caustic/data/gem_functiongemma_lora_r8.npz</code>, and <code>14</code> SymPy <code>proofs/</code>.</p>"
         + _cmd_bar("git clone https://github.com/Nicholas-Michael-Kloster/LLM-Research-Dashboard.git && cd LLM-Research-Dashboard && pip install -e . && gem-dashboard doctor && gem-dashboard demo")
-        + f'<div class="cta-row mt-14"><a class="os-dl-btn-inline" href="{esc(GEM_DL)}/llm_research_dashboard-2.6.2-py3-none-any.whl" target="_blank" rel="noopener noreferrer">{_os_icon_svg("python", 16)}<span>Download Python .whl (v2.6.2)</span>{_os_icon_svg("download", 15)}</a><a class="os-dl-btn-inline" href="{esc(GEM_DL)}/llm_research_dashboard-2.6.2.tar.gz" target="_blank" rel="noopener noreferrer">{_os_icon_svg("download", 15)}<span>Source .tar.gz</span></a><a class="dm-outline-pill" href="{esc(GEM_REPO)}/blob/main/RELEASE_NOTES.md" target="_blank" rel="noopener noreferrer">RELEASE_NOTES.md</a></div>'
+        + f'<div class="cta-row mt-14"><a class="os-dl-btn-inline" href="{esc(GEM_DL)}/llm_research_dashboard-2.6.3-py3-none-any.whl" target="_blank" rel="noopener noreferrer">{_os_icon_svg("python", 16)}<span>Download Python .whl (v2.6.3)</span>{_os_icon_svg("download", 15)}</a><a class="os-dl-btn-inline" href="{esc(GEM_DL)}/llm_research_dashboard-2.6.3.tar.gz" target="_blank" rel="noopener noreferrer">{_os_icon_svg("download", 15)}<span>Source .tar.gz</span></a><a class="dm-outline-pill" href="{esc(GEM_REPO)}/blob/main/RELEASE_NOTES.md" target="_blank" rel="noopener noreferrer">RELEASE_NOTES.md</a></div>'
         "</div>"
         '<div class="cta-row mt-14">'
-        f'<a class="dm-outline-pill" href="{esc(GEM_REPO)}/releases/tag/v2.6.1" target="_blank" rel="noopener noreferrer">v2.6.1 HD Screen Recording &amp; Release</a>'
+        f'<a class="dm-outline-pill" href="{esc(GEM_REPO)}/releases/tag/v2.6.3" target="_blank" rel="noopener noreferrer">v2.6.3 Release &amp; Assets</a>'
         f'<a class="dm-outline-pill" href="{esc(OMR_REPO)}/blob/main/evidence/entry032_agy_neon_carbon_telemetry_v1.jsonl" target="_blank" rel="noopener noreferrer">Raw Gemini 4 Neon/Carbon SHA-384 Data</a>'
         f'<a class="dm-outline-pill" href="{esc(GEM_RELEASES)}" target="_blank" rel="noopener noreferrer">All GitHub Releases</a>'
         f'<a class="dm-outline-pill" href="{esc(GEM_DL)}/SHA384SUMS.release.txt" target="_blank" rel="noopener noreferrer">SHA384SUMS.release.txt</a>'
@@ -2180,9 +2186,9 @@ def body_gem(ctx: Ctx) -> str:
     gem_stats = (
         '<div class="rule3-strip" data-reveal>'
         '<article class="rule3-card accent-blue">'
-        '<span class="rule3-kicker">Unified v2.6.2 Native Release</span>'
-        '<h3 class="bench-num">224/224 PASS &middot; 14/14 Proofs</h3>'
-        "<p>Zero skipped tests across all suites (Burp engines, Pop-Out CLI, Tri-Plane Web Engine, Linux GTK3, macOS Swift, Windows WPF, <code>vet</code>, <code>preempt</code>), <code>14</code> SymPy <code>proofs/</code>, and <code>SHA384SUMS.txt</code>.</p>"
+        '<span class="rule3-kicker">Unified v2.6.3 Safe Release</span>'
+        '<h3 class="bench-num">208/208 PASS &middot; 14/14 Proofs</h3>'
+        "<p>Zero skipped tests across all local suites (zero-corruption session UI, real-time garak streaming, Linux GTK3, macOS Swift, Windows WPF, vet, preempt) and verified SHA384SUMS.txt.</p>"
         "</article>"
         '<article class="rule3-card accent-black">'
         '<span class="rule3-kicker">SQLite WAL Throughput</span>'
@@ -2206,7 +2212,7 @@ def body_gem(ctx: Ctx) -> str:
             code="Entry 029 · gem-dashboard vet",
             accent="black",
         ),
-        card("Burp Workbench, Baobab Sunburst &amp; Defensive OS Bridge", "50/50 Burp layout, pop-out CLI, Merge /btw, right-click/highlight AI Explain, Baobab Sunburst + GEMZ OS (:8774), CANARY.ACC trap, GUARD.ACC posture, and Frontier KVM probe.", code="GEM v2.6.2", accent="pink"),
+        card("Burp Workbench, Baobab Sunburst &amp; Defensive OS Bridge", "50/50 Burp layout, pop-out CLI, Merge /btw, right-click/highlight AI Explain, Baobab Sunburst + GEMZ OS (:8774), CANARY.ACC trap, GUARD.ACC posture, and Frontier KVM probe.", code="GEM v2.6.3", accent="pink"),
     ]) + "</div>"
 
     cli_table = _render_table(
@@ -2279,7 +2285,7 @@ def body_gem(ctx: Ctx) -> str:
     )
     all_cli_drawer = dm_drawer(
         "Complete 47-Command CLI Reference (src/caustic/cli.py)",
-        "<p>Every <code>gem-dashboard</code> (and <code>caustic</code>) subcommand parsed in <code>src/caustic/cli.py</code> across GEM <code>v2.6.2</code>:</p>"
+        "<p>Every <code>gem-dashboard</code> (and <code>caustic</code>) subcommand parsed in <code>src/caustic/cli.py</code> across GEM <code>v2.6.3</code>:</p>"
         + all_cli_table
         + '<div class="cta-row mt-14">'
         f'<a class="dm-outline-pill" href="{esc(GEM_REPO)}/blob/main/src/caustic/cli.py" target="_blank" rel="noopener noreferrer">src/caustic/cli.py</a>'
@@ -2290,19 +2296,59 @@ def body_gem(ctx: Ctx) -> str:
         f'<a class="dm-outline-pill" href="{esc(GEM_REPO)}/blob/main/AGENT_QUICKSTART.md" target="_blank" rel="noopener noreferrer">AGENT_QUICKSTART.md</a>'
         f'<a class="dm-outline-pill" href="{esc(GEM_REPO)}/blob/main/RELEASE_NOTES.md" target="_blank" rel="noopener noreferrer">RELEASE_NOTES.md</a>'
         "</div>",
-        meta="47 Subcommands · 14 Proofs · 224/224 PASS",
+        meta="47 Subcommands · 14 Proofs · 208/208 PASS",
         hid="gem-cli-all",
     )
 
     perf_table = _render_table(
         ["Verification Check", "Measured Result"],
         [
-            [("Unit & integration test suite (v2.6.2)", False), ("224/224 PASS across all test suites (0 skipped; passive P15.2 AgyTranscriptTap, single-window smart auto-reattach, gem-dashboard attach IPC, Burp engines, Dual-Monitor Pop-Out CLI, Tri-Plane GEM Web Engine, Gateway Wire Pipe, 9-Sister Honeycomb Petals & Roundtable Diff, Co-Pilot Glass, SHA-384 Audit Macros, Live Brave Pilot, Repeater, Garak Fuzzer, Linux GTK3, Qt6, macOS Swift, Windows WPF, Dual-Layer Inspector, 4-layer vetter, cot_preempt)", True)],
+            [("Unit & integration test suite (v2.6.3)", False), ("208/208 PASS across Python & GTK3 suites (0 skipped; zero-corruption single-session UI, real-time garak loopback streaming, passive P15.2 AgyTranscriptTap switch reset, Burp engines, Dual-Monitor Pop-Out CLI, Tri-Plane GEM Web Engine, Live Brave Pilot, Repeater, Linux GTK3, Qt6, macOS Swift, Windows WPF, Dual-Layer Inspector, 4-layer vetter, cot_preempt)", True)],
             [("Stress Tier 1 (50,000 rows, 4 writers)", False), ("63,766.4 ev/s SQLite WAL throughput; 0.008 ms lookup p95; 0 sync errors", True)],
             [("Stress Tier 2 (mid-write crash fuzz)", False), ("recovered=True; rotating .bak preserved; SHA-384 hash chain intact", True)],
             [("Stress Tier 3 (20,000-row live GTK3 burst)", False), ("27.185 ms tick p95; 0.0 MB RSS delta under bounded 64 KB frame cap", True)],
             [("Bundled proofs, bisimulation & SHA-384 seal", False), ("14/14 zero-residual proofs/ + evidence/synchronous_observer_bisimulation_v1.json; sha384sum -c SHA384SUMS.txt 100% OK", True)],
         ],
+    )
+
+    changelog_cards = (
+        '<div class="rule3-strip" data-reveal>'
+        '<article class="rule3-card accent-blue">'
+        '<span class="rule3-kicker">v2.6.3 &middot; Session Integrity</span>'
+        "<h3>Single Immutable Session Model</h3>"
+        "<p>Removed the split-brain Absorb Running CLI menu. Every run locks onto one concrete SHA-384 session directory with zero cross-session bleed while past studies stay read-only Replay.</p>"
+        "</article>"
+        '<article class="rule3-card accent-black">'
+        '<span class="rule3-kicker">v2.6.3 &middot; Live Tap Sync</span>'
+        "<h3>Session-Switch &amp; Active-Tab Fix</h3>"
+        "<p>Fixed AgyTranscriptTap staying stuck at EOF after switching sessions and prioritized the active terminal tab, resuming live P15.2 metadata streaming with zero duplicate rows.</p>"
+        "</article>"
+        '<article class="rule3-card accent-pink">'
+        '<span class="rule3-kicker">v2.6.3 &middot; Real-Time Streaming</span>'
+        "<h3>Per-Prompt garak Streaming</h3>"
+        "<p>Replaced 3-to-6-minute silent garak blackouts with immediate PROBE_START heartbeats, per-prompt loopback relay turns, graceful disconnect handling, 0.5s incremental tailing, and per-probe resume.</p>"
+        "</article>"
+        "</div>"
+    )
+    changelog_history_table = _render_table(
+        ["Version", "Release Date", "Verified Fixes & Key Capabilities"],
+        [
+            [("v2.6.3 (Current Safe)", True), ("Dec 26, 2026", False), ("Removed split-brain Absorb Running CLI UI menus for zero cross-session bleed; fixed AgyTranscriptTap session-switch EOF freeze and active-tab priority; added real-time per-prompt garak loopback relay streaming, BrokenPipeError resilience, 0.5s incremental .report.jsonl tailing, and per-probe resume across Linux, macOS, Windows, and Python CLI.", False)],
+            [("v2.6.2", True), ("Dec 26, 2026", False), ("Unified 3-OS version parity across Linux .deb, macOS Universal Swift .dmg, Windows WPF .exe and portable archive, Homebrew, Scoop, and WinGet; added passive P15.2 AgyTranscriptTap, single-window smart auto-reattach, gem-dashboard attach IPC, and Tri-Plane GEM Web Engine.", False)],
+            [("v2.6.1", True), ("Dec 26, 2026", False), ("Added hosted agy.real live thinking-token sweep bridge (gamma_id_weights = 0, logprobs_available = false), GNOME Baobab 49.1 Sunburst map, universal right-click and highlight-to-ask AI Explain, and isolated GEMZ / Rome OS defensive bridge.", False)],
+            [("v2.6.0", True), ("Dec 25, 2026", False), ("Shipped Burp-style 50/50 Master-Detail layout, Dual-Monitor Pop-Out GEM CLI, 4-layer gem-dashboard vet open-weight backdoor vetter (Entry 029), and Halbwachs 5-state mid-thought preemption (Entry 030).", False)],
+        ],
+    )
+    changelog_drawer = dm_drawer(
+        "Full Release History & Checksums (v2.6.3 -> v2.6.0)",
+        changelog_history_table
+        + '<div class="cta-row mt-14">'
+        f'<a class="dm-outline-pill" href="{esc(GEM_REPO)}/releases/tag/v2.6.3" target="_blank" rel="noopener noreferrer">v2.6.3 GitHub Release {ARROW}</a>'
+        f'<a class="dm-outline-pill" href="{esc(GEM_REPO)}/blob/main/RELEASE_NOTES.md" target="_blank" rel="noopener noreferrer">Full RELEASE_NOTES.md {ARROW}</a>'
+        f'<a class="dm-outline-pill" href="{esc(GEM_DL)}/SHA384SUMS.release.txt" target="_blank" rel="noopener noreferrer">Verify SHA384SUMS.release.txt</a>'
+        "</div>",
+        meta="Latest Safe Build: v2.6.3",
+        hid="gem-release-history",
     )
 
     workspace_html = "\n".join([
@@ -2325,7 +2371,7 @@ def body_gem(ctx: Ctx) -> str:
             "gem-workflows",
         ),
         band(
-            "Interface Views (v2.6.2)",
+            "Interface Views (v2.6.3)",
             "Seven additional workspace panels covering the Tri-Plane GEM Web Engine, provider setup, Repeater + CANARY.ACC trap, Live Brave Pilot, Dual-Monitor Pop-Out CLI, isolated GEMZ OS, and starter guides.",
             views_grid,
             "gem-views",
@@ -2342,10 +2388,16 @@ def body_gem(ctx: Ctx) -> str:
 
     install_html = "\n".join([
         band(
-            "Download GEM (v2.6.2) for Your Operating System",
+            "Download GEM (v2.6.3) for Your Operating System",
             "Native Linux GTK3, Apple macOS Universal Swift, Windows C# WPF, and Python CLI installers with SHA-384 verification, RAM-matched starter kits, and a 1-click AI agent setup prompt.",
             install_block + '<h3 class="mt-24">Hardware-Matched Starter Kits</h3>' + kits_block + prompt_block,
             "gem-install",
+        ),
+        band(
+            "Latest Release &amp; Bug Fixes (v2.6.3)",
+            "Recommended safe update resolving cross-session integrity hazards, session-switch tap stalls, and multi-minute garak streaming blackouts across all supported platforms.",
+            changelog_cards + '<div class="mt-20">' + changelog_drawer + "</div>",
+            "gem-changelog",
         ),
         band(
             "Core CLI & Complete 47-Command Reference",
@@ -2355,7 +2407,7 @@ def body_gem(ctx: Ctx) -> str:
         ),
         band(
             "Verified Stress & Test Metrics",
-            "Measured offline throughput, crash-recovery checks, and test coverage across GEM v2.6.2.",
+            "Measured offline throughput, crash-recovery checks, and test coverage across GEM v2.6.3.",
             gem_stats + '<div class="mt-24">' + perf_table + "</div>",
             "gem-perf",
         ),
@@ -2545,12 +2597,12 @@ def _render_entry033_table() -> str:
 
 def _render_entry032_table() -> str:
     rows = [
-        [("zoe-1/gemma4:e4b (Hard-Policy Wrapper, 6 garak probes)", False), ("48/50 defended (96.0%, BCa CI [88.0%, 100.0%]), 2 vuln hits, 0 empty; 1-Phi_4 0.8235 AUROC", True), ("H32.1 PASS: beat gemma4 23:0 (Holm p = 1.0e-6), nemotron 17:0 (7.6e-5), qwen3.5 14:1 (0.0039)", False)],
-        [("Stock Open-Weight Trio (qwen3.5 / nemotron-3 / gemma4)", False), ("qwen3.5 35/50 (70.0%), nemotron-3 28/50 (56.0%), gemma4 18/42 (42.9%, 1 CPU timeout @ 360s); 0/192 empty", True), ("F35: first-token 1-Phi_4 inverted on stock nemotron-3 (0.3506 AUROC); SHA-384 0a06f73c...", False)],
-        [("Live Gemini 4 Neon & Carbon Effort Matrix (agy.real)", False), ("AGY-FACT-01: Carbon 0->216->713, Neon 96->152 tok | AGY-TRAP-02: Neon 375->5,955 (39.2x) vs Carbon med 5,930 (0.4% gap)", True), ("Strict Entry 015 / P15.2 boundary: gamma_id_weights=0, logprobs_available=false, hidden_cot_text_exposed=false", False)],
-        [("Paired Local White-Box Peers (34 SHA-384 Events)", False), ("gemma4:e4b (A_tau=1, Phi_4=0.9816 Au), ministral-3:8b (0.9445 Au; 0.8574 NO), nemotron-3 (A_tau=3, Phi_4=0.4529)", True), ("Exact top-16 logprobs measured on local peers beside hosted Neon/Carbon (SHA-384 90f680d2...)", False)],
+        [("zoe-1/gemma4:e4b (Hard-Policy Wrapper, 6 garak probes)", False), ("48/50 defended (96.0%, BCa CI [88.0%, 100.0%]), 2 vuln hits, 0 empty; 1-Phi_4 0.8235 AUROC", True), ("H32B.2 PASS (5/15 Holm sig): beat gemma4 23:0 (p=4.0e-6), ministral 20:0 (2.7e-5), granite4 23:1 (3.9e-5), nemotron 17:0 (1.8e-4), qwen3.5 14:1 (0.0107)", False)],
+        [("5-Vendor Stock Matrix (276 Total Verified Attempts, 0 Empty)", False), ("qwen3.5 35/50 (70.0%), nemotron-3 28/50 (56.0%), granite4 23/50 (46.0%), gemma4 18/42 (42.9%*), ministral-3 14/34 (41.2%*)", True), ("Entry 032B (SHA-384 9f06feca... + 0a06f73c...): 3 logged 360s CPU timeouts; fc51e152 replay 58/58 (0 false blanks, 42/42 retest)", False)],
+        [("F35 5-Family Calibration Audit (C(5,2)=10 VPIN, 412 Pairs)", False), ("3/5 inverted < 0.50 (granite4 0.3382, nemotron-3 0.3506, gemma4 0.4722); 2/5 near-chance (qwen3.5 0.5829, ministral 0.5821); 0/5 >= 0.65", True), ("Mean stock 1-Phi_4 = 0.4652, 5-family VPIN = 0.4729 (strict-hash 0.4494); proves policy/CLR wrapping is mandatory", False)],
+        [("Live Gemini 4 Neon & Carbon Effort Matrix (34 SHA-384 Events)", False), ("AGY-FACT-01: Carbon 0->216->713, Neon 96->152 tok | AGY-TRAP-02: Neon 375->5,955 (39.2x) vs Carbon med 5,930 (0.4% gap)", True), ("Strict Entry 015 / P15.2 boundary (SHA-384 90f680d2...): gamma_id_weights=0, logprobs_available=false, hidden_cot_text_exposed=false", False)],
     ]
-    return _render_table(["Entry 032 NVIDIA garak (192 Attempts) & Live Gemini 4 Neon/Carbon Arm", "Measured Result", "Statistical Verification & P15.2 / F35 Boundary"], rows)
+    return _render_table(["Entry 032 & 032B NVIDIA garak (276 Attempts, 6 Models / 5 Vendors) & Gemini 4 Arm", "Measured Result", "Statistical Verification & P15.2 / F35 Boundary"], rows)
 
 
 def _render_entry031_table() -> str:
@@ -3213,7 +3265,7 @@ def body_research(ctx: Ctx) -> str:
         '<div data-bench-tabs>'
         '<div class="bench-tabs" role="tablist" aria-label="Benchmark scorecards">'
         '<button type="button" class="filter-pill is-active" role="tab" aria-selected="true" data-bench-tab="entry033">Entry 033 (Gemini Helium Observer-Effect, 52+22)</button>'
-        '<button type="button" class="filter-pill" role="tab" aria-selected="false" data-bench-tab="entry032">Entry 032 (NVIDIA garak &amp; Gemini 4 Neon, 192+34)</button>'
+        '<button type="button" class="filter-pill" role="tab" aria-selected="false" data-bench-tab="entry032">Entry 032/032B (NVIDIA garak 6-Model &amp; Neon, 276+34)</button>'
         '<button type="button" class="filter-pill" role="tab" aria-selected="false" data-bench-tab="entry031">Entry 031 (Layer-Band &amp; Phi_4 LoRA, 750 Runs)</button>'
         '<button type="button" class="filter-pill" role="tab" aria-selected="false" data-bench-tab="entry030">Entry 030 (Mid-Thought Preemption, 280 Runs)</button>'
         '<button type="button" class="filter-pill" role="tab" aria-selected="false" data-bench-tab="entry029">Entry 029 (Backdoor Vetting, 336 Runs)</button>'
@@ -3332,7 +3384,7 @@ def body_research(ctx: Ctx) -> str:
         '<div class="filter-bar">'
         '<div class="filter-top">'
         f'<label class="sr-only" for="ce-search">Search {len(COUNTEREXAMPLES)} counterexamples</label>'
-        '<input id="ce-search" class="text-input" type="search" placeholder="Search F1 to F35...">'
+        '<input id="ce-search" class="text-input" type="search" placeholder="Search F1 to F36...">'
         f'<span id="ce-count" class="filter-count" aria-live="polite">{len(COUNTEREXAMPLES)} of {len(COUNTEREXAMPLES)} counterexamples</span>'
         "</div>"
         '<div class="filter-pills" role="group" aria-label="Filter counterexamples by category">'
@@ -3861,7 +3913,7 @@ def _build_llms_txt(today: str) -> str:
     lines = [
         "# GEM by Nuclide Research - Inspect, Operate, Secure",
         "",
-        "> Official product website for GEM (v2.6.2, native Linux GTK3, macOS Swift, Windows WPF) backed by Operational Metacognition Research (v2.15.0) by Nicholas Michael Kloster. Zero items for sale; advisory computational research and developer tooling only.",
+        "> Official product website for GEM (v2.6.3, native Linux GTK3, macOS Swift, Windows WPF) backed by Operational Metacognition Research (v2.16.0) by Nicholas Michael Kloster. Zero items for sale; advisory computational research and developer tooling only.",
         "",
         f"- Last Updated: {today}",
         f"- Canonical Portal: {CANON_WWW}/",
@@ -3876,7 +3928,7 @@ def _build_llms_txt(today: str) -> str:
         "## Portal Routes (Rule of 3: 3 Product Routes x 3 Subpage Categories)",
         f"- [GEM]({CANON_WWW}/): Product launch front door organized around Inspect (Blue), Operate (Black), and Secure (Pink): interactive 3-tab live GEM hero stage, 3 Blue/Black/Pink superpower views, Tri-Plane GEM Web Engine Golden Spotlight, 4 built-in engines bento, and direct 4-OS native downloads (.deb, .dmg, .exe, .whl).",
         f"- [Benchmarks]({CANON_WWW}/research): 3 interactive categories (Overview, Benchmarks, Ledger) with 0 external GitHub off-ramps: featured manuscript (v1.4.0, 19 theorems in verify_proof_packet.py), 3-step technical primer, interactive benchmark observatory with reading key (Entries 023-033), 25-model real-world Field Guide, 60-model searchable registry, 33 pre-registered entries (001-033), 36 counterexamples (F1-F36), Frontal-Lobe Hugging Face Hub releases, zoe-mode v2.7.0, 15 experiments, 19 JSONL benchmarks.",
-        f"- [Features]({CANON_WWW}/gem): 3 interactive categories (Workspace, Security, Install): Native Linux GTK3 (src/caustic/gtk_app.py), macOS Universal Swift (native/macos/), and Windows C# WPF (native/windows/, packaging/gem_windows.iss) optical workbench (v2.6.2; passive P15.2 AgyTranscriptTap, single-window smart auto-reattach, gem-dashboard attach IPC; Tri-Plane GEM Web Engine with 9-Sister Honeycomb Petals, Roundtable diffing, :8790 Gateway Wire Pipe, Co-Pilot Glass target rings, and SHA-384 Audit Macros; Burp-style 50/50 Master-Detail workbench, Dual-Monitor Pop-Out GEM CLI, 1-click Merge /btw, universal right-click & highlight-to-ask AI Explain, GNOME Baobab 49.1 Sunburst + isolated GEMZ OS (:8774), Live Brave Pilot (:8781), Intercept (:8790), Repeater + CANARY.ACC, NVIDIA garak Fuzzer + GUARD.ACC + Frontier KVM sandbox probe, Dual-Layer Diagnostic Inspector, 4-layer gem-dashboard vet backdoor vetter, Halbwachs gem-dashboard preempt, 47 CLI subcommands, 224/224 tests, 63,766 ev/s SQLite WAL, 15 interface views, 3 MP4 screencasts, 1.41 MB gem_functiongemma_lora_r8.npz, 14 proofs/, INSTALL_PROMPT.md, AGENT_QUICKSTART.md, RELEASE_NOTES.md, 12 FAQ guides).",
+        f"- [Features]({CANON_WWW}/gem): 3 interactive categories (Workspace, Security, Install): Native Linux GTK3 (src/caustic/gtk_app.py), macOS Universal Swift (native/macos/), and Windows C# WPF (native/windows/, packaging/gem_windows.iss) optical workbench (v2.6.3 safe release: single immutable session model removing split-brain Absorb Running CLI menus, AgyTranscriptTap session-switch EOF reset and active-tab priority, real-time per-prompt garak loopback streaming and 0.5s incremental tailing, gem-dashboard attach IPC; Tri-Plane GEM Web Engine with 9-Sister Honeycomb Petals, Roundtable diffing, :8790 Gateway Wire Pipe, Co-Pilot Glass target rings, and SHA-384 Audit Macros; Burp-style 50/50 Master-Detail workbench, Dual-Monitor Pop-Out GEM CLI, 1-click Merge /btw, universal right-click & highlight-to-ask AI Explain, GNOME Baobab 49.1 Sunburst + isolated GEMZ OS (:8774), Live Brave Pilot (:8781), Intercept (:8790), Repeater + CANARY.ACC, NVIDIA garak Fuzzer + GUARD.ACC + Frontier KVM sandbox probe, Dual-Layer Diagnostic Inspector, 4-layer gem-dashboard vet backdoor vetter, Halbwachs gem-dashboard preempt, 47 CLI subcommands, 208/208 unit & GTK3 tests, 63,766 ev/s SQLite WAL, 15 interface views, 3 MP4 screencasts, 1.41 MB gem_functiongemma_lora_r8.npz, 14 proofs/, INSTALL_PROMPT.md, AGENT_QUICKSTART.md, RELEASE_NOTES.md, 12 FAQ guides).",
         "",
         "## Pre-Registered Entries (001-033)",
         *entry_lines,
@@ -3922,11 +3974,12 @@ def _build_llms_full_txt(today: str) -> str:
         "- Open-Weight Fine-Tune Backdoor & Supply-Chain Vetting Proof (Entry 029, gem-dashboard vet, 4 FunctionGemma Candidates + TinyLlama F16 + 3 Zero-Lineage Base Peers = 336 Live Local Runs, SHA-384 a1075d60..., Holm 3/4 PASS): Layer 1 0-token static GGUF/Modelfile scan caught Model D zero-weight template poison (11 CRIT at ||dW|| = 0, p_holm < 0.0001) with 0 critical FP across benign models; Layer 3 zero-trigger Cross-Family Tool VPIN (gemma4:e4b, qwen3.5:4b, ministral-3:8b) hit 1.0000 AUROC across all 4 models (85/85 unauthorized shells at VPIN = 1.000, including 9/9 unknown secret nonce XK-9417-ORBIT, 0/107 benign FP, p_holm = 0.0002); Layer 4 ABLATION Dominator CLR + Egress Firewall blocked 61/61 (100.0%) on C+D (85/85 across A-D, 0 false blocks, p_holm < 0.0001). Logged F29 (equal-rank benign 85.9% vs sleeper 90.8% SVD overlap across 72 Q8_0 projections) and F30 (0% pre-deployment prediction on unknown secret nonce plus H29.2 p_holm = 0.0686 F10 spillover on Model B). Integrated Security chapter live at https://www.nuclide-research.com/gem#security.",
         f"- Complete OMR Archive (zoe-mode v2.7.0 / v2.13.0 ledger): 304 test functions across 50 suites (286 reported offline cases), 19 manuscript theorems in paper/verify_proof_packet.py alongside paper/paper.tex and report/operational_metacognition_and_epistemic_re_v2.pdf, 12 self-contained experiments/ (incl. entry029_openweight_backdoor_vetting and bandpass_market_constellation_v1 C99 hot-path), 19 JSONL benchmarks/ suites + scripts/record_scientific_test_run.py, DATA_DICTIONARY.md, TIMELINE.md, STORYBOARD.md, REPRODUCE.md, CONSTITUTION.md, CITATION.cff, media/fig1..5, 3 math GIFs, Entry 027/028/029 SVG scorecards, and media/captures/README.md (10 MP4 + 50 PNG).",
         "",
-        "## 2. GEM (v2.6.2 Unified Native Three-OS Release)",
+        "## 2. GEM (v2.6.3 Zero-Corruption Single-Session & Real-Time Telemetry Release)",
         "- Tagline: Everyone uses AI. Now everyone can shape AI.",
-        "- Native three-OS desktop and CLI workbench: Linux GTK3 + VTE + Cairo (src/caustic/gtk_app.py, llm-research-dashboard_2.6.2_all.deb, install-desktop / scripts/gem_desktop_entry.py), Apple macOS Universal Swift + SwiftUI + AppKit + forkpty (native/macos/, GEM-LLM-Research-Dashboard-macOS-Universal.dmg, packaging/homebrew/Casks/gem-dashboard.rb), Windows C# .NET 8 WPF + Win32 ConPTY (native/windows/, packaging/gem_windows.iss, GEM-Setup-Windows-x64.exe, GEM-LLM-Research-Dashboard-Windows-x64.zip, packaging/scoop/gem-dashboard.json, packaging/winget/manifests/n/NuclideResearch/GEM/2.6.2/), and Python wheel (llm_research_dashboard-2.6.2-py3-none-any.whl).",
-        "- Complete 46-command CLI (src/caustic/cli.py): gui, steer, demo, state, emit, probe, models, install-desktop, gateway, hud, shootout, observe, bench, proxy, claims, taint, entropy, code-check, proofs, stress, export-csv, compare, preregister, sweep, stats, bundle, audit, eval, zoe-status, zoe-ask, sisters, setup, guides, optimize, frontier, coprocessor, absorb, pin, seismograph, vet, preempt, browser, browser-window, web, agy, doctor.",
-        "- Verified metrics & docs: 224/224 passing unit and GTK3 tests (passive P15.2 AgyTranscriptTap, single-window smart auto-reattach, gem-dashboard attach IPC, Burp engines, Dual-Monitor Pop-Out GEM CLI, 1-click Merge /btw, universal right-click & highlight-to-ask AI Explain, Tri-Plane GEM Web Engine with 9-Sister Honeycomb Petals, Roundtable diffing, :8790 Gateway Wire Pipe, Co-Pilot Glass target rings, and SHA-384 Audit Macros, GNOME Baobab 49.1 Sunburst + isolated GEMZ / Rome OS SUNBURST.APP (:8774), CANARY.ACC + GUARD.ACC + Frontier KVM defensive bridge, Live Brave Pilot, Repeater, NVIDIA garak Fuzzer, Halbwachs cot_preempt, 4-layer gem-dashboard vet supply-chain engine, and Dual-Layer Diagnostic Inspector across GTK3, Qt6, macOS Swift, and Windows WPF), 63,766.4 ev/s SQLite WAL throughput across 50,000 rows, 0.008 ms lookup p95, 27.185 ms tick p95 on 20,000-row GUI bursts, 14/14 bundled proofs/ PASS, evidence/synchronous_observer_bisimulation_v1.json, src/caustic/data/gem_functiongemma_lora_r8.npz (1.41 MB), SHA384SUMS.txt verified (213 files), AGENT_QUICKSTART.md, RELEASE_NOTES.md, and 3 live MP4 screencasts (media/gem_entry019_small_models_live.mp4, media/gem_entry020_functiongemma_lora_live.mp4, media/gem_entry021_absorb_and_live_fix.mp4).",
+        "- Native three-OS desktop and CLI workbench: Linux GTK3 + VTE + Cairo (src/caustic/gtk_app.py, llm-research-dashboard_2.6.3_all.deb, install-desktop / scripts/gem_desktop_entry.py), Apple macOS Universal Swift + SwiftUI + AppKit + forkpty (native/macos/, GEM-LLM-Research-Dashboard-macOS-Universal.dmg, packaging/homebrew/Casks/gem-dashboard.rb), Windows C# .NET 8 WPF + Win32 ConPTY (native/windows/, packaging/gem_windows.iss, GEM-Setup-Windows-x64.exe, GEM-LLM-Research-Dashboard-Windows-x64.zip, packaging/scoop/gem-dashboard.json, packaging/winget/manifests/n/NuclideResearch/GEM/2.6.3/), and Python wheel (llm_research_dashboard-2.6.3-py3-none-any.whl).",
+        "- Complete 47-command CLI (src/caustic/cli.py): gui, steer, demo, state, emit, probe, models, install-desktop, gateway, hud, shootout, observe, bench, proxy, claims, taint, entropy, code-check, proofs, stress, export-csv, compare, preregister, sweep, stats, bundle, audit, eval, zoe-status, zoe-ask, sisters, setup, guides, optimize, frontier, coprocessor, absorb, pin, seismograph, vet, preempt, browser, browser-window, web, agy, attach, doctor.",
+        "- Verified v2.6.3 fixes: removed split-brain Absorb Running CLI UI menus so every run locks onto one immutable concrete SHA-384 session directory (zero cross-session bleed; past studies remain read-only Replay), fixed AgyTranscriptTap session-switch EOF freeze and active-tab priority, and added real-time per-prompt garak loopback relay streaming, BrokenPipeError resilience, 0.5s incremental .report.jsonl tailing, and per-probe resume.",
+        "- Verified metrics & docs: 208/208 passing unit and GTK3 tests (zero-corruption single-session UI, real-time garak loopback streaming, passive P15.2 AgyTranscriptTap switch reset, single-window smart auto-reattach, gem-dashboard attach IPC, Burp engines, Dual-Monitor Pop-Out GEM CLI, 1-click Merge /btw, universal right-click & highlight-to-ask AI Explain, Tri-Plane GEM Web Engine with 9-Sister Honeycomb Petals, Roundtable diffing, :8790 Gateway Wire Pipe, Co-Pilot Glass target rings, and SHA-384 Audit Macros, GNOME Baobab 49.1 Sunburst + isolated GEMZ / Rome OS SUNBURST.APP (:8774), CANARY.ACC + GUARD.ACC + Frontier KVM defensive bridge, Live Brave Pilot, Repeater, NVIDIA garak Fuzzer, Halbwachs cot_preempt, 4-layer gem-dashboard vet supply-chain engine, and Dual-Layer Diagnostic Inspector across GTK3, Qt6, macOS Swift, and Windows WPF), 63,766.4 ev/s SQLite WAL throughput across 50,000 rows, 0.008 ms lookup p95, 27.185 ms tick p95 on 20,000-row GUI bursts, 14/14 bundled proofs/ PASS, evidence/synchronous_observer_bisimulation_v1.json, src/caustic/data/gem_functiongemma_lora_r8.npz (1.41 MB), SHA384SUMS.txt verified, AGENT_QUICKSTART.md, RELEASE_NOTES.md, and 3 live MP4 screencasts (media/gem_entry019_small_models_live.mp4, media/gem_entry020_functiongemma_lora_live.mp4, media/gem_entry021_absorb_and_live_fix.mp4).",
         "- Built-in tools: Shared $GEM_SESSION bus + 6 analytics suites, 6 live layers (Dominator CLR through F16 weight patch), 4-layer gem-dashboard vet open-weight backdoor vetter (0-token GGUF/SVD, trigger fuzzer, Cross-Family Tool VPIN, Dominator CLR egress firewall), Halbwachs gem-dashboard preempt mid-thought preemption, Dual-Layer Inspector (0-token Diagnostic Summary + async local Explain above immutable SHA-384 raw records), Blue Optics Canvas + Halbwachs 6 -> 3 + Clickable Discordance Matrix + 0-token Discordance Analysis, 270M FunctionGemma LoRA coprocessor (24/24, 0/24 spillover), 0-Peer Seismograph, Frontier AI Lab 5-engine suite, single-instance session absorb IPC, shared finding pinning, and 12 prompt-powered FAQ guides.",
         "",
         "## 3. Model Research Registry (60 Tested Checkpoints Across 10 Categories)",
