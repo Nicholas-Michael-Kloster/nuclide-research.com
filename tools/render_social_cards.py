@@ -431,7 +431,7 @@ def _build_home_html(font_uri: str, shot_uri: str) -> str:
         <div class="brand-row">
           {_gem_emblem_svg(34)}
           <span class="brand-name">Nuclide Research</span>
-          <span class="route-tag">GEM v2.6.4 · Bicameral OS</span>
+          <span class="route-tag">GEM v2.7.0 · Bicameral OS</span>
         </div>
         <div class="copy-stack">
           <h1 class="gem-h1">GEM</h1>
@@ -452,7 +452,7 @@ def _build_home_html(font_uri: str, shot_uri: str) -> str:
         <div class="stage-frame">
           <div class="frame-chrome">
             <div class="frame-bars"><span class="bar-b"></span><span class="bar-k"></span><span class="bar-p"></span></div>
-            <span class="frame-title">GEM v2.6.4 · Shared Agent Terminal + Caustic Optics</span>
+            <span class="frame-title">GEM v2.7.0 · Shared Agent Terminal + Caustic Optics</span>
           </div>
           <div class="frame-media">
             <img src="{shot_uri}" alt="">
@@ -475,15 +475,15 @@ def _build_research_html(font_uri: str, art_uri: str) -> str:
         <div class="brand-row">
           {_gem_emblem_svg(34)}
           <span class="brand-name">Nuclide Research</span>
-          <span class="route-tag">GEM Benchmarks · v2.20</span>
+          <span class="route-tag">GEM Benchmarks · v2.21</span>
         </div>
         <div class="copy-stack">
           <h1>Benchmarks &amp; Proofs</h1>
-          <div class="motto"><span class="blue">73 SymPy Proofs</span> <span class="amp">&middot;</span> <span class="pink">60 Tested Models</span></div>
-          <p class="dek">Pre-registered verification behind GEM: 37 SHA-384 sealed studies (001-037) and 40 logged counterexamples (F1-F40) across PTQ cliffs, HF attestation, garak, Gemini 4 Quartet, and edge ONNX.</p>
+          <div class="motto"><span class="blue">76 SymPy Proofs</span> <span class="amp">&middot;</span> <span class="pink">60 Tested Models</span></div>
+          <p class="dek">Pre-registered verification behind GEM: 38 SHA-384 sealed studies (001-038) and 41 logged counterexamples (F1-F41) across PTQ cliffs, F40a/F40b mitigation, silicon isolation, RRR sleep, and HF attestation.</p>
           <div class="chips">
             <span class="chip"><span class="dot dot-blue"></span>1,080-Run PTQ Audit</span>
-            <span class="chip"><span class="dot dot-white"></span>F1-F40 Logged Limits</span>
+            <span class="chip"><span class="dot dot-white"></span>F1-F41 Logged Limits</span>
             <span class="chip"><span class="dot dot-pink"></span>1.0000 Backdoor AUROC</span>
           </div>
         </div>
@@ -496,7 +496,7 @@ def _build_research_html(font_uri: str, art_uri: str) -> str:
         <div class="stage-frame">
           <div class="frame-chrome">
             <div class="frame-bars"><span class="bar-b"></span><span class="bar-k"></span><span class="bar-p"></span></div>
-            <span class="frame-title">VERIFIED RECORD BEHIND GEM · ENTRIES 001-037</span>
+            <span class="frame-title">VERIFIED RECORD BEHIND GEM · ENTRIES 001-038</span>
           </div>
           <div class="res-art-top">
             <img src="{art_uri}" alt="">
@@ -504,10 +504,10 @@ def _build_research_html(font_uri: str, art_uri: str) -> str:
           <div class="res-proof-rows">
             <div class="proof-row row-pink">
               <div class="proof-label">
-                <span class="proof-kicker">Entry 037 · PTQ Calibration Cliffs</span>
-                <span class="proof-name">18 Checkpoints · Dense/SSM/PLE (1,080)</span>
+                <span class="proof-kicker">Entry 038 · F40 Mitigation &amp; RRR Sleep</span>
+                <span class="proof-name">Cross-Family D_JS · Pareto 3-&gt;0 · 0.38 us</span>
               </div>
-              <span class="proof-val">4b/8b/16b</span>
+              <span class="proof-val">0.9538 AUROC</span>
             </div>
             <div class="proof-row row-blue">
               <div class="proof-label">
@@ -538,7 +538,7 @@ def _build_gem_html(font_uri: str, shot_uri: str, vet_uri: str) -> str:
         <div class="brand-row">
           {_gem_emblem_svg(34)}
           <span class="brand-name">Nuclide Research</span>
-          <span class="route-tag">GEM v2.6.4</span>
+          <span class="route-tag">GEM v2.7.0</span>
         </div>
         <div class="copy-stack">
           <h1 class="gem-h1">GEM Features</h1>
@@ -608,21 +608,21 @@ def _build_bicameral_os_html(font_uri: str, shot_uri: str) -> str:
         <div class="brand-row">
           {_gem_emblem_svg(34)}
           <span class="brand-name">Nuclide Research</span>
-          <span class="route-tag">10-Pillar Bicameral OS</span>
+          <span class="route-tag">GEM v2.7.0 · Bicameral OS</span>
         </div>
         <div class="copy-stack">
           <h1>Bicameral GEM OS</h1>
-          <div class="motto"><span class="blue">25 us C99 Gate</span> <span class="amp">&middot;</span> <span class="pink">12 Models · 0 Swap</span></div>
-          <p class="dek">Local models propose OS calls while a zero-heap C99 hardware-interlock gate checks taint, deadlock cycles, and output certainty before execution on an Intel Core i5 laptop.</p>
+          <div class="motto"><span class="blue">0.38 us C99 Gate</span> <span class="amp">&middot;</span> <span class="pink">12 Models · 0 Swap</span></div>
+          <p class="dek">Local models propose OS calls while a zero-heap C99 hardware-interlock gate checks taint, deadlock cycles, and cross-family divergence before execution. Try in 60s via gem-dashboard os-llm --quickstart.</p>
           <div class="chips">
-            <span class="chip"><span class="dot dot-blue"></span>24 Capabilities (Draughts)</span>
-            <span class="chip"><span class="dot dot-white"></span>Core-0 VT-x KVM</span>
-            <span class="chip"><span class="dot dot-pink"></span>0/1,000 Lockstep Drift</span>
+            <span class="chip"><span class="dot dot-blue"></span>11 C99 Kernels (ASan OK)</span>
+            <span class="chip"><span class="dot dot-white"></span>24 Capabilities (Draughts)</span>
+            <span class="chip"><span class="dot dot-pink"></span>77 CLI · 418/418 PASS</span>
           </div>
         </div>
         <div class="domain-bar">
           <span class="domain-host">nuclide-research.com/gem/bicameral-os</span>
-          <span>i5-1145G7 · 348/348 PASS</span>
+          <span>i5-1145G7 · 6-Thm Preprint</span>
         </div>
       </div>
       <div class="right-col">
@@ -635,10 +635,10 @@ def _build_bicameral_os_html(font_uri: str, shot_uri: str) -> str:
             <div class="res-proof-rows">
               <div class="proof-row row-blue">
                 <div class="proof-label">
-                  <span class="proof-kicker">Core 3 · Zero-Heap C99 SHA-NI Gate</span>
+                  <span class="proof-kicker">Core 3 · Zero-Heap C99 Gate (25.4 us Full)</span>
                   <span class="proof-name">Halbwachs + CERN FFTV + FlexOS ISR/ASR</span>
                 </div>
-                <span class="proof-val">25.43 us</span>
+                <span class="proof-val">0.385 us</span>
               </div>
               <div class="proof-row row-pink">
                 <div class="proof-label">

@@ -254,8 +254,8 @@ test("First-party /media/* edge routes strictly allowlist screenshots, art, and 
 
 test("Upstream version query forwarding cache-busts warm Cloudflare PoPs while rejecting unsafe tokens", () => {
   const base = "https://raw.githubusercontent.com/Nicholas-Michael-Kloster/nuclide-research.com/main/og-image-1200x630.png";
-  assert.equal(SOCIAL_CARD_VERSION, "20261227a");
-  assert.equal(appendVersionQuery(base, "20261227a", SOCIAL_CARD_VERSION), `${base}?v=20261227a`);
+  assert.equal(SOCIAL_CARD_VERSION, "20261227b");
+  assert.equal(appendVersionQuery(base, "20261227b", SOCIAL_CARD_VERSION), `${base}?v=20261227b`);
   assert.equal(appendVersionQuery(base, null, SOCIAL_CARD_VERSION), `${base}?v=${SOCIAL_CARD_VERSION}`);
   assert.equal(appendVersionQuery(base, "../bad&x=1", SOCIAL_CARD_VERSION), `${base}?v=${SOCIAL_CARD_VERSION}`);
   assert.equal(appendVersionQuery(base, "bad token", ""), base);
@@ -268,6 +268,7 @@ test("First-party claim deep-link routes serve bespoke 1200x630 social cards wit
 
   for (const [reqPath, expectedParent, expectedImg] of [
     ["/gem/bicameral-os", "/gem", "/og-bicameral-os-1200x630.png"],
+    ["/research/entry-038", "/research", "/og-research-1200x630.png"],
     ["/research/entry-037", "/research", "/og-entry037-1200x630.png"],
     ["/research/ptq-audit", "/research", "/og-entry037-1200x630.png"],
     ["/gem/security", "/gem", "/og-gem-1200x630.png"],

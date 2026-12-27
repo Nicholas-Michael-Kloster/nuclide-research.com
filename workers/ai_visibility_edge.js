@@ -16,7 +16,7 @@
 export const INDEXNOW_KEY = "nuclide-indexnow-2026-4a9c7e1b8f0d";
 export const OMR_MIRROR_ORIGIN = "https://omr.nuclide-research.com";
 export const WWW_ORIGIN = "https://www.nuclide-research.com";
-export const SOCIAL_CARD_VERSION = "20261227a";
+export const SOCIAL_CARD_VERSION = "20261227b";
 export const SAFE_VERSION_RE = /^[a-z0-9._-]{1,32}$/i;
 export const DEFAULT_STATIC_MIRROR =
   "https://raw.githubusercontent.com/Nicholas-Michael-Kloster/nuclide-research.com/main";
@@ -109,31 +109,31 @@ const SCRIPT_CLOSE_RE = new RegExp("<" + "/script", "gi");
 
 export const ROUTE_SOCIAL_META = Object.freeze({
   "/": Object.freeze({
-    title: "GEM by Nuclide Research | Inspect, Operate, Secure",
+    title: "GEM v2.7.0 by Nuclide Research | Inspect, Operate, Secure",
     description:
-      "Local desktop workbench and 10-pillar Bicameral OS: live output optics, 25 us C99 safety gate, :8790 prompt interception, 4-layer backdoor vetting, 60 CLI commands, and 348/348 passing tests.",
+      "Local desktop workbench and Bicameral Synchronous OS: 0.38 us Core-3 C99 safety gate, 11 ASan-verified kernels, 77 CLI commands, 418/418 passing tests, and 60-second gem-dashboard os-llm --quickstart.",
     url: `${WWW_ORIGIN}/`,
     image: `${WWW_ORIGIN}/og-image-1200x630.png?v=${SOCIAL_CARD_VERSION}`,
     imageAlt:
-      "GEM by Nuclide Research social card featuring Inspect, Operate, Secure, 348/348 passing tests, 60 CLI commands, and live output optics"
+      "GEM v2.7.0 by Nuclide Research social card featuring Inspect, Operate, Secure, 418/418 passing tests, 77 CLI commands, and live output optics"
   }),
   "/research": Object.freeze({
     title: "GEM Benchmarks & Proofs | Nuclide Research",
     description:
-      "Verification benchmarks behind GEM: 73 zero-residual SymPy proofs, 37 SHA-384 sealed entries (001-037), 40 counterexamples (F1-F40), and 60 tested checkpoints including Entry 037 PTQ cliffs (1,080 runs).",
+      "Verification benchmarks behind GEM: 76 zero-residual SymPy proofs, 38 SHA-384 sealed entries (001-038), 41 counterexamples (F1-F41), and 60 tested checkpoints including PTQ cliffs, F40a/F40b mitigation, and RRR sleep.",
     url: `${WWW_ORIGIN}/research/`,
     image: `${WWW_ORIGIN}/og-research-1200x630.png?v=${SOCIAL_CARD_VERSION}`,
     imageAlt:
-      "GEM Benchmarks and Proofs social card highlighting 73 SymPy proofs, 60 tested models, and Entries 001 to 037 verification results"
+      "GEM Benchmarks and Proofs social card highlighting 76 SymPy proofs, 60 tested models, and Entries 001 to 038 verification results"
   }),
   "/gem": Object.freeze({
-    title: "GEM Features & Install | Nuclide Research",
+    title: "GEM v2.7.0 Features & Install | Nuclide Research",
     description:
-      "Inspect, Operate, Secure. Native Linux, macOS, and Windows desktop workbench with the 10-pillar Bicameral OS, 60 CLI commands, :8790 intercept proxy, gem-dashboard vet, and ptq-audit.",
+      "Inspect, Operate, Secure. Bicameral Synchronous OS workbench with 77 CLI commands, 11 zero-heap C99 kernels, 60-second --quickstart + HF 2.17 MB LoRA, gem-dashboard vet, and ptq-audit.",
     url: `${WWW_ORIGIN}/gem/`,
     image: `${WWW_ORIGIN}/og-gem-1200x630.png?v=${SOCIAL_CARD_VERSION}`,
     imageAlt:
-      "GEM Features and Install social card showing Inspect, Operate, Secure, 348/348 tests, 60 CLI commands, and 4-layer gem-dashboard vet security"
+      "GEM v2.7.0 Features and Install social card showing Inspect, Operate, Secure, 418/418 tests, 77 CLI commands, and 4-layer gem-dashboard vet security"
   })
 });
 
@@ -142,13 +142,26 @@ export const DEEP_LINK_ROUTES = Object.freeze({
     parentPath: "/gem",
     tab: "workspace",
     target: "sec-gem-bicameral",
-    title: "10-Pillar Bicameral GEM OS | Nuclide Research",
+    title: "GEM v2.7.0 Bicameral Synchronous OS | Nuclide Research",
     description:
-      "Local models propose OS calls while a 25.43 us zero-heap C99 hardware-interlock gate checks taint, deadlocks, and output certainty on Intel Core i5 silicon. Packs 12 models at 0 swap and 24 capabilities via a Draughts bitboard.",
+      "Local models propose OS calls behind a 0.38 us Core-3 C99 hardware-interlock gate (11 ASan-verified kernels, 12 models at 0 swap, 24 Draughts bitboard capabilities). Try in 60s via gem-dashboard os-llm --quickstart.",
     url: `${WWW_ORIGIN}/gem/bicameral-os`,
     image: `${WWW_ORIGIN}/og-bicameral-os-1200x630.png?v=${SOCIAL_CARD_VERSION}`,
     imageAlt:
-      "10-Pillar Bicameral GEM OS social card highlighting 25.43 us C99 gate, 12 models with 0 swap, 24 capabilities via Draughts bitboard, and Core-0 VT-x KVM"
+      "GEM v2.7.0 Bicameral Synchronous OS social card highlighting 0.38 us Core-3 C99 gate, 12 models with 0 swap, 24 capabilities, and 60s --quickstart"
+  }),
+  "/research/entry-038": Object.freeze({
+    parentPath: "/research",
+    tab: "benchmarks",
+    benchTab: "entry038",
+    target: "sec-benchmarks",
+    title: "Entry 038: F40a/F40b Mitigation, Core-3 Silicon & RRR Sleep | Nuclide Research",
+    description:
+      "Base-free cross-family D_JS>=0.25 lifts F40a abrupt-flip AUROC from 0.7645 to 0.9538 (18/19 caught), Pareto gating cuts F40b false passes 3->0, Core-3 C99 holds 0.385 us p99 under 64 MiB DRAM load, and RRR cuts memory error propagation 4.1x.",
+    url: `${WWW_ORIGIN}/research/entry-038`,
+    image: `${WWW_ORIGIN}/og-research-1200x630.png?v=${SOCIAL_CARD_VERSION}`,
+    imageAlt:
+      "Entry 038 social card highlighting 76 SymPy proofs, F40a/F40b mitigation, 0.385 us Core-3 silicon latency, and bounded RRR sleep consolidation"
   }),
   "/research/entry-037": Object.freeze({
     parentPath: "/research",

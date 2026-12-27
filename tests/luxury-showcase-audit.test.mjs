@@ -79,6 +79,7 @@ const ALLOWED_PUBLIC_REPOS = [
   "Operational-Metacognition-Research",
   "LLM-Research-Dashboard",
   "conformal-llm-routing",
+  "bicameral-llm-os",
   "nuclide-research.com"
 ];
 
@@ -308,7 +309,8 @@ test("All 29 OMR entries (001-029), 30 Counterexamples (F1-F30), Entry 023/024/0
     "0.8752",
     "TexasInstruments/YOLO26-Detection",
     "TexasInstruments/MobileNetV3-Classification",
-    "F1-F40",
+    "F1-F41",
+    "99fe7b54",
     "cd9719cf",
     "a1075d60",
     "d8d4c034",
@@ -324,6 +326,7 @@ test("All 29 OMR entries (001-029), 30 Counterexamples (F1-F30), Entry 023/024/0
     'data-bench-tab="entry032"',
     'data-bench-tab="entry033"',
     'data-bench-tab="entry034"',
+    'data-bench-tab="entry038"',
     'data-bench-tab="entry037"',
     'data-bench-tab="entry036"',
     'data-bench-tab="entry035"',
@@ -468,15 +471,15 @@ test("All 29 OMR entries (001-029), 30 Counterexamples (F1-F30), Entry 023/024/0
   const pyEntries = [...buildPy.slice(buildPy.indexOf("ENTRIES = ["), buildPy.indexOf("COUNTEREXAMPLES = [")).matchAll(/^\s*\("(\d{3})",/gm)].map((m) => m[1]);
   const pyCes = [...buildPy.slice(buildPy.indexOf("COUNTEREXAMPLES = ["), buildPy.indexOf("MODELS = [")).matchAll(/^\s*\("(F\d+)",/gm)].map((m) => m[1]);
   const pyModels = [...buildPy.slice(buildPy.indexOf("MODELS = ["), buildPy.indexOf("FIELD_GUIDE_DOMAINS")).matchAll(/^\s*\("([^"]+)",\s*"/gm)].map((m) => m[1]);
-  assert.equal(jsEntries.length, 37, "nuclide-data.js expected 37 entries");
-  assert.equal(jsCes.length, 40, "nuclide-data.js expected 40 counterexamples");
+  assert.equal(jsEntries.length, 38, "nuclide-data.js expected 38 entries");
+  assert.equal(jsCes.length, 41, "nuclide-data.js expected 41 counterexamples");
   assert.equal(jsModels.length, 60, "nuclide-data.js expected 60 models");
   assert.deepEqual(jsEntries, pyEntries, "OMR_ENTRIES / ENTRIES lockstep parity mismatch");
   assert.deepEqual(jsCes, pyCes, "OMR_COUNTEREXAMPLES / COUNTEREXAMPLES lockstep parity mismatch");
   assert.deepEqual(jsModels, pyModels, "OMR_MODELS / MODELS lockstep parity mismatch");
 
   const featuredCeMatch = appJs.match(/var FEATURED_CE\s*=\s*\{([\s\S]*?)\};/);
-  assert.ok(featuredCeMatch && /\bF29\s*:\s*true\b/.test(featuredCeMatch[1]) && /\bF30\s*:\s*true\b/.test(featuredCeMatch[1]) && /\bF31\s*:\s*true\b/.test(featuredCeMatch[1]) && /\bF32\s*:\s*true\b/.test(featuredCeMatch[1]) && /\bF33\s*:\s*true\b/.test(featuredCeMatch[1]) && /\bF34\s*:\s*true\b/.test(featuredCeMatch[1]) && /\bF35\s*:\s*true\b/.test(featuredCeMatch[1]) && /\bF36\s*:\s*true\b/.test(featuredCeMatch[1]) && /\bF37\s*:\s*true\b/.test(featuredCeMatch[1]) && /\bF38\s*:\s*true\b/.test(featuredCeMatch[1]) && /\bF39\s*:\s*true\b/.test(featuredCeMatch[1]) && /\bF40\s*:\s*true\b/.test(featuredCeMatch[1]), "assets/nuclide-app.js FEATURED_CE must include F29-F40");
+  assert.ok(featuredCeMatch && /\bF29\s*:\s*true\b/.test(featuredCeMatch[1]) && /\bF30\s*:\s*true\b/.test(featuredCeMatch[1]) && /\bF31\s*:\s*true\b/.test(featuredCeMatch[1]) && /\bF32\s*:\s*true\b/.test(featuredCeMatch[1]) && /\bF33\s*:\s*true\b/.test(featuredCeMatch[1]) && /\bF34\s*:\s*true\b/.test(featuredCeMatch[1]) && /\bF35\s*:\s*true\b/.test(featuredCeMatch[1]) && /\bF36\s*:\s*true\b/.test(featuredCeMatch[1]) && /\bF37\s*:\s*true\b/.test(featuredCeMatch[1]) && /\bF38\s*:\s*true\b/.test(featuredCeMatch[1]) && /\bF39\s*:\s*true\b/.test(featuredCeMatch[1]) && /\bF40\s*:\s*true\b/.test(featuredCeMatch[1]) && /\bF41\s*:\s*true\b/.test(featuredCeMatch[1]), "assets/nuclide-app.js FEATURED_CE must include F29-F41");
 
   assert.ok(homeHtml.includes("assets/screenshots/gem-dual-layer-inspector.webp"), "index.html missing Hero Stage GEM view");
   assert.ok(homeHtml.includes("assets/screenshots/gem-web-engine.webp"), "index.html missing GEM Web Engine spotlight view");
