@@ -3,6 +3,7 @@ import assert from "node:assert/strict";
 import worker, {
   AI_CRAWLERS,
   ALL_ROBOTS_BOTS,
+  DEEP_LINK_ROUTES,
   FRAME0_DARK_SHELL_STYLE,
   INDEXNOW_KEY,
   MEDIA_BUCKETS,
@@ -11,14 +12,17 @@ import worker, {
   SOCIAL_CARD_VERSION,
   SOCIAL_UNFURL_BOTS,
   appendVersionQuery,
+  buildFrame0DeepLinkScript,
   buildRobotsTxt,
   buildRootSitemapXml,
   buildRouteJsonLd,
   buildSocialHeadPrependBlock,
   buildSocialMetaBlock,
   buildSocialUnfurlHtml,
+  extractCspNonce,
   isSocialUnfurlCrawler,
   isVerifiedAiCrawler,
+  resolveDeepLinkRoute,
   resolveEdgeRoute,
   resolveSocialRoutePath,
   rewriteSocialHeadHtml
@@ -250,10 +254,59 @@ test("First-party /media/* edge routes strictly allowlist screenshots, art, and 
 
 test("Upstream version query forwarding cache-busts warm Cloudflare PoPs while rejecting unsafe tokens", () => {
   const base = "https://raw.githubusercontent.com/Nicholas-Michael-Kloster/nuclide-research.com/main/og-image-1200x630.png";
-  assert.equal(SOCIAL_CARD_VERSION, "20261226c");
-  assert.equal(appendVersionQuery(base, "20261226c", SOCIAL_CARD_VERSION), `${base}?v=20261226c`);
+  assert.equal(SOCIAL_CARD_VERSION, "20261227a");
+  assert.equal(appendVersionQuery(base, "20261227a", SOCIAL_CARD_VERSION), `${base}?v=20261227a`);
   assert.equal(appendVersionQuery(base, null, SOCIAL_CARD_VERSION), `${base}?v=${SOCIAL_CARD_VERSION}`);
   assert.equal(appendVersionQuery(base, "../bad&x=1", SOCIAL_CARD_VERSION), `${base}?v=${SOCIAL_CARD_VERSION}`);
   assert.equal(appendVersionQuery(base, "bad token", ""), base);
   assert.equal(appendVersionQuery(base, "2937eae5"), `${base}?v=2937eae5`);
+});
+
+test("First-party claim deep-link routes serve bespoke 1200x630 social cards with self-referencing og:url and CSP-nonced Frame-0 bridge", async () => {
+  assert.equal(isSocialUnfurlCrawler("Xbot/1.0"), true);
+  assert.equal(isSocialUnfurlCrawler("TwitterAndroid/10.0"), true);
+
+  for (const [reqPath, expectedParent, expectedImg] of [
+    ["/gem/bicameral-os", "/gem", "/og-bicameral-os-1200x630.png"],
+    ["/research/entry-037", "/research", "/og-entry037-1200x630.png"],
+    ["/research/ptq-audit", "/research", "/og-entry037-1200x630.png"],
+    ["/gem/security", "/gem", "/og-gem-1200x630.png"],
+    ["/gem/cli", "/gem", "/og-gem-1200x630.png"],
+    ["/research/entry-029", "/research", "/og-research-1200x630.png"]
+  ]) {
+    const deep = resolveDeepLinkRoute(reqPath);
+    assert.ok(deep, `Expected deep-link route for ${reqPath}`);
+    assert.equal(deep.parentPath, expectedParent);
+
+    const botRoute = resolveEdgeRoute(reqPath, "Xbot/1.0");
+    assert.equal(botRoute.kind, "social-unfurl-card");
+    assert.equal(botRoute.path, reqPath);
+
+    const humanRoute = resolveEdgeRoute(reqPath, "Mozilla/5.0 Chrome/159.0.0.0");
+    assert.equal(humanRoute.kind, "deep-link-proxy");
+    assert.equal(humanRoute.parentPath, expectedParent);
+
+    const resp = await worker.fetch(
+      new Request(`https://www.nuclide-research.com${reqPath}`, {
+        method: "GET",
+        headers: { "User-Agent": "Twitterbot/1.0" }
+      }),
+      {}
+    );
+    assert.equal(resp.status, 200);
+    assert.equal(resp.headers.get("X-Nuclide-Edge"), "social-card-unfurl");
+    const html = await resp.text();
+    assert.ok(html.includes(`<meta property="og:url" content="https://www.nuclide-research.com${reqPath}">`), `${reqPath} must emit self-referencing og:url`);
+    assert.ok(html.includes(`${expectedImg}?v=${SOCIAL_CARD_VERSION}`), `${reqPath} missing bespoke card ${expectedImg}`);
+    assert.ok(html.includes('<meta name="twitter:card" content="summary_large_image">'));
+  }
+
+  const csp = "base-uri 'self';script-src 'report-sample' 'nonce-AbCdEf123456_+' 'unsafe-inline';";
+  const nonce = extractCspNonce(csp);
+  assert.equal(nonce, "AbCdEf123456_+");
+  const scriptTag = buildFrame0DeepLinkScript(nonce, DEEP_LINK_ROUTES["/research/entry-037"]);
+  assert.ok(scriptTag.includes('nonce="AbCdEf123456_+"'));
+  assert.ok(scriptTag.includes('"benchTab":"entry037"'));
+  assert.ok(scriptTag.includes("nuclide:deeplink"));
+  assert.equal(buildFrame0DeepLinkScript("", DEEP_LINK_ROUTES["/research/entry-037"]), "");
 });

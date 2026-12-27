@@ -178,7 +178,13 @@ test("Clean-slate 3-route OMR + GEM structure: exact HTML routes, all retired pa
     assert.ok(sz > 0 && sz <= 24576, `assets/art/${artFile} size ${sz}B must be > 0 and <= 24,576 bytes`);
   }
 
-  for (const cardFile of ["og-image-1200x630.png", "og-research-1200x630.png", "og-gem-1200x630.png"]) {
+  for (const cardFile of [
+    "og-image-1200x630.png",
+    "og-research-1200x630.png",
+    "og-gem-1200x630.png",
+    "og-bicameral-os-1200x630.png",
+    "og-entry037-1200x630.png"
+  ]) {
     const cardPath = path.join(REPO_ROOT, cardFile);
     assert.ok(fs.existsSync(cardPath), `Missing 1200x630 social card: ${cardFile}`);
     const buf = fs.readFileSync(cardPath);
@@ -564,9 +570,10 @@ test("All 29 OMR entries (001-029), 30 Counterexamples (F1-F30), Entry 023/024/0
     "sweep", "stats", "bundle", "audit", "eval", "zoe-status", "zoe-ask",
     "sisters", "setup", "guides", "optimize", "frontier", "coprocessor", "absorb",
     "pin", "seismograph", "vet", "preempt", "browser", "browser-window", "web", "agy", "attach", "tour", "evaluate", "attest", "doctor",
-    "systat", "vcmode", "submit", "genccpm", "os-llm", "silicon-pack", "kvm-cpm", "repro-bicameral", "usb-stage", "ptq-audit", "access-manager"
+    "systat", "vcmode", "submit", "genccpm", "os-llm", "silicon-pack", "kvm-cpm", "repro-bicameral", "usb-stage", "ptq-audit", "access-manager",
+    "cb80-audit", "access-db", "display-form", "sid-debug", "cdos", "drnet", "xios", "speedstart", "publish", "artline", "draw", "scan", "first-word"
   ];
-  assert.deepEqual(cliCmds, expectedCliCmds, "#sec-gem-cli-all must contain all 61 grounded CLI subcommands");
+  assert.deepEqual(cliCmds, expectedCliCmds, "#sec-gem-cli-all must contain all 74 grounded CLI subcommands");
 });
 
 test("All 3 HTML pages preserve v52-editorial Obsidian Dark design system, strict CSP, zero inline code, and exact 3-item primary nav", () => {

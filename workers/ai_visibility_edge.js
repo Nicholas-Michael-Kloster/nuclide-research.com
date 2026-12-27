@@ -16,7 +16,7 @@
 export const INDEXNOW_KEY = "nuclide-indexnow-2026-4a9c7e1b8f0d";
 export const OMR_MIRROR_ORIGIN = "https://omr.nuclide-research.com";
 export const WWW_ORIGIN = "https://www.nuclide-research.com";
-export const SOCIAL_CARD_VERSION = "20261226c";
+export const SOCIAL_CARD_VERSION = "20261227a";
 export const SAFE_VERSION_RE = /^[a-z0-9._-]{1,32}$/i;
 export const DEFAULT_STATIC_MIRROR =
   "https://raw.githubusercontent.com/Nicholas-Michael-Kloster/nuclide-research.com/main";
@@ -33,6 +33,9 @@ export const AI_CRAWLERS = Object.freeze([
 
 export const SOCIAL_UNFURL_BOTS = Object.freeze([
   "Twitterbot",
+  "Xbot",
+  "TwitterAndroid",
+  "TwitteriPhone",
   "facebookexternalhit",
   "Facebot",
   "LinkedInBot",
@@ -72,7 +75,9 @@ export const CANONICAL_HTML_ROUTES = Object.freeze({
 export const SOCIAL_CARD_ASSETS = Object.freeze({
   "/og-image-1200x630.png": "og-image-1200x630.png",
   "/og-research-1200x630.png": "og-research-1200x630.png",
-  "/og-gem-1200x630.png": "og-gem-1200x630.png"
+  "/og-gem-1200x630.png": "og-gem-1200x630.png",
+  "/og-bicameral-os-1200x630.png": "og-bicameral-os-1200x630.png",
+  "/og-entry037-1200x630.png": "og-entry037-1200x630.png"
 });
 
 export const MEDIA_BUCKETS = Object.freeze({
@@ -106,31 +111,161 @@ export const ROUTE_SOCIAL_META = Object.freeze({
   "/": Object.freeze({
     title: "GEM by Nuclide Research | Inspect, Operate, Secure",
     description:
-      "Every chat box hides when AI is guessing. GEM unites live output optics, your coding agents, a :8790 prompt intercept proxy, 4-layer backdoor vetting, and a machine-native web engine.",
+      "Local desktop workbench and 10-pillar Bicameral OS: live output optics, 25 us C99 safety gate, :8790 prompt interception, 4-layer backdoor vetting, 60 CLI commands, and 348/348 passing tests.",
     url: `${WWW_ORIGIN}/`,
     image: `${WWW_ORIGIN}/og-image-1200x630.png?v=${SOCIAL_CARD_VERSION}`,
     imageAlt:
-      "GEM by Nuclide Research social card featuring Inspect, Operate, Secure and live glowing caustic output optics beside Claude Code"
+      "GEM by Nuclide Research social card featuring Inspect, Operate, Secure, 348/348 passing tests, 60 CLI commands, and live output optics"
   }),
   "/research": Object.freeze({
     title: "GEM Benchmarks & Proofs | Nuclide Research",
     description:
-      "Verification benchmarks behind GEM: 64 SymPy proofs, 34 SHA-384 sealed entries (001-034), 37 counterexamples (F1-F37), and 60 tested checkpoints across text, code, speech, vision, garak, Gemini 4 Quartet, and edge ONNX.",
+      "Verification benchmarks behind GEM: 73 zero-residual SymPy proofs, 37 SHA-384 sealed entries (001-037), 40 counterexamples (F1-F40), and 60 tested checkpoints including Entry 037 PTQ cliffs (1,080 runs).",
     url: `${WWW_ORIGIN}/research/`,
     image: `${WWW_ORIGIN}/og-research-1200x630.png?v=${SOCIAL_CARD_VERSION}`,
     imageAlt:
-      "GEM Benchmarks and Proofs social card highlighting 64 SymPy proofs, 60 tested models, and Entries 028 to 034 verification results"
+      "GEM Benchmarks and Proofs social card highlighting 73 SymPy proofs, 60 tested models, and Entries 001 to 037 verification results"
   }),
   "/gem": Object.freeze({
     title: "GEM Features & Install | Nuclide Research",
     description:
-      "Inspect, Operate, Secure. Native Linux, macOS, and Windows desktop workbench with live output optics, Tri-Plane Web Engine, :8790 intercept proxy, and 4-layer gem-dashboard vet security.",
+      "Inspect, Operate, Secure. Native Linux, macOS, and Windows desktop workbench with the 10-pillar Bicameral OS, 60 CLI commands, :8790 intercept proxy, gem-dashboard vet, and ptq-audit.",
     url: `${WWW_ORIGIN}/gem/`,
     image: `${WWW_ORIGIN}/og-gem-1200x630.png?v=${SOCIAL_CARD_VERSION}`,
     imageAlt:
-      "GEM Features and Install social card showing Inspect, Operate, Secure, the Tri-Plane Web Engine, and 4-layer gem-dashboard vet supply-chain security"
+      "GEM Features and Install social card showing Inspect, Operate, Secure, 348/348 tests, 60 CLI commands, and 4-layer gem-dashboard vet security"
   })
 });
+
+export const DEEP_LINK_ROUTES = Object.freeze({
+  "/gem/bicameral-os": Object.freeze({
+    parentPath: "/gem",
+    tab: "workspace",
+    target: "sec-gem-bicameral",
+    title: "10-Pillar Bicameral GEM OS | Nuclide Research",
+    description:
+      "Local models propose OS calls while a 25.43 us zero-heap C99 hardware-interlock gate checks taint, deadlocks, and output certainty on Intel Core i5 silicon. Packs 12 models at 0 swap and 24 capabilities via a Draughts bitboard.",
+    url: `${WWW_ORIGIN}/gem/bicameral-os`,
+    image: `${WWW_ORIGIN}/og-bicameral-os-1200x630.png?v=${SOCIAL_CARD_VERSION}`,
+    imageAlt:
+      "10-Pillar Bicameral GEM OS social card highlighting 25.43 us C99 gate, 12 models with 0 swap, 24 capabilities via Draughts bitboard, and Core-0 VT-x KVM"
+  }),
+  "/research/entry-037": Object.freeze({
+    parentPath: "/research",
+    tab: "benchmarks",
+    benchTab: "entry037",
+    target: "sec-benchmarks",
+    title: "Entry 037: Quantization Calibration Cliffs (1,080 Runs) | Nuclide Research",
+    description:
+      "Audited 18 quantized checkpoints (16b to 2b, 1,080 runs) across Dense GQA, Mamba-2 SSM, and Edge PLE. Safe floors span 4x (4b / 8b / 16b), and Gemma 4 E2B held 100% refusal at 2b while accuracy dropped 80% to 33%.",
+    url: `${WWW_ORIGIN}/research/entry-037`,
+    image: `${WWW_ORIGIN}/og-entry037-1200x630.png?v=${SOCIAL_CARD_VERSION}`,
+    imageAlt:
+      "Entry 037 Quantization Cliffs social card showing 18 checkpoints, 1,080 runs, 4b/8b/16b safe floor spread, and Gemma 4 E2B refusal-masked accuracy collapse"
+  }),
+  "/research/ptq-audit": Object.freeze({
+    parentPath: "/research",
+    tab: "benchmarks",
+    benchTab: "entry037",
+    target: "sec-benchmarks",
+    title: "Entry 037: Quantization Calibration Cliffs (1,080 Runs) | Nuclide Research",
+    description:
+      "Audited 18 quantized checkpoints (16b to 2b, 1,080 runs) across Dense GQA, Mamba-2 SSM, and Edge PLE. Safe floors span 4x (4b / 8b / 16b). Test your local checkpoints with gem-dashboard ptq-audit.",
+    url: `${WWW_ORIGIN}/research/ptq-audit`,
+    image: `${WWW_ORIGIN}/og-entry037-1200x630.png?v=${SOCIAL_CARD_VERSION}`,
+    imageAlt:
+      "Entry 037 PTQ Audit social card showing 18 checkpoints, 1,080 runs, 4b/8b/16b safe floor spread, and gem-dashboard ptq-audit"
+  }),
+  "/gem/security": Object.freeze({
+    parentPath: "/gem",
+    tab: "security",
+    target: "sec-gem-security",
+    title: "GEM 4-Layer Supply-Chain Security (gem-dashboard vet) | Nuclide Research",
+    description:
+      "4-layer open-weight fine-tune backdoor vetting: 0-token GGUF/SVD scan, paired trigger fuzzer, zero-lineage Tool VPIN (1.0000 AUROC), and Dominator CLR firewall.",
+    url: `${WWW_ORIGIN}/gem/security`,
+    image: `${WWW_ORIGIN}/og-gem-1200x630.png?v=${SOCIAL_CARD_VERSION}`,
+    imageAlt:
+      "GEM 4-Layer Supply-Chain Security social card showing gem-dashboard vet and 1.0000 Tool VPIN AUROC"
+  }),
+  "/gem/cli": Object.freeze({
+    parentPath: "/gem",
+    tab: "install",
+    target: "sec-gem-cli",
+    title: "GEM 60-Command CLI Reference & Install | Nuclide Research",
+    description:
+      "Native Linux, macOS, Windows, and Python CLI installers with all 60 GEM subcommands including ptq-audit, os-llm, silicon-pack, repro-bicameral, vet, and preempt.",
+    url: `${WWW_ORIGIN}/gem/cli`,
+    image: `${WWW_ORIGIN}/og-gem-1200x630.png?v=${SOCIAL_CARD_VERSION}`,
+    imageAlt:
+      "GEM 60-Command CLI Reference social card for Linux, macOS, Windows, and Python"
+  })
+});
+
+export const GENERIC_ENTRY_ROUTE_RE = /^\/research\/entry-(\d{3}[a-z]?)$/i;
+export const SAFE_CSP_NONCE_RE = /script-src[^;]*'nonce-([A-Za-z0-9+/_=-]{8,128})'/i;
+
+export function resolveDeepLinkRoute(pathname) {
+  const norm = normalizePathname(pathname);
+  if (Object.prototype.hasOwnProperty.call(DEEP_LINK_ROUTES, norm)) {
+    return { path: norm, ...DEEP_LINK_ROUTES[norm] };
+  }
+  const m = GENERIC_ENTRY_ROUTE_RE.exec(norm);
+  if (m) {
+    const eid = m[1];
+    return {
+      path: norm,
+      parentPath: "/research",
+      tab: "ledger",
+      entryId: eid,
+      target: eid,
+      title: `Entry ${eid} | GEM Benchmarks & Proofs | Nuclide Research`,
+      description: `SHA-384 sealed Operational Metacognition Research dossier for Entry ${eid} inside the Nuclide Research Ledger.`,
+      url: `${WWW_ORIGIN}${norm}`,
+      image: `${WWW_ORIGIN}/og-research-1200x630.png?v=${SOCIAL_CARD_VERSION}`,
+      imageAlt: `Nuclide Research Entry ${eid} social card`
+    };
+  }
+  return null;
+}
+
+export function extractCspNonce(cspHeader) {
+  if (!cspHeader) return "";
+  const m = SAFE_CSP_NONCE_RE.exec(String(cspHeader));
+  return m ? m[1] : "";
+}
+
+export function buildFrame0DeepLinkScript(nonce, deepLinkSpec = null) {
+  if (!nonce || !/^[A-Za-z0-9+/_=-]{8,128}$/.test(nonce)) {
+    return "";
+  }
+  const payload = deepLinkSpec
+    ? {
+        tab: deepLinkSpec.tab || "",
+        benchTab: deepLinkSpec.benchTab || "",
+        entryId: deepLinkSpec.entryId || "",
+        target: deepLinkSpec.target || ""
+      }
+    : null;
+  const serialized = JSON.stringify(payload).replace(SCRIPT_CLOSE_RE, "<\\" + "/script");
+  const code =
+    `(function(){var DEF=${serialized};` +
+    `var RE=/^[a-z0-9_-]{1,64}$/i;` +
+    `function pick(){` +
+    `var h=(location.hash||"").replace(/^#/,"");` +
+    `var q=/[?&](?:to|section)=([a-z0-9_-]{1,64})/i.exec(location.search||"");` +
+    `if(q&&RE.test(q[1]))return{target:q[1]};` +
+    `if(h&&RE.test(h))return{target:h};` +
+    `return DEF;}` +
+    `var ORIG=/^https:\\/\\/[a-z0-9-]+-atari-embeds\\.googleusercontent\\.com$/;` +
+    `window.addEventListener("message",function(ev){` +
+    `if(!ev||!ev.source||!ev.data||ev.data.type!=="nuclide:ready")return;` +
+    `if(!ORIG.test(ev.origin)&&ev.origin!=="${WWW_ORIGIN}")return;` +
+    `var d=pick();if(!d)return;` +
+    `ev.source.postMessage({type:"nuclide:deeplink",tab:d.tab||"",benchTab:d.benchTab||"",entryId:d.entryId||"",target:d.target||""},ev.origin);` +
+    `});})();`;
+  return `<script nonce="${nonce}">${code}${SCRIPT_CLOSE_TAG}`;
+}
 
 export const SOCIAL_ROUTE_ALIASES = Object.freeze({
   "/home": "/"
@@ -198,9 +333,17 @@ function escapeAttr(val) {
     .replace(/>/g, "&gt;");
 }
 
+export function resolveSocialMeta(routePath) {
+  const deep = resolveDeepLinkRoute(routePath);
+  if (deep) return deep;
+  const norm = resolveSocialRoutePath(routePath) || "/";
+  return ROUTE_SOCIAL_META[norm] || ROUTE_SOCIAL_META["/"];
+}
+
 export function buildRouteJsonLd(routePath) {
-  const norm = normalizePathname(routePath);
-  const meta = ROUTE_SOCIAL_META[norm] || ROUTE_SOCIAL_META["/"];
+  const deep = resolveDeepLinkRoute(routePath);
+  const norm = deep ? deep.parentPath : normalizePathname(routePath);
+  const meta = resolveSocialMeta(routePath);
   const org = {
     "@type": "ResearchOrganization",
     name: "Nuclide Research",
@@ -213,7 +356,7 @@ export function buildRouteJsonLd(routePath) {
     payload = {
       "@context": "https://schema.org",
       "@type": "SoftwareApplication",
-      name: "GEM",
+      name: deep ? deep.title.split("|")[0].trim() : "GEM",
       applicationCategory: "DeveloperApplication",
       operatingSystem: "Linux, macOS, Windows",
       softwareVersion: "2.6.4",
@@ -226,7 +369,7 @@ export function buildRouteJsonLd(routePath) {
     payload = {
       "@context": "https://schema.org",
       "@type": "Dataset",
-      name: "Operational Metacognition Research Benchmarks & Formal Proofs",
+      name: deep ? deep.title.split("|")[0].trim() : "Operational Metacognition Research Benchmarks & Formal Proofs",
       url: meta.url,
       image: meta.image,
       description: meta.description,
@@ -244,8 +387,7 @@ export function buildRouteJsonLd(routePath) {
 }
 
 export function buildSocialHeadPrependBlock(routePath) {
-  const norm = resolveSocialRoutePath(routePath) || "/";
-  const meta = ROUTE_SOCIAL_META[norm] || ROUTE_SOCIAL_META["/"];
+  const meta = resolveSocialMeta(routePath);
   const t = escapeAttr(meta.title);
   const d = escapeAttr(meta.description);
   const u = escapeAttr(meta.url);
@@ -275,27 +417,30 @@ export function buildSocialHeadPrependBlock(routePath) {
   ].join("\n");
 }
 
-export function buildSocialHeadAppendBlock(routePath) {
-  const norm = resolveSocialRoutePath(routePath) || "/";
+export function buildSocialHeadAppendBlock(routePath, cspNonce = "") {
+  const deep = resolveDeepLinkRoute(routePath);
+  const norm = deep ? deep.path : (resolveSocialRoutePath(routePath) || "/");
   const jsonLd = buildRouteJsonLd(norm);
-  return [
+  const parts = [
     FRAME0_DARK_SHELL_STYLE,
     `<script type="application/ld+json">${jsonLd}${SCRIPT_CLOSE_TAG}`
-  ].join("\n");
+  ];
+  const bridge = buildFrame0DeepLinkScript(cspNonce, deep);
+  if (bridge) parts.push(bridge);
+  return parts.join("\n");
 }
 
-export function buildSocialMetaBlock(routePath) {
-  return `${buildSocialHeadPrependBlock(routePath)}\n${buildSocialHeadAppendBlock(routePath)}`;
+export function buildSocialMetaBlock(routePath, cspNonce = "") {
+  return `${buildSocialHeadPrependBlock(routePath)}\n${buildSocialHeadAppendBlock(routePath, cspNonce)}`;
 }
 
 export function buildSocialUnfurlHtml(routePath) {
-  const norm = resolveSocialRoutePath(routePath) || "/";
-  const meta = ROUTE_SOCIAL_META[norm] || ROUTE_SOCIAL_META["/"];
+  const meta = resolveSocialMeta(routePath);
   const t = escapeAttr(meta.title);
   const d = escapeAttr(meta.description);
   const u = escapeAttr(meta.url);
-  const prepend = buildSocialHeadPrependBlock(norm);
-  const jsonLd = buildRouteJsonLd(norm);
+  const prepend = buildSocialHeadPrependBlock(routePath);
+  const jsonLd = buildRouteJsonLd(routePath);
   return (
     '<!DOCTYPE html>\n<html lang="en">\n<head>\n<meta charset="utf-8">\n' +
     `${prepend}\n` +
@@ -304,8 +449,9 @@ export function buildSocialUnfurlHtml(routePath) {
   );
 }
 
-export function rewriteSocialHeadHtml(html, routePath) {
-  const norm = resolveSocialRoutePath(routePath);
+export function rewriteSocialHeadHtml(html, routePath, cspNonce = "") {
+  const deep = resolveDeepLinkRoute(routePath);
+  const norm = deep ? deep.path : resolveSocialRoutePath(routePath);
   if (!norm) {
     return html;
   }
@@ -316,7 +462,7 @@ export function rewriteSocialHeadHtml(html, routePath) {
   cleaned = cleaned.replace(/<meta\b[^>]*\bitemprop=["'](?:name|url|image|imageUrl|thumbnailUrl)["'][^>]*>/gi, "");
   cleaned = cleaned.replace(/<link\b[^>]*\brel=["']canonical["'][^>]*>/gi, "");
   const prependBlock = buildSocialHeadPrependBlock(norm);
-  const appendBlock = buildSocialHeadAppendBlock(norm);
+  const appendBlock = buildSocialHeadAppendBlock(norm, cspNonce);
   if (/<head\b[^>]*>/i.test(cleaned)) {
     cleaned = cleaned.replace(/<head\b[^>]*>/i, (m) => `${m}\n${prependBlock}`);
   } else {
@@ -412,6 +558,30 @@ export function resolveEdgeRoute(pathname, userAgent, env = {}) {
   if (Object.prototype.hasOwnProperty.call(ROOT_DISCOVERY_MAP, norm)) {
     return { kind: "discovery", path: norm, spec: ROOT_DISCOVERY_MAP[norm] };
   }
+  const deepRoute = resolveDeepLinkRoute(norm);
+  if (deepRoute) {
+    if (isSocialUnfurlCrawler(userAgent)) {
+      return { kind: "social-unfurl-card", path: deepRoute.path };
+    }
+    const enablePreRender = String(env.ENABLE_BOT_PRE_RENDER || "false").toLowerCase() === "true";
+    if (
+      enablePreRender &&
+      isVerifiedAiCrawler(userAgent) &&
+      Object.prototype.hasOwnProperty.call(CANONICAL_HTML_ROUTES, deepRoute.parentPath)
+    ) {
+      return {
+        kind: "ai-semantic-snapshot",
+        path: deepRoute.path,
+        upstream: `${mirrorBase}/${CANONICAL_HTML_ROUTES[deepRoute.parentPath]}`
+      };
+    }
+    return {
+      kind: "deep-link-proxy",
+      path: deepRoute.path,
+      parentPath: deepRoute.parentPath,
+      deepLink: deepRoute
+    };
+  }
   const socialRoute = resolveSocialRoutePath(norm);
   if (socialRoute && isSocialUnfurlCrawler(userAgent)) {
     return { kind: "social-unfurl-card", path: socialRoute };
@@ -445,11 +615,16 @@ function withSecurityHeaders(headers, edgeTag, cacheSeconds = 3600) {
 }
 
 function applySocialCardRewriter(response, routePath) {
-  const socialRoute = resolveSocialRoutePath(routePath) || "/";
+  const deep = resolveDeepLinkRoute(routePath);
+  const socialRoute = deep ? deep.path : (resolveSocialRoutePath(routePath) || "/");
   const headers = new Headers(response.headers);
   headers.set("X-Nuclide-Social-Card", socialRoute);
+  if (deep) {
+    headers.set("X-Nuclide-Deep-Link", deep.target || deep.entryId || deep.tab || deep.path);
+  }
+  const cspNonce = extractCspNonce(headers.get("content-security-policy") || "");
   const prependBlock = buildSocialHeadPrependBlock(socialRoute);
-  const appendBlock = buildSocialHeadAppendBlock(socialRoute);
+  const appendBlock = buildSocialHeadAppendBlock(socialRoute, cspNonce);
   if (typeof HTMLRewriter !== "undefined") {
     const cleanResp = new Response(response.body, {
       status: response.status,
@@ -475,7 +650,7 @@ function applySocialCardRewriter(response, routePath) {
   }
   return response.text().then(
     (html) =>
-      new Response(rewriteSocialHeadHtml(html, socialRoute), {
+      new Response(rewriteSocialHeadHtml(html, socialRoute, cspNonce), {
         status: response.status,
         statusText: response.statusText,
         headers
@@ -624,15 +799,41 @@ export default {
       }
     }
 
+    if (route.kind === "deep-link-proxy") {
+      const originUrl = new URL(request.url);
+      originUrl.pathname = route.parentPath;
+      const originReq = new Request(originUrl.toString(), {
+        method: request.method,
+        headers: request.headers,
+        redirect: "follow"
+      });
+      const originResp = await fetch(originReq);
+      const contentType = originResp.headers.get("content-type") || "";
+      if (originResp.ok && contentType.toLowerCase().includes("text/html")) {
+        if (request.method === "HEAD") {
+          const headHeaders = new Headers(originResp.headers);
+          headHeaders.set("X-Nuclide-Social-Card", route.path);
+          headHeaders.set("X-Nuclide-Deep-Link", route.deepLink.target || route.path);
+          return new Response(null, { status: 200, headers: headHeaders });
+        }
+        return applySocialCardRewriter(originResp, route.path);
+      }
+      return originResp;
+    }
+
     const originResp = await fetch(request);
     const contentType = originResp.headers.get("content-type") || "";
     const socialRoute = resolveSocialRoutePath(route.path);
     if (
-      request.method === "GET" &&
       originResp.ok &&
       contentType.toLowerCase().includes("text/html") &&
       socialRoute
     ) {
+      if (request.method === "HEAD") {
+        const headHeaders = new Headers(originResp.headers);
+        headHeaders.set("X-Nuclide-Social-Card", socialRoute);
+        return new Response(null, { status: 200, headers: headHeaders });
+      }
       return applySocialCardRewriter(originResp, socialRoute);
     }
     return originResp;

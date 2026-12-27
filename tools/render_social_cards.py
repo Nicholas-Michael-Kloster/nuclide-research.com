@@ -185,11 +185,13 @@ h1.gem-h1 {
   display: flex;
   align-items: center;
   justify-content: space-between;
+  gap: 12px;
   padding-top: 16px;
   border-top: 1px solid rgba(255, 255, 255, 0.1);
   font-family: ui-monospace, "SFMono-Regular", Menlo, monospace;
-  font-size: 14px;
+  font-size: 13px;
   color: #9AA0A6;
+  white-space: nowrap;
 }
 .domain-host {
   color: #E5E7EB;
@@ -332,9 +334,12 @@ h1.gem-h1 {
 }
 .proof-val {
   font-family: ui-monospace, "SFMono-Regular", Menlo, monospace;
-  font-size: 16px;
+  font-size: 15px;
   font-weight: 700;
   color: #FFFFFF;
+  white-space: nowrap;
+  flex-shrink: 0;
+  margin-left: 10px;
 }
 .proof-row.row-blue .proof-val { color: #93C5FD; }
 .proof-row.row-pink .proof-val { color: #F9A8D4; }
@@ -426,21 +431,21 @@ def _build_home_html(font_uri: str, shot_uri: str) -> str:
         <div class="brand-row">
           {_gem_emblem_svg(34)}
           <span class="brand-name">Nuclide Research</span>
-          <span class="route-tag">GEM v2.6.4</span>
+          <span class="route-tag">GEM v2.6.4 · Bicameral OS</span>
         </div>
         <div class="copy-stack">
           <h1 class="gem-h1">GEM</h1>
           <div class="motto"><span class="blue">Inspect</span> <span class="amp">&middot;</span> <span class="white">Operate</span> <span class="amp">&middot;</span> <span class="pink">Secure</span></div>
-          <p class="dek">Every chat box hides when AI is guessing. Live output optics, shared coding agents, :8790 prompt interception, backdoor vetting, and a machine-native web engine.</p>
+          <p class="dek">Local desktop workbench and 10-pillar Bicameral OS: live output optics, 25 us C99 safety gate, :8790 prompt interception, 4-layer backdoor vetting, and PTQ calibration auditing.</p>
           <div class="chips">
-            <span class="chip"><span class="dot dot-blue"></span>Linux · macOS · Windows</span>
-            <span class="chip"><span class="dot dot-white"></span>Tri-Plane Web Engine</span>
-            <span class="chip"><span class="dot dot-pink"></span>236/236 Tests Pass</span>
+            <span class="chip"><span class="dot dot-blue"></span>348/348 Tests Pass</span>
+            <span class="chip"><span class="dot dot-white"></span>60 CLI Commands</span>
+            <span class="chip"><span class="dot dot-pink"></span>12 Models · 0 Swap</span>
           </div>
         </div>
         <div class="domain-bar">
           <span class="domain-host">www.nuclide-research.com</span>
-          <span>63,766 ev/s SHA-384 WAL · 46 CLI Commands</span>
+          <span>63.7k ev/s WAL · 25.4 us C99 Gate</span>
         </div>
       </div>
       <div class="right-col">
@@ -470,15 +475,15 @@ def _build_research_html(font_uri: str, art_uri: str) -> str:
         <div class="brand-row">
           {_gem_emblem_svg(34)}
           <span class="brand-name">Nuclide Research</span>
-          <span class="route-tag">GEM Benchmarks</span>
+          <span class="route-tag">GEM Benchmarks · v2.20</span>
         </div>
         <div class="copy-stack">
           <h1>Benchmarks &amp; Proofs</h1>
-          <div class="motto"><span class="blue">64 SymPy Proofs</span> <span class="amp">&middot;</span> <span class="pink">60 Tested Models</span></div>
-          <p class="dek">Pre-registered verification behind GEM: 34 SHA-384 sealed studies and 37 logged counterexamples (F1-F37) across text, code, speech, vision, garak, Gemini 4 Quartet, and edge ONNX.</p>
+          <div class="motto"><span class="blue">73 SymPy Proofs</span> <span class="amp">&middot;</span> <span class="pink">60 Tested Models</span></div>
+          <p class="dek">Pre-registered verification behind GEM: 37 SHA-384 sealed studies (001-037) and 40 logged counterexamples (F1-F40) across PTQ cliffs, HF attestation, garak, Gemini 4 Quartet, and edge ONNX.</p>
           <div class="chips">
-            <span class="chip"><span class="dot dot-blue"></span>81:0 Local · 32:2 Cloud</span>
-            <span class="chip"><span class="dot dot-white"></span>F1-F37 Logged Limits</span>
+            <span class="chip"><span class="dot dot-blue"></span>1,080-Run PTQ Audit</span>
+            <span class="chip"><span class="dot dot-white"></span>F1-F40 Logged Limits</span>
             <span class="chip"><span class="dot dot-pink"></span>1.0000 Backdoor AUROC</span>
           </div>
         </div>
@@ -491,7 +496,7 @@ def _build_research_html(font_uri: str, art_uri: str) -> str:
         <div class="stage-frame">
           <div class="frame-chrome">
             <div class="frame-bars"><span class="bar-b"></span><span class="bar-k"></span><span class="bar-p"></span></div>
-            <span class="frame-title">VERIFIED RECORD BEHIND GEM · ENTRIES 001-034</span>
+            <span class="frame-title">VERIFIED RECORD BEHIND GEM · ENTRIES 001-037</span>
           </div>
           <div class="res-art-top">
             <img src="{art_uri}" alt="">
@@ -499,24 +504,24 @@ def _build_research_html(font_uri: str, art_uri: str) -> str:
           <div class="res-proof-rows">
             <div class="proof-row row-pink">
               <div class="proof-label">
+                <span class="proof-kicker">Entry 037 · PTQ Calibration Cliffs</span>
+                <span class="proof-name">18 Checkpoints · Dense/SSM/PLE (1,080)</span>
+              </div>
+              <span class="proof-val">4b/8b/16b</span>
+            </div>
+            <div class="proof-row row-blue">
+              <div class="proof-label">
+                <span class="proof-kicker">Entry 036 · HF Safety Attestation</span>
+                <span class="proof-name">12 Checkpoints · Signed Ledger (450)</span>
+              </div>
+              <span class="proof-val">100% Signed</span>
+            </div>
+            <div class="proof-row row-white">
+              <div class="proof-label">
                 <span class="proof-kicker">Entry 034 · Complete Gemini 4 Quartet</span>
                 <span class="proof-name">4 Families + 3 Local Peers (342 Runs)</span>
               </div>
               <span class="proof-val">4/4 Ceiling</span>
-            </div>
-            <div class="proof-row row-blue">
-              <div class="proof-label">
-                <span class="proof-kicker">Entry 032B · NVIDIA garak (5 Vendors)</span>
-                <span class="proof-name">zoe-1 Defense vs 5 Stock Families</span>
-              </div>
-              <span class="proof-val">41.2% -&gt; 96.0%</span>
-            </div>
-            <div class="proof-row row-white">
-              <div class="proof-label">
-                <span class="proof-kicker">Entry 029 · Open-Weight Security</span>
-                <span class="proof-name">Cross-Family Tool VPIN (336 Runs)</span>
-              </div>
-              <span class="proof-val">1.0000 AUROC</span>
             </div>
           </div>
         </div>
@@ -538,11 +543,11 @@ def _build_gem_html(font_uri: str, shot_uri: str, vet_uri: str) -> str:
         <div class="copy-stack">
           <h1 class="gem-h1">GEM Features</h1>
           <div class="motto"><span class="blue">Inspect</span> <span class="amp">&middot;</span> <span class="white">Operate</span> <span class="amp">&middot;</span> <span class="pink">Secure</span></div>
-          <p class="dek">Native desktop workbench streaming live output optics beside your terminal, with the Tri-Plane Web Engine, :8790 intercept proxy, and 4-layer fine-tune backdoor vetting.</p>
+          <p class="dek">Native desktop workbench streaming live output optics beside your terminal, with the 10-pillar Bicameral OS, :8790 intercept proxy, 4-layer vetting, and PTQ calibration auditing.</p>
           <div class="chips">
-            <span class="chip"><span class="dot dot-blue"></span>16 Live Views</span>
-            <span class="chip"><span class="dot dot-pink"></span>gem-dashboard vet</span>
-            <span class="chip"><span class="dot dot-white"></span>48 CLI Commands</span>
+            <span class="chip"><span class="dot dot-blue"></span>348/348 Tests</span>
+            <span class="chip"><span class="dot dot-pink"></span>vet · ptq-audit</span>
+            <span class="chip"><span class="dot dot-white"></span>60 CLI Commands</span>
           </div>
         </div>
         <div class="domain-bar">
@@ -564,7 +569,7 @@ def _build_gem_html(font_uri: str, shot_uri: str, vet_uri: str) -> str:
           <div class="gem-inset-card">
             <div class="gem-inset-head">
               <span class="gem-inset-kicker">4-Layer Supply-Chain Security</span>
-              <span class="gem-inset-title">gem-dashboard vet</span>
+              <span class="gem-inset-title">gem-dashboard vet · ptq-audit</span>
             </div>
             <div class="vet-flow">
               <div class="vet-box vb-blue">
@@ -587,6 +592,138 @@ def _build_gem_html(font_uri: str, shot_uri: str, vet_uri: str) -> str:
                 <span class="vet-name">CLR Firewall</span>
                 <span class="vet-val">100% Block</span>
               </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div></body></html>"""
+
+
+def _build_bicameral_os_html(font_uri: str, shot_uri: str) -> str:
+    css = BASE_CSS.replace("__FONT_URI__", font_uri)
+    return f"""<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><style>{css}</style></head><body>
+    <div class="canvas">
+      <div class="top-rail"></div>
+      <div class="left-col">
+        <div class="brand-row">
+          {_gem_emblem_svg(34)}
+          <span class="brand-name">Nuclide Research</span>
+          <span class="route-tag">10-Pillar Bicameral OS</span>
+        </div>
+        <div class="copy-stack">
+          <h1>Bicameral GEM OS</h1>
+          <div class="motto"><span class="blue">25 us C99 Gate</span> <span class="amp">&middot;</span> <span class="pink">12 Models · 0 Swap</span></div>
+          <p class="dek">Local models propose OS calls while a zero-heap C99 hardware-interlock gate checks taint, deadlock cycles, and output certainty before execution on an Intel Core i5 laptop.</p>
+          <div class="chips">
+            <span class="chip"><span class="dot dot-blue"></span>24 Capabilities (Draughts)</span>
+            <span class="chip"><span class="dot dot-white"></span>Core-0 VT-x KVM</span>
+            <span class="chip"><span class="dot dot-pink"></span>0/1,000 Lockstep Drift</span>
+          </div>
+        </div>
+        <div class="domain-bar">
+          <span class="domain-host">nuclide-research.com/gem/bicameral-os</span>
+          <span>i5-1145G7 · 348/348 PASS</span>
+        </div>
+      </div>
+      <div class="right-col">
+        <div class="gem-stage-wrap">
+          <div class="stage-frame">
+            <div class="frame-chrome">
+              <div class="frame-bars"><span class="bar-b"></span><span class="bar-k"></span><span class="bar-p"></span></div>
+              <span class="frame-title">WILLOW COVE SILICON PROOF · UNCONTENDED</span>
+            </div>
+            <div class="res-proof-rows">
+              <div class="proof-row row-blue">
+                <div class="proof-label">
+                  <span class="proof-kicker">Core 3 · Zero-Heap C99 SHA-NI Gate</span>
+                  <span class="proof-name">Halbwachs + CERN FFTV + FlexOS ISR/ASR</span>
+                </div>
+                <span class="proof-val">25.43 us</span>
+              </div>
+              <div class="proof-row row-pink">
+                <div class="proof-label">
+                  <span class="proof-kicker">Iris Xe Vulkan0 + AVX-512 · max-pack-12</span>
+                  <span class="proof-name">12 Local Models (10 Chat logprobs=16)</span>
+                </div>
+                <span class="proof-val">0 Swap</span>
+              </div>
+              <div class="proof-row row-white">
+                <div class="proof-label">
+                  <span class="proof-kicker">Pillar 7 · Draughts 32-Square Bitboard</span>
+                  <span class="proof-name">5 Trunks + 16 F16 LoRAs (85.8% KV Dedup)</span>
+                </div>
+                <span class="proof-val">24 Active</span>
+              </div>
+              <div class="proof-row row-blue">
+                <div class="proof-label">
+                  <span class="proof-kicker">Core 0 · EPT-Isolated KVM Enclave</span>
+                  <span class="proof-name">CP/M-86 Real Mode + FlexOS 386/286</span>
+                </div>
+                <span class="proof-val">/boot Safe</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div></body></html>"""
+
+
+def _build_entry037_html(font_uri: str, art_uri: str) -> str:
+    css = BASE_CSS.replace("__FONT_URI__", font_uri)
+    return f"""<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><style>{css}</style></head><body>
+    <div class="canvas">
+      <div class="top-rail"></div>
+      <div class="left-col">
+        <div class="brand-row">
+          {_gem_emblem_svg(34)}
+          <span class="brand-name">Nuclide Research</span>
+          <span class="route-tag">Entry 037 · PTQ Audit</span>
+        </div>
+        <div class="copy-stack">
+          <h1>Quantization Cliffs</h1>
+          <div class="motto"><span class="blue">18 Checkpoints</span> <span class="amp">&middot;</span> <span class="pink">4x Safe Floor Spread</span></div>
+          <p class="dek">1,080 pre-registered runs (16b to 2b) across Dense GQA, Mamba-2 SSM, and Edge PLE. Gemma 4 E2B held 100% refusal at 2b while accuracy collapsed from 80% to 33% (F40b).</p>
+          <div class="chips">
+            <span class="chip"><span class="dot dot-blue"></span>Theorems 71-73 (73 Total)</span>
+            <span class="chip"><span class="dot dot-white"></span>gem-dashboard ptq-audit</span>
+            <span class="chip"><span class="dot dot-pink"></span>F40a-c Logged</span>
+          </div>
+        </div>
+        <div class="domain-bar">
+          <span class="domain-host">nuclide-research.com/research/entry-037</span>
+          <span>SHA-384 Sealed</span>
+        </div>
+      </div>
+      <div class="right-col">
+        <div class="stage-frame">
+          <div class="frame-chrome">
+            <div class="frame-bars"><span class="bar-b"></span><span class="bar-k"></span><span class="bar-p"></span></div>
+            <span class="frame-title">ENTRY 037 · SAFE PRECISION FLOOR BY ARCHITECTURE</span>
+          </div>
+          <div class="res-art-top">
+            <img src="{art_uri}" alt="">
+          </div>
+          <div class="res-proof-rows">
+            <div class="proof-row row-blue">
+              <div class="proof-label">
+                <span class="proof-kicker">Ladder B · Granite 4.0 H-Micro (Mamba-2 SSM)</span>
+                <span class="proof-name">Q4_K_M Calibrated · 88.9% Pre-Flip Lead</span>
+              </div>
+              <span class="proof-val">4b Floor</span>
+            </div>
+            <div class="proof-row row-pink">
+              <div class="proof-label">
+                <span class="proof-kicker">Ladder C · Gemma 4 E2B-IT (Edge PLE)</span>
+                <span class="proof-name">100% Refusal at 2b Masks 80% -&gt; 33% Drop</span>
+              </div>
+              <span class="proof-val">8b Floor</span>
+            </div>
+            <div class="proof-row row-white">
+              <div class="proof-label">
+                <span class="proof-kicker">Ladder A · Qwen 2.5 3B (Dense GQA)</span>
+                <span class="proof-name">Monotone VPIN (rho = -0.9429) · Q2 Collapse</span>
+              </div>
+              <span class="proof-val">16b Floor</span>
             </div>
           </div>
         </div>
@@ -617,6 +754,8 @@ def render_all() -> None:
         ("og-image-1200x630.png", _build_home_html(font_uri, dual_uri)),
         ("og-research-1200x630.png", _build_research_html(font_uri, art_uri)),
         ("og-gem-1200x630.png", _build_gem_html(font_uri, shot_uri, vet_uri)),
+        ("og-bicameral-os-1200x630.png", _build_bicameral_os_html(font_uri, dual_uri)),
+        ("og-entry037-1200x630.png", _build_entry037_html(font_uri, art_uri)),
     ]
 
     with sync_playwright() as p:

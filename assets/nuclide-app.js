@@ -1465,6 +1465,141 @@
     }
   }
 
+  var SAFE_DEEPLINK_RE = /^[a-z0-9_-]{1,64}$/i;
+  var deepLinkApplied = false;
+
+  function highlightDeepLinkTarget(el) {
+    if (!el || !el.classList) return;
+    el.classList.remove("is-deeplink-target");
+    void el.offsetWidth;
+    el.classList.add("is-deeplink-target");
+    window.setTimeout(function () {
+      if (el && el.classList) el.classList.remove("is-deeplink-target");
+    }, 3200);
+  }
+
+  function applyDeepLinkPayload(payload) {
+    if (!payload || typeof payload !== "object") return false;
+    var tab = typeof payload.tab === "string" && SAFE_DEEPLINK_RE.test(payload.tab) ? payload.tab : "";
+    var benchTab = typeof payload.benchTab === "string" && SAFE_DEEPLINK_RE.test(payload.benchTab) ? payload.benchTab : "";
+    var entryId = typeof payload.entryId === "string" && SAFE_DEEPLINK_RE.test(payload.entryId) ? payload.entryId : "";
+    var target = typeof payload.target === "string" && SAFE_DEEPLINK_RE.test(payload.target) ? payload.target : "";
+    if (!tab && !benchTab && !entryId && !target) return false;
+
+    if (tab && activatePageCategory) {
+      activatePageCategory(tab, false);
+    }
+
+    var focusEl = null;
+
+    if (benchTab) {
+      var bSec = document.getElementById("sec-benchmarks");
+      if (bSec) activateCategoryForElement(bSec);
+      var bBtn = document.querySelector('[data-bench-tab="' + benchTab + '"]');
+      if (bBtn) bBtn.click();
+      focusEl = bBtn ? (bBtn.closest ? bBtn.closest("[data-bench-tabs]") : bBtn) : bSec;
+    }
+
+    if (!focusEl && entryId) {
+      var eRoot = document.getElementById("entries-archive");
+      var eSec = document.getElementById("sec-logs") || eRoot;
+      if (eSec) activateCategoryForElement(eSec);
+      var allBtn = eRoot ? eRoot.querySelector('[data-entry-filter="all"]') : null;
+      if (allBtn) allBtn.click();
+      var expBtn = document.querySelector("#entries-disclosure .disclosure-btn");
+      if (expBtn && expBtn.getAttribute("aria-expanded") !== "true") expBtn.click();
+      var eCard = document.querySelector('[data-entry-id="' + entryId + '"]') || document.getElementById(entryId);
+      if (eCard) {
+        if (eCard.tagName && eCard.tagName.toUpperCase() === "DETAILS") eCard.open = true;
+        focusEl = eCard;
+      } else {
+        focusEl = eSec;
+      }
+    }
+
+    if (!focusEl && target) {
+      if (activatePageCategory && activatePageCategory(target, false)) {
+        focusEl = document.querySelector(".dm-sub-pills-wrap") || document.querySelector('[data-page-cat-panel="' + target + '"]');
+      } else {
+        var byBench = document.querySelector('[data-bench-tab="' + target + '"]');
+        var byEntry = document.querySelector('[data-entry-id="' + target + '"]');
+        var byId = document.getElementById(target);
+        if (byBench) {
+          var bs = document.getElementById("sec-benchmarks");
+          if (bs) activateCategoryForElement(bs);
+          byBench.click();
+          focusEl = byBench.closest ? byBench.closest("[data-bench-tabs]") : byBench;
+        } else if (byEntry) {
+          var er = document.getElementById("entries-archive");
+          var es = document.getElementById("sec-logs") || er;
+          if (es) activateCategoryForElement(es);
+          var ab = er ? er.querySelector('[data-entry-filter="all"]') : null;
+          if (ab) ab.click();
+          var eb = document.querySelector("#entries-disclosure .disclosure-btn");
+          if (eb && eb.getAttribute("aria-expanded") !== "true") eb.click();
+          if (byEntry.tagName && byEntry.tagName.toUpperCase() === "DETAILS") byEntry.open = true;
+          focusEl = byEntry;
+        } else if (byId) {
+          activateCategoryForElement(byId);
+          if (byId.tagName && byId.tagName.toUpperCase() === "DETAILS") byId.open = true;
+          focusEl = byId;
+        }
+      }
+    }
+
+    if (!focusEl) return false;
+    openAncestorDetails(focusEl);
+    var catPanel = focusEl.closest ? focusEl.closest("[data-page-cat-panel]") : null;
+    if (catPanel) revealInside(catPanel);
+    if (focusEl.classList) focusEl.classList.add("is-revealed");
+    window.setTimeout(function () {
+      if (typeof focusEl.scrollIntoView === "function") {
+        focusEl.scrollIntoView({ behavior: "smooth", block: "start" });
+      }
+      highlightDeepLinkTarget(focusEl);
+    }, 60);
+    return true;
+  }
+
+  function initDeepLinkBridge() {
+    var search = window.location.search || "";
+    var hash = (window.location.hash || "").replace(/^#/, "");
+    var toMatch = /[?&](?:to|section)=([a-z0-9_-]{1,64})/i.exec(search);
+    if (toMatch && toMatch[1]) {
+      deepLinkApplied = applyDeepLinkPayload({ target: toMatch[1] });
+    } else if (hash && SAFE_DEEPLINK_RE.test(hash)) {
+      var hashEntry = document.querySelector('[data-entry-id="' + hash + '"]');
+      var hashBench = document.querySelector('[data-bench-tab="' + hash + '"]');
+      if (hashEntry || hashBench || document.getElementById(hash)) {
+        deepLinkApplied = applyDeepLinkPayload({ target: hash });
+      }
+    }
+
+    if (window.top === window || !window.top || typeof window.top.postMessage !== "function") {
+      return;
+    }
+
+    var TRUSTED_ORIGIN = "https://www.nuclide-research.com";
+    window.addEventListener("message", function (ev) {
+      if (!ev || ev.origin !== TRUSTED_ORIGIN) return;
+      var msg = ev.data;
+      if (!msg || typeof msg !== "object" || msg.type !== "nuclide:deeplink") return;
+      if (applyDeepLinkPayload(msg)) {
+        deepLinkApplied = true;
+      }
+    });
+
+    function announceReady() {
+      if (deepLinkApplied) return;
+      try {
+        window.top.postMessage({ type: "nuclide:ready", route: document.body ? (document.body.getAttribute("data-route") || "") : "" }, TRUSTED_ORIGIN);
+      } catch (e) {}
+    }
+
+    announceReady();
+    window.setTimeout(announceReady, 300);
+  }
+
   function bootAll() {
     initScrollReveal();
     initPageCategoryTabs();
@@ -1483,6 +1618,7 @@
     initModelsRegistry();
     initFieldGuideFilter();
     initBenchmarksObservatory();
+    initDeepLinkBridge();
   }
 
   if (document.readyState === "loading") {

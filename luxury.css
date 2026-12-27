@@ -4702,6 +4702,29 @@ html.js-motion [data-reveal].is-revealed {
   color: #F3F4F6;
 }
 
+@keyframes nuclideDeepLinkPulse {
+  0% {
+    outline: 2px solid rgba(96, 165, 250, 0.92);
+    outline-offset: 6px;
+    background-color: rgba(29, 78, 216, 0.14);
+  }
+  55% {
+    outline: 2px solid rgba(236, 72, 153, 0.85);
+    outline-offset: 6px;
+    background-color: rgba(236, 72, 153, 0.08);
+  }
+  100% {
+    outline: 2px solid rgba(96, 165, 250, 0);
+    outline-offset: 6px;
+    background-color: transparent;
+  }
+}
+
+.is-deeplink-target {
+  border-radius: 10px;
+  animation: nuclideDeepLinkPulse 2.8s var(--ease-out-quint) 1;
+}
+
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
   html.js-motion [data-reveal] {
