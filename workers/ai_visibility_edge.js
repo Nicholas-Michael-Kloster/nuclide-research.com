@@ -372,7 +372,7 @@ export function buildRouteJsonLd(routePath) {
       name: deep ? deep.title.split("|")[0].trim() : "GEM",
       applicationCategory: "DeveloperApplication",
       operatingSystem: "Linux, macOS, Windows",
-      softwareVersion: "2.6.4",
+      softwareVersion: "2.7.0",
       url: meta.url,
       image: meta.image,
       description: meta.description,
