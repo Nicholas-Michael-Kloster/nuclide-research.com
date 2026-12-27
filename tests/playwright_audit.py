@@ -319,12 +319,12 @@ def run_interactive_desktop_checks(page, base_url: str) -> dict[str, dict[str, o
             and res_ledger_s3["s3Score"] >= 0.95
             and res_ledger_s3["activeBands"] <= 5
             and res_ledger_s3["maxCardWords"] <= 30
-            and "36 of 36" in init_count
-            and "1 of 36" in mamba_count
+            and "37 of 37" in init_count
+            and "2 of 37" in mamba_count
             and bench_count != init_count
-            and "39 of 39" in ce_init
-            and "1 of 39" in ce_cloud
-            and "1 of 39" in ce_search
+            and "40 of 40" in ce_init
+            and "1 of 40" in ce_cloud
+            and "1 of 40" in ce_search
         ),
         "tabs": res_cat_labels,
         "overview_s3": res_overview_s3,
@@ -395,10 +395,10 @@ def run_interactive_desktop_checks(page, base_url: str) -> dict[str, dict[str, o
             and "Pending N=200 Seal" not in vision_notice_text
             and "1 of 60" in models_search
             and jump_entry_val == "Entry 026"
-            and "1 of 36" in jump_entry_count
+            and "1 of 37" in jump_entry_count
             and ledger_active_after_entry
             and jump_ce_val == "F25"
-            and "1 of 39" in jump_ce_count
+            and "1 of 40" in jump_ce_count
             and ledger_active_after_ce
         ),
         "bench_s3": res_bench_s3,
@@ -421,6 +421,9 @@ def run_interactive_desktop_checks(page, base_url: str) -> dict[str, dict[str, o
     svg_27_text = page.locator(".bench-chart-svg").nth(1).text_content() or ""
     page.locator('.bench-chart-card [data-chart-metric="entry028"]').click()
     svg_28_text = page.locator(".bench-chart-svg").nth(2).text_content() or ""
+    tab37_vis = page.locator('[data-bench-panel="entry037"]').is_visible()
+    page.locator('[data-bench-tab="entry036"]').click()
+    page.wait_for_timeout(120)
     tab36_vis = page.locator('[data-bench-panel="entry036"]').is_visible()
     page.locator('[data-bench-tab="entry035"]').click()
     page.wait_for_timeout(120)
@@ -448,6 +451,7 @@ def run_interactive_desktop_checks(page, base_url: str) -> dict[str, dict[str, o
             and "0.9182" in svg_27_text
             and "0.9618" in svg_tqa_text
             and "0.7809" in svg_trackb_text
+            and tab37_vis
             and tab36_vis
             and tab35_vis
             and tab34_vis
@@ -459,6 +463,7 @@ def run_interactive_desktop_checks(page, base_url: str) -> dict[str, dict[str, o
             and tab26_hid
         ),
         "svg_count": svg_count,
+        "tab37_vis": tab37_vis,
         "tab36_vis": tab36_vis,
         "tab35_vis": tab35_vis,
         "tab34_vis": tab34_vis,
@@ -705,7 +710,7 @@ def run_interactive_desktop_checks(page, base_url: str) -> dict[str, dict[str, o
             and lb_closed
             and cli_open
             and cli_closed
-            and cli_rows == 50
+            and cli_rows == 60
             and cli_ovf <= 2
         ),
         "tabs": gem_cat_labels,
@@ -845,7 +850,7 @@ def main() -> int:
                         mob_ovf = page.evaluate("() => document.documentElement.scrollWidth - document.documentElement.clientWidth")
                         summ.click()
                         mob_closed = not det.evaluate("el => el.open")
-                        if not (mob_open and mob_closed and mob_rows == 50 and mob_ovf <= 2):
+                        if not (mob_open and mob_closed and mob_rows == 60 and mob_ovf <= 2):
                             failures.append(f"mobile /gem/ drawer sec-gem-cli-all failed: open={mob_open} closed={mob_closed} rows={mob_rows} ovf={mob_ovf}")
                     if metrics["overflowX"] > 2:
                         failures.append(f"{vp_name} {route}: horizontal overflow {metrics['overflowX']}px")
