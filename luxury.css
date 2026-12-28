@@ -500,6 +500,60 @@ pre,
   margin-top: 6px;
 }
 
+.hero-pillars {
+  list-style: none;
+  margin: 6px 0 4px;
+  padding: 0;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 12px;
+  max-width: 920px;
+}
+
+.hero-pillar {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 16px;
+  border-radius: 10px;
+  background: var(--surface-card, rgba(255, 255, 255, 0.035));
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  font-size: clamp(0.96rem, 1.3vw, 1.08rem);
+  font-weight: 500;
+  color: var(--ink-pri, #F5F7FA);
+  line-height: 1.35;
+}
+
+.hero-pillar .pillar-num {
+  font-family: var(--font-mono);
+  font-weight: 700;
+}
+
+.hero-pillar.pillar-blue {
+  border-color: rgba(59, 130, 246, 0.45);
+}
+
+.hero-pillar.pillar-blue .pillar-num {
+  color: var(--gem-blue-ink);
+}
+
+.hero-pillar.pillar-white {
+  border-color: rgba(245, 247, 250, 0.30);
+}
+
+.hero-pillar.pillar-white .pillar-num {
+  color: var(--gem-black-ink);
+}
+
+.hero-pillar.pillar-pink {
+  border-color: rgba(236, 72, 153, 0.45);
+}
+
+.hero-pillar.pillar-pink .pillar-num {
+  color: var(--gem-pink-ink);
+}
+
 /* Sub-Page Hero */
 .sub-hero {
   padding-top: clamp(40px, 4.5vw, 60px);
