@@ -101,26 +101,35 @@ html, body {
 .brand-row {
   display: flex;
   align-items: center;
-  gap: 12px;
+  gap: 10px;
+  white-space: nowrap;
 }
 .brand-name {
-  font-size: 20px;
+  font-size: 19px;
   font-weight: 600;
   letter-spacing: -0.015em;
   color: #F8F9FA;
+  white-space: nowrap;
+}
+.brand-bars {
+  font-family: ui-monospace, "SFMono-Regular", Menlo, monospace;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  margin-left: 1px;
 }
 .route-tag {
-  margin-left: 6px;
-  padding: 5px 11px;
+  margin-left: 4px;
+  padding: 4px 10px;
   border-radius: 999px;
   background: rgba(20, 22, 29, 0.92);
   border: 1px solid rgba(148, 163, 184, 0.22);
   color: #CBD5E1;
-  font-size: 12px;
+  font-size: 11.5px;
   font-weight: 500;
-  letter-spacing: 0.04em;
+  letter-spacing: 0.03em;
   text-transform: uppercase;
   font-family: ui-monospace, "SFMono-Regular", Menlo, monospace;
+  white-space: nowrap;
 }
 .copy-stack {
   display: flex;
@@ -437,7 +446,7 @@ def _build_home_html(font_uri: str, shot_uri: str) -> str:
       <div class="left-col">
         <div class="brand-row">
           {_gem_emblem_svg(34)}
-          <span class="brand-name">Nuclide Research</span>
+          <span class="brand-name">Nuclide Research <span class="brand-bars"><span class="blue">|</span><span class="white">|</span><span class="pink">|</span></span></span>
           <span class="route-tag">GEM v2.7.0 · Intel CPU AI OS</span>
         </div>
         <div class="copy-stack">
@@ -481,7 +490,7 @@ def _build_research_html(font_uri: str, art_uri: str) -> str:
       <div class="left-col">
         <div class="brand-row">
           {_gem_emblem_svg(34)}
-          <span class="brand-name">Nuclide Research</span>
+          <span class="brand-name">Nuclide Research <span class="brand-bars"><span class="blue">|</span><span class="white">|</span><span class="pink">|</span></span></span>
           <span class="route-tag">GEM Benchmarks · v2.23</span>
         </div>
         <div class="copy-stack">
@@ -544,7 +553,7 @@ def _build_gem_html(font_uri: str, shot_uri: str, vet_uri: str) -> str:
       <div class="left-col">
         <div class="brand-row">
           {_gem_emblem_svg(34)}
-          <span class="brand-name">Nuclide Research</span>
+          <span class="brand-name">Nuclide Research <span class="brand-bars"><span class="blue">|</span><span class="white">|</span><span class="pink">|</span></span></span>
           <span class="route-tag">GEM v2.7.0</span>
         </div>
         <div class="copy-stack">
@@ -614,7 +623,7 @@ def _build_bicameral_os_html(font_uri: str, shot_uri: str) -> str:
       <div class="left-col">
         <div class="brand-row">
           {_gem_emblem_svg(34)}
-          <span class="brand-name">Nuclide Research</span>
+          <span class="brand-name">Nuclide Research <span class="brand-bars"><span class="blue">|</span><span class="white">|</span><span class="pink">|</span></span></span>
           <span class="route-tag">GEM v2.7.0 · Intel CPU AI OS</span>
         </div>
         <div class="copy-stack">
@@ -683,7 +692,7 @@ def _build_entry038_html(font_uri: str, art_uri: str) -> str:
       <div class="left-col">
         <div class="brand-row">
           {_gem_emblem_svg(34)}
-          <span class="brand-name">Nuclide Research</span>
+          <span class="brand-name">Nuclide Research <span class="brand-bars"><span class="blue">|</span><span class="white">|</span><span class="pink">|</span></span></span>
           <span class="route-tag">Quantization &amp; Memory Study</span>
         </div>
         <div class="copy-stack">
@@ -746,7 +755,7 @@ def _build_entry037_html(font_uri: str, art_uri: str) -> str:
       <div class="left-col">
         <div class="brand-row">
           {_gem_emblem_svg(34)}
-          <span class="brand-name">Nuclide Research</span>
+          <span class="brand-name">Nuclide Research <span class="brand-bars"><span class="blue">|</span><span class="white">|</span><span class="pink">|</span></span></span>
           <span class="route-tag">Entry 037 · PTQ Audit</span>
         </div>
         <div class="copy-stack">
@@ -809,7 +818,7 @@ def _build_papers_library_html(font_uri: str, art_uri: str) -> str:
       <div class="left-col">
         <div class="brand-row">
           {_gem_emblem_svg(34)}
-          <span class="brand-name">Nuclide Research</span>
+          <span class="brand-name">Nuclide Research <span class="brand-bars"><span class="blue">|</span><span class="white">|</span><span class="pink">|</span></span></span>
           <span class="route-tag">Publications Library · 47 PDFs</span>
         </div>
         <div class="copy-stack">
@@ -872,7 +881,7 @@ def _build_conformal_routing_html(font_uri: str) -> str:
       <div class="left-col">
         <div class="brand-row">
           {_gem_emblem_svg(34)}
-          <span class="brand-name">Nuclide Research</span>
+          <span class="brand-name">Nuclide Research <span class="brand-bars"><span class="blue">|</span><span class="white">|</span><span class="pink">|</span></span></span>
           <span class="route-tag">Flagship Paper · 23 pp. · 19 Proofs</span>
         </div>
         <div class="copy-stack">
@@ -941,7 +950,7 @@ def _build_formal_os_html(font_uri: str) -> str:
       <div class="left-col">
         <div class="brand-row">
           {_gem_emblem_svg(34)}
-          <span class="brand-name">Nuclide Research</span>
+          <span class="brand-name">Nuclide Research <span class="brand-bars"><span class="blue">|</span><span class="white">|</span><span class="pink">|</span></span></span>
           <span class="route-tag">Formal OS · 4 Papers · 24 Proofs</span>
         </div>
         <div class="copy-stack">

@@ -245,7 +245,7 @@ def run_interactive_desktop_checks(page, base_url: str) -> dict[str, dict[str, o
             home_state["theme"] == "editorial"
             and home_state["surface"] == "gemma-dark"
             and home_state["bodyBg"] == "rgb(11, 11, 13)"
-            and home_state["brandText"] == "Nuclide Research"
+            and home_state["brandText"] == "Nuclide Research |||"
             and home_state["h1Text"] == "GEM"
             and home_state["heroParas"] == 0
             and home_state["heroBadges"] == 0
@@ -872,7 +872,7 @@ def main() -> int:
                         failures.append(f"{vp_name} {route}: forbidden ultra-media/hero-ring media ({metrics['legacyMediaCount']})")
                     if vp_name == "desktop" and metrics["navLabels"] != EXPECTED_NAV:
                         failures.append(f"{vp_name} {route}: nav mismatch {metrics['navLabels']}")
-                    if metrics["brandText"] != "Nuclide Research":
+                    if metrics["brandText"] != "Nuclide Research |||":
                         failures.append(f"{vp_name} {route}: brandText mismatch {metrics['brandText']!r}")
                     if metrics["h1Count"] != 1:
                         failures.append(f"{vp_name} {route}: expected 1 H1, got {metrics['h1Count']}")

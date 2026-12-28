@@ -1,10 +1,10 @@
 {
   "contract": "nuclide-site-integrity/v1",
   "site_name": "nuclide-research.com",
-  "generated_at": "2026-12-27T23:29:07Z",
+  "generated_at": "2026-12-28T00:34:02Z",
   "hash_algorithm": "SHA-384",
   "file_count": 103,
-  "merkle_root_sha384": "2e69d5232eff9a287fc55bf1c510038a2380577f9a8af9aad798e5fef445bc84447cd40eac62a89a7613e9ce27d90eac",
+  "merkle_root_sha384": "464df1c4cc7f1b218b3c0f029f1715f4fe1cf0bb64962ce2dd3c0b7340ca1767443caf6fa8673cb6036800c4af669b2a",
   "security_audit": {
     "external_cdn_refs": [],
     "inline_event_handlers": [],
@@ -44,10 +44,10 @@
     },
     {
       "path": "README.md",
-      "size_bytes": 6647,
-      "sha256": "e2d3ca79983d7bc739ad3de7aafca244737fc1fdb33398580197fcd168a0ca96",
-      "sha384": "6006a282940d42ebe8bc49541157b0066cc4d50d41773a73d963e0a94e8c71c38aa666497386d27c238532c5eac7f3c1",
-      "sri": "sha384-YAaigpQNQuvovElUEVewBmzE1Q1Bdzpz2WPgqU6MccOKpmZJc4bSfCOFMsXqx/PB"
+      "size_bytes": 6735,
+      "sha256": "9e2d3f06dde8295f3985ca81992fc08bfdf6439dd43d2f85eb44581bca8e4fbb",
+      "sha384": "1733d966728be179391f08f73c25778f006fef5554cff32de100597244964dcc40754f5c300d04c7ef2fbc724bb87678",
+      "sri": "sha384-FzPZZnKL4Xk5Hwj3PCV3jwBv71VUz/Mt4QBZckSWTcxAdU9cMA0Ex+8vvHJLuHZ4"
     },
     {
       "path": "_headers",
@@ -527,38 +527,38 @@
     },
     {
       "path": "gem/index.html",
-      "size_bytes": 163315,
-      "sha256": "e1de7fbce48f1183866784e0fed549d5bed933b34da31f7bfe6947444b61e57c",
-      "sha384": "665204534f187268a61f1df5763eca3be880a3bbe253947419d461de174b72bfa160c4f8b6ca63ae6530f33ce6c215ac",
-      "sri": "sha384-ZlIEU08YcmimHx31dj7KO+iAo7viU5R0GdRh3hdLcr+hYMT4tspjrmUw8zzmwhWs"
+      "size_bytes": 163720,
+      "sha256": "f609111fe071e1d26aed68f6c461173ece03ef76032f1aa9bc94902ddd3227b2",
+      "sha384": "e8144dbaeb61d2463e7716c8973c935d34627ab96381e7f740d792365cc44be0f9165002e32758daf129b1950e166f91",
+      "sri": "sha384-6BRNuuth0kY+dxbIlzyTXTRierljgef3QNeSNlzES+D5FlAC4ydY2vEpsZUOFm+R"
     },
     {
       "path": "index.html",
-      "size_bytes": 58682,
-      "sha256": "0136ac6f9f35bebbb1f674a3ed61dd3a2d5a1c53dbcf94462094bc1c3c18c151",
-      "sha384": "88c87460a553087a96ea3630671577106f7062d95f5b9cc240e691ad5366c1c4a6b323986c5a6b122aab195f8587eb88",
-      "sri": "sha384-iMh0YKVTCHqW6jYwZxV3EG9wYtlfW5zCQOaRrVNmwcSmsyOYbFprEiqrGV+Fh+uI"
+      "size_bytes": 59074,
+      "sha256": "089444fe0273f11abed5cc58c8b994ec5e952611d1d653521dc1a8691f24ccc4",
+      "sha384": "1b5abe11591fbdf0e828519319f2e9bba7446d699ec02a1faaa380f4ddc03259662f1a68c5de9edaf550f3079d01d8f1",
+      "sri": "sha384-G1q+EVkfvfDoKFGTGfLpu6dEbWmewCofqqOA9N3AMllmLxpoxd6e2vVQ8wedAdjx"
     },
     {
       "path": "llms-full.txt",
-      "size_bytes": 53370,
-      "sha256": "93313e47964b1ca19e94ebc6c06e87e781c751ac4326014401a08507b49f0582",
-      "sha384": "202df3026a6eb73e8274b2e552ff912633db804611f66d385b236999538c34bcf432928e74b66a35ba29476153488c08",
-      "sri": "sha384-IC3zAmputz6CdLLlUv+RJjPbgEYR9m04WyNpmVOMNLz0MpKOdLZqNbopR2FTSIwI"
+      "size_bytes": 53374,
+      "sha256": "aa47c58f3493c622adff9427902ed9f25d354853afba5fa3e9ff381715192a3e",
+      "sha384": "a658571dbca96b7d04a9cf2e21028c36b362e8aebb7693dd1ca17d19fb1c64cda640b4c6e175b9b93aa4757dedb38822",
+      "sri": "sha384-plhXHbypa30Eqc8uIQKMNrNi6K67dpPdHKF9GfscZM2mQLTG4XW5uTqkdX3ts4gi"
     },
     {
       "path": "llms.txt",
-      "size_bytes": 17635,
-      "sha256": "a247ac869040842e6cd0ef9ba25cb58645a68bc3dba48f4bf28b3954a36ebf80",
-      "sha384": "18ab0073a846d50d77821dc880736702693cd9cb22a869b79960e27e44cc5e42152b4050b8308378ab2ad469b13eb212",
-      "sri": "sha384-GKsAc6hG1Q13gh3IgHNnAmk82csiqGm3mWDifkTMXkIVK0BQuDCDeKsq1GmxPrIS"
+      "size_bytes": 17636,
+      "sha256": "f9ee53982566c0877b4e099f161db315aa703a1e8dffe6000c0412c9fe81e9f5",
+      "sha384": "503543aff37c4b962db5b72dc3fdfa32ecf8dff696955f0ac05a5daadde003b8514c50772c89023f6e1fe90a4aefdb66",
+      "sri": "sha384-UDVDr/N8S5Yttbctw/36Muz43/aWlV8KwFpdqt3gA7hRTFB3LIkCP24f6QpK79tm"
     },
     {
       "path": "luxury.css",
-      "size_bytes": 99989,
-      "sha256": "12b3887aec72b49add9f656f236c568ffd658436dc833e71b35212b56ae3ecd5",
-      "sha384": "cbb19e13b646ef96fca273ca50d22e157724e355f7e7b7b07cb0eb51a1b4854d9621970de6de1f317f79f2a07919dd66",
-      "sri": "sha384-y7GeE7ZG75b8onPKUNIuFXck41X357ewfLDrUaG0hU2WIZcN5t4fMX958qB5Gd1m"
+      "size_bytes": 100124,
+      "sha256": "155f4155f5c4c346088b17c3e6cfeaa60c8b09fcb20a3552a1f471e53318b59b",
+      "sha384": "2a4825804dfe55dca9b0fd6227e3a3c2c101a60dfcc41124cdec2094e63c6393817ad5862ba98f88afd8faa6acebe139",
+      "sri": "sha384-KkglgE3+VdypsP1iJ+OjwsEBpg38xBEkzewglOY8Y5OBetWGK6mPiK/Y+qas6+E5"
     },
     {
       "path": "maskable-icon-512x512.png",
@@ -576,66 +576,66 @@
     },
     {
       "path": "og-bicameral-os-1200x630.png",
-      "size_bytes": 276270,
-      "sha256": "015d98392298c45c4385a682344304a72cb7e9b119e875c05bb6bcd49b1fceda",
-      "sha384": "4a923a86a5414b799cbc3e38ee965a563a2402a24b5d2ae37f666f691018f67b7966727929fa97045de1e48907947dbf",
-      "sri": "sha384-SpI6hqVBS3mcvD447pZaVjokAqJLXSrjf2ZvaRAY9nt5ZnJ5KfqXBF3h5IkHlH2/"
+      "size_bytes": 276139,
+      "sha256": "6617873cd496349d446d900ca089dcb8ebb541a437490f2bc5d46f8c2311d401",
+      "sha384": "0fab6b1e66339003d92a969a13608b97b3872e0fd93cbc8440a030722311eee21ef7e9f3cf6dee90b1f087a3ecae3931",
+      "sri": "sha384-D6trHmYzkAPZKpaaE2CLl7OHLg/ZPLyEQKAwciMR7uIe9+nzz23ukLHwh6Psrjkx"
     },
     {
       "path": "og-conformal-routing-1200x630.png",
-      "size_bytes": 272012,
-      "sha256": "2b9f5a7db3b262dffc3c749173cd92b10101526bd97225eb5f345f08c0304f25",
-      "sha384": "e1adefc22d82327be846ff76876b2eeeb92479ef0968678e3ac154c676545b518fa6c9c53f691d53185e7243bf9ea216",
-      "sri": "sha384-4a3vwi2CMnvoRv92h2su7rkkee8JaGeOOsFUxnZUW1GPpsnFP2kdUxheckO/nqIW"
+      "size_bytes": 271934,
+      "sha256": "47f6b6d11216ff38ccec205ecdba6dfd2d021a6bafcbb7f3c60d94a6c6bb062d",
+      "sha384": "366c269b809eabd4f299b63ddc7b2bf487bebf7856f30bfa67503ded6f27687a5224dec5427da204fc0e245cfa88fe5c",
+      "sri": "sha384-Nmwmm4Ceq9TymbY93Hsr9Ie+v3hW8wv6Z1A97W8naHpSJN7FQn2iBPwOJFz6iP5c"
     },
     {
       "path": "og-entry037-1200x630.png",
-      "size_bytes": 276358,
-      "sha256": "1f5355f7958d3efc7b608d8c98fea59d347bf0c80f8ad51bf696ebfa8a244a17",
-      "sha384": "fe7eeced646fb85713dd21a190f564b398d77f2a3772af5b1b1c0cb5a7520b6486ec91914139b41e5313ebb00c40e98d",
-      "sri": "sha384-/n7s7WRvuFcT3SGhkPVks5jXfyo3cq9bGxwMtadSC2SG7JGRQTm0HlMT67AMQOmN"
+      "size_bytes": 276211,
+      "sha256": "c1842300f2a452896d2afa524267ed436618156581a209dafce968b9cfa72077",
+      "sha384": "7985b8d54747d71ba9444c2c308a5104d61e02bf7f108d4277da8972999df4824b8c37bc1f390a4c0772e2277bcf01fc",
+      "sri": "sha384-eYW41UdH1xupREwsMIpRBNYeAr9/EI1Cd9qJcpmd9IJLjDe8HzkKTAdy4id7zwH8"
     },
     {
       "path": "og-entry038-1200x630.png",
-      "size_bytes": 286881,
-      "sha256": "aabfe71596b2a51a7e07e7703a7a35baf637b98ea2afea1012de13e0aead4985",
-      "sha384": "7fa820535792ffab40e989b625a010820b69bec500717da5247ec865047a9658a7a09fbc78b9754405e92c4175db87dd",
-      "sri": "sha384-f6ggU1eS/6tA6Ym2JaAQggtpvsUAcX2lJH7IZQR6llinoJ+8eLl1RAXpLEF124fd"
+      "size_bytes": 286612,
+      "sha256": "ae39cc0b83acfdfaa3bb82611de488014a13aca83036183a0d72eeb8e6cdece3",
+      "sha384": "4cefc40875aa0ab15a8fb7bdb829f3ded6e8f9dabca0200a33e5c494b303fca3d8e428a53c079744492f430fd1e6b907",
+      "sri": "sha384-TO/ECHWqCrFaj7e9uCnz3tbo+dq8oCAKM+XElLMD/KPY5CilPAeXREkvQw/R5rkH"
     },
     {
       "path": "og-formal-os-1200x630.png",
-      "size_bytes": 280654,
-      "sha256": "23fd83d671fea07089107d55f533b38f6ce7187fc5da0e812ada21a8096f3728",
-      "sha384": "f6232c813ae2c51a2dfa6ae3526b854d15092f29152395b80888cf79f760e127f2b80f1b38cd4d7214654dab60ba1559",
-      "sri": "sha384-9iMsgTrixRot+mrjUmuFTRUJLykVI5W4CIjPefdg4SfyuA8bOM1NchRlTatguhVZ"
+      "size_bytes": 280393,
+      "sha256": "f662332864064a2ac57688a59b8af94472781f53962ca3c536196ad3b4ce7e88",
+      "sha384": "b702d586ab65d7fe4c2afe8a74d666423cf85349d140e2d499d41ed3eeda47722bee8a33b5b715f74d8d335030a62e10",
+      "sri": "sha384-twLVhqtl1/5MKv6KdNZmQjz4U0nRQOLUmdQe0+7aR3Ir7ooztbcV902NM1Awpi4Q"
     },
     {
       "path": "og-gem-1200x630.png",
-      "size_bytes": 323848,
-      "sha256": "4f21c23352930a3ab33106c24be18e464dc6b125d75b7a7f2890b0ae98eb26c5",
-      "sha384": "4c67e2c2e8fff1cd2df00bdf769e5f129a983d9ab03b0563aa753b13307476ed8bbdb6e578e3b5179b9ea6a5cf1b52a0",
-      "sri": "sha384-TGfiwuj/8c0t8Avfdp5fEpqYPZqwOwVjqnU7EzB0du2LvbbleOO1F5uepqXPG1Kg"
+      "size_bytes": 323663,
+      "sha256": "9a7d6bfa9ee68d1b69f68fdd6e65e5be83d5f70252cd4b59cb54fd7ec8deb2c0",
+      "sha384": "386ec05f9bec0f39eb6ebd269d71239996b55f91872f529f91e6e623ea11fb174dc18c48b25f028e7bed85a0c0c5ff6c",
+      "sri": "sha384-OG7AX5vsDznrbr0mnXEjmZa1X5GHL1KfkebmI+oR+xdNwYxIsl8CjnvthaDAxf9s"
     },
     {
       "path": "og-image-1200x630.png",
-      "size_bytes": 298043,
-      "sha256": "fbca74bd6e265af548d24981b587ce19d037640eec3e7314797f01ac1081bde5",
-      "sha384": "23f764a1b585d96e3ce317d6d082dd3f037183d03b049bda6ea3e453c1289ae6eb509725b651db6b69edc5bb9b2a2562",
-      "sri": "sha384-I/dkobWF2W484xfW0ILdPwNxg9A7BJvabqPkU8EomubrUJcltlHba2ntxbubKiVi"
+      "size_bytes": 297861,
+      "sha256": "cd823aefa4a15ba26995e4cb305ea6d4e57ea1eeead7133fca57bd6927c79d9c",
+      "sha384": "9f3df7d314d1c7ee29f4d6be544740421ee2ff0c258b52953dac492fffd0d847e99b594aa1eb4c5199e80f4d74021061",
+      "sri": "sha384-nz330xTRx+4p9Na+VEdAQh7i/wwli1KVPaxJL//Q2Efpm1lKoetMUZnoD010AhBh"
     },
     {
       "path": "og-papers-library-1200x630.png",
-      "size_bytes": 326849,
-      "sha256": "16d5a8a79dddbdc20c485ed0bb5118687339768029acfd4bda9084a7128c4d4f",
-      "sha384": "f9018741864f0c354d605beaae8fdabe28a323051dd9deb3fdac854b2c25f45e5f6de8666bcb129657ead203699204fe",
-      "sri": "sha384-+QGHQYZPDDVNYFvqro/aviijIwUd2d6z/ayFSywl9F5fbehma8sSllfq0gNpkgT+"
+      "size_bytes": 326614,
+      "sha256": "16e0ac07e911a501978ea32f7f86987781ef54938c93466ea5321b7693ec893c",
+      "sha384": "b641df18f3389c78d0105d50a3cac08c22df06476f7cb2b61089ae2064abca782af46d5c6875f6c7b28ecdeef1af8055",
+      "sri": "sha384-tkHfGPM4nHjQEF1Qo8rAjCLfBkdvfLK2EImuIGSryngq9G1caHX2x7KOze7xr4BV"
     },
     {
       "path": "og-research-1200x630.png",
-      "size_bytes": 277921,
-      "sha256": "1b8b2c210614cfa30b5c2cff3558c6491212b513239037c3b7fa74b44e9866f5",
-      "sha384": "d816897a1f6513d31a9ab29c5e67f25c178647dfeab425c45fe345a4b0b0b8b596961461d8e3ec15beccd3156c6a33ae",
-      "sri": "sha384-2BaJeh9lE9MamrKcXmfyXBeGR9/qtCXEX+NFpLCwuLWWlhRh2OPsFb7M0xVsajOu"
+      "size_bytes": 277781,
+      "sha256": "89dd9f7253a05c25243df58d74ae42ff2b05ce3fa6cc09e41be19f681abdc9d4",
+      "sha384": "c3dd438ee5b0e0b174af041f5e20c9a3b7aa6ec7edfc97b5efd13e54c5f9fe4cf4df790cf1ef7960ddecbdb0087fba13",
+      "sri": "sha384-w91DjuWw4LF0rwQfXiDJo7eqbsft/Je179E+VMX5/kz033kM8e95YN3svbAIf7oT"
     },
     {
       "path": "reseal.py",
@@ -646,17 +646,17 @@
     },
     {
       "path": "research/index.html",
-      "size_bytes": 328735,
-      "sha256": "083fd29b0314c4fbb6517c0aac51b8e63df966ac7b8e7f6287d98d443c3e14e2",
-      "sha384": "2fecac1b58b6e906f89bf7e1839e451574efeb670e01dba2067949ba2b60172704c383f81e114a976e8ba7188bc103d2",
-      "sri": "sha384-L+ysG1i26Qb4m/fhg55FFXTv62cOAduiBnlJuitgFycEw4P4HhFKl26LpxiLwQPS"
+      "size_bytes": 329145,
+      "sha256": "0a1dfee34a98886e0d28cd39ae35e69f665d41f29daf1c69861059c70a511113",
+      "sha384": "8ebcea65f7b789e140a61ace3428b3e91bbcc04f5dfee41b1e938869cdaec08b3c1effbdc28247769b7fef9552352d5b",
+      "sri": "sha384-jrzqZfe3ieFAphrONCiz6Ru8wE9d/uQbHpOIac2uwIs8Hv+9woJHdpt/75VSNS1b"
     },
     {
       "path": "robots.txt",
-      "size_bytes": 881,
-      "sha256": "801414224edec7aeb64f5469fc8d9cc80338a872f4b05ab639160d626d1d19ae",
-      "sha384": "79ad6851a78be9943aad8bfc70fc68aaf2a72806f373f5ee154e04bb1b7b3dd0cb54bc89b81d17d7a7551f6fafde20f6",
-      "sri": "sha384-ea1oUaeL6ZQ6rYv8cPxoqvKnKAbzc/XuFU4Euxt7PdDLVLyJuB0X16dVH2+v3iD2"
+      "size_bytes": 885,
+      "sha256": "6f2d128788f08eb423229bd40329324d874798944f80164514d97c409aa6b5c5",
+      "sha384": "5109a03e6313e282362ffbbe3b192513fb849d05486ae790ec1b9210641dc2062b60963929995fe1aa8f816c4876e2ed",
+      "sri": "sha384-UQmgPmMT4oI2L/u+OxklE/uEnQVIaueQ7BuSEGQdwgYrYJY5KZlf4aqPgWxIduLt"
     },
     {
       "path": "scripts/audit_llm_visibility.py",
@@ -681,10 +681,10 @@
     },
     {
       "path": "site.webmanifest",
-      "size_bytes": 658,
-      "sha256": "bcae85fbf3c2722666d05968c1339824560d22066d1fc42c0cd8e6fefd1cbc1d",
-      "sha384": "cff944adc07d62afe1d2e533dd811e360d99684134d175d99b7fe13f2d5ec10807277c12ea2490ad9afca5b1b382c3c8",
-      "sri": "sha384-z/lErcB9Yq/h0uUz3YEeNg2ZaEE00XXZm3/hPy1ewQgHJ3wS6iSQrZr8pbGzgsPI"
+      "size_bytes": 642,
+      "sha256": "ddfe7302ee3e23ed17fabe1bf2fd56a1f68b717cef2549e5393d83a2efb0a7fb",
+      "sha384": "3862c21c54f626c548d9141b28a70f8edaba295b29a10f2e53c67a3f084902d22e9c8a2f05ab990e602fa41d2e4b3fa8",
+      "sri": "sha384-OGLCHFT2JsVI2RQbKKcPjtq6KVspoQ8uU8Z6PwhJAtIunIovBauZDmAvpB0uSz+o"
     },
     {
       "path": "sitemap.xml",
@@ -695,10 +695,10 @@
     },
     {
       "path": "tools/build_research_site.py",
-      "size_bytes": 421474,
-      "sha256": "5e28cc15dd810e32b8726f907aa7c2760d7ce177c1df6c945cc33f01d82990eb",
-      "sha384": "c92dc1546b98d9221dedcbe20dda2790eee661b6d7f00f7f9dbdc16ac84c2cfead29bf2f95667a28dc7cc60470b54428",
-      "sri": "sha384-yS3BVGuY2SId7cviDdonkO7mYbbX8A9/nb3BashMLP6tKb8vlWZ6KNx8xgRwtUQo"
+      "size_bytes": 421896,
+      "sha256": "324cc77138a3c2d6d822127918008baa803dc8a946daa16ae121f49525c94034",
+      "sha384": "a57b29f7f89a792d724560ce09ee50a13ba157a5afdf650302285fb211b2f471831a0b045c162696fbfa9a1325cc2575",
+      "sri": "sha384-pXsp9/iaeS1yRWDOCe5QoTuhV6Wv32UDAihfshGy9HGDGgsEXBYmlvv6mhMlzCV1"
     },
     {
       "path": "tools/extract_gem_assets.py",
@@ -716,10 +716,10 @@
     },
     {
       "path": "tools/render_social_cards.py",
-      "size_bytes": 41940,
-      "sha256": "ca7e5188e93a52a3baf4d1c5d739fc20046d086dee97eceee3d1bee3659aaf44",
-      "sha384": "4122ceaa5437b643e934e4014f99501b1943ce0728d96aa83cb02485f625f26bb9540afd0491e4e9a19387b1938f5b0e",
-      "sri": "sha384-QSLOqlQ3tkPpNOQBT5lQGxlDzgco2WqoPLAkhfYl8mu5VAr9BJHk6aGTh7GTj1sO"
+      "size_bytes": 43193,
+      "sha256": "a7dd474e90a6a71f4c3de29f17163f9916fb8b117a5bff96c04599a297e51859",
+      "sha384": "183bc51666c98db9785c1197c464ef100fcf7afd9168eac508b2c923a6e6ce2ca7630da64d11aa5fec19d5d548419640",
+      "sri": "sha384-GDvFFmbJjbl4XBGXxGTvEA/Pev2RaOrFCLLJI6bmziynYw2mTRGqX+wZ1dVIQZZA"
     },
     {
       "path": "vercel.json",
@@ -730,10 +730,10 @@
     },
     {
       "path": "workers/ai_visibility_edge.js",
-      "size_bytes": 35590,
-      "sha256": "84a85604600ba771667627a1bf4093922c99f49bef1400f404886e7de0b0f970",
-      "sha384": "eb8d0b4e440983b5657b49fb19e8eaf84bc256a030491904c787f14c1da6ece9a5091d0d68715e9ff5564e02d2df21fe",
-      "sri": "sha384-640LTkQJg7Vle0n7Gejq+EvCVqAwSRkEx4fxTB2m7OmlCR0NaHFen/VWTgLS3yH+"
+      "size_bytes": 35855,
+      "sha256": "366a7ca7e092f96cb3ba4ff94e0f63388369094122a6b5771bf3eb78e72662a5",
+      "sha384": "dd59ec2f5ca7771cd254dfe5f7bb2d207d9251494756c46ce9fd4538ef4cc0be4c8994b4ddee3d55393e0bddf837511d",
+      "sri": "sha384-3VnsL1yndxzSVN/l97stIH2SUUlHVsRs6f1FOO9MwL5MiZS03e49VTk+C934N1Ed"
     },
     {
       "path": "workers/wrangler.toml",

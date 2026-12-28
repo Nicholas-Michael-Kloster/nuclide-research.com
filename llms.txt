@@ -1,4 +1,4 @@
-# GEM by Nuclide Research - Inspect, Operate, Secure
+# Nuclide Research ||| GEM - Inspect, Operate, Secure
 
 > Official product website for GEM (v2.7.0 + 15-Pillar Bicameral OS, native Linux GTK3 .deb, macOS Swift .dmg, Windows WPF .exe) backed by Operational Metacognition Research (v2.23.0, 47 published papers) by Nicholas Michael Kloster. Zero items for sale; advisory computational research and developer tooling only.
 

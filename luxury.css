@@ -324,6 +324,14 @@ html[data-page="home"].is-scrolled .site-header {
   color: #FFFFFF;
 }
 
+.brand-bars {
+  display: inline;
+  font-family: var(--font-mono);
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  margin-left: 1px;
+}
+
 .gem-tri-emblem {
   display: inline-block;
   flex-shrink: 0;

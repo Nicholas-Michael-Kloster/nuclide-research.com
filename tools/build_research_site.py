@@ -84,21 +84,21 @@ PAGES = [
         "home",
         "index.html",
         "home",
-        "GEM by Nuclide Research | Inspect, Operate, Secure",
+        "Nuclide Research ||| GEM: Inspect, Operate, Secure",
         "Every chat box hides when AI is guessing. GEM unites live output optics, your coding agents, a :8790 prompt intercept proxy, 4-layer fine-tune backdoor vetting, and a machine-native web engine on Linux, macOS, and Windows.",
     ),
     (
         "research",
         "research/index.html",
         "research",
-        "GEM Benchmarks & Proofs | Nuclide Research",
+        "GEM Benchmarks & Proofs · Nuclide Research |||",
         "Verification benchmarks and formal proofs behind GEM (Overview, Benchmarks, Ledger): 62 tested checkpoints, 76 zero-residual SymPy proofs, 38 pre-registered SHA-384 sealed entries (001-038), and 41 logged counterexamples (F1-F41) across text, code, speech, vision, edge ONNX, NVIDIA garak red-teaming, Hard-Boundary Gemini 4 Quartet, BPE-invariant VPIN, HF safety attestation, PTQ quantization cliffs, F40a/F40b mitigation, Willow Cove silicon isolation, and bounded RRR sleep consolidation.",
     ),
     (
         "gem",
         "gem/index.html",
         "gem",
-        "GEM Features & Install | Nuclide Research",
+        "GEM Features & Install · Nuclide Research |||",
         "Inspect, Operate, Secure. Native Linux GTK3, Apple macOS Swift, and Windows C# WPF workbench organized into Workspace, Security, and Install: live output optics, shared coding agent terminal, Tri-Plane GEM Web Engine, :8790 intercept proxy, NVIDIA garak fuzzer, and 4-layer open-weight backdoor vetting (gem-dashboard vet).",
     ),
 ]
@@ -3920,7 +3920,7 @@ def header(ctx: Ctx, active_nav: str) -> str:
         '  <div class="header-inner">\n'
         '    <div class="header-left">\n'
         f'      <button type="button" class="nav-toggle" data-nav-toggle aria-expanded="false" aria-controls="site-nav-drawer" aria-label="Toggle navigation">{toggle_svg}</button>\n'
-        f'      <a class="brand-mark" href="{ctx.page("home")}">{_gem_logo_svg(20)}Nuclide Research</a>\n'
+        f'      <a class="brand-mark" href="{ctx.page("home")}">{_gem_logo_svg(20)}<span>Nuclide Research <span class="brand-bars"><span class="motto-blue">|</span><span class="motto-black">|</span><span class="motto-pink">|</span></span></span></a>\n'
         f'      <button type="button" class="eco-toggle" data-eco-toggle aria-expanded="false" aria-controls="eco-switcher-menu" aria-label="Switch Nuclide Research resource">{_dm_chevron_svg(11)}</button>\n'
         "    </div>\n"
         '    <nav class="site-nav" aria-label="Primary">\n'
@@ -4034,7 +4034,7 @@ def footer(ctx: Ctx, slug: str = "home") -> str:
         "      </div>\n"
         "    </div>\n"
         '    <div class="dm-foot-bottom">\n'
-        f'      <a class="dm-foot-brand" href="{ctx.page("home")}">{_gem_logo_svg(20)}Nuclide Research</a>\n'
+        f'      <a class="dm-foot-brand" href="{ctx.page("home")}">{_gem_logo_svg(20)}<span>Nuclide Research <span class="brand-bars"><span class="motto-blue">|</span><span class="motto-black">|</span><span class="motto-pink">|</span></span></span></a>\n'
         '      <div class="dm-foot-legal">\n'
         f'        <a href="{ctx.page("research")}#sec-res-repro">Reproduce</a>\n'
         '        <span aria-hidden="true">&middot;</span>\n'
@@ -4056,7 +4056,8 @@ def build_route_jsonld(slug: str, title: str, desc: str, today: str) -> dict:
         {
             "@type": "Organization",
             "@id": f"{CANON_WWW}/#organization",
-            "name": "Nuclide Research",
+            "name": "Nuclide Research |||",
+            "alternateName": "Nuclide Research",
             "url": f"{CANON_WWW}/",
             "sameAs": [OMR_REPO, GEM_REPO, PAPER_REPO, BICAMERAL_PAPER_REPO, HF_ORG, f"{PAPERS_HUB}/"],
         },
@@ -4071,7 +4072,8 @@ def build_route_jsonld(slug: str, title: str, desc: str, today: str) -> dict:
         {
             "@type": "WebSite",
             "@id": f"{CANON_WWW}/#website",
-            "name": "Nuclide Research",
+            "name": "Nuclide Research |||",
+            "alternateName": "Nuclide Research",
             "url": f"{CANON_WWW}/",
             "publisher": {"@id": f"{CANON_WWW}/#organization"},
         },
@@ -4159,7 +4161,7 @@ def build_route_jsonld(slug: str, title: str, desc: str, today: str) -> dict:
 SOCIAL_CARDS = {
     "home": (
         "og-image-1200x630.png",
-        "GEM by Nuclide Research social card featuring Inspect, Operate, Secure, 421/421 passing tests, 78 CLI commands, and 0.38 us Intel CPU AI OS",
+        "Nuclide Research ||| GEM social card featuring Inspect, Operate, Secure, 421/421 passing tests, 78 CLI commands, and 0.38 us Intel CPU AI OS",
     ),
     "research": (
         "og-research-1200x630.png",
@@ -4178,7 +4180,7 @@ def render_repo_page(slug: str, path: str, active_nav: str, title: str, desc: st
     up = ctx.up
     canon = f"{CANON_WWW}/{'' if slug == 'home' else slug + '/'}"
     og_file, og_alt = SOCIAL_CARDS.get(slug, SOCIAL_CARDS["home"])
-    og_img_url = f"{CANON_WWW}/{og_file}?v=20261227d"
+    og_img_url = f"{CANON_WWW}/{og_file}?v=20261227e"
     jsonld_str = safe_jsonld(build_route_jsonld(slug, title, desc, today))
 
     head = (
@@ -4195,7 +4197,7 @@ def render_repo_page(slug: str, path: str, active_nav: str, title: str, desc: st
         f'  <link rel="canonical" href="{canon}">\n'
         f'  <link rel="alternate" type="text/plain" title="LLMs.txt" href="{up}llms.txt">\n'
         f'  <link rel="alternate" type="text/plain" title="LLMs-Full.txt" href="{up}llms-full.txt">\n'
-        '  <meta property="og:site_name" content="Nuclide Research">\n'
+        '  <meta property="og:site_name" content="Nuclide Research |||">\n'
         '  <meta property="og:type" content="website">\n'
         f'  <meta property="og:title" content="{esc(title)}">\n'
         f'  <meta property="og:description" content="{esc(desc)}">\n'
@@ -4259,7 +4261,7 @@ def _build_llms_txt(today: str) -> str:
         for eid, title, date_str, _grp, metric, rel_path in ENTRIES
     ]
     lines = [
-        "# GEM by Nuclide Research - Inspect, Operate, Secure",
+        "# Nuclide Research ||| GEM - Inspect, Operate, Secure",
         "",
         "> Official product website for GEM (v2.7.0 + 15-Pillar Bicameral OS, native Linux GTK3 .deb, macOS Swift .dmg, Windows WPF .exe) backed by Operational Metacognition Research (v2.23.0, 47 published papers) by Nicholas Michael Kloster. Zero items for sale; advisory computational research and developer tooling only.",
         "",
@@ -4304,7 +4306,7 @@ def _build_llms_full_txt(today: str) -> str:
         for _mid, name, vendor, _cat, cat_lbl, _accent, modality, _entries, _ces, _role, findings in MODELS
     ]
     lines = [
-        "# Nuclide Research Knowledge Index (llms-full.txt)",
+        "# Nuclide Research ||| Knowledge Index (llms-full.txt)",
         f"Generated: {today}",
         f"Portal: {CANON_WWW}/",
         "Focus: GEM - Inspect, Operate, Secure",
@@ -4361,7 +4363,7 @@ def _build_llms_full_txt(today: str) -> str:
 
 def write_robots_and_ai_discovery(today: str) -> None:
     rob_lines = [
-        "# Nuclide Research - AI Crawler & Search Access Policy",
+        "# Nuclide Research ||| - AI Crawler & Search Access Policy",
         f"# Last Updated: {today}",
         f"# AI Discovery Index: {CANON_WWW}/llms.txt",
         f"# Full LLM Context:   {CANON_WWW}/llms-full.txt",

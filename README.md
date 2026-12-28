@@ -1,6 +1,6 @@
-# nuclide-research.com
+# Nuclide Research ||| (`nuclide-research.com`)
 
-Zero-CDN static research portal (`v52-editorial` Obsidian Dark `#0B0B0D`, context-first bilateral symmetry, authentic Blue/Black/Pink 3-bar GEM emblem, floating top-left header with ecosystem switcher and full-screen drawer, Rule-of-3 narrative, and zero items for sale) focused strictly on **GEM: Inspect, Operate, Secure** (**GEM `v2.7.0` + 15-Pillar Bicameral OS** and **Operational Metacognition Research `v2.23.0`**), hosted on **New Google Sites** at **[www.nuclide-research.com](https://www.nuclide-research.com/)** and linked directly to the 47-paper library at **[papers.nuclide-research.com](https://papers.nuclide-research.com/)**.
+Zero-CDN static research portal for **`Nuclide Research |||`** (`v52-editorial` Obsidian Dark `#0B0B0D`, context-first bilateral symmetry, pure-ASCII `|||` brand lockup + authentic Blue/Black/Pink 3-bar GEM emblem, floating top-left header with ecosystem switcher and full-screen drawer, Rule-of-3 narrative, and zero items for sale) focused strictly on **GEM: Inspect, Operate, Secure** (**GEM `v2.7.0` + 15-Pillar Bicameral OS** and **Operational Metacognition Research `v2.23.0`**), hosted on **New Google Sites** at **[www.nuclide-research.com](https://www.nuclide-research.com/)** and linked directly to the 47-paper library at **[papers.nuclide-research.com](https://papers.nuclide-research.com/)**.
 
 Charts and numerical plots live strictly inside the dedicated **Benchmarks** section (`/research/#sec-benchmarks`) immediately after a 3-step technical primer and score reading key, never as uncontextualized placeholder images in heroes or summary cards.
 

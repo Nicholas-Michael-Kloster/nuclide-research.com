@@ -1,4 +1,4 @@
-# Nuclide Research Knowledge Index (llms-full.txt)
+# Nuclide Research ||| Knowledge Index (llms-full.txt)
 Generated: 2026-12-27
 Portal: https://www.nuclide-research.com/
 Focus: GEM - Inspect, Operate, Secure

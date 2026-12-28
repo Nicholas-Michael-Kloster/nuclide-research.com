@@ -16,7 +16,7 @@
 export const INDEXNOW_KEY = "nuclide-indexnow-2026-4a9c7e1b8f0d";
 export const PAPERS_HUB_ORIGIN = "https://papers.nuclide-research.com";
 export const WWW_ORIGIN = "https://www.nuclide-research.com";
-export const SOCIAL_CARD_VERSION = "20261227d";
+export const SOCIAL_CARD_VERSION = "20261227e";
 export const SAFE_VERSION_RE = /^[a-z0-9._-]{1,32}$/i;
 export const DEFAULT_STATIC_MIRROR =
   "https://raw.githubusercontent.com/Nicholas-Michael-Kloster/nuclide-research.com/main";
@@ -113,31 +113,31 @@ const SCRIPT_CLOSE_RE = new RegExp("<" + "/script", "gi");
 
 export const ROUTE_SOCIAL_META = Object.freeze({
   "/": Object.freeze({
-    title: "GEM v2.7.0 | AI OS on Your Intel Laptop CPU",
+    title: "Nuclide Research ||| GEM v2.7.0: AI OS on Your Intel CPU",
     description:
       "Hardware-isolated AI operating system and 35-app desktop workstation on your Intel laptop CPU: 0.38 us C gate, 12 models with 0 swap, 2.17 MB HF LoRA, and 60s quickstart.",
     url: `${WWW_ORIGIN}/`,
     image: `${WWW_ORIGIN}/og-image-1200x630.png?v=${SOCIAL_CARD_VERSION}`,
     imageAlt:
-      "GEM v2.7.0 social card: Intel CPU AI OS, 0.38 us C gate, 12 models with zero swap, and 2.17 MB HF LoRA"
+      "Nuclide Research ||| GEM v2.7.0 social card: Intel CPU AI OS, 0.38 us C gate, 12 models with zero swap, and 2.17 MB HF LoRA"
   }),
   "/research": Object.freeze({
-    title: "GEM Benchmarks, 47 Papers & Proofs | Nuclide Research",
+    title: "GEM Benchmarks, 47 Papers & Proofs · Nuclide Research |||",
     description:
       "47 published papers, 160+ machine-checked proofs, 38 sealed studies, and 62 tested models including 94.7% quantization cliff detection, 4.1x lower memory error, and narrated audio overviews.",
     url: `${WWW_ORIGIN}/research/`,
     image: `${WWW_ORIGIN}/og-research-1200x630.png?v=${SOCIAL_CARD_VERSION}`,
     imageAlt:
-      "GEM Benchmarks and Proofs social card: 47 papers, 76+ SymPy proofs, 62 tested models, and Entries 001 to 038"
+      "Nuclide Research ||| GEM Benchmarks and Proofs social card: 47 papers, 76+ SymPy proofs, 62 tested models, and Entries 001 to 038"
   }),
   "/gem": Object.freeze({
-    title: "GEM v2.7.0 Features & 60s CPU Setup | Nuclide Research",
+    title: "GEM v2.7.0 Features & 60s CPU Setup · Nuclide Research |||",
     description:
       "Inspect, Operate, Secure. Intel CPU AI OS and 35-app native workstation with 78 CLI commands, 11 C99 kernels, 2.17 MB HF LoRA, charts, PDF briefs, slides, and backdoor vetting.",
     url: `${WWW_ORIGIN}/gem/`,
     image: `${WWW_ORIGIN}/og-gem-1200x630.png?v=${SOCIAL_CARD_VERSION}`,
     imageAlt:
-      "GEM v2.7.0 Features social card: 421/421 tests, 78 CLI commands, and 4-layer backdoor vetting"
+      "Nuclide Research ||| GEM v2.7.0 Features social card: 421/421 tests, 78 CLI commands, and 4-layer backdoor vetting"
   })
 });
 
@@ -146,124 +146,124 @@ export const DEEP_LINK_ROUTES = Object.freeze({
     parentPath: "/gem",
     tab: "workspace",
     target: "sec-gem-bicameral",
-    title: "Hardware-Isolated AI OS on Your Intel CPU | GEM v2.7.0",
+    title: "Hardware-Isolated AI OS on Your Intel CPU · Nuclide Research |||",
     description:
       "Core 0 isolates the OS, Cores 1-2 pack 12 live local AI models (0 swap) plus our 2.17 MB HF LoRA, and Core 3 runs a 0.38 us C safety kernel. Try in 60 seconds.",
     url: `${WWW_ORIGIN}/gem/bicameral-os`,
     image: `${WWW_ORIGIN}/og-bicameral-os-1200x630.png?v=${SOCIAL_CARD_VERSION}`,
     imageAlt:
-      "GEM v2.7.0 Intel CPU AI OS social card: 0.38 us C99 gate, 12 live models with 0 swap, and 2.17 MB HF LoRA"
+      "Nuclide Research ||| GEM v2.7.0 Intel CPU AI OS social card: 0.38 us C99 gate, 12 live models with 0 swap, and 2.17 MB HF LoRA"
   }),
   "/research/entry-038": Object.freeze({
     parentPath: "/research",
     tab: "benchmarks",
     benchTab: "entry038",
     target: "sec-benchmarks",
-    title: "Stop Silent 2-Bit Collapse & Memory Decay | Nuclide Research",
+    title: "Stop Silent 2-Bit Collapse & Memory Decay · Nuclide Research |||",
     description:
       "Catches 94.7% of abrupt quantization cliffs (0.9538 AUROC) without 16-bit weights, cuts 2-bit false passes 3 to 0, holds 0.385 us C gate latency, and cuts memory errors 4.1x.",
     url: `${WWW_ORIGIN}/research/entry-038`,
     image: `${WWW_ORIGIN}/og-entry038-1200x630.png?v=${SOCIAL_CARD_VERSION}`,
     imageAlt:
-      "Quantization and memory study social card: 0.9538 AUROC, 3 to 0 false passes, 0.385 us gate, 4.1x safer memory"
+      "Nuclide Research ||| Quantization and memory study social card: 0.9538 AUROC, 3 to 0 false passes, 0.385 us gate, 4.1x safer memory"
   }),
   "/research/entry-037": Object.freeze({
     parentPath: "/research",
     tab: "benchmarks",
     benchTab: "entry037",
     target: "sec-benchmarks",
-    title: "Entry 037: Quantization Calibration Cliffs (1,080 Runs) | Nuclide Research",
+    title: "Entry 037: Quantization Calibration Cliffs · Nuclide Research |||",
     description:
       "Audited 18 quantized checkpoints (16b to 2b, 1,080 runs) across Dense GQA, Mamba-2 SSM, and Edge PLE. Safe floors span 4x (4b / 8b / 16b), and Gemma 4 E2B held 100% refusal at 2b while accuracy dropped 80% to 33%.",
     url: `${WWW_ORIGIN}/research/entry-037`,
     image: `${WWW_ORIGIN}/og-entry037-1200x630.png?v=${SOCIAL_CARD_VERSION}`,
     imageAlt:
-      "Entry 037 Quantization Cliffs social card showing 18 checkpoints, 1,080 runs, 4b/8b/16b safe floor spread, and Gemma 4 E2B refusal-masked accuracy collapse"
+      "Nuclide Research ||| Entry 037 Quantization Cliffs social card showing 18 checkpoints, 1,080 runs, 4b/8b/16b safe floor spread, and Gemma 4 E2B refusal-masked accuracy collapse"
   }),
   "/research/ptq-audit": Object.freeze({
     parentPath: "/research",
     tab: "benchmarks",
     benchTab: "entry037",
     target: "sec-benchmarks",
-    title: "Entry 037: Quantization Calibration Cliffs (1,080 Runs) | Nuclide Research",
+    title: "Entry 037: Quantization Calibration Cliffs · Nuclide Research |||",
     description:
       "Audited 18 quantized checkpoints (16b to 2b, 1,080 runs) across Dense GQA, Mamba-2 SSM, and Edge PLE. Safe floors span 4x (4b / 8b / 16b). Test your local checkpoints with gem-dashboard ptq-audit.",
     url: `${WWW_ORIGIN}/research/ptq-audit`,
     image: `${WWW_ORIGIN}/og-entry037-1200x630.png?v=${SOCIAL_CARD_VERSION}`,
     imageAlt:
-      "Entry 037 PTQ Audit social card showing 18 checkpoints, 1,080 runs, 4b/8b/16b safe floor spread, and gem-dashboard ptq-audit"
+      "Nuclide Research ||| Entry 037 PTQ Audit social card showing 18 checkpoints, 1,080 runs, 4b/8b/16b safe floor spread, and gem-dashboard ptq-audit"
   }),
   "/gem/security": Object.freeze({
     parentPath: "/gem",
     tab: "security",
     target: "sec-gem-security",
-    title: "GEM 4-Layer Supply-Chain Security (gem-dashboard vet) | Nuclide Research",
+    title: "GEM 4-Layer Supply-Chain Security · Nuclide Research |||",
     description:
       "4-layer open-weight fine-tune backdoor vetting: 0-token GGUF/SVD scan, paired trigger fuzzer, zero-lineage Tool VPIN (1.0000 AUROC), and Dominator CLR firewall.",
     url: `${WWW_ORIGIN}/gem/security`,
     image: `${WWW_ORIGIN}/og-gem-1200x630.png?v=${SOCIAL_CARD_VERSION}`,
     imageAlt:
-      "GEM 4-Layer Supply-Chain Security social card showing gem-dashboard vet and 1.0000 Tool VPIN AUROC"
+      "Nuclide Research ||| GEM 4-Layer Supply-Chain Security social card showing gem-dashboard vet and 1.0000 Tool VPIN AUROC"
   }),
   "/gem/cli": Object.freeze({
     parentPath: "/gem",
     tab: "install",
     target: "sec-gem-cli",
-    title: "GEM 78-Command CLI Reference & Install | Nuclide Research",
+    title: "GEM 78-Command CLI Reference & Install · Nuclide Research |||",
     description:
       "Native Linux, macOS, Windows, and Python CLI installers with all 78 GEM subcommands including ptq-audit, os-llm, silicon-pack, repro-bicameral, vet, and preempt.",
     url: `${WWW_ORIGIN}/gem/cli`,
     image: `${WWW_ORIGIN}/og-gem-1200x630.png?v=${SOCIAL_CARD_VERSION}`,
     imageAlt:
-      "GEM 78-Command CLI Reference social card for Linux, macOS, Windows, and Python"
+      "Nuclide Research ||| GEM 78-Command CLI Reference social card for Linux, macOS, Windows, and Python"
   }),
   "/research/papers": Object.freeze({
     parentPath: "/research",
     tab: "overview",
     target: "sec-publications",
-    title: "Nuclide Research Publications Library (47 Technical Papers) | Nuclide Research",
+    title: "Publications Library (47 Technical Papers) · Nuclide Research |||",
     description:
       "Browse all 47 published papers, 160+ machine-checked SymPy and Halbwachs proofs, and narrated audio overviews on papers.nuclide-research.com with zero paywalls.",
     url: `${WWW_ORIGIN}/research/papers`,
     image: `${WWW_ORIGIN}/og-papers-library-1200x630.png?v=${SOCIAL_CARD_VERSION}`,
     imageAlt:
-      "Nuclide Research Publications Library social card featuring 47 technical papers, 160+ machine-checked proofs, and audio overviews"
+      "Nuclide Research ||| Publications Library social card featuring 47 technical papers, 160+ machine-checked proofs, and audio overviews"
   }),
   "/research/conformal-routing": Object.freeze({
     parentPath: "/research",
     tab: "overview",
     target: "sec-publications",
-    title: "Conformal Risk Control for Black-Box LLM Routing (23 pp., 19 Proofs) | Nuclide Research",
+    title: "Conformal Risk Control for Black-Box LLM Routing · Nuclide Research |||",
     description:
       "Detects black-box model errors without target logprobs at 0.9917 AUROC and lifts five rival local families 81:0 plus two commercial cloud APIs 32:2.",
     url: `${WWW_ORIGIN}/research/conformal-routing`,
     image: `${WWW_ORIGIN}/og-conformal-routing-1200x630.png?v=${SOCIAL_CARD_VERSION}`,
     imageAlt:
-      "Conformal LLM Routing paper social card showing 0.9917 AUROC, 81:0 local transfer, 32:2 cloud transfer, and 19 SymPy proofs"
+      "Nuclide Research ||| Conformal LLM Routing paper social card showing 0.9917 AUROC, 81:0 local transfer, 32:2 cloud transfer, and 19 SymPy proofs"
   }),
   "/research/formal-os": Object.freeze({
     parentPath: "/research",
     tab: "overview",
     target: "sec-publications",
-    title: "Formal Verification of Bounded OS & Graphics Kernels (4 Papers, 24 Proofs) | Nuclide Research",
+    title: "Formal Verification of Bounded OS Kernels · Nuclide Research |||",
     description:
       "Machine-checked lockstep verification of FlexOS, DR-DOS 3.41, Concurrent CP/M-86, and 15-bit GSX graphics with zero divergences across 1,000-op traces and 0.385 us C99 gates.",
     url: `${WWW_ORIGIN}/research/formal-os`,
     image: `${WWW_ORIGIN}/og-formal-os-1200x630.png?v=${SOCIAL_CARD_VERSION}`,
     imageAlt:
-      "Formal OS verification social card covering FlexOS, DR-DOS 3.41, Concurrent CP/M-86, 15-bit GSX graphics, and 24 SymPy proofs"
+      "Nuclide Research ||| Formal OS verification social card covering FlexOS, DR-DOS 3.41, Concurrent CP/M-86, 15-bit GSX graphics, and 24 SymPy proofs"
   }),
   "/research/audio": Object.freeze({
     parentPath: "/research",
     tab: "overview",
     target: "sec-publications",
-    title: "Narrated Research Audio Overviews | Nuclide Research",
+    title: "Narrated Research Audio Overviews · Nuclide Research |||",
     description:
       "Listen to narrated briefings on Accessible Volume uncertainty optics, Capped-Tsallis bandpass ranking, and Halbwachs synchronous verification at papers.nuclide-research.com.",
     url: `${WWW_ORIGIN}/research/audio`,
     image: `${WWW_ORIGIN}/og-papers-library-1200x630.png?v=${SOCIAL_CARD_VERSION}`,
     imageAlt:
-      "Nuclide Research Audio Overviews social card linking to narrated technical briefings and 47 searchable PDFs"
+      "Nuclide Research ||| Audio Overviews social card linking to narrated technical briefings and 47 searchable PDFs"
   })
 });
 
@@ -284,11 +284,11 @@ export function resolveDeepLinkRoute(pathname) {
       tab: "ledger",
       entryId: eid,
       target: eid,
-      title: `Entry ${eid} | GEM Benchmarks & Proofs | Nuclide Research`,
-      description: `SHA-384 sealed Operational Metacognition Research dossier for Entry ${eid} inside the Nuclide Research Ledger.`,
+      title: `Entry ${eid} · GEM Benchmarks & Proofs · Nuclide Research |||`,
+      description: `SHA-384 sealed Operational Metacognition Research dossier for Entry ${eid} inside the Nuclide Research ||| Ledger.`,
       url: `${WWW_ORIGIN}${norm}`,
       image: `${WWW_ORIGIN}/og-research-1200x630.png?v=${SOCIAL_CARD_VERSION}`,
-      imageAlt: `Nuclide Research Entry ${eid} social card`
+      imageAlt: `Nuclide Research ||| Entry ${eid} social card`
     };
   }
   return null;
@@ -411,7 +411,8 @@ export function buildRouteJsonLd(routePath) {
   const meta = resolveSocialMeta(routePath);
   const org = {
     "@type": "ResearchOrganization",
-    name: "Nuclide Research",
+    name: "Nuclide Research |||",
+    alternateName: "Nuclide Research",
     url: `${WWW_ORIGIN}/`,
     logo: `${WWW_ORIGIN}/og-image-1200x630.png`,
     sameAs: ["https://github.com/Nicholas-Michael-Kloster", `${PAPERS_HUB_ORIGIN}/`]
@@ -421,7 +422,7 @@ export function buildRouteJsonLd(routePath) {
     payload = {
       "@context": "https://schema.org",
       "@type": "SoftwareApplication",
-      name: deep ? deep.title.split("|")[0].trim() : "GEM",
+      name: deep ? deep.title.split("·")[0].trim() : "GEM",
       applicationCategory: "DeveloperApplication",
       operatingSystem: "Linux, macOS, Windows",
       softwareVersion: "2.7.0",
@@ -434,7 +435,7 @@ export function buildRouteJsonLd(routePath) {
     payload = {
       "@context": "https://schema.org",
       "@type": "Dataset",
-      name: deep ? deep.title.split("|")[0].trim() : "Operational Metacognition Research Benchmarks & Formal Proofs",
+      name: deep ? deep.title.split("·")[0].trim() : "Operational Metacognition Research Benchmarks & Formal Proofs",
       url: meta.url,
       image: meta.image,
       description: meta.description,
@@ -462,7 +463,7 @@ export function buildSocialHeadPrependBlock(routePath) {
     `<title>${t}</title>`,
     `<meta name="description" content="${d}">`,
     `<link rel="canonical" href="${u}">`,
-    `<meta property="og:site_name" content="Nuclide Research">`,
+    `<meta property="og:site_name" content="Nuclide Research |||">`,
     `<meta property="og:type" content="website">`,
     `<meta property="og:title" content="${t}">`,
     `<meta property="og:description" content="${d}">`,
