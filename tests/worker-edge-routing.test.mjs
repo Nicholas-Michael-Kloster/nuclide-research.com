@@ -254,8 +254,8 @@ test("First-party /media/* edge routes strictly allowlist screenshots, art, and 
 
 test("Upstream version query forwarding cache-busts warm Cloudflare PoPs while rejecting unsafe tokens", () => {
   const base = "https://raw.githubusercontent.com/Nicholas-Michael-Kloster/nuclide-research.com/main/og-image-1200x630.png";
-  assert.equal(SOCIAL_CARD_VERSION, "20261227e");
-  assert.equal(appendVersionQuery(base, "20261227e", SOCIAL_CARD_VERSION), `${base}?v=20261227e`);
+  assert.equal(SOCIAL_CARD_VERSION, "20261227p");
+  assert.equal(appendVersionQuery(base, "20261227p", SOCIAL_CARD_VERSION), `${base}?v=20261227p`);
   assert.equal(appendVersionQuery(base, null, SOCIAL_CARD_VERSION), `${base}?v=${SOCIAL_CARD_VERSION}`);
   assert.equal(appendVersionQuery(base, "../bad&x=1", SOCIAL_CARD_VERSION), `${base}?v=${SOCIAL_CARD_VERSION}`);
   assert.equal(appendVersionQuery(base, "bad token", ""), base);
@@ -314,4 +314,48 @@ test("First-party claim deep-link routes serve bespoke 1200x630 social cards wit
   assert.ok(scriptTag.includes('"benchTab":"entry037"'));
   assert.ok(scriptTag.includes("nuclide:deeplink"));
   assert.equal(buildFrame0DeepLinkScript("", DEEP_LINK_ROUTES["/research/entry-037"]), "");
+});
+
+test("Option 2 PAYWALL_FRONTDOOR_MODE gates /, /gem, /research, /media, and /llms-full.txt behind commercial Ed25519 access page while keeping Stripe checkout, sample PDF, and social cards live", async () => {
+  const env = { PAYWALL_FRONTDOOR_MODE: "true", BUY_ORIGIN: "https://buy.nuclide-research.com" };
+
+  // Root & every gated subroute serve hard commercial paywall gate (zero open tour, zero em dashes)
+  for (const gatedPath of ["/", "/gem", "/gem/bicameral-os", "/research", "/research/entry-038", "/llms-full.txt", "/media/screenshots/gem-three-column.webp"]) {
+    const r = resolveEdgeRoute(gatedPath, "Mozilla/5.0 Chrome/159.0.0.0", env);
+    assert.equal(r.kind, "paywall-frontdoor", `Expected paywall-frontdoor for ${gatedPath}`);
+    const resp = await worker.fetch(new Request(`https://www.nuclide-research.com${gatedPath}`), env);
+    assert.equal(resp.status, 200);
+    assert.equal(resp.headers.get("X-Nuclide-Edge"), "paywall-frontdoor");
+    assert.equal(resp.headers.get("X-Nuclide-Access"), "commercial-license-required");
+    assert.match(resp.headers.get("Content-Security-Policy") || "", /default-src 'none'/);
+    const html = await resp.text();
+    assert.equal(html.includes("\u2014"), false);
+    assert.equal(html.includes("Nuclide Research |||"), true);
+    assert.equal(html.includes("GEM Pro: Commercial Licensing"), true);
+    assert.equal(html.includes("https://buy.nuclide-research.com/api/checkout?sku=gem-pro"), true);
+    assert.equal(html.includes("https://buy.nuclide-research.com/sample-audit-report.pdf"), true);
+    assert.equal(html.includes('property="og:image"'), true);
+    if (gatedPath !== "/") {
+      assert.equal(html.includes("Commercial Access Restricted:"), true);
+    }
+  }
+
+  // Sample deliverables & checkout convenience redirects route cleanly to buy.nuclide-research.com
+  const pdfRedir = await worker.fetch(new Request("https://www.nuclide-research.com/sample-audit-report.pdf"), env);
+  assert.equal(pdfRedir.status, 302);
+  assert.equal(pdfRedir.headers.get("Location"), "https://buy.nuclide-research.com/sample-audit-report.pdf");
+
+  const ckRedir = await worker.fetch(new Request("https://www.nuclide-research.com/api/checkout?sku=gem-pro"), env);
+  assert.equal(ckRedir.status, 302);
+  assert.equal(ckRedir.headers.get("Location"), "https://buy.nuclide-research.com/api/checkout?sku=gem-pro");
+
+  // Social card assets remain reachable for X/Slack/Discord cards
+  assert.equal(resolveEdgeRoute("/og-gem-1200x630.png", "Twitterbot/1.0", env).kind, "social-card");
+
+  // Commercial robots.txt disallows gated routes
+  const rob = await worker.fetch(new Request("https://www.nuclide-research.com/robots.txt"), env);
+  assert.equal(rob.status, 200);
+  const robTxt = await rob.text();
+  assert.equal(robTxt.includes("Disallow: /gem"), true);
+  assert.equal(robTxt.includes("Disallow: /research"), true);
 });

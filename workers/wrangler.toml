@@ -14,12 +14,15 @@ name = "nuclide-ai-visibility-edge"
 main = "ai_visibility_edge.js"
 compatibility_date = "2026-12-01"
 
-[vars]
-ENABLE_BOT_PRE_RENDER = "true"
-INDEXNOW_KEY = "nuclide-indexnow-2026-4a9c7e1b8f0d"
-SITEMAP_LASTMOD = "2026-12-25"
-STATIC_MIRROR_ORIGIN = "https://raw.githubusercontent.com/Nicholas-Michael-Kloster/nuclide-research.com/main"
-
 routes = [
   { pattern = "www.nuclide-research.com/*", zone_name = "nuclide-research.com" }
 ]
+
+[vars]
+PAYWALL_FRONTDOOR_MODE = "true"
+ENABLE_BOT_PRE_RENDER = "false"
+BUY_ORIGIN = "https://buy.nuclide-research.com"
+SALES_EMAIL = "ablation@nuclide-research.com"
+INDEXNOW_KEY = "nuclide-indexnow-2026-4a9c7e1b8f0d"
+SITEMAP_LASTMOD = "2026-12-27"
+STATIC_MIRROR_ORIGIN = "https://raw.githubusercontent.com/Nicholas-Michael-Kloster/nuclide-research.com/main"
