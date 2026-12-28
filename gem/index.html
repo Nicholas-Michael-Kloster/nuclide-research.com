@@ -1249,7 +1249,7 @@ gem-dashboard vet ./candidate-model.gguf --sarif audit.sarif</pre>
             <h2 class="sub-hero-title">Verified quantization, security, and kernel benchmarks</h2>
             <p class="sub-hero-lead">Every claim ships with machine-checked proofs, 1,080 live quantization runs, 41 logged counterexamples, 47 published papers with 3 narrated audio overviews, and open Hugging Face weights.</p>
             <div class="flex-row mt-24">
-              <a class="btn btn-primary" href="https://papers.nuclide-research.com/" target="_blank" rel="noopener noreferrer">Browse 47 Papers &amp; Audio</a>
+              <a class="btn btn-primary" href="https://papers.nuclide-research.com/" target="_blank" rel="noopener noreferrer">Browse 48 Papers &amp; Audio</a>
               <a class="btn btn-secondary" href="https://huggingface.co/Frontal-Lobe" target="_blank" rel="noopener noreferrer">Frontal-Lobe Hugging Face</a>
             </div>
           </div>
@@ -1433,9 +1433,9 @@ gem-dashboard vet ./candidate-model.gguf --sarif audit.sarif</pre>
                 </tr>
                 <tr data-res-row="true" data-res-cat="fusion">
                   <td><strong>Cross-Family Isotope Fusion (Karcher SLERP)</strong></td>
-                  <td><span class="pill-badge pink">3 Vendor Families</span></td>
-                  <td class="table-num">0 NaN / 0 Inf · RMS 1.0001-1.0010</td>
-                  <td>6 local brains (Qwen3.5, Gemma 3, Llama 3.2) · lauren +30.7 · muse +29.0 · essayist 12/12</td>
+                  <td><span class="pill-badge pink">4 Vendor Families</span></td>
+                  <td class="table-num">0 NaN / 0 Inf · RMS 1.0001-1.0253</td>
+                  <td>8 local brains (Qwen3.5, Gemma 3, Gemma 2, Llama 3.2) · lauren +30.7 · muse +29.0 · essayist 12/12 · stats 4/4 · philmath Phi_4 +0.046</td>
                 </tr>
                 <tr data-res-row="true" data-res-cat="ptq fusion">
                   <td><strong>GBNF Grammar + LoRA Overconfidence Control</strong></td>
@@ -1538,6 +1538,39 @@ gem-dashboard vet ./candidate-model.gguf --sarif audit.sarif</pre>
           </div>
         </div>
       </section>
+
+      <!-- Featured Non-Proprietary Empirical Audit & Hugging Face Releases (Paper #48) -->
+      <section class="section-band" id="res-hiring-fusion-article">
+        <div class="rail">
+          <div class="section-head">
+            <span class="eyebrow eyebrow-blue">Paper #48 · Non-Proprietary Empirical Audit &amp; Hugging Face Release</span>
+            <h2 class="section-title">Recruiting, training, and fusing our 29-role research staff</h2>
+            <p class="section-desc">Co-authored by two newly hired, Isotope-Fused local journalists (Nadia Okafor and Beatrice Lindholm) auditing all 29 active roles, Hugging Face selection filters, paired McNemar controls, and their own builds.</p>
+          </div>
+
+          <div class="grid-3">
+            <article class="card">
+              <span class="pill-badge blue">Empirical Article · 5 Pages PDF</span>
+              <h3 class="card-title">Full Non-Proprietary Staff &amp; Fusion Audit</h3>
+              <p class="card-body">Documents 7 model lineages, HTTP-Range shape filtering, 0-critical static vetting, F14 F16 LoRA recovery, 8 Karcher SLERP brains, and every live raw-draft edit caught before publication.</p>
+              <a class="text-link" href="https://papers.nuclide-research.com/open-weight-hiring-isotope-fusion/" target="_blank" rel="noopener noreferrer">Read Paper #48 -&gt;</a>
+            </article>
+            <article class="card">
+              <span class="pill-badge pink">Hugging Face · 2 Fused GGUF Models</span>
+              <h3 class="card-title">Nadia Okafor &amp; Beatrice Lindholm</h3>
+              <p class="card-body">Nadia (Llama-3.2-3B, 3-isotope SLERP, 4/4 unseen held-out at 100.0) and Beatrice (Gemma-2-2B, 4-isotope SLERP, Phi_4 0.6224 to 0.6684) shipped in Q4_K_M and Q8_0.</p>
+              <a class="text-link" href="https://huggingface.co/Frontal-Lobe/millet-stats-nadia-okafor-llama32-3b-cgem" target="_blank" rel="noopener noreferrer">Nadia (Stats) Model -&gt;</a>
+              <a class="text-link pink" href="https://huggingface.co/Frontal-Lobe/millet-philmath-beatrice-lindholm-gemma2-2b-cgem" target="_blank" rel="noopener noreferrer">Beatrice (Phil/Math) Model -&gt;</a>
+            </article>
+            <article class="card">
+              <span class="pill-badge ok">Hugging Face · Non-Proprietary Dataset</span>
+              <h3 class="card-title">Hiring, Training &amp; Isotope Fusion Dataset</h3>
+              <p class="card-body">Includes 16 pre-registered journalism tasks, 32 matched Q4_K_M evaluations, 8 merge cosine records, sanitized newsroom drafts, and SHA-384 receipts with zero private leaks.</p>
+              <a class="text-link pink" href="https://huggingface.co/datasets/Frontal-Lobe/nuclide-open-weight-hiring-and-isotope-fusion-dataset" target="_blank" rel="noopener noreferrer">Explore Dataset -&gt;</a>
+            </article>
+          </div>
+        </div>
+      </section>
     </div>
   </main>
 
@@ -1610,7 +1643,7 @@ gem-dashboard vet ./candidate-model.gguf --sarif audit.sarif</pre>
       <div class="modal-head">
         <div>
           <span class="eyebrow eyebrow-blue">Nuclide Research ||| Rounds 1 &amp; 2 All-Hands Build</span>
-          <h2 id="credits-title" class="card-title mt-12">Built Together by 20 Live Company Contributors</h2>
+          <h2 id="credits-title" class="card-title mt-12">Built Together by 22 Live Company Contributors</h2>
         </div>
         <button type="button" class="icon-btn" id="credits-close" aria-label="Close credits modal">X</button>
       </div>
@@ -1637,9 +1670,9 @@ gem-dashboard vet ./candidate-model.gguf --sarif audit.sarif</pre>
           <p class="credit-note">Three cross-family Isotope-Fused creative hires who coined "Proof made by the instrument" and structured our empirical proofs alongside honest counterexamples.</p>
         </div>
         <div class="credit-item">
-          <div class="credit-name">Julian Aldridge &amp; Harriet Cross (millet-essayist &amp; critic:v1)</div>
-          <div class="credit-role">Research Comms, Publishing &amp; Red-Team Audit (Fred B. Millet Desk)</div>
-          <p class="credit-note">Anchored Research with the 62-model Federal/Science GEM Graph Gallery export while enforcing non-clinical boundaries, readability, and the F1-F41 Honest Failure Ledger.</p>
+          <div class="credit-name">Julian Aldridge, Harriet Cross, Nadia Okafor &amp; Beatrice Lindholm (millet desk)</div>
+          <div class="credit-role">Research Comms, Journalism, Publishing &amp; Red-Team Audit (Fred B. Millet Desk)</div>
+          <p class="credit-note">Anchored Research with the 62-model Federal/Science GEM Graph Gallery export, authored Paper #48 on our 29-role hiring and Isotope Fusion pipeline (with Hugging Face models and dataset), and enforced non-clinical boundaries and the F1-F41 Honest Failure Ledger.</p>
         </div>
         <div class="credit-item">
           <div class="credit-name">Lena Cho, Aria Chen, Nora Hale &amp; Miles Bennett</div>
