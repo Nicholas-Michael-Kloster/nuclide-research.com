@@ -2603,6 +2603,7 @@ def body_gem(ctx: Ctx) -> str:
         ["Verification Check", "Measured Result"],
         [
             [("Unit & integration test suite (v2.7.0)", False), ("421/421 PASS across Python, GTK3, and Bicameral OS suites (0 skipped; 11/11 portable + Intel ISA C99 ASan/UBSan -Werror modules, 0 ABI drift, 2x bit-exact repro-bicameral, Access Manager, CB-80, Entry 037-038 PTQ & Pareto audits, HF Attestation, UI_TOUR IPC, garak, Swift, WPF, 4-layer vetter, cot_preempt)", True)],
+            [("Bare-Metal Multi-Arch Silicon (x86 + ARM64 Pixel 7)", False), ("12/12 zero-heap C99 kernels (incl. Pillar 16 dri_comms_v2: Halbwachs 4-state Comms, Entry 025 Audio VPIN, Q15 A_tau/Phi_4, Band 14 CRC-32C) linked freestanding (-ffreestanding -nostdlib, 0 B heap): Intel x86 47.8 KB flat kernel passes 12/12 silicon BIST live on Core-0 VT-x across BIOS 16-bit->32-bit disk (1.44 MiB), El Torito ISO (1.8 MiB), and Multiboot1 ELF; ARM64/Google Pixel 7 Tensor G2 (ARMv8.2-A+CRC) builds 35.7 KB freestanding EL1 kernel, static executable, and .so; 500/500 C99 lockstep ops with 0 divergences", True)],
             [("Bicameral Silicon & C99 Interlocks (i5-1145G7)", False), ("repro-bicameral: 25.43 us median / 28.94 us p95 SHA-NI hot gate, 0 divergences across 1,000 FlexOS + 1,000 CCP/M 3.1 + 1,000 Concurrent DOS 386 C99 lockstep ops; live quorum-5 (5/5 logprobs, 282.3 us, 0 swap), max-pack-12 (12/12, 198.5 us, 0 swap, 4,889 MiB free), draughts-trunk-21 (24 capabilities, 85.8% KV fold), Core-0 FlexOS 386 CR0.PE=1/PG=1 + Concurrent DOS 386 2.0 CR0=0x80000011 (PE=1/PG=1) + CCP/M 3.1 Method-3/1984 CCPM.SYS CR0.PE=0 KVM boots", True)],
             [("Stress Tier 1 (50,000 rows, 4 writers)", False), ("63,766.4 ev/s SQLite WAL throughput; 0.008 ms lookup p95; 0 sync errors", True)],
             [("Stress Tier 2 (mid-write crash fuzz)", False), ("recovered=True; rotating .bak preserved; SHA-384 hash chain intact", True)],
@@ -2614,9 +2615,9 @@ def body_gem(ctx: Ctx) -> str:
     changelog_cards = (
         '<div class="rule3-strip" data-reveal>'
         '<article class="rule3-card accent-blue">'
-        '<span class="rule3-kicker">v2.7.0 &middot; Bicameral OS</span>'
-        "<h3>11 Zero-Heap C99 Kernels</h3>"
-        "<p>Ships Pillars 1-15 (Access Manager, CB-80, FlexOS, CCP/M 3.1, CDOS 386, SID), 0 ABI drift, 11/11 ASan/UBSan -Werror builds, and 60-second gem-dashboard os-llm --quickstart.</p>"
+        '<span class="rule3-kicker">v2.8.1 &middot; Bare-Metal Multi-Arch</span>'
+        "<h3>12 Zero-Heap C99 Kernels (x86 + ARM64)</h3>"
+        "<p>Links CP/M, MP/M, FlexOS, and Comms v2 into a 47.8 KB bare-metal x86 BIOS/ISO kernel (12/12 VT-x BIST) plus ARM64 EL1 and Pixel 7 Tensor G2 binaries.</p>"
         "</article>"
         '<article class="rule3-card accent-black">'
         '<span class="rule3-kicker">v2.7.0 &middot; HF LoRA &amp; Docker</span>'

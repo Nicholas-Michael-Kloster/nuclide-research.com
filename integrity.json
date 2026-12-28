@@ -1,10 +1,10 @@
 {
   "contract": "nuclide-site-integrity/v1",
   "site_name": "nuclide-research.com",
-  "generated_at": "2026-12-28T05:00:57Z",
+  "generated_at": "2026-12-28T05:33:44Z",
   "hash_algorithm": "SHA-384",
   "file_count": 104,
-  "merkle_root_sha384": "7578b4fa98807690d4aac91079ff7a2a09c198bbf423a5ce8faf97d8f49ae3235b4843b09560bc4ba737d87e35406c7d",
+  "merkle_root_sha384": "7099257b4c10ad9c2412fe4ce2244575f3a496dd90aecd07c361c351350d14bbea9db6a7605f0b3b3fb070e408e8463e",
   "security_audit": {
     "external_cdn_refs": [],
     "inline_event_handlers": [],
@@ -527,10 +527,10 @@
     },
     {
       "path": "gem/index.html",
-      "size_bytes": 179268,
-      "sha256": "659db65bba2c45957549edc960f15ea9c12f8eef15a6cb66b898a18b3a5e1e11",
-      "sha384": "6c59682ba1a3af3a2f2002f4e357e22ac184949ab748d28a3584c9efc156136e8baea8622e538dea416d5b28a16cfc92",
-      "sri": "sha384-bFloK6GjrzovIAL041fiKsGElJq3SNKKNYTJ78FWE26LrqhiLlON6kFtWyihbPyS"
+      "size_bytes": 179888,
+      "sha256": "7f20a7664db2b635e9de2a86fa25d1cd6b735614aee6175a6f82efddc6601132",
+      "sha384": "b0b7c682fcdcf1ccccf5be9bf1cd41038ac6d03714b9923986816a506525455d75e9e26c35ae92916038b19b6cfbfadd",
+      "sri": "sha384-sLfGgvzc8czM9b6b8c1BA4rG0DcUuZI5hoFqUGUlRV116eJsNa6SkWA4sZts+/rd"
     },
     {
       "path": "index.html",
@@ -695,10 +695,10 @@
     },
     {
       "path": "tools/build_research_site.py",
-      "size_bytes": 443498,
-      "sha256": "b96888ca5fa63a83d49ca7348a8ea517fce1c26341ca30b07b99332948d06ae6",
-      "sha384": "d0e8c67b2404a8f094bcdb431dd000f07e25e5a7b04eb0795b511b7b9ec223e2f645a651ef0f3c72096a8b6d5bfd035d",
-      "sri": "sha384-0OjGeyQEqPCUvNtDHdAA8H4l5aewTrB5W1Ebe57CI+L2RaZR7w88cglqi21b/QNd"
+      "size_bytes": 444109,
+      "sha256": "92a2ea7da85f5e2cb7b2fa30b7349921f60c5b2ef0a78fe4095bda8c0fd29f6c",
+      "sha384": "2b4a5a89a7f4b5a830608452572cea286f5c39f975a657b3dd38b4eefe7715f3f92ccd78ba4167a4077d4604571f7b49",
+      "sri": "sha384-K0paiaf0tagwYIRSVyzqKG9cOfl1plez3Ti07v53FfP5LM14ukFnpAd9RgRXH3tJ"
     },
     {
       "path": "tools/extract_gem_assets.py",
