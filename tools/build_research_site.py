@@ -1,8 +1,9 @@
 #!/usr/bin/env python3
 """Static site builder for Nuclide Research (www.nuclide-research.com).
 
-Generates a single dark maroon and gray front-page download layout with:
-  - Direct local downloads hosted at /downloads/<file> via Cloudflare Worker Assets
+Generates one super simple dark maroon and gray front-page download layout
+scoped strictly to Nuclide Research (GEM, open models, audit reports, and papers):
+  - Direct downloads hosted at /downloads/<file> via Cloudflare Worker Assets
   - Zero paywalls, zero external CDNs, strict CSP (zero inline style/script/on*=)
   - Zero U+2014 em dashes, zero promotional filler
   - Matching dark maroon and gray favicons and 1200x630 Open Graph share card
@@ -59,208 +60,61 @@ AI_CRAWLER_AGENTS = (
     "Applebot-Extended",
 )
 
-# Primary software downloads (served directly from /downloads/<filename>)
-SOFTWARE_DOWNLOADS: list[dict[str, Any]] = [
+# Strictly Nuclide Research direct downloads hosted at /downloads/<filename>
+DOWNLOAD_SECTIONS: list[dict[str, Any]] = [
     {
         "name": "GEM",
         "version": "v2.8.0",
-        "desc": "Local LLM research workbench, quantization cliff and backdoor auditor, and C99 control kernel.",
+        "desc": "Local LLM research workbench, quantization cliff and backdoor auditor, and 47 KB hardware-isolated C99 safety kernel.",
         "files": [
             ("Linux (.deb)", "llm-research-dashboard_2.8.0_all.deb"),
             ("macOS (.dmg)", "GEM-LLM-Research-Dashboard-macOS-Universal.dmg"),
             ("Python (.whl)", "llm_research_dashboard-2.8.0-py3-none-any.whl"),
             ("Source (.tar.gz)", "llm_research_dashboard-2.8.0.tar.gz"),
-            ("Sample Audit PDF", "sample-audit-report.pdf"),
             ("SHA-384", "SHA384SUMS.release.txt"),
         ],
     },
     {
-        "name": "Ablation",
-        "version": "v3.12.0",
-        "desc": "AI-assisted binary, firmware, and reverse engineering framework with native desktop bundles.",
+        "name": "Security Audit & LoRA Pack",
+        "version": "v2.7.0",
+        "desc": "Sample SHA-384 verified model security audit report and FunctionGemma rank-8 LoRA weights.",
         "files": [
-            ("Linux (.zip)", "GEM-Linux.zip"),
-            ("macOS (.zip)", "GEM-macOS.zip"),
-            ("Windows (.zip)", "GEM-Windows-Native.zip"),
-            ("Python (.whl)", "ablation_tool-3.12.0-py3-none-any.whl"),
-            ("Source (.tar.gz)", "ablation_tool-3.12.0.tar.gz"),
-        ],
-    },
-    {
-        "name": "Zoe",
-        "version": "v1.1.0",
-        "desc": "Local AI research desktop workbench and Operational Metacognition toolkit.",
-        "files": [
-            ("Linux (.tar.gz)", "zoe-desktop-v1.1.0-linux.tar.gz"),
-            ("macOS (.zip)", "zoe-desktop-v1.1.0-macos.zip"),
-            ("Windows (.zip)", "zoe-desktop-v1.1.0-windows-x64.zip"),
-            ("Python (.whl)", "zoe_ai-1.1.0-py3-none-any.whl"),
-            ("Installer (.sh)", "zoe-install.sh"),
-        ],
-    },
-    {
-        "name": "Lume",
-        "version": "v2.0.0",
-        "desc": "Local neural text-to-speech voice studio for desktop and mobile.",
-        "files": [
-            ("Linux (.deb)", "lume_2.0.0_amd64.deb"),
-            ("Linux (.tar.gz)", "lume-v2.0.0-linux-x86_64.tar.gz"),
-            ("macOS (.zip)", "lume-v2.0.0-macos.zip"),
-            ("Windows (.zip)", "lume-v2.0.0-windows-x64.zip"),
-            ("iOS Xcode (.zip)", "lume-v2.0.0-ios-xcode.zip"),
-        ],
-    },
-    {
-        "name": "Zoe Frontier OS",
-        "version": "v1.0.0",
-        "desc": "Pure-Python desktop suite, SID synthesizer, font editor, and standalone browser playground.",
-        "files": [
-            ("Archive (.tar.gz)", "zoe-frontier-os-v1.0.0.tar.gz"),
-            ("Playground (.html)", "zoe-frontier-playground.html"),
-        ],
-    },
-    {
-        "name": "GEM Retro Builds",
-        "version": "v1.0.0",
-        "desc": "Commodore 64 and GEOS builds for classic hardware and emulators.",
-        "files": [
-            ("C64 (.PRG)", "ZOE_C64.PRG"),
-            ("GEOS (.D64)", "ZOE_GEOS_GEM.D64"),
-        ],
-    },
-    {
-        "name": "Nuclide Workbench",
-        "version": "v1.0.0",
-        "desc": "Unified offline security CLI and local desktop workbench.",
-        "files": [
-            ("Source (.tar.gz)", "nuclide-workbench.tar.gz"),
+            ("Sample Audit Report (.pdf)", "sample-audit-report.pdf"),
+            ("FunctionGemma LoRA (.npz)", "gem_functiongemma_lora_r8.npz"),
+            ("SHA-384 Checksums", "SHA384SUMS.downloads.txt"),
         ],
     },
 ]
 
-# Standalone tools, kernels, and proof archives (served directly from /downloads/<filename>)
-TOOL_DOWNLOADS: list[dict[str, str]] = [
+# Strictly Nuclide Research papers & published Hugging Face models
+PUBLIC_LINKS: list[dict[str, str]] = [
     {
-        "name": "aimap",
-        "desc": "Network scanner for AI and LLM infrastructure.",
-        "file": "aimap.tar.gz",
-    },
-    {
-        "name": "BARE",
-        "desc": "Single-binary Rust scanner-to-Metasploit semantic mapper.",
-        "file": "BARE.tar.gz",
-    },
-    {
-        "name": "PALA",
-        "desc": "Single-binary Rust file recovery, disk carver, and firmware extractor.",
-        "file": "PALA.tar.gz",
-    },
-    {
-        "name": "Nuclide CryptoGate",
-        "desc": "Offline CNSA 2.0 cryptography hygiene and CBOM/SARIF auditor.",
-        "file": "nuclide-cryptogate.tar.gz",
-    },
-    {
-        "name": "Zoe Metacog Gate",
-        "desc": "Zero-dependency Python, C99, and Rust Operational Metacognition gate.",
-        "file": "zoe-metacog-gate.tar.gz",
-    },
-    {
-        "name": "atau-proxy",
-        "desc": "Zero-dependency local LLM logprob metacognition proxy.",
-        "file": "atau-proxy.tar.gz",
-    },
-    {
-        "name": "Ablation Edge",
-        "desc": "Offline mobile and browser APK, IPA, and ELF triage tool.",
-        "file": "ablation-edge.tar.gz",
-    },
-    {
-        "name": "avf-doctor",
-        "desc": "Android 16 AVF Linux Terminal and 16 KiB ARM64 ELF auditor.",
-        "file": "avf-doctor.tar.gz",
-    },
-    {
-        "name": "esim-sgp22-lint",
-        "desc": "Offline GSMA SGP.22 eSIM activation-code and ASN.1 BER-TLV linter.",
-        "file": "esim-sgp22-lint.tar.gz",
-    },
-    {
-        "name": "Bicameral LLM OS",
-        "desc": "Synchronous C99 control kernel, quantization-cliff checks, and SymPy proofs.",
-        "file": "bicameral-llm-os.tar.gz",
-    },
-    {
-        "name": "FlexOS Formal Verification",
-        "desc": "Bounded asynchronous kernel proofs, counterexamples, and C99 lockstep.",
-        "file": "flexos-formal-verification.tar.gz",
-    },
-    {
-        "name": "Conformal LLM Routing",
-        "desc": "Conformal risk control, dual-pass bandpass routing, and claim graphs.",
-        "file": "conformal-llm-routing.tar.gz",
-    },
-    {
-        "name": "Kildall Frontier",
-        "desc": "Clean-room five-pillar Digital Research and GEM systems suite.",
-        "file": "kildall-frontier.tar.gz",
-    },
-    {
-        "name": "MP/M Frontier",
-        "desc": "Clean-room multi-user RTOS, overlay runtime, and Halbwachs observers.",
-        "file": "mpm-frontier.tar.gz",
-    },
-    {
-        "name": "CP/M-68K Kernel",
-        "desc": "Clean-room CP/M-68K loader, BDOS/BIOS runtime, and CP/NET protocol.",
-        "file": "cpm68k-kernel.tar.gz",
-    },
-    {
-        "name": "Scyther Protocol Verification",
-        "desc": "Formal grammar repairs, Dolev-Yao counterexamples, and statistical audit.",
-        "file": "scyther-protocol-verification.tar.gz",
-    },
-    {
-        "name": "Multi-LLM Semantic Collapse",
-        "desc": "Cluster-quotiented bandpass control and self-evolving agent hardening.",
-        "file": "multi-llm-semantic-collapse.tar.gz",
-    },
-    {
-        "name": "FunctionGemma LoRA Weights",
-        "desc": "1.4 MB rank-8 LoRA adapter weights from Operational Metacognition v2.7.0.",
-        "file": "gem_functiongemma_lora_r8.npz",
-    },
-]
-
-# Open weights & papers hosted on public portals
-PUBLIC_MODELS_AND_PAPERS: list[dict[str, str]] = [
-    {
-        "name": "Research Papers Archive (48 Papers)",
-        "desc": "Full technical papers, PDFs, citation metadata, and audio overviews.",
+        "name": "Publications Library (48 Papers)",
+        "desc": "Technical papers, PDFs, formal proof suites, and audio overviews.",
         "label": "Open Papers",
         "url": f"{PAPERS_HUB}/",
     },
     {
         "name": "TinyLlama 1.1B Over-Refusal Cure (GGUF)",
-        "desc": "Open-weight calibrated GGUF checkpoint on Hugging Face.",
+        "desc": "Calibrated open-weight GGUF checkpoint.",
         "label": "Download Model",
         "url": f"{HF_ORG}/gem-tinyllama-1.1b-overrefusal-cure-gguf",
     },
     {
         "name": "Lauren v2 Qwen3.5 4B (GGUF)",
-        "desc": "Open-weight GGUF checkpoint on Hugging Face.",
+        "desc": "Open-weight GGUF checkpoint.",
         "label": "Download Model",
         "url": f"{HF_ORG}/nuclide-lauren-v2-qwen35-4b-gguf",
     },
     {
         "name": "Millet Stats Llama-3.2 3B CGEM",
-        "desc": "Open-weight statistical audit checkpoint on Hugging Face.",
+        "desc": "Statistical audit open-weight checkpoint.",
         "label": "Download Model",
         "url": f"{HF_ORG}/millet-stats-nadia-okafor-llama32-3b-cgem",
     },
     {
         "name": "Millet PhilMath Gemma-2 2B CGEM",
-        "desc": "Open-weight mathematical proof checkpoint on Hugging Face.",
+        "desc": "Mathematical proof open-weight checkpoint.",
         "label": "Download Model",
         "url": f"{HF_ORG}/millet-philmath-beatrice-lindholm-gemma2-2b-cgem",
     },
@@ -307,7 +161,7 @@ def build_json_ld(today: str) -> str:
                 "@id": f"{CANON_WWW}/#website",
                 "url": f"{CANON_WWW}/",
                 "name": "Nuclide Research",
-                "description": "Direct software, tool, model, and research paper downloads from Nuclide Research.",
+                "description": "Direct downloads for GEM, open models, audit reports, and research papers from Nuclide Research.",
                 "publisher": {"@id": f"{CANON_WWW}/#organization"},
                 "dateModified": today,
             },
@@ -317,24 +171,24 @@ def build_json_ld(today: str) -> str:
 
 
 def render_page(rel_css: str, rel_root: str, canonical: str, today: str) -> str:
-    sw_cards: list[str] = []
-    for item in SOFTWARE_DOWNLOADS:
+    dl_cards: list[str] = []
+    for item in DOWNLOAD_SECTIONS:
         btns: list[str] = []
         for label, fname in item["files"]:
             if not (DOWNLOADS_DIR / fname).is_file():
                 continue
             sz = human_size(fname)
             sz_html = f'<span class="btn-size">{esc(sz)}</span>' if sz else ""
-            is_meta = fname.endswith(".txt") or fname.endswith(".sh")
+            is_meta = fname.endswith(".txt")
             cls = "btn btn-muted" if is_meta else "btn"
-            dl_attr = "" if fname.endswith(".pdf") or fname.endswith(".html") else " download"
+            dl_attr = "" if fname.endswith(".pdf") or fname.endswith(".txt") else " download"
             btns.append(
                 f'<a class="{cls}" href="/downloads/{esc(fname)}"{dl_attr}>'
                 f"<span>{esc(label)}</span>{sz_html}</a>"
             )
         if not btns:
             continue
-        sw_cards.append(
+        dl_cards.append(
             '<article class="dl-card">\n'
             '  <div class="dl-card-head">\n'
             f'    <h3>{esc(item["name"])}</h3>\n'
@@ -345,27 +199,8 @@ def render_page(rel_css: str, rel_root: str, canonical: str, today: str) -> str:
             "</article>"
         )
 
-    tool_cards: list[str] = []
-    for item in TOOL_DOWNLOADS:
-        fname = item["file"]
-        if not (DOWNLOADS_DIR / fname).is_file():
-            continue
-        sz = human_size(fname)
-        sz_html = f'<span class="btn-size">{esc(sz)}</span>' if sz else ""
-        tool_cards.append(
-            '<article class="compact-item">\n'
-            "  <div>\n"
-            f'    <h3 class="compact-title">{esc(item["name"])}</h3>\n'
-            f'    <p class="compact-desc">{esc(item["desc"])}</p>\n'
-            "  </div>\n"
-            '  <div class="dl-actions">\n'
-            f'    <a class="btn" href="/downloads/{esc(fname)}" download><span>Download</span>{sz_html}</a>\n'
-            "  </div>\n"
-            "</article>"
-        )
-
     pub_cards: list[str] = []
-    for item in PUBLIC_MODELS_AND_PAPERS:
+    for item in PUBLIC_LINKS:
         pub_cards.append(
             '<article class="compact-item">\n'
             "  <div>\n"
@@ -377,10 +212,6 @@ def render_page(rel_css: str, rel_root: str, canonical: str, today: str) -> str:
             "  </div>\n"
             "</article>"
         )
-
-    total_files = sum(
-        1 for f in DOWNLOADS_DIR.iterdir() if f.is_file() and f.name != "SHA384SUMS.downloads.txt"
-    ) if DOWNLOADS_DIR.is_dir() else 0
 
     json_ld = build_json_ld(today)
 
@@ -394,7 +225,7 @@ def render_page(rel_css: str, rel_root: str, canonical: str, today: str) -> str:
   <meta name="theme-color" content="#111113">
   <meta name="zoe-constitutional" content="{esc(CONSTITUTIONAL_META)}">
   <title>Nuclide Research · Downloads</title>
-  <meta name="description" content="Direct downloads for GEM, Ablation, Zoe, Lume, research papers, weights, and systems tools from Nuclide Research.">
+  <meta name="description" content="Direct downloads for GEM, open models, audit reports, and research papers from Nuclide Research.">
   <link rel="canonical" href="{esc(canonical)}">
   <link rel="alternate" type="text/markdown" title="Nuclide Research llms.txt" href="{CANON_WWW}/llms.txt">
   <link rel="manifest" href="{esc(rel_root)}site.webmanifest">
@@ -406,13 +237,13 @@ def render_page(rel_css: str, rel_root: str, canonical: str, today: str) -> str:
   <meta property="og:type" content="website">
   <meta property="og:url" content="{esc(canonical)}">
   <meta property="og:title" content="Nuclide Research · Downloads">
-  <meta property="og:description" content="Direct downloads for GEM, Ablation, Zoe, Lume, research papers, weights, and systems tools from Nuclide Research.">
+  <meta property="og:description" content="Direct downloads for GEM, open models, audit reports, and research papers from Nuclide Research.">
   <meta property="og:image" content="{CANON_WWW}/og-image-1200x630.png">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="Nuclide Research · Downloads">
-  <meta name="twitter:description" content="Direct downloads for GEM, Ablation, Zoe, Lume, research papers, weights, and systems tools.">
+  <meta name="twitter:description" content="Direct downloads for GEM, open models, audit reports, and research papers.">
   <meta name="twitter:image" content="{CANON_WWW}/og-image-1200x630.png">
   <link rel="stylesheet" href="{esc(rel_css)}">
   <script type="application/ld+json">{json_ld}</script>
@@ -422,8 +253,7 @@ def render_page(rel_css: str, rel_root: str, canonical: str, today: str) -> str:
     <div class="wrap header-inner">
       <a class="brand" href="/">Nuclide Research</a>
       <nav class="top-nav" aria-label="Downloads navigation">
-        <a href="#software">Software</a>
-        <a href="#tools">Tools</a>
+        <a href="#downloads">Downloads</a>
         <a href="#papers">Papers &amp; Models</a>
         <a href="/downloads/SHA384SUMS.downloads.txt">Checksums</a>
       </nav>
@@ -435,34 +265,22 @@ def render_page(rel_css: str, rel_root: str, canonical: str, today: str) -> str:
       <div class="wrap">
         <div class="hero-rule" aria-hidden="true"></div>
         <h1>Nuclide Research</h1>
-        <p class="hero-sub">Software installers, standalone tools, model weights, and research papers ready for direct download.</p>
+        <p class="hero-sub">GEM downloads, model weights, audit reports, and research papers.</p>
       </div>
     </section>
 
-    <section class="section" id="software">
+    <section class="section" id="downloads">
       <div class="wrap">
         <div class="section-head">
-          <h2>Software</h2>
-          <span class="section-meta">{len(sw_cards)} packages</span>
+          <h2>Downloads</h2>
+          <span class="section-meta">Direct SHA-384 verified packages</span>
         </div>
         <div class="dl-list">
-          {chr(10).join(sw_cards)}
-        </div>
-      </div>
-    </section>
-
-    <section class="section" id="tools">
-      <div class="wrap">
-        <div class="section-head">
-          <h2>Tools, Kernels &amp; Proof Suites</h2>
-          <span class="section-meta">{len(tool_cards)} archives</span>
-        </div>
-        <div class="compact-grid">
-          {chr(10).join(tool_cards)}
+          {chr(10).join(dl_cards)}
         </div>
         <div class="verify-bar">
-          <span>Verify downloaded files: <code>sha384sum -c SHA384SUMS.downloads.txt</code></span>
-          <a class="btn btn-muted" href="/downloads/SHA384SUMS.downloads.txt">SHA384SUMS.downloads.txt ({total_files} files)</a>
+          <span>Verify files: <code>sha384sum -c SHA384SUMS.downloads.txt</code></span>
+          <a class="btn btn-muted" href="/downloads/SHA384SUMS.downloads.txt">SHA384SUMS.downloads.txt</a>
         </div>
       </div>
     </section>
@@ -487,7 +305,7 @@ def render_page(rel_css: str, rel_root: str, canonical: str, today: str) -> str:
         <div class="footer-links">
           <a href="{PAPERS_HUB}/" target="_blank" rel="noopener noreferrer">Papers</a>
           <a href="{HF_ORG}" target="_blank" rel="noopener noreferrer">Models</a>
-          <a href="/downloads/SHA384SUMS.downloads.txt">SHA-384 Manifest</a>
+          <a href="/downloads/SHA384SUMS.downloads.txt">SHA-384</a>
           <a href="mailto:ablation@nuclide-research.com">ablation@nuclide-research.com</a>
         </div>
       </div>
@@ -544,16 +362,13 @@ def render_brand_assets() -> None:
 
     make_icon(48).save(REPO_ROOT / "favicon.ico", format="ICO", sizes=[(16, 16), (32, 32), (48, 48)])
 
-    # Render clean dark maroon & gray 1200x630 Open Graph card
     card = Image.new("RGB", (1200, 630), (17, 17, 19))
     draw = ImageDraw.Draw(card)
     draw.rectangle([0, 0, 1200, 8], fill=(140, 35, 56))
     draw.rectangle([72, 92, 160, 100], fill=(140, 35, 56))
     draw.rounded_rectangle([72, 468, 1128, 548], radius=10, fill=(24, 24, 27), outline=(44, 44, 50), width=2)
 
-    font_path = REPO_ROOT / "assets" / "fonts" / "google-sans-flex.woff2"
     try:
-        # Try DejaVu Sans (always available on Linux) for crisp PNG text rendering
         f_title = ImageFont.truetype("/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf", 64)
         f_sub = ImageFont.truetype("/usr/share/fonts/truetype/dejavu/DejaVuSans.ttf", 30)
         f_meta = ImageFont.truetype("/usr/share/fonts/truetype/dejavu/DejaVuSansMono.ttf", 22)
@@ -561,24 +376,23 @@ def render_brand_assets() -> None:
         f_title = ImageFont.load_default()
         f_sub = f_title
         f_meta = f_title
-    _ = font_path
 
     draw.text((72, 134), "Nuclide Research", fill=(236, 236, 239), font=f_title)
     draw.text(
         (72, 232),
-        "Software, tools, model weights, and research papers.",
+        "GEM downloads, model weights, audit reports, and research papers.",
         fill=(181, 181, 190),
         font=f_sub,
     )
     draw.text(
         (72, 286),
-        "Direct downloads at www.nuclide-research.com",
+        "www.nuclide-research.com",
         fill=(143, 143, 153),
         font=f_sub,
     )
     draw.text(
         (98, 496),
-        "GEM  |  Ablation  |  Zoe  |  Lume  |  48 Research Papers  |  SHA-384 Verified",
+        "GEM v2.8.0  |  48 Research Papers  |  Open Models  |  SHA-384 Verified",
         fill=(224, 210, 214),
         font=f_meta,
     )
@@ -623,26 +437,19 @@ def write_discovery_files(today: str) -> None:
     llms_lines = [
         "# Nuclide Research",
         "",
-        "> Direct downloads for GEM, Ablation, Zoe, Lume, systems tools, model weights, and 48 research papers.",
+        "> Direct downloads for GEM, open models, audit reports, and 48 research papers.",
         "",
-        f"- Main Downloads Page: {CANON_WWW}/",
-        f"- Research Papers Archive: {PAPERS_HUB}/",
+        f"- Downloads Page: {CANON_WWW}/",
+        f"- Publications Library (48 Papers): {PAPERS_HUB}/",
         f"- Open Models: {HF_ORG}",
         f"- SHA-384 Checksums: {CANON_WWW}/downloads/SHA384SUMS.downloads.txt",
         "",
-        "## Software Downloads",
+        "## Direct Downloads",
     ]
-    for item in SOFTWARE_DOWNLOADS:
+    for item in DOWNLOAD_SECTIONS:
         fnames = ", ".join(f"/downloads/{fn}" for _, fn in item["files"] if (DOWNLOADS_DIR / fn).is_file())
         if fnames:
             llms_lines.append(f"- {item['name']} ({item['version']}): {item['desc']} Files: {fnames}")
-    llms_lines.extend([
-        "",
-        "## Tools, Kernels & Proof Suites",
-    ])
-    for item in TOOL_DOWNLOADS:
-        if (DOWNLOADS_DIR / item["file"]).is_file():
-            llms_lines.append(f"- {item['name']}: {item['desc']} ({CANON_WWW}/downloads/{item['file']})")
     llms_lines.extend([
         "",
         f"Constitutional scope: {CONSTITUTIONAL_META}",
@@ -701,7 +508,7 @@ def main() -> int:
 
     write_discovery_files(today)
     sync_edge_assets()
-    print(f"Built dark maroon & gray single-page site ({len(home_html.encode('utf-8'))} bytes) + synced workers/edge-assets/")
+    print(f"Built Nuclide Research dark maroon & gray page ({len(home_html.encode('utf-8'))} bytes) + synced workers/edge-assets/")
     return 0
 
 

@@ -41,8 +41,8 @@ def main() -> int:
                 if overflow:
                     errors.append(f"{name} horizontal overflow detected")
                 dl_count = page.locator('a[href^="/downloads/"]').count()
-                if dl_count < 20:
-                    errors.append(f"{name} expected >=20 direct /downloads/ links, got {dl_count}")
+                if dl_count < 6:
+                    errors.append(f"{name} expected >=6 direct /downloads/ links, got {dl_count}")
                 bg = page.evaluate("() => getComputedStyle(document.body).backgroundColor")
                 if bg != "rgb(17, 17, 19)":
                     errors.append(f"{name} unexpected body bg: {bg}")

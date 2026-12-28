@@ -1,39 +1,14 @@
 # Nuclide Research
 
-> Direct downloads for GEM, Ablation, Zoe, Lume, systems tools, model weights, and 48 research papers.
+> Direct downloads for GEM, open models, audit reports, and 48 research papers.
 
-- Main Downloads Page: https://www.nuclide-research.com/
-- Research Papers Archive: https://papers.nuclide-research.com/
+- Downloads Page: https://www.nuclide-research.com/
+- Publications Library (48 Papers): https://papers.nuclide-research.com/
 - Open Models: https://huggingface.co/Frontal-Lobe
 - SHA-384 Checksums: https://www.nuclide-research.com/downloads/SHA384SUMS.downloads.txt
 
-## Software Downloads
-- GEM (v2.8.0): Local LLM research workbench, quantization cliff and backdoor auditor, and C99 control kernel. Files: /downloads/llm-research-dashboard_2.8.0_all.deb, /downloads/GEM-LLM-Research-Dashboard-macOS-Universal.dmg, /downloads/llm_research_dashboard-2.8.0-py3-none-any.whl, /downloads/llm_research_dashboard-2.8.0.tar.gz, /downloads/sample-audit-report.pdf, /downloads/SHA384SUMS.release.txt
-- Ablation (v3.12.0): AI-assisted binary, firmware, and reverse engineering framework with native desktop bundles. Files: /downloads/GEM-Linux.zip, /downloads/GEM-macOS.zip, /downloads/GEM-Windows-Native.zip, /downloads/ablation_tool-3.12.0-py3-none-any.whl, /downloads/ablation_tool-3.12.0.tar.gz
-- Zoe (v1.1.0): Local AI research desktop workbench and Operational Metacognition toolkit. Files: /downloads/zoe-desktop-v1.1.0-linux.tar.gz, /downloads/zoe-desktop-v1.1.0-macos.zip, /downloads/zoe-desktop-v1.1.0-windows-x64.zip, /downloads/zoe_ai-1.1.0-py3-none-any.whl, /downloads/zoe-install.sh
-- Lume (v2.0.0): Local neural text-to-speech voice studio for desktop and mobile. Files: /downloads/lume_2.0.0_amd64.deb, /downloads/lume-v2.0.0-linux-x86_64.tar.gz, /downloads/lume-v2.0.0-macos.zip, /downloads/lume-v2.0.0-windows-x64.zip, /downloads/lume-v2.0.0-ios-xcode.zip
-- Zoe Frontier OS (v1.0.0): Pure-Python desktop suite, SID synthesizer, font editor, and standalone browser playground. Files: /downloads/zoe-frontier-os-v1.0.0.tar.gz, /downloads/zoe-frontier-playground.html
-- GEM Retro Builds (v1.0.0): Commodore 64 and GEOS builds for classic hardware and emulators. Files: /downloads/ZOE_C64.PRG, /downloads/ZOE_GEOS_GEM.D64
-- Nuclide Workbench (v1.0.0): Unified offline security CLI and local desktop workbench. Files: /downloads/nuclide-workbench.tar.gz
-
-## Tools, Kernels & Proof Suites
-- aimap: Network scanner for AI and LLM infrastructure. (https://www.nuclide-research.com/downloads/aimap.tar.gz)
-- BARE: Single-binary Rust scanner-to-Metasploit semantic mapper. (https://www.nuclide-research.com/downloads/BARE.tar.gz)
-- PALA: Single-binary Rust file recovery, disk carver, and firmware extractor. (https://www.nuclide-research.com/downloads/PALA.tar.gz)
-- Nuclide CryptoGate: Offline CNSA 2.0 cryptography hygiene and CBOM/SARIF auditor. (https://www.nuclide-research.com/downloads/nuclide-cryptogate.tar.gz)
-- Zoe Metacog Gate: Zero-dependency Python, C99, and Rust Operational Metacognition gate. (https://www.nuclide-research.com/downloads/zoe-metacog-gate.tar.gz)
-- atau-proxy: Zero-dependency local LLM logprob metacognition proxy. (https://www.nuclide-research.com/downloads/atau-proxy.tar.gz)
-- Ablation Edge: Offline mobile and browser APK, IPA, and ELF triage tool. (https://www.nuclide-research.com/downloads/ablation-edge.tar.gz)
-- avf-doctor: Android 16 AVF Linux Terminal and 16 KiB ARM64 ELF auditor. (https://www.nuclide-research.com/downloads/avf-doctor.tar.gz)
-- esim-sgp22-lint: Offline GSMA SGP.22 eSIM activation-code and ASN.1 BER-TLV linter. (https://www.nuclide-research.com/downloads/esim-sgp22-lint.tar.gz)
-- Bicameral LLM OS: Synchronous C99 control kernel, quantization-cliff checks, and SymPy proofs. (https://www.nuclide-research.com/downloads/bicameral-llm-os.tar.gz)
-- FlexOS Formal Verification: Bounded asynchronous kernel proofs, counterexamples, and C99 lockstep. (https://www.nuclide-research.com/downloads/flexos-formal-verification.tar.gz)
-- Conformal LLM Routing: Conformal risk control, dual-pass bandpass routing, and claim graphs. (https://www.nuclide-research.com/downloads/conformal-llm-routing.tar.gz)
-- Kildall Frontier: Clean-room five-pillar Digital Research and GEM systems suite. (https://www.nuclide-research.com/downloads/kildall-frontier.tar.gz)
-- MP/M Frontier: Clean-room multi-user RTOS, overlay runtime, and Halbwachs observers. (https://www.nuclide-research.com/downloads/mpm-frontier.tar.gz)
-- CP/M-68K Kernel: Clean-room CP/M-68K loader, BDOS/BIOS runtime, and CP/NET protocol. (https://www.nuclide-research.com/downloads/cpm68k-kernel.tar.gz)
-- Scyther Protocol Verification: Formal grammar repairs, Dolev-Yao counterexamples, and statistical audit. (https://www.nuclide-research.com/downloads/scyther-protocol-verification.tar.gz)
-- Multi-LLM Semantic Collapse: Cluster-quotiented bandpass control and self-evolving agent hardening. (https://www.nuclide-research.com/downloads/multi-llm-semantic-collapse.tar.gz)
-- FunctionGemma LoRA Weights: 1.4 MB rank-8 LoRA adapter weights from Operational Metacognition v2.7.0. (https://www.nuclide-research.com/downloads/gem_functiongemma_lora_r8.npz)
+## Direct Downloads
+- GEM (v2.8.0): Local LLM research workbench, quantization cliff and backdoor auditor, and 47 KB hardware-isolated C99 safety kernel. Files: /downloads/llm-research-dashboard_2.8.0_all.deb, /downloads/GEM-LLM-Research-Dashboard-macOS-Universal.dmg, /downloads/llm_research_dashboard-2.8.0-py3-none-any.whl, /downloads/llm_research_dashboard-2.8.0.tar.gz, /downloads/SHA384SUMS.release.txt
+- Security Audit & LoRA Pack (v2.7.0): Sample SHA-384 verified model security audit report and FunctionGemma rank-8 LoRA weights. Files: /downloads/sample-audit-report.pdf, /downloads/gem_functiongemma_lora_r8.npz, /downloads/SHA384SUMS.downloads.txt
 
 Constitutional scope: advisory_only=True; clinical_action_authorized=False; cure_claim=False; wet_lab_validation_required=True; sentience_claimed=False; zoe_clone_claimed=False; l5_agi_qualified=False
