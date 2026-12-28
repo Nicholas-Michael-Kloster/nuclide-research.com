@@ -59,6 +59,7 @@ const REQUIRED_CONSTITUTIONAL =
   "zoe_clone_claimed=False; l5_agi_qualified=False";
 
 const EXPECTED_GEM_SHOTS = [
+  "gem-browser-workspace.webp",
   "gem-chart-core47-log.webp",
   "gem-chart-core47-zoom.webp",
   "gem-chart-ptq-cliffs.webp",
@@ -74,9 +75,13 @@ const EXPECTED_GEM_SHOTS = [
   "gem-live-artline-studio.webp",
   "gem-live-comms-voice.webp",
   "gem-model-rack.webp",
+  "gem-optics-automaton.webp",
+  "gem-os-launcher.webp",
   "gem-presentation-suite.webp",
+  "gem-projector-studio.webp",
   "gem-research-lab.webp",
   "gem-starter-kits-guides.webp",
+  "gem-sunburst-baobab.webp",
   "gem-supply-chain-vet.webp",
   "gem-three-column.webp",
   "gem-tracking-2d-matrix.webp",
@@ -115,7 +120,7 @@ function assertBalancedHtmlScripts(htmlStr, label) {
   assert.equal(openCount, closeCount, `${label} has mismatched <script> (${openCount}) vs </script> (${closeCount}) tags`);
 }
 
-test("Clean 3-route static structure with 24 Made-Inside-GEM WebP visuals, 9 1200x630 social cards, and valid JS", () => {
+test("Clean 3-route static structure with 29 Made-Inside-GEM WebP visuals, 9 1200x630 social cards, and valid JS", () => {
   const htmlFiles = walkFiles(REPO_ROOT)
     .filter((f) => f.endsWith(".html"))
     .map((f) => path.relative(REPO_ROOT, f).replace(/\\/g, "/"))
@@ -141,7 +146,7 @@ test("Clean 3-route static structure with 24 Made-Inside-GEM WebP visuals, 9 120
 
   const shotsDir = path.join(REPO_ROOT, "assets", "screenshots");
   const actualShots = fs.readdirSync(shotsDir).sort();
-  assert.deepEqual(actualShots, [...EXPECTED_GEM_SHOTS].sort(), "assets/screenshots must contain strictly the 24 pixel-audited Made-Inside-GEM WebP views");
+  assert.deepEqual(actualShots, [...EXPECTED_GEM_SHOTS].sort(), "assets/screenshots must contain strictly the 29 pixel-audited Made-Inside-GEM WebP views");
   for (const shot of EXPECTED_GEM_SHOTS) {
     assert.ok(fs.statSync(path.join(shotsDir, shot)).size > 1000, `GEM view ${shot} is unexpectedly small`);
   }

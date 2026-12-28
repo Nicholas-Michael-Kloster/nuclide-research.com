@@ -5,7 +5,7 @@
   "use strict";
 
   var VALID_TABS = ["home", "appliances", "studio", "security", "research"];
-  var MEDIA_CACHE_VER = "20261228a";
+  var MEDIA_CACHE_VER = "20261228b";
 
   /* Resolve local relative path OR first-party Cloudflare edge /media/screenshots/ base automatically */
   function getMediaBase() {
@@ -161,55 +161,52 @@
   /* ===== 3. Appliances Tab: 3-Domain Vertical Switcher ===== */
   var DOMAIN_DATA = {
     ics: {
-      eyebrow: "ICS / SCADA Industrial Control · Purdue Level 3.5 DMZ",
-      title: "Read-only substation, water, and plant sensor feeds with zero PLC write path",
-      desc: "GEM-47 Core sits behind a one-way network tap or historian mirror. Operators query local maintenance manuals, fault logs, and sensor anomalies while the 47.8 KB GEM Core-47 kernel enforces hardware isolation and zero outbound actuation.",
-      profile: "GEM-47 Core (x86 DIN-Rail / 1U Rack · C47 47.8 KB · 0 B Heap · 12/12 BIST)",
+      eyebrow: "ICS / SCADA · Purdue Level 3.5 DMZ",
+      title: "Zero PLC write path.",
+      desc: "One-way tap behind your historian mirror.",
+      profile: "GEM-47 Core · 47.8 KB · 0 B Heap",
       bullets: [
-        "Strict physical and software read-only boundary: zero Modbus, DNP3, or OPC-UA write authority.",
-        "0.38 us command verification stops runaway loops and dead-sensor hallucinations before operator display.",
-        "Engineered for operational alignment with NIST SP 800-82 Rev. 3, IEC 62443, and NERC CIP workflows.",
-        "Boots directly from air-gapped USB, El Torito ISO (1.8 MiB), or ELF with SHA-384 verification cards."
+        "Read-only boundary: zero Modbus, DNP3, or OPC-UA writes.",
+        "0.38 us command gate halts runaway loops pre-display.",
+        "Air-gapped USB / ISO boot with SHA-384 verification."
       ],
-      notice: "Engineering alignment only: references to NIST SP 800-82 Rev. 3, IEC 62443, and NERC CIP do not imply formal certification or agency endorsement. Zero PLC actuation authority.",
+      notice: "Engineering alignment only (NIST SP 800-82 Rev. 3, IEC 62443, NERC CIP). No formal certification or PLC write authority.",
       file: "gem-dual-layer-inspector.webp",
-      bar: "GEM WORKBENCH · Live 14-Model Loop Preemption & Distributional Simplex",
+      bar: "GEM WORKBENCH · 14-Model Loop Preemption & Simplex",
       alt: "Native GEM Workbench inspecting 14 local cross-family models with live LOOP PREEMPTED spiral guard and Output Distribution Simplex bars",
-      caption: "Figure 3 · Native GEM Workbench enforcing 0.38 us loop preemption and cross-family consensus with zero PLC write path."
+      caption: "Live GEM Workbench · 0.38 us loop preemption · Zero PLC write path"
     },
     medical: {
-      eyebrow: "Medical Equipment & Hospital Biomedical OT · Read-Only Non-Clinical",
-      title: "Air-gapped biomedical equipment advisory with zero cloud PHI egress",
-      desc: "GEM-47 Bio runs strictly inside hospital biomedical engineering and lab enclaves. It blocks blank-scan and dead-sensor hallucinations pre-inference and never transmits hospital records, logs, or equipment data to any cloud.",
-      profile: "GEM-47 Bio (x86 Biomedical Cart / Enclave · C47 47.8 KB · 0 Cloud Egress)",
+      eyebrow: "Medical Bio-OT · Non-Clinical Air-Gap",
+      title: "Zero cloud PHI egress.",
+      desc: "Air-gapped biomedical equipment QA and local manuals.",
+      profile: "GEM-47 Bio · 47.8 KB · 0 Cloud",
       bullets: [
-        "100% air-gapped processing: zero internet requirement, zero API keys, zero cloud PHI transmission.",
-        "Dead-sensor, dead-microphone (1.0000 AUROC), and blank-scan hallucination veto enforced before output.",
-        "Aligned with IEC 81001-5-1, FDA Section 524B cybersecurity principles, and HIPAA air-gap isolation.",
-        "Supports up to 12 local models on 16 GB RAM with 0 disk swap for offline equipment manuals and QA logs."
+        "Zero internet, zero API keys, zero outbound packets.",
+        "Blank-scan and dead-mic veto enforced pre-inference.",
+        "12 local models on 16 GB RAM with 0 swap."
       ],
-      notice: "Strict Non-Clinical Scope: GEM-47 Bio is NOT a medical device (SaMD), NOT FDA-cleared for clinical diagnosis or patient treatment, and holds zero write or actuation authority over patient-connected devices (advisory_only=True; clinical_action_authorized=False; cure_claim=False).",
+      notice: "Strict non-clinical advisory only. Not a medical device (SaMD), not FDA-cleared, zero patient-device write authority (advisory_only=True; clinical_action_authorized=False; cure_claim=False).",
       file: "gem-three-column.webp",
-      bar: "GEM WORKBENCH · Air-Gapped Local Verification & Early Exit Commit",
+      bar: "GEM WORKBENCH · Local Verification & Early Exit Commit",
       alt: "Native GEM Workbench verifying local open-weight models with Early Exit Commit and Output Distribution Simplex with zero cloud PHI egress",
-      caption: "Figure 3 · Native GEM Workbench auditing local open-weight models with 0 cloud PHI egress and verified early exit."
+      caption: "Live GEM Workbench · Verified early exit · Zero cloud PHI egress"
     },
     federal: {
-      eyebrow: "Federal Band 14 & Field Operations · ARM64 Handheld + USB",
-      title: "Zero-uplink-drain tactical AI for FirstNet Band 14 and field emergency teams",
-      desc: "GEM-47 Field deploys the 35.7 KB GEM Core-47 ARM64 safety kernel onto unmodified Android hardware (verified on Google Pixel 7 Tensor G2 in 4.6 ms without root), preserving scarce Band 14 spectrum for mission voice and field links.",
-      profile: "GEM-47 Field (ARM64 Pixel 7 Tensor G2 · Core-47 35.7 KB · 4.6 ms · Zero Root)",
+      eyebrow: "Federal Band 14 · ARM64 Field",
+      title: "Zero uplink drain.",
+      desc: "35.7 KB ARM64 kernel verified on Pixel 7 in 4.6 ms.",
+      profile: "GEM-47 Field · 35.7 KB · Zero Root",
       bullets: [
-        "Runs 12/12 hardware self-tests in 4.6 ms (23 ms across 5 runs) on physical Pixel 7 with /boot SHA-256 untouched.",
-        "Zero cloud traffic preserves AT&T FirstNet Band 14 bandwidth during disasters and degraded-link deployments.",
-        "Engineered for operational alignment with CISA GETS/WPS, InfraGard, CISA Cyber Hygiene, ITDRC, FEMA, and DHS Section 508.",
-        "Pairs with local loopback voice AI featuring 0.9588 Audio VPIN and O(1) instant operator barge-in."
+        "12/12 hardware BIST in 4.6 ms; /boot SHA-256 untouched.",
+        "Zero cloud traffic preserves FirstNet Band 14 spectrum.",
+        "Local loopback voice with 0.9588 VPIN and O(1) barge-in."
       ],
-      notice: "Engineering alignment only: references to AT&T FirstNet Band 14, CISA GETS/WPS, CISA Cyber Hygiene, ITDRC, FEMA, and DHS Section 508 do not imply agency endorsement, affiliation, or formal FedRAMP/ATO accreditation.",
+      notice: "Engineering alignment only (FirstNet Band 14, CISA GETS/WPS, FEMA, DHS Section 508). No agency endorsement or ATO accreditation.",
       file: "gem-live-comms-voice.webp",
-      bar: "GEM STUDIO · Loopback Voice AI, Dead-Mic Veto & Band 14 Barge-In",
+      bar: "GEM STUDIO · Loopback Voice AI & Dead-Mic Veto",
       alt: "Native GEM Studio Loopback Voice and Video Comms blocking dead-mic silence hallucinations at 1.0000 AUROC with Purdue Level 3.5 BIST parity",
-      caption: "Figure 3 · Native GEM Studio loopback voice console blocking dead-mic hallucinations pre-inference with zero cloud traffic."
+      caption: "Live GEM Studio · 1.0000 AUROC dead-mic veto · Zero cloud packets"
     }
   };
 
@@ -243,7 +240,12 @@
         while (listEl.firstChild) listEl.removeChild(listEl.firstChild);
         for (var i = 0; i < d.bullets.length; i++) {
           var li = document.createElement("li");
-          li.textContent = d.bullets[i];
+          var dot = document.createElement("span");
+          dot.className = "check-dot";
+          var txt = document.createElement("span");
+          txt.textContent = d.bullets[i];
+          li.appendChild(dot);
+          li.appendChild(txt);
           listEl.appendChild(li);
         }
       }
@@ -259,7 +261,7 @@
     }
   }
 
-  /* ===== 4. GEM Studio: All Capabilities Suite Switcher (16 Native Captures) ===== */
+  /* ===== 4. GEM Studio & Home Visual Atlas Suite Switchers ===== */
   function wireCapabilitiesGallery() {
     var btns = document.querySelectorAll("[data-cap-pillar]");
     var cards = document.querySelectorAll("[data-cap-group]");
@@ -277,6 +279,23 @@
     for (var i = 0; i < btns.length; i++) {
       btns[i].addEventListener("click", function (ev) {
         selectPillar(ev.currentTarget.getAttribute("data-cap-pillar"));
+      });
+    }
+
+    var atlasBtns = document.querySelectorAll("[data-atlas-filter]");
+    var atlasCards = document.querySelectorAll("[data-atlas-group]");
+    function selectAtlas(group) {
+      for (var k = 0; k < atlasCards.length; k++) {
+        var show = group === "all" || atlasCards[k].getAttribute("data-atlas-group") === group;
+        atlasCards[k].classList.toggle("is-hidden", !show);
+      }
+      for (var m = 0; m < atlasBtns.length; m++) {
+        atlasBtns[m].setAttribute("aria-selected", atlasBtns[m].getAttribute("data-atlas-filter") === group ? "true" : "false");
+      }
+    }
+    for (var a = 0; a < atlasBtns.length; a++) {
+      atlasBtns[a].addEventListener("click", function (ev) {
+        selectAtlas(ev.currentTarget.getAttribute("data-atlas-filter"));
       });
     }
   }

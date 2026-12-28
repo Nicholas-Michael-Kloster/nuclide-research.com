@@ -112,6 +112,8 @@ def main() -> int:
             report["interactive"]["medical_title"] = page.locator("#dom-title").inner_text()
 
             page.locator('.nav-tabs [data-tab="studio"]').click()
+            page.wait_for_timeout(120)
+            report["interactive"]["studio_default_visible"] = page.locator('[data-cap-group]:visible').count()
             page.locator('[data-cap-pillar="create"]').click()
             page.wait_for_timeout(100)
             report["interactive"]["studio_create_visible"] = page.locator('[data-cap-group="create"]:visible').count()
@@ -165,7 +167,8 @@ def main() -> int:
         and all(v == 0 for v in report["overflow_px"].values())
         and all(r["active_panel"] == r["expected_tab"] and r["h1_count"] == 1 for r in report["routes"].values())
         and str(report["interactive"].get("hero_log_src", "")).endswith("gem-chart-core47-log.webp")
-        and report["interactive"].get("studio_create_visible") == 4
+        and report["interactive"].get("studio_default_visible") == 24
+        and report["interactive"].get("studio_create_visible") == 6
         and "DEAD-MIC" in str(report["interactive"].get("voice_deadmic", ""))
         and str(report["interactive"].get("sec_ptq_src", "")).endswith("gem-chart-ptq-cliffs.webp")
         and report["interactive"].get("lightbox_open") is True
