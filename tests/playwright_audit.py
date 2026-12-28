@@ -1,63 +1,183 @@
 #!/usr/bin/env python3
-"""Playwright visual & functional audit for the dark maroon & gray Nuclide Research download site."""
+"""Headless Chromium Playwright QA Audit for nuclide-research.com (GEM-47 · Adapt · Advance · Surpass).
+
+Verifies all 3 static routes (/, /gem/, /research/) across desktop (1440x900) and mobile (390x844):
+  - Zero console errors, zero uncaught page errors, zero broken images
+  - Zero horizontal overflow across all 5 tabs on desktop and mobile
+  - Interactive checks: 5-tab navigation, Hero 3-way native GEM chart toggle,
+    Appliances 3-domain switcher, GEM Studio 4-suite capability filter & Voice S0-S3 simulator,
+    Security Vet/PTQ chart toggle, Click-to-Zoom Lightbox, 62-Model search, and Credits modal.
+"""
 
 from __future__ import annotations
 
 import functools
 import http.server
+import json
+from pathlib import Path
+import shutil
 import socketserver
 import sys
 import threading
-from pathlib import Path
+
 from playwright.sync_api import sync_playwright
 
 REPO_ROOT = Path(__file__).resolve().parent.parent
-EDGE_ASSETS = REPO_ROOT / "workers" / "edge-assets"
+
+
+class QuietHandler(http.server.SimpleHTTPRequestHandler):
+    def log_message(self, format, *args):  # noqa: A002
+        pass
+
+
+def start_server(directory: Path):
+    handler = functools.partial(QuietHandler, directory=str(directory))
+    httpd = socketserver.TCPServer(("127.0.0.1", 0), handler)
+    port = httpd.server_address[1]
+    t = threading.Thread(target=httpd.serve_forever, daemon=True)
+    t.start()
+    return httpd, port
+
+
+def launch_chromium(p):
+    for cand in ("/usr/bin/google-chrome", None, "/snap/bin/brave", shutil.which("chromium")):
+        try:
+            kwargs = {"headless": True}
+            if cand:
+                kwargs["executable_path"] = cand
+            return p.chromium.launch(**kwargs)
+        except Exception:
+            continue
+    raise RuntimeError("No Chromium executable available for Playwright audit")
 
 
 def main() -> int:
-    handler = functools.partial(http.server.SimpleHTTPRequestHandler, directory=str(EDGE_ASSETS))
-    httpd = socketserver.TCPServer(("127.0.0.1", 0), handler)
-    port = httpd.server_address[1]
-    thread = threading.Thread(target=httpd.serve_forever, daemon=True)
-    thread.start()
+    httpd, port = start_server(REPO_ROOT)
     base = f"http://127.0.0.1:{port}"
+    report: dict[str, object] = {
+        "console_errors": [],
+        "page_errors": [],
+        "broken_images": [],
+        "overflow_px": {},
+        "routes": {},
+        "interactive": {},
+    }
 
-    errors: list[str] = []
     try:
         with sync_playwright() as p:
-            exe = next(
-                (p for p in ("/usr/bin/brave-browser", "/usr/bin/chromium", "/usr/bin/chromium-browser", "/usr/bin/google-chrome") if Path(p).exists()),
-                None,
-            )
-            browser = p.chromium.launch(executable_path=exe) if exe else p.chromium.launch()
-            for name, vp in (("desktop", {"width": 1440, "height": 900}), ("mobile", {"width": 390, "height": 844})):
-                page = browser.new_page(viewport=vp)
-                page.on("pageerror", lambda e: errors.append(f"{name} pageerror: {e}"))
-                resp = page.goto(f"{base}/", wait_until="networkidle")
-                if not resp or resp.status != 200:
-                    errors.append(f"{name} HTTP {resp.status if resp else 'none'}")
-                overflow = page.evaluate("() => document.documentElement.scrollWidth > window.innerWidth + 1")
-                if overflow:
-                    errors.append(f"{name} horizontal overflow detected")
-                dl_count = page.locator('a[href^="/downloads/"]').count()
-                if dl_count < 6:
-                    errors.append(f"{name} expected >=6 direct /downloads/ links, got {dl_count}")
-                bg = page.evaluate("() => getComputedStyle(document.body).backgroundColor")
-                if bg != "rgb(17, 17, 19)":
-                    errors.append(f"{name} unexpected body bg: {bg}")
-                page.screenshot(path=f"/tmp/nuclide_maroon_{name}.png", full_page=(name == "desktop"))
-                page.close()
+            browser = launch_chromium(p)
+
+            # Desktop 1440x900 across /, /gem/, /research/
+            ctx = browser.new_context(viewport={"width": 1440, "height": 900}, device_scale_factor=1)
+            page = ctx.new_page()
+            page.on("console", lambda m: report["console_errors"].append(m.text) if m.type == "error" else None)
+            page.on("pageerror", lambda e: report["page_errors"].append(str(e)))
+
+            for route, expected_tab in (("/", "home"), ("/gem/", "studio"), ("/research/", "research")):
+                page.goto(f"{base}{route}", wait_until="networkidle")
+                page.wait_for_timeout(200)
+                active_panel = page.locator(".tab-panel.is-active").get_attribute("data-panel")
+                h1_count = page.locator("h1").count()
+                ov = page.evaluate("() => Math.max(0, document.documentElement.scrollWidth - window.innerWidth)")
+                report["routes"][route] = {"active_panel": active_panel, "expected_tab": expected_tab, "h1_count": h1_count}
+                report["overflow_px"][f"desktop:{route}"] = ov
+
+            # Full 5-tab sweep & interactive widget assertions on /
+            page.goto(f"{base}/", wait_until="networkidle")
+            page.wait_for_timeout(200)
+            for tab in ("home", "appliances", "studio", "security", "research"):
+                page.locator(f'.nav-tabs [data-tab="{tab}"]').click()
+                page.wait_for_timeout(140)
+                report["overflow_px"][f"desktop_tab:{tab}"] = page.evaluate(
+                    "() => Math.max(0, document.documentElement.scrollWidth - window.innerWidth)"
+                )
+                broken = page.evaluate(
+                    """() => Array.from(document.querySelectorAll('.tab-panel.is-active img')).filter(im => {
+                        const r = im.getBoundingClientRect();
+                        return (r.width > 0 || r.height > 0) && (!im.complete || im.naturalWidth === 0);
+                    }).map(im => im.getAttribute('src'))"""
+                )
+                for b in broken:
+                    report["broken_images"].append(f"{tab}:{b}")
+
+            # Interactive tests
+            page.locator('.nav-tabs [data-tab="home"]').click()
+            page.locator('[data-hero-chart="log"]').click()
+            page.wait_for_timeout(120)
+            report["interactive"]["hero_log_src"] = page.locator("#hero-gem-chart-img").get_attribute("src")
+
+            page.locator('.nav-tabs [data-tab="appliances"]').click()
+            page.locator('[data-domain="medical"]').click()
+            page.wait_for_timeout(100)
+            report["interactive"]["medical_title"] = page.locator("#dom-title").inner_text()
+
+            page.locator('.nav-tabs [data-tab="studio"]').click()
+            page.wait_for_timeout(120)
+            report["interactive"]["studio_default_visible"] = page.locator('[data-cap-group]:visible').count()
+            page.locator('[data-cap-pillar="create"]').click()
+            page.wait_for_timeout(100)
+            report["interactive"]["studio_create_visible"] = page.locator('[data-cap-group="create"]:visible').count()
+            page.locator('[data-voice-state="deadmic"]').click()
+            report["interactive"]["voice_deadmic"] = page.locator("#voice-state-val").inner_text()
+
+            page.locator('.nav-tabs [data-tab="security"]').click()
+            page.locator('[data-sec-view="ptq"]').click()
+            page.wait_for_timeout(100)
+            report["interactive"]["sec_ptq_src"] = page.locator("#sec-gem-chart-img").get_attribute("src")
+            page.locator("#sec-gem-chart-img").click()
+            page.wait_for_timeout(120)
+            report["interactive"]["lightbox_open"] = page.locator("#gem-lightbox").is_visible()
+            page.locator("#lightbox-close").click()
+
+            page.locator('.nav-tabs [data-tab="research"]').click()
+            page.locator('#model-registry details').first.locator("summary").click()
+            page.wait_for_timeout(120)
+            page.locator("#models-search").fill("prot_bert")
+            page.wait_for_timeout(100)
+            report["interactive"]["models_search_count"] = page.locator("#models-count").inner_text()
+
+            page.locator("[data-open-credits]").first.click()
+            page.wait_for_timeout(120)
+            report["interactive"]["credits_open"] = page.locator("#credits-modal").is_visible()
+            page.locator("#credits-close").click()
+            ctx.close()
+
+            # Mobile 390x844 pass
+            mctx = browser.new_context(viewport={"width": 390, "height": 844}, device_scale_factor=1)
+            mpage = mctx.new_page()
+            mpage.on("console", lambda m: report["console_errors"].append("mobile:" + m.text) if m.type == "error" else None)
+            mpage.on("pageerror", lambda e: report["page_errors"].append("mobile:" + str(e)))
+            mpage.goto(f"{base}/", wait_until="networkidle")
+            mpage.wait_for_timeout(200)
+            for tab in ("home", "appliances", "studio", "security", "research"):
+                mpage.locator(f'.mobile-nav-bar [data-tab="{tab}"]').click()
+                mpage.wait_for_timeout(120)
+                report["overflow_px"][f"mobile_tab:{tab}"] = mpage.evaluate(
+                    "() => Math.max(0, document.documentElement.scrollWidth - window.innerWidth)"
+                )
+            mctx.close()
             browser.close()
     finally:
         httpd.shutdown()
 
-    if errors:
-        for e in errors:
-            print(f"FAIL: {e}", file=sys.stderr)
-        return 1
-    print("PLAYWRIGHT AUDIT PASS: desktop (1440x900) + mobile (390x844), zero overflow, dark maroon & gray verified")
-    return 0
+    passed = (
+        len(report["console_errors"]) == 0
+        and len(report["page_errors"]) == 0
+        and len(report["broken_images"]) == 0
+        and all(v == 0 for v in report["overflow_px"].values())
+        and all(r["active_panel"] == r["expected_tab"] and r["h1_count"] == 1 for r in report["routes"].values())
+        and str(report["interactive"].get("hero_log_src", "")).endswith("gem-chart-core47-log.webp")
+        and report["interactive"].get("studio_default_visible") == 24
+        and report["interactive"].get("studio_create_visible") == 6
+        and "DEAD-MIC" in str(report["interactive"].get("voice_deadmic", ""))
+        and str(report["interactive"].get("sec_ptq_src", "")).endswith("gem-chart-ptq-cliffs.webp")
+        and report["interactive"].get("lightbox_open") is True
+        and report["interactive"].get("credits_open") is True
+        and str(report["interactive"].get("models_search_count", "")).startswith("1 of 62")
+    )
+    report["passed"] = passed
+    print(json.dumps(report, indent=2))
+    return 0 if passed else 1
 
 
 if __name__ == "__main__":

@@ -1,7 +1,7 @@
 {
-  "name": "Nuclide Research",
-  "short_name": "Nuclide",
-  "description": "Direct software, tool, model, and research paper downloads from Nuclide Research.",
+  "name": "Nuclide Research |||",
+  "short_name": "Nuclide |||",
+  "description": "Nuclide Research ||| - GEM (Inspect, Operate, Secure) and Operational Metacognition Research.",
   "icons": [
     {
       "src": "/android-chrome-192x192.png",
@@ -20,7 +20,7 @@
       "purpose": "maskable"
     }
   ],
-  "theme_color": "#111113",
-  "background_color": "#111113",
+  "theme_color": "#0B0B0D",
+  "background_color": "#0B0B0D",
   "display": "standalone"
 }
