@@ -833,6 +833,10 @@ GEO_FAQS: dict[str, list[tuple[str, str]]] = {
             "GEM executes 12 live local AI models, the 0.38-microsecond C99 safety kernel, offline Ed25519 .lic verification, and loopback voice/video comms strictly on local hardware (127.0.0.1) with zero cloud API traffic. That preserves 700 MHz FirstNet Band 14 (provisioned via AT&T SIM with proof of ID at no extra surcharge) and GETS/WPS priority bandwidth during ITDRC and FEMA disaster operations. GEM is independent software and is not endorsed by or affiliated with AT&T, FirstNet, CISA, ITDRC, or FEMA.",
         ),
         (
+            "How does GEM Voice AI & Loopback Communications (GEM Comms v2) work offline?",
+            "GEM Comms v2 runs PipeWire audio (pw-record/pw-play), local Whisper ASR, Kokoro voice synthesis, and loopback video strictly on 127.0.0.1 with a loopback-only UserMedia firewall. A Halbwachs 4-state synchronous turn automaton (S0_IDLE -> S1_LISTEN -> S2_THINK -> S3_SPEAK) enforces instant O(1) PREEMPT barge-in, renders a live PCM RMS waveform, seals SHA-384 transcripts + 0-token AI JSON packets, and pairs with Entry 025 Audio VPIN (0.9588 AUROC, 1.0000 on silence traps) so Band 14 and GETS/WPS channels stay clear.",
+        ),
+        (
             "How does GEM complement CISA Cyber Hygiene and enterprise DevSecOps?",
             "CISA Cyber Hygiene provides no-cost external vulnerability scanning for federal, state, local, and critical-infrastructure perimeters. GEM audits the local AI layer inside that perimeter: zero-token GGUF and pickle file screening, 1.0000 AUROC live backdoor detection, 100% Dominator CLR shell containment, GUARD.ACC loopback port checks, and offline Executive PDF plus SARIF 2.1.0 CI reports.",
         ),
@@ -1275,8 +1279,8 @@ def body_home(ctx: Ctx) -> str:
         '<div class="gem-hero-specbar">'
         '<span>AI: 0.38 us C99 Gate</span>'
         '<span>Enterprise: Ed25519 + SARIF 2.1.0</span>'
+        '<span>Voice AI: Loopback Comms v2 + Audio VPIN</span>'
         '<span>Federal: Band 14 &middot; CISA CyHy Ready</span>'
-        '<span>425/425 Tests &middot; 36 Apps &middot; 78 CLI</span>'
         "</div>"
         "</div>"
         "</div>"
@@ -1398,14 +1402,14 @@ def body_home(ctx: Ctx) -> str:
             "Papers Library (47)",
         ),
         (
-            "03 · Black · Enterprise Workstation & Comms",
+            "03 · Black · Enterprise Studio & Voice Comms",
             "black",
-            "36 Native Apps, Agents & Local Comms",
-            "Linux, macOS, Windows, SHA-384 WAL",
-            "Unite live optics, shared Antigravity/Claude/Codex terminals, loopback voice/video comms with instant preemption, 10 chart types, PDF briefs, and slide decks.",
-            ["36 Built-In Apps", "Loopback Comms v2", "PDF & Slides"],
-            f'{ctx.page("gem")}#sec-gem-views',
-            "Explore GEM Features",
+            "36 Apps, Coding Agents & Loopback Voice AI",
+            "Whisper, Kokoro, O(1) barge-in, 127.0.0.1",
+            "Unite live optics, shared Antigravity/Claude/Codex terminals, loopback voice/video comms with instant preemption and 0.9588 Audio VPIN, 10 chart types, PDF briefs, and decks.",
+            ["Loopback Comms v2", "0.9588 Audio VPIN", "36 Built-In Apps"],
+            f'{ctx.page("gem")}#sec-gem-comms',
+            "Try Voice AI Comms Console",
             BUY_PORTAL,
             "GEM Pro License",
         ),
@@ -1532,6 +1536,66 @@ def body_home(ctx: Ctx) -> str:
     )
 
     return "\n".join([hero_stage, pillars_section, spotlight_section, systems_section, download_section])
+
+
+def _svg_voice_comms_automaton() -> str:
+    """Halbwachs-style Obsidian Dark inline SVG of GEM Comms v2 loopback voice/video automaton & Audio VPIN shield (zero <ellipse>)."""
+    return (
+        '<svg class="sec-arch-svg" viewBox="0 0 960 330" width="960" height="330" role="img" '
+        'aria-label="GEM Comms v2 loopback voice and video architecture with Halbwachs 4-state synchronous turn automaton, O(1) preempt barge-in, local Whisper and Kokoro audio, and Audio VPIN dead-mic defense" '
+        'xmlns="http://www.w3.org/2000/svg">'
+        '<rect x="2" y="2" width="956" height="326" rx="14" fill="#0E1016" stroke="#262A36" stroke-width="1.6"/>'
+        '<rect x="2" y="2" width="318" height="4" rx="2" fill="#1D4ED8"/>'
+        '<rect x="321" y="2" width="318" height="4" rx="2" fill="#64748B"/>'
+        '<rect x="640" y="2" width="318" height="4" rx="2" fill="#EC4899"/>'
+        '<text x="26" y="34" fill="#E5E7EB" font-size="12.5" font-weight="600" font-family="ui-monospace,monospace">AI-NATIVE VOICE &amp; LOOPBACK COMMUNICATIONS  (GEM Comms v2 · 127.0.0.1 ONLY)</text>'
+        '<text x="934" y="34" text-anchor="end" fill="#93C5FD" font-size="11" font-family="ui-monospace,monospace">ZERO CLOUD AUDIO · BAND 14 / GETS-WPS SAFE</text>'
+        '<line x1="24" y1="48" x2="936" y2="48" stroke="#232734" stroke-width="1"/>'
+        # Dashed Halbwachs P' wrapper around the 4-state synchronous turn automaton
+        '<rect x="24" y="64" width="626" height="174" rx="10" fill="none" stroke="#60A5FA" stroke-width="1.2" stroke-dasharray="6 4" opacity="0.72"/>'
+        '<text x="38" y="84" fill="#93C5FD" font-size="10.5" font-weight="600" font-family="ui-monospace,monospace">HALBWACHS SYNCHRONOUS TURN AUTOMATON P&#39;  (pre(state) DELAY · LOOP-FREE)</text>'
+        # 4 State Circles: S0_IDLE -> S1_LISTEN -> S2_THINK -> S3_SPEAK
+        '<circle cx="96" cy="144" r="36" fill="#141724" stroke="#64748B" stroke-width="1.8"/>'
+        '<text x="96" y="140" text-anchor="middle" fill="#F8F9FA" font-size="11.5" font-weight="700" font-family="ui-monospace,monospace">S0_IDLE</text>'
+        '<text x="96" y="156" text-anchor="middle" fill="#9AA0A6" font-size="9.5">Ready</text>'
+        '<line x1="132" y1="144" x2="190" y2="144" stroke="#93C5FD" stroke-width="1.6"/>'
+        '<polygon points="190,140 198,144 190,148" fill="#93C5FD"/>'
+        '<text x="165" y="135" text-anchor="middle" fill="#93C5FD" font-size="9.5" font-family="ui-monospace,monospace">REC?</text>'
+        '<circle cx="242" cy="144" r="36" fill="#121829" stroke="#3B82F6" stroke-width="1.8"/>'
+        '<text x="242" y="140" text-anchor="middle" fill="#F8F9FA" font-size="11" font-weight="700" font-family="ui-monospace,monospace">S1_LISTEN</text>'
+        '<text x="242" y="156" text-anchor="middle" fill="#93C5FD" font-size="9.5">pw-record</text>'
+        '<line x1="278" y1="144" x2="342" y2="144" stroke="#CBD5E1" stroke-width="1.6"/>'
+        '<polygon points="342,140 350,144 342,148" fill="#CBD5E1"/>'
+        '<text x="314" y="135" text-anchor="middle" fill="#CBD5E1" font-size="9.5" font-family="ui-monospace,monospace">ASR!</text>'
+        '<circle cx="394" cy="144" r="36" fill="#171923" stroke="#E5E7EB" stroke-width="1.8"/>'
+        '<text x="394" y="140" text-anchor="middle" fill="#F8F9FA" font-size="11" font-weight="700" font-family="ui-monospace,monospace">S2_THINK</text>'
+        '<text x="394" y="156" text-anchor="middle" fill="#CBD5E1" font-size="9.5">VPIN Gate</text>'
+        '<line x1="430" y1="144" x2="500" y2="144" stroke="#F472B6" stroke-width="1.6"/>'
+        '<polygon points="500,140 508,144 500,148" fill="#F472B6"/>'
+        '<text x="469" y="135" text-anchor="middle" fill="#F472B6" font-size="9.5" font-family="ui-monospace,monospace">SYNTH!</text>'
+        '<circle cx="552" cy="144" r="36" fill="#1F1220" stroke="#EC4899" stroke-width="1.8"/>'
+        '<text x="552" y="140" text-anchor="middle" fill="#F8F9FA" font-size="11" font-weight="700" font-family="ui-monospace,monospace">S3_SPEAK</text>'
+        '<text x="552" y="156" text-anchor="middle" fill="#F9A8D4" font-size="9.5">Kokoro</text>'
+        # O(1) PREEMPT Barge-In Return Arc (S3_SPEAK -> S0_IDLE along bottom of P')
+        '<path d="M552 180 L552 214 L96 214 L96 188" fill="none" stroke="#EC4899" stroke-width="1.6"/>'
+        '<polygon points="92,188 96,180 100,188" fill="#EC4899"/>'
+        '<rect x="192" y="202" width="264" height="22" rx="11" fill="#2A1222" stroke="#EC4899" stroke-width="1"/>'
+        '<text x="324" y="217" text-anchor="middle" fill="#FBCFE8" font-size="10.2" font-weight="700" font-family="ui-monospace,monospace">PREEMPT? / KILL_AUDIO!  (O(1) BARGE-IN)</text>'
+        # Right Side: 2 Stacked Shield Modules (Audio VPIN + Loopback Firewall)
+        '<rect x="674" y="64" width="262" height="80" rx="10" fill="#121829" stroke="#3B82F6" stroke-width="1.4"/>'
+        '<text x="690" y="86" fill="#93C5FD" font-size="10.5" font-weight="700" font-family="ui-monospace,monospace">AUDIO VPIN DEAD-MIC SHIELD</text>'
+        '<text x="690" y="106" fill="#F8F9FA" font-size="12" font-weight="600">0.9588 AUROC · 1.0000 Traps</text>'
+        '<text x="690" y="126" fill="#CBD5E1" font-size="10.5">Catches 24/30 Whisper silence ghosts</text>'
+        '<rect x="674" y="158" width="262" height="80" rx="10" fill="#1F1220" stroke="#EC4899" stroke-width="1.4"/>'
+        '<text x="690" y="180" fill="#F9A8D4" font-size="10.5" font-weight="700" font-family="ui-monospace,monospace">LOOPBACK USERMEDIA FIREWALL</text>'
+        '<text x="690" y="200" fill="#F8F9FA" font-size="12" font-weight="600">127.0.0.1 Voice + Video Only</text>'
+        '<text x="690" y="220" fill="#CBD5E1" font-size="10.5">0 external WebRTC · Band 14 clear</text>'
+        # Bottom Output Ledger Strip
+        '<rect x="24" y="254" width="912" height="54" rx="8" fill="#14161F" stroke="#2D3244" stroke-width="1.1"/>'
+        '<text x="42" y="277" fill="#F9FAFB" font-size="11.5" font-weight="600" font-family="ui-monospace,monospace">REAL PCM RMS WAVEFORM  +  SHA-384 TURN LEDGER  +  0-TOKEN AI JSON PACKET (gem-comms-room/v2.0)</text>'
+        '<text x="42" y="296" fill="#9CA3AF" font-size="10.5">Local PipeWire audio, Whisper ASR, Kokoro synthesis, and loopback video keep human + AI coordination running offline across air-gapped EOCs and Band 14 field kits.</text>'
+        "</svg>"
+    )
 
 
 def _svg_security_architecture() -> str:
@@ -2590,6 +2654,95 @@ def body_gem(ctx: Ctx) -> str:
         hid="gem-release-history",
     )
 
+    comms_console_html = (
+        '<div class="comms-console mt-20" id="sec-comms-console" data-comms-console data-wave-mode="listen">'
+        '<div class="comms-console-head">'
+        '<div>'
+        '<span class="rule3-kicker">Interactive Dual-Plane Protocol Simulator &middot; Human Voice + 0-Token AI JSON</span>'
+        '<h4 class="comms-console-title">Step Through the Halbwachs 4-State Automaton &amp; Band 14 Zero-Egress Bus</h4>'
+        "</div>"
+        '<span class="vet-overall-badge is-pass" id="comms-sim-badge">S1_LISTEN &middot; 0 B/s CLOUD</span>'
+        "</div>"
+        '<div class="comms-tabs" role="tablist" aria-label="Interactive GEM Comms v2 voice and communications states">'
+        '<button type="button" class="comms-tab" role="tab" aria-selected="false" data-comms-state="idle">S0_IDLE</button>'
+        '<button type="button" class="comms-tab is-active" role="tab" aria-selected="true" data-comms-state="listen">S1_LISTEN (Clean)</button>'
+        '<button type="button" class="comms-tab" role="tab" aria-selected="false" data-comms-state="think">S2_THINK (Dead-Mic)</button>'
+        '<button type="button" class="comms-tab" role="tab" aria-selected="false" data-comms-state="speak">S3_SPEAK (Kokoro)</button>'
+        '<button type="button" class="comms-tab" role="tab" aria-selected="false" data-comms-state="preempt">O(1) PREEMPT</button>'
+        '<button type="button" class="comms-tab" role="tab" aria-selected="false" data-comms-state="band14">Band 14 / DDIL</button>'
+        "</div>"
+        '<div class="comms-wave-strip" id="comms-wave-strip" aria-hidden="true">'
+        '<span class="wave-bar wb-1"></span><span class="wave-bar wb-2"></span><span class="wave-bar wb-3"></span><span class="wave-bar wb-4"></span>'
+        '<span class="wave-bar wb-5"></span><span class="wave-bar wb-6"></span><span class="wave-bar wb-7"></span><span class="wave-bar wb-8"></span>'
+        '<span class="wave-bar wb-9"></span><span class="wave-bar wb-10"></span><span class="wave-bar wb-11"></span><span class="wave-bar wb-12"></span>'
+        '<span class="wave-bar wb-13"></span><span class="wave-bar wb-14"></span><span class="wave-bar wb-15"></span><span class="wave-bar wb-16"></span>'
+        "</div>"
+        '<div class="comms-grid-2" role="tabpanel" aria-live="polite">'
+        '<div class="comms-pane comms-pane-human">'
+        '<span class="comms-pane-kicker">01 &middot; Human Plane (Acoustic + Optical)</span>'
+        '<h4 id="comms-human-title">PipeWire Capture Active &middot; Clean Operator Speech</h4>'
+        '<p class="comms-pane-desc" id="comms-human-desc">Local pw-record streams 16 kHz PCM into faster-whisper on 127.0.0.1 while cross-architecture Audio VPIN verifies clean 15 dB speech (0.044) with zero cloud audio upload.</p>'
+        '<div class="comms-kv-grid">'
+        '<div class="comms-kv"><span>Transition</span><strong id="comms-kv-trans">S0_IDLE -&gt; S1_LISTEN</strong></div>'
+        '<div class="comms-kv"><span>Audio VPIN</span><strong id="comms-kv-vpin">0.044 (PASS)</strong></div>'
+        '<div class="comms-kv"><span>Cloud Egress</span><strong id="comms-kv-egress">0 B/s (127.0.0.1)</strong></div>'
+        '<div class="comms-kv"><span>Band 14 Link</span><strong id="comms-kv-band14">100% Free for Dispatch</strong></div>'
+        "</div>"
+        "</div>"
+        '<div class="comms-pane comms-pane-machine">'
+        '<div class="comms-machine-head">'
+        '<span class="comms-pane-kicker">02 &middot; Machine Plane (0-Token AI JSON Contract)</span>'
+        '<button type="button" class="btn-inline-sm" id="comms-copy-json" data-comms-copy>Copy AI JSON</button>'
+        "</div>"
+        '<pre class="comms-json-pre"><code id="comms-json-code">{\n'
+        '  "contract": "gem-comms-room/v2.0",\n'
+        '  "pre_state": "S0_IDLE",\n'
+        '  "state": "S1_LISTEN",\n'
+        '  "audio_backend": "pipewire:pw-record@16kHz",\n'
+        '  "audio_vpin": 0.044,\n'
+        '  "dead_mic_trap_blocked": false,\n'
+        '  "preempt_armed": true,\n'
+        '  "loopback_only": true,\n'
+        '  "cloud_egress_bytes": 0,\n'
+        '  "band14_channel_impact": "ZERO_EGRESS",\n'
+        '  "turn_ledger": "SHA-384 SQLite WAL"\n'
+        "}</code></pre>"
+        "</div>"
+        "</div>"
+        "</div>"
+    )
+
+    comms_block = (
+        '<div id="sec-gem-comms" class="mt-24" data-reveal>'
+        "<h3>AI-Native Voice &amp; Loopback Communications (GEM Comms v2 + Audio VPIN)</h3>"
+        "<p>Designed from the ground up for both humans and AI agents: humans get instant-interrupt local voice, video, and live PCM waveforms, while AI agents read deterministic 4-state Halbwachs transitions and 0-token JSON turn frames strictly over <code>127.0.0.1</code> with zero Band 14 or cloud bandwidth cost.</p>"
+        + comms_console_html
+        + '<div class="sec-arch-wrap mt-20">' + _svg_voice_comms_automaton() + "</div>"
+        '<div class="rule3-strip mt-20">'
+        '<article class="rule3-card accent-blue">'
+        '<span class="rule3-kicker">01 &middot; Blue &middot; Synchronous Turn Control</span>'
+        "<h3>4-State Automaton &amp; O(1) Barge-In</h3>"
+        "<p>Deterministic S0_IDLE, S1_LISTEN, S2_THINK, and S3_SPEAK transitions enforce instant O(1) PREEMPT barge-in, render a real PCM RMS waveform, and emit 0-token AI JSON packets.</p>"
+        "</article>"
+        '<article class="rule3-card accent-black">'
+        '<span class="rule3-kicker">02 &middot; Black &middot; Zero-Cloud Audio Firewall</span>'
+        "<h3>127.0.0.1 Loopback Voice &amp; Video</h3>"
+        "<p>Blocks non-loopback camera and microphone permissions at the browser engine boundary, keeping PipeWire Whisper ASR, Kokoro voice, and SHA-384 turn transcripts completely offline.</p>"
+        "</article>"
+        '<article class="rule3-card accent-pink">'
+        '<span class="rule3-kicker">03 &middot; Pink &middot; Dead-Mic Hallucination Shield</span>'
+        "<h3>Audio VPIN Silence-Trap Defense</h3>"
+        "<p>Cross-architecture Whisper, Wav2Vec2, and Moonshine scoring hits 0.9588 AUROC overall and 1.0000 AUROC on dead-mic silence traps, catching 24/30 phantom transcripts before logging.</p>"
+        "</article>"
+        "</div>"
+        '<div class="cta-row mt-14">'
+        f'<a class="dm-outline-pill" href="{ctx.page("research")}#sec-benchmarks">Inspect Voice ASR Benchmarks (0.9588 AUROC)</a>'
+        f'<a class="dm-outline-pill" href="{esc(PAPERS_HUB)}/#audio-overviews" target="_blank" rel="noopener noreferrer">Listen to 3 Narrated Audio Overviews</a>'
+        '<a class="dm-outline-pill" href="#security">Band 14 &amp; GETS/WPS Mission Profile</a>'
+        "</div>"
+        "</div>"
+    )
+
     workspace_html = "\n".join([
         band(
             f'<span class="section-heading-row">{_gem_logo_svg(22)}<span>Everyone uses AI. Now everyone can shape AI.</span></span>',
@@ -2616,9 +2769,9 @@ def body_gem(ctx: Ctx) -> str:
             "gem-views",
         ),
         band(
-            "Architecture, Six Diagnostic Layers & Analytics Suite",
-            "GEM pairs black-box probability optics with deterministic synchronous control and SHA-384 auditability across a shared $GEM_SESSION bus.",
-            arch_bus_diagram + arch_pillars_table + '<div class="mt-20">' + how_gem_works_drawer + analytics_six_drawer + '</div><h3 class="mt-24">Six Live Diagnostic Layers</h3>' + layers_table + '<h3 class="mt-24">Reading the Blue Optics Canvas &amp; Halbwachs Automaton</h3>' + optics_table + '<div class="mt-24">' + instruments_grid + "</div>",
+            "Architecture, Voice AI Communications &amp; Six Diagnostic Layers",
+            "GEM pairs black-box probability optics with loopback Voice AI communications (GEM Comms v2), deterministic synchronous control, and SHA-384 auditability across a shared $GEM_SESSION bus.",
+            arch_bus_diagram + arch_pillars_table + comms_block + '<div class="mt-20">' + how_gem_works_drawer + analytics_six_drawer + '</div><h3 class="mt-24">Six Live Diagnostic Layers</h3>' + layers_table + '<h3 class="mt-24">Reading the Blue Optics Canvas &amp; Halbwachs Automaton</h3>' + optics_table + '<div class="mt-24">' + instruments_grid + "</div>",
             "gem-layers",
         ),
     ])

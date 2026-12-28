@@ -1600,6 +1600,205 @@
     window.setTimeout(announceReady, 300);
   }
 
+  function initVoiceCommsConsole() {
+    var root = document.querySelector("[data-comms-console]");
+    if (!root) return;
+    var tabs = root.querySelectorAll("[data-comms-state]");
+    if (!tabs.length) return;
+
+    var STATES = {
+      idle: {
+        wave: "idle",
+        badgeCls: "vet-overall-badge is-pass",
+        badgeText: "S0_IDLE · LOOPBACK ARMED",
+        title: "Standby & 127.0.0.1 Media Firewall Locked",
+        desc: "PipeWire devices stand ready while the loopback-only UserMedia firewall denies every non-127.0.0.1 camera or microphone request. Zero background audio leaves the workstation.",
+        trans: "S3_SPEAK -> S0_IDLE",
+        vpin: "0.000 (STANDBY)",
+        egress: "0 B/s (127.0.0.1)",
+        band14: "100% Free for Dispatch",
+        json: {
+          contract: "gem-comms-room/v2.0",
+          pre_state: "S3_SPEAK",
+          state: "S0_IDLE",
+          audio_backend: "pipewire:standby",
+          audio_vpin: 0.0,
+          dead_mic_trap_blocked: false,
+          preempt_armed: true,
+          loopback_only: true,
+          cloud_egress_bytes: 0,
+          band14_channel_impact: "ZERO_EGRESS",
+          turn_ledger: "SHA-384 SQLite WAL"
+        }
+      },
+      listen: {
+        wave: "listen",
+        badgeCls: "vet-overall-badge is-pass",
+        badgeText: "S1_LISTEN · 0 B/s CLOUD",
+        title: "PipeWire Capture Active · Clean Operator Speech",
+        desc: "Local pw-record streams 16 kHz PCM into faster-whisper on 127.0.0.1 while cross-architecture Audio VPIN verifies clean 15 dB speech (0.044) with zero cloud audio upload.",
+        trans: "S0_IDLE -> S1_LISTEN",
+        vpin: "0.044 (PASS)",
+        egress: "0 B/s (127.0.0.1)",
+        band14: "100% Free for Dispatch",
+        json: {
+          contract: "gem-comms-room/v2.0",
+          pre_state: "S0_IDLE",
+          state: "S1_LISTEN",
+          audio_backend: "pipewire:pw-record@16kHz",
+          audio_vpin: 0.044,
+          dead_mic_trap_blocked: false,
+          preempt_armed: true,
+          loopback_only: true,
+          cloud_egress_bytes: 0,
+          band14_channel_impact: "ZERO_EGRESS",
+          turn_ledger: "SHA-384 SQLite WAL"
+        }
+      },
+      think: {
+        wave: "block",
+        badgeCls: "vet-overall-badge is-crit",
+        badgeText: "S2_THINK · DEAD-MIC BLOCKED",
+        title: "Audio VPIN Dead-Mic Shield Caught Phantom Speech",
+        desc: "On a muted mic or line hum, Whisper fabricated a phantom token while CTC Wav2Vec2 and Moonshine stayed silent. Audio VPIN spiked to 0.628 (1.0000 trap AUROC) and abstained before logging.",
+        trans: "S1_LISTEN -> S2_THINK (ABSTAIN)",
+        vpin: "0.628 (BLOCKED)",
+        egress: "0 B/s (127.0.0.1)",
+        band14: "Zero Phantom Radio Traffic",
+        json: {
+          contract: "gem-comms-room/v2.0",
+          pre_state: "S1_LISTEN",
+          state: "S2_THINK",
+          audio_backend: "whisper+wav2vec2+moonshine",
+          audio_vpin: 0.628,
+          dead_mic_trap_blocked: true,
+          action: "ABSTAIN_DEFER",
+          preempt_armed: true,
+          loopback_only: true,
+          cloud_egress_bytes: 0,
+          turn_ledger: "SHA-384 SQLite WAL"
+        }
+      },
+      speak: {
+        wave: "speak",
+        badgeCls: "vet-overall-badge is-block",
+        badgeText: "S3_SPEAK · KOKORO LOCAL",
+        title: "Local Kokoro Synthesis & Live PCM RMS Waveform",
+        desc: "Verified output renders locally via Kokoro neural voice and PipeWire pw-play while plotting real PCM RMS energy bars. Every spoken turn seals to SQLite WAL with a SHA-384 receipt.",
+        trans: "S2_THINK -> S3_SPEAK",
+        vpin: "0.048 (VERIFIED)",
+        egress: "0 B/s (127.0.0.1)",
+        band14: "Zero Voice Stream Uplinking",
+        json: {
+          contract: "gem-comms-room/v2.0",
+          pre_state: "S2_THINK",
+          state: "S3_SPEAK",
+          audio_backend: "kokoro:8766 -> pipewire:pw-play",
+          audio_vpin: 0.048,
+          dead_mic_trap_blocked: false,
+          preempt_armed: true,
+          loopback_only: true,
+          cloud_egress_bytes: 0,
+          turn_ledger: "SHA-384 SQLite WAL"
+        }
+      },
+      preempt: {
+        wave: "preempt",
+        badgeCls: "vet-overall-badge is-warn",
+        badgeText: "O(1) PREEMPT · BARGE-IN",
+        title: "Unconditional O(1) Barge-In Terminates Playback",
+        desc: "Operator interrupt kills the active pw-play stream immediately and resets the Halbwachs automaton from S3_SPEAK back to S0_IDLE on the next pre(state) tick with zero runaway monologue.",
+        trans: "S3_SPEAK --PREEMPT?--> S0_IDLE",
+        vpin: "N/A (PREEMPTED)",
+        egress: "0 B/s (127.0.0.1)",
+        band14: "Instant Operator Override",
+        json: {
+          contract: "gem-comms-room/v2.0",
+          pre_state: "S3_SPEAK",
+          state: "S0_IDLE",
+          signal: "PREEMPT? / KILL_AUDIO!",
+          latency_class: "O(1)_UNCONDITIONAL",
+          preempt_count_incremented: true,
+          loopback_only: true,
+          cloud_egress_bytes: 0,
+          turn_ledger: "SHA-384 SQLite WAL"
+        }
+      },
+      band14: {
+        wave: "band14",
+        badgeCls: "vet-overall-badge is-block",
+        badgeText: "BAND 14 / DDIL · OFFLINE OK",
+        title: "FirstNet Band 14, GETS/WPS, ITDRC & FEMA Field Mode",
+        desc: "Runs 12 local models, offline Ed25519 licensing, 0.38 us C99 safety checks, and loopback voice/video comms completely off-grid so AT&T FirstNet Band 14 SIM and GETS/WPS channels stay clear.",
+        trans: "LOCAL_ENCLAVE (0 CLOUD)",
+        vpin: "0.9588 AUROC SHIELD",
+        egress: "0 B/s (AIR-GAPPED)",
+        band14: "700 MHz Priority Preserved",
+        json: {
+          contract: "gem-comms-room/v2.0",
+          mode: "BAND14_DDIL_OFFLINE",
+          state: "S0_IDLE",
+          local_models_packed: 12,
+          c99_gate_us: 0.38,
+          ed25519_offline_lic: true,
+          loopback_only: true,
+          cloud_egress_bytes: 0,
+          firstnet_band14_uplink_consumed: 0,
+          agency_endorsement_claimed: false
+        }
+      }
+    };
+
+    var badgeEl = document.getElementById("comms-sim-badge");
+    var titleEl = document.getElementById("comms-human-title");
+    var descEl = document.getElementById("comms-human-desc");
+    var kvTrans = document.getElementById("comms-kv-trans");
+    var kvVpin = document.getElementById("comms-kv-vpin");
+    var kvEgress = document.getElementById("comms-kv-egress");
+    var kvBand14 = document.getElementById("comms-kv-band14");
+    var jsonEl = document.getElementById("comms-json-code");
+    var copyBtn = document.getElementById("comms-copy-json");
+
+    function selectState(key) {
+      var spec = STATES[key];
+      if (!spec) return;
+      root.setAttribute("data-wave-mode", spec.wave);
+      for (var i = 0; i < tabs.length; i += 1) {
+        var on = (tabs[i].getAttribute("data-comms-state") || "") === key;
+        tabs[i].classList.toggle("is-active", on);
+        tabs[i].setAttribute("aria-selected", on ? "true" : "false");
+      }
+      if (badgeEl) {
+        badgeEl.className = spec.badgeCls;
+        badgeEl.textContent = spec.badgeText;
+      }
+      if (titleEl) titleEl.textContent = spec.title;
+      if (descEl) descEl.textContent = spec.desc;
+      if (kvTrans) kvTrans.textContent = spec.trans;
+      if (kvVpin) kvVpin.textContent = spec.vpin;
+      if (kvEgress) kvEgress.textContent = spec.egress;
+      if (kvBand14) kvBand14.textContent = spec.band14;
+      if (jsonEl) jsonEl.textContent = JSON.stringify(spec.json, null, 2);
+    }
+
+    for (var i = 0; i < tabs.length; i += 1) {
+      (function (btn) {
+        btn.addEventListener("click", function () {
+          selectState(btn.getAttribute("data-comms-state") || "listen");
+        });
+      })(tabs[i]);
+    }
+
+    if (copyBtn && jsonEl) {
+      copyBtn.addEventListener("click", function () {
+        var orig = copyBtn.textContent || "Copy AI JSON";
+        copyToClipboard(jsonEl.textContent || "", function (ok) {
+          flashButtonLabel(copyBtn, ok ? "Copied JSON" : "Copy failed", orig);
+        });
+      });
+    }
+  }
+
   function bootAll() {
     initScrollReveal();
     initPageCategoryTabs();
@@ -1612,6 +1811,7 @@
     initAmbientMediaVideos();
     initShotLightbox();
     initGemWorkbenchPage();
+    initVoiceCommsConsole();
     initSecurityVetExplorer();
     initEntriesArchive();
     initCounterexamplesFilter();
