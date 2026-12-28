@@ -6,7 +6,7 @@
   "use strict";
 
   var OMR_BASE = "https://github.com/Nicholas-Michael-Kloster/Operational-Metacognition-Research/blob/main/";
-  var GEM_BASE = "https://github.com/Nicholas-Michael-Kloster/LLM-Research-Dashboard/blob/main/";
+  var GEM_BASE = "https://buy.nuclide-research.com/";
 
   var OMR_ENTRIES = [
     {
@@ -750,7 +750,7 @@
   ];
 
   var GEM_INSTALL_PROMPT = [
-    "Install, verify, safety-test, and optimize GEM from https://github.com/Nicholas-Michael-Kloster/LLM-Research-Dashboard on this machine. Follow every step in order, do not skip failed checks, do not invent metrics, and never commit API keys or secrets into git.",
+    "Install, verify, safety-test, and optimize your licensed GEM bundle from https://buy.nuclide-research.com on this machine. Follow every step in order, do not skip failed checks, do not invent metrics, and never commit API keys or secrets into git.",
     "",
     "1. Preflight: Detect OS (Linux/Windows/macOS), Python (>= 3.10), available RAM, free disk, GPU/CPU, and Ollama (http://127.0.0.1:11434). Confirm before using elevated system package managers.",
     "2. Download, Verify & Install: Clone the repository, verify every tracked file against SHA384SUMS.txt (sha384sum -c SHA384SUMS.txt on Linux/macOS or a Python hashlib.sha384 check on Windows), then install (pip install -e . + gem-dashboard install-desktop on Linux; pip install -e \".[desktop]\" on Windows/macOS).",
@@ -771,12 +771,12 @@
     {
       id: "faq-01",
       title: "1. What is GEM and why use it?",
-      prompt: "Read https://github.com/Nicholas-Michael-Kloster/LLM-Research-Dashboard and explain GEM in plain English before I install it. Cover: (1) what problem it solves compared to normal chat UIs, (2) what the Blue, Black, and Pink columns do, (3) how Operational Metacognition routing, dominator taint quarantine, and open-weight scouts fit together, and (4) what GEM explicitly does NOT claim to do."
+      prompt: "Read https://www.nuclide-research.com/gem/ and https://buy.nuclide-research.com/ and explain GEM in plain English before I install it. Cover: (1) what problem it solves compared to normal chat UIs, (2) what the Blue, Black, and Pink columns do, (3) how Operational Metacognition routing, dominator taint quarantine, and open-weight scouts fit together, and (4) what GEM explicitly does NOT claim to do."
     },
     {
       id: "faq-02",
       title: "2. Which starter models fit my computer (OS, RAM, GPU)?",
-      prompt: "Inspect my computer's OS, available RAM, disk space, and GPU/CPU. Map my hardware to one of GEM's three starter kits from https://github.com/Nicholas-Michael-Kloster/LLM-Research-Dashboard: (a) Zero-Download Instant Replay (0 GB), (b) Compact 3-Family Laptop Kit (~6.5 GB: gemma4:e2b, qwen3.5:4b, granite4:3b), or (c) Full OMR Research Kit (~15 GB: gemma4:e2b, qwen3.5:4b, nemotron-3-nano:4b steering ministral-3:8b). Tell me the exact install command for my OS."
+      prompt: "Inspect my computer's OS, available RAM, disk space, and GPU/CPU. Map my hardware to one of GEM's three starter kits from https://www.nuclide-research.com/gem/#install: (a) Zero-Download Instant Replay (0 GB), (b) Compact 3-Family Laptop Kit (~6.5 GB: gemma4:e2b, qwen3.5:4b, granite4:3b), or (c) Full OMR Research Kit (~15 GB: gemma4:e2b, qwen3.5:4b, nemotron-3-nano:4b steering ministral-3:8b). Tell me the exact install command for my OS."
     },
     {
       id: "faq-03",
@@ -951,7 +951,9 @@
   globalScope.NUCLIDE_DATA = {
     version: "v56-gem-omr",
     omrRepo: "https://github.com/Nicholas-Michael-Kloster/Operational-Metacognition-Research",
-    gemRepo: "https://github.com/Nicholas-Michael-Kloster/LLM-Research-Dashboard",
+    gemRepo: "https://buy.nuclide-research.com",
+    buyPortal: "https://buy.nuclide-research.com",
+    sampleAuditPdf: "https://buy.nuclide-research.com/sample-audit-report.pdf",
     paperRepo: "https://github.com/Nicholas-Michael-Kloster/conformal-llm-routing",
     papersHub: "https://papers.nuclide-research.com/",
     hfOrg: "https://huggingface.co/Frontal-Lobe",

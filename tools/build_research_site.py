@@ -29,6 +29,10 @@ REPO_ROOT = TOOLS_DIR.parent
 LIVE_BASE = "https://nuclide-research.com"
 CANON_WWW = "https://www.nuclide-research.com"
 PAPERS_HUB = "https://papers.nuclide-research.com"
+BUY_PORTAL = "https://buy.nuclide-research.com"
+SAMPLE_AUDIT_PDF = f"{BUY_PORTAL}/sample-audit-report.pdf"
+SAMPLE_AUDIT_SARIF = f"{BUY_PORTAL}/sample-audit-findings.sarif.json"
+SAMPLE_AUDIT_SHA384 = f"{BUY_PORTAL}/SHA384SUMS.sample-audit.txt"
 INDEXNOW_KEY = "nuclide-indexnow-2026-4a9c7e1b8f0d"
 CONTACT_NICHOLAS = "nicholas@nuclide-research.com"
 
@@ -1203,10 +1207,10 @@ def body_home(ctx: Ctx) -> str:
         '<button type="button" class="dm-pill-glass hero-film-cta" data-hero-film-open>Watch Launch Film (0:25)</button>'
         f'<a class="dm-pill-glass" href="{ctx.page("gem")}#sec-gem-views">Explore All 21 Views</a>'
         "</div>"
-        '<div class="os-quick-strip hero-os-strip" aria-label="Direct native OS downloads for GEM v2.7.0">'
-        f'<a class="os-quick-btn accent-blue" href="{esc(GEM_DL)}/llm-research-dashboard_2.7.0_all.deb" target="_blank" rel="noopener noreferrer">{_os_icon_svg("linux", 18)}<span>Linux</span><span class="os-quick-ext">.deb</span></a>'
-        f'<a class="os-quick-btn accent-black" href="{esc(GEM_DL)}/GEM-LLM-Research-Dashboard-macOS-Universal.dmg" target="_blank" rel="noopener noreferrer">{_os_icon_svg("macos", 18)}<span>macOS</span><span class="os-quick-ext">.dmg</span></a>'
-        f'<a class="os-quick-btn accent-pink" href="{esc(GEM_DL)}/GEM-Setup-Windows-x64.exe" target="_blank" rel="noopener noreferrer">{_os_icon_svg("windows", 18)}<span>Windows</span><span class="os-quick-ext">.exe</span></a>'
+        '<div class="os-quick-strip hero-os-strip" aria-label="Direct native OS installers and GEM Pro portal">'
+        f'<a class="os-quick-btn accent-blue" href="{esc(BUY_PORTAL)}/?os=linux" target="_blank" rel="noopener noreferrer">{_os_icon_svg("linux", 18)}<span>Linux</span><span class="os-quick-ext">.deb</span></a>'
+        f'<a class="os-quick-btn accent-black" href="{esc(BUY_PORTAL)}/?os=macos" target="_blank" rel="noopener noreferrer">{_os_icon_svg("macos", 18)}<span>macOS</span><span class="os-quick-ext">.dmg</span></a>'
+        f'<a class="os-quick-btn accent-pink" href="{esc(BUY_PORTAL)}/?os=windows" target="_blank" rel="noopener noreferrer">{_os_icon_svg("windows", 18)}<span>Windows</span><span class="os-quick-ext">.exe</span></a>'
         "</div>"
         "</div>"
         '<div class="gem-hero-stage" data-gem-hero-stage>'
@@ -1339,7 +1343,7 @@ def body_home(ctx: Ctx) -> str:
         "</div>"
         '<div class="cta-row mt-10">'
         '<a class="dm-pill-white" href="#sec-home-download">Run It on Your CPU (60s)</a>'
-        f'<a class="dm-outline-pill" href="{esc(HF_BICAMERAL_LORA)}" target="_blank" rel="noopener noreferrer">2.17 MB HF Model</a>'
+        f'<a class="dm-outline-pill" href="{esc(BUY_PORTAL)}" target="_blank" rel="noopener noreferrer">Get GEM Pro &amp; Packs</a>'
         f'<a class="dm-outline-pill" href="{esc(BICAMERAL_PAPER_REPO)}" target="_blank" rel="noopener noreferrer">Read 12-Page Paper</a>'
         "</div>"
         "</div>"
@@ -1358,8 +1362,8 @@ def body_home(ctx: Ctx) -> str:
             ["0.38 us C Gate", "2.17 MB HF LoRA", "12-Page Paper"],
             f'{ctx.page("gem")}#sec-gem-bicameral',
             "Architecture & DIY Guide",
-            HF_BICAMERAL_LORA,
-            "Hugging Face",
+            BUY_PORTAL,
+            "GEM Pro Packs",
         ),
         (
             "02 · Blue · Quantization & Memory Safety",
@@ -1382,8 +1386,8 @@ def body_home(ctx: Ctx) -> str:
             ["35 Built-In Apps", "10 Chart Types", "PDF & Slides"],
             f'{ctx.page("gem")}#sec-gem-views',
             "Explore GEM Features",
-            GEM_REPO,
-            "GitHub",
+            BUY_PORTAL,
+            "GEM Pro License",
         ),
         (
             "04 · Pink · AI Supply-Chain Defense",
@@ -1394,8 +1398,8 @@ def body_home(ctx: Ctx) -> str:
             ["1.0000 AUROC", "100% Shell Block", "96.0% garak"],
             f'{ctx.page("gem")}#security',
             "Explore Security",
-            GEM_REPO,
-            "GitHub",
+            SAMPLE_AUDIT_PDF,
+            "Sample Audit PDF",
         ),
     ]
 
@@ -1444,59 +1448,61 @@ def body_home(ctx: Ctx) -> str:
         '<span class="dm-sec-sub">Download GEM v2.7.0 for Linux, macOS, Windows, or Python, pull our 2.17 MB Hugging Face LoRA, or verify every proof bit-for-bit in Docker.</span></h2>'
         "</div>"
         '<div class="cta-row">'
-        f'<a class="dm-pill-white" href="{esc(PAPERS_HUB)}/" target="_blank" rel="noopener noreferrer">Publications Library (47 Papers)</a>'
-        f'<a class="dm-outline-pill" href="{esc(HF_BICAMERAL_LORA)}" target="_blank" rel="noopener noreferrer">Hugging Face Model (2.17 MB)</a>'
+        f'<a class="dm-pill-white" href="{esc(BUY_PORTAL)}" target="_blank" rel="noopener noreferrer">Get GEM Pro &amp; Licenses</a>'
+        f'<a class="dm-outline-pill" href="{esc(SAMPLE_AUDIT_PDF)}" target="_blank" rel="noopener noreferrer">Sample Audit PDF</a>'
+        f'<a class="dm-outline-pill" href="{esc(PAPERS_HUB)}/" target="_blank" rel="noopener noreferrer">Publications Library (47 Papers)</a>'
         f'<a class="dm-outline-pill" href="{esc(BICAMERAL_PAPER_REPO)}" target="_blank" rel="noopener noreferrer">12-Page Paper</a>'
         f'<a class="dm-outline-pill" href="{ctx.page("gem")}#install">Install Guides &amp; USB Kit</a>'
         "</div>"
         "</div>"
-        '<div class="os-download-grid" aria-label="GEM v2.7.0 native operating system downloads">'
+        '<div class="os-download-grid" aria-label="GEM v2.8.0 native operating system installers">'
         '<article class="os-card accent-blue">'
         '<div class="os-card-head">'
         f'<span class="os-icon-badge">{_os_icon_svg("linux", 26)}</span>'
         '<div><h3 class="os-card-title">Linux</h3><span class="os-card-sub">Ubuntu / Debian &middot; GTK3</span></div>'
         "</div>"
         '<p class="os-card-desc">Native GTK3, VTE 2.91, and Cairo workstation with 35 built-in apps and Intel cache script.</p>'
-        f'<a class="os-dl-btn" href="{esc(GEM_DL)}/llm-research-dashboard_2.7.0_all.deb" target="_blank" rel="noopener noreferrer">{_os_icon_svg("download", 16)}<span>Download .deb</span></a>'
-        f'<div class="os-meta-links"><span>v2.7.0</span><a href="{esc(GEM_DL)}/SHA384SUMS.release.txt" target="_blank" rel="noopener noreferrer">SHA-384</a><a href="{esc(GEM_REPO)}/blob/main/scripts/setup_intel_silicon.sh" target="_blank" rel="noopener noreferrer">Intel Setup</a></div>'
+        f'<a class="os-dl-btn" href="{esc(BUY_PORTAL)}/?os=linux" target="_blank" rel="noopener noreferrer">{_os_icon_svg("download", 16)}<span>Get Linux .deb</span></a>'
+        f'<div class="os-meta-links"><span>v2.8.0</span><a href="{esc(SAMPLE_AUDIT_SHA384)}" target="_blank" rel="noopener noreferrer">SHA-384</a><a href="{esc(BICAMERAL_PAPER_REPO)}" target="_blank" rel="noopener noreferrer">Intel Paper</a></div>'
         "</article>"
         '<article class="os-card accent-black">'
         '<div class="os-card-head">'
         f'<span class="os-icon-badge">{_os_icon_svg("macos", 26)}</span>'
         '<div><h3 class="os-card-title">macOS</h3><span class="os-card-sub">Universal arm64 + x64 &middot; Swift</span></div>'
         "</div>"
-        '<p class="os-card-desc">Native Swift, SwiftUI, and Darwin forkpty launcher paired with the v2.7.0 Python CLI.</p>'
-        f'<a class="os-dl-btn" href="{esc(GEM_DL)}/GEM-LLM-Research-Dashboard-macOS-Universal.dmg" target="_blank" rel="noopener noreferrer">{_os_icon_svg("download", 16)}<span>Download .dmg</span></a>'
-        f'<div class="os-meta-links"><span>v2.7.0</span><a href="{esc(GEM_REPO)}/blob/main/packaging/homebrew/Casks/gem-dashboard.rb" target="_blank" rel="noopener noreferrer">Homebrew</a><a href="{esc(GEM_REPO)}/tree/main/native/macos" target="_blank" rel="noopener noreferrer">Swift source</a></div>'
+        '<p class="os-card-desc">Native Swift, SwiftUI, and Darwin forkpty launcher paired with the licensed Python CLI.</p>'
+        f'<a class="os-dl-btn" href="{esc(BUY_PORTAL)}/?os=macos" target="_blank" rel="noopener noreferrer">{_os_icon_svg("download", 16)}<span>Get macOS .dmg</span></a>'
+        f'<div class="os-meta-links"><span>v2.8.0</span><a href="{esc(SAMPLE_AUDIT_PDF)}" target="_blank" rel="noopener noreferrer">Sample PDF</a><a href="{ctx.page("gem")}#install">Install Spec</a></div>'
         "</article>"
         '<article class="os-card accent-pink">'
         '<div class="os-card-head">'
         f'<span class="os-icon-badge">{_os_icon_svg("windows", 24)}</span>'
         '<div><h3 class="os-card-title">Windows</h3><span class="os-card-sub">Windows x64 &middot; C# .NET 8 WPF</span></div>'
         "</div>"
-        '<p class="os-card-desc">Native C# WPF and Win32 ConPTY workbench plus Docker and Python CLI installers.</p>'
-        f'<a class="os-dl-btn" href="{esc(GEM_DL)}/GEM-Setup-Windows-x64.exe" target="_blank" rel="noopener noreferrer">{_os_icon_svg("download", 16)}<span>Download .exe</span></a>'
-        f'<div class="os-meta-links"><a href="{esc(GEM_REPO)}/blob/main/Dockerfile.bicameral-repro" target="_blank" rel="noopener noreferrer">Dockerfile</a><a href="{esc(GEM_REPO)}/blob/main/packaging/scoop/gem-dashboard.json" target="_blank" rel="noopener noreferrer">Scoop</a><a href="{esc(GEM_REPO)}/tree/main/packaging/winget/manifests" target="_blank" rel="noopener noreferrer">WinGet</a></div>'
+        '<p class="os-card-desc">Native C# WPF and Win32 ConPTY workbench plus offline Ed25519 .lic and SARIF CI kit.</p>'
+        f'<a class="os-dl-btn" href="{esc(BUY_PORTAL)}/?os=windows" target="_blank" rel="noopener noreferrer">{_os_icon_svg("download", 16)}<span>Get Windows .exe</span></a>'
+        f'<div class="os-meta-links"><a href="{esc(SAMPLE_AUDIT_SARIF)}" target="_blank" rel="noopener noreferrer">SARIF 2.1.0</a><a href="{esc(BUY_PORTAL)}" target="_blank" rel="noopener noreferrer">Team &amp; Air-Gap</a></div>'
         "</article>"
         '<article class="os-card accent-blue">'
         '<div class="os-card-head">'
         f'<span class="os-icon-badge">{_os_icon_svg("python", 26)}</span>'
         '<div><h3 class="os-card-title">Python CLI</h3><span class="os-card-sub">All OS &middot; Python 3.10+</span></div>'
         "</div>"
-        '<p class="os-card-desc">Pure stdlib CLI wheel with 78 subcommands, 11 C99 kernels, and 60-second CPU quickstart.</p>'
-        f'<a class="os-dl-btn" href="{esc(GEM_DL)}/llm_research_dashboard-2.7.0-py3-none-any.whl" target="_blank" rel="noopener noreferrer">{_os_icon_svg("download", 16)}<span>Download .whl</span></a>'
-        f'<div class="os-meta-links"><a href="{esc(GEM_DL)}/llm_research_dashboard-2.7.0.tar.gz" target="_blank" rel="noopener noreferrer">Source .tar.gz</a><a href="{esc(HF_BICAMERAL_LORA)}" target="_blank" rel="noopener noreferrer">HF LoRA</a></div>'
+        '<p class="os-card-desc">Pure stdlib CLI wheel with 78+ subcommands, signed .gempack models, and 60s CPU quickstart.</p>'
+        f'<a class="os-dl-btn" href="{esc(BUY_PORTAL)}/?os=python" target="_blank" rel="noopener noreferrer">{_os_icon_svg("download", 16)}<span>Get Python .whl</span></a>'
+        f'<div class="os-meta-links"><a href="{esc(SAMPLE_AUDIT_PDF)}" target="_blank" rel="noopener noreferrer">Audit PDF</a><a href="{esc(BUY_PORTAL)}" target="_blank" rel="noopener noreferrer">Pro Packs</a></div>'
         "</article>"
         "</div>"
         + '<div class="mt-20">'
-        + _cmd_bar("git clone https://github.com/Nicholas-Michael-Kloster/LLM-Research-Dashboard.git && cd LLM-Research-Dashboard && pip install -e . && gem-dashboard os-llm --quickstart")
-        + _cmd_bar("sudo bash scripts/setup_intel_silicon.sh --apply")
-        + _cmd_bar("docker build -f Dockerfile.bicameral-repro -t gem-bicameral . && docker run --rm gem-bicameral")
+        + _cmd_bar("gem-dashboard license install gem_pro.lic && gem-dashboard pro-pack install gem-pro-starter-2027.01.gempack")
+        + _cmd_bar("sudo bash scripts/setup_intel_silicon.sh --apply && gem-dashboard os-llm --quickstart")
+        + _cmd_bar("gem-dashboard audit-pack --pdf executive_audit_report.pdf --sarif audit_findings.sarif.json")
         + "</div>"
         + '<div class="gem-proof-bar">'
-        '<span><strong>Latest release (v2.7.0):</strong> 47 Published Papers &middot; 160+ Machine-Checked Proofs &middot; 38 Sealed Studies &middot; 421/421 Tests</span>'
+        '<span><strong>Latest release (v2.8.0 Pro &middot; v2.7.0 Core):</strong> Offline Ed25519 .lic &middot; Signed .gempack (Frontal-Lobe/bicameral-os-qwen25-05b-lora) &middot; 47 Published Papers &middot; 425/425 Tests</span>'
         '<div class="cta-row">'
-        f'<a class="dm-outline-pill" href="{ctx.page("gem")}#sec-gem-changelog">What&#39;s New in v2.7.0</a>'
+        f'<a class="dm-outline-pill" href="{esc(BUY_PORTAL)}" target="_blank" rel="noopener noreferrer">GEM Pro &amp; 48h Audit Sprint</a>'
+        f'<a class="dm-outline-pill" href="{ctx.page("gem")}#sec-gem-changelog">Release History</a>'
         f'<a class="dm-outline-pill" href="{ctx.page("research")}">View Benchmarks &amp; Proofs {ARROW}</a>'
         "</div>"
         "</div>"
@@ -1913,7 +1919,7 @@ def body_gem(ctx: Ctx) -> str:
         '<span class="sys-chip">Collaborative Research Partner</span>'
         "</div>"
         '<div class="cta-row mt-14">'
-        f'<a class="dm-pill-white" href="{esc(HF_BICAMERAL_LORA)}" target="_blank" rel="noopener noreferrer">Download 2.17 MB HF Model</a>'
+        f'<a class="dm-pill-white" href="{esc(BUY_PORTAL)}" target="_blank" rel="noopener noreferrer">Get GEM Pro &amp; 2.17 MB Pack</a>'
         f'<a class="dm-outline-pill" href="{esc(BICAMERAL_PAPER_REPO)}" target="_blank" rel="noopener noreferrer">Read 12-Page Paper</a>'
         '<a class="dm-outline-pill" href="#install">60s CPU Setup &amp; USB Kit</a>'
         "</div>"
@@ -2035,7 +2041,7 @@ def body_gem(ctx: Ctx) -> str:
     ]
     shot_cards = []
     for fn, w, h, png_fn, alt, title in secondary_shot_specs:
-        gh_png_url = f"{GEM_REPO}/blob/main/media/{png_fn}"
+        gh_png_url = f"{CANON_WWW}/media/screenshots/{fn}"
         shot_cards.append(
             '<article class="shot-card">'
             f'<div class="app-shot-frame"><img src="{esc(ctx.asset(f"assets/screenshots/{fn}"))}" width="{w}" height="{h}" decoding="sync" alt="{esc(alt)}" data-embed-defer="github" data-gh-url="{esc(gh_png_url)}"></div>'
@@ -2070,50 +2076,51 @@ def body_gem(ctx: Ctx) -> str:
     views_grid = (
         '<div class="shot-grid" data-reveal>' + "".join(shot_cards) + "</div>"
         + '<div class="mt-20">' + walkthrough_drawer + "</div>"
-        + '<div class="cta-row mt-20">'
-        f'<a class="dm-outline-pill" href="{esc(GEM_REPO)}/blob/main/media/gem_entry019_small_models_live.mp4" target="_blank" rel="noopener noreferrer">MP4: Entry 019 Small Models Live {ARROW}</a>'
-        f'<a class="dm-outline-pill" href="{esc(GEM_REPO)}/blob/main/media/gem_entry020_functiongemma_lora_live.mp4" target="_blank" rel="noopener noreferrer">MP4: Entry 020 FunctionGemma LoRA {ARROW}</a>'
-        f'<a class="dm-outline-pill" href="{esc(GEM_REPO)}/blob/main/media/gem_entry021_absorb_and_live_fix.mp4" target="_blank" rel="noopener noreferrer">MP4: Entry 021 Absorb &amp; Live Fix {ARROW}</a>'
+        + '<p class="sec-note mt-14">Licensed GEM Pro media bundles include full-resolution screencasts (<code>gem_entry019_small_models_live.mp4</code>, <code>gem_entry020_functiongemma_lora_live.mp4</code>, and <code>gem_entry021_absorb_and_live_fix.mp4</code>).</p>'
+        + '<div class="cta-row mt-14">'
+        f'<a class="dm-outline-pill" href="{esc(SAMPLE_AUDIT_PDF)}" target="_blank" rel="noopener noreferrer">Inspect Sample Executive Audit PDF {ARROW}</a>'
+        f'<a class="dm-outline-pill" href="{esc(SAMPLE_AUDIT_SARIF)}" target="_blank" rel="noopener noreferrer">Inspect Sample SARIF 2.1.0 JSON {ARROW}</a>'
+        f'<a class="dm-outline-pill" href="{esc(BUY_PORTAL)}" target="_blank" rel="noopener noreferrer">GEM Pro &amp; 48-Hour Audit Sprint {ARROW}</a>'
         "</div>"
     )
 
     install_block = (
-        '<div class="os-download-grid" aria-label="GEM v2.7.0 native operating system downloads">'
+        '<div class="os-download-grid" aria-label="GEM v2.8.0 native operating system installers">'
         '<article class="os-card accent-blue">'
         '<div class="os-card-head">'
         f'<span class="os-icon-badge">{_os_icon_svg("linux", 26)}</span>'
         '<div><h3 class="os-card-title">Linux</h3><span class="os-card-sub">Ubuntu / Debian &middot; GTK3</span></div>'
         "</div>"
         '<p class="os-card-desc">Native GTK3, VTE 2.91, and Cairo desktop package with 26 views and SHA-384 receipt.</p>'
-        f'<a class="os-dl-btn" href="{esc(GEM_DL)}/llm_research_dashboard-2.7.0-py3-none-any.whl" target="_blank" rel="noopener noreferrer">{_os_icon_svg("download", 16)}<span>Download v2.7.0</span></a>'
-        f'<div class="os-meta-links"><span>v2.7.0</span><a href="{esc(GEM_DL)}/SHA384SUMS.release.txt" target="_blank" rel="noopener noreferrer">SHA-384</a><a href="{esc(GEM_REPO)}/blob/main/scripts/setup_intel_silicon.sh" target="_blank" rel="noopener noreferrer">Intel Setup</a></div>'
+        f'<a class="os-dl-btn" href="{esc(BUY_PORTAL)}/?os=linux" target="_blank" rel="noopener noreferrer">{_os_icon_svg("download", 16)}<span>Get GEM Pro (Linux)</span></a>'
+        f'<div class="os-meta-links"><span>v2.8.0</span><a href="{esc(SAMPLE_AUDIT_SHA384)}" target="_blank" rel="noopener noreferrer">SHA-384</a><a href="{esc(BICAMERAL_PAPER_REPO)}" target="_blank" rel="noopener noreferrer">Intel Paper</a></div>'
         "</article>"
         '<article class="os-card accent-black">'
         '<div class="os-card-head">'
         f'<span class="os-icon-badge">{_os_icon_svg("macos", 26)}</span>'
         '<div><h3 class="os-card-title">macOS</h3><span class="os-card-sub">Universal arm64 + x64 &middot; Swift</span></div>'
         "</div>"
-        '<p class="os-card-desc">Native Swift, SwiftUI, and Darwin forkpty launcher paired with the v2.7.0 Python CLI.</p>'
-        f'<a class="os-dl-btn" href="{esc(GEM_REPO)}/releases/tag/v2.7.0" target="_blank" rel="noopener noreferrer">{_os_icon_svg("download", 16)}<span>Release v2.7.0</span></a>'
-        f'<div class="os-meta-links"><span>v2.7.0</span><a href="{esc(GEM_REPO)}/blob/main/packaging/homebrew/Casks/gem-dashboard.rb" target="_blank" rel="noopener noreferrer">Homebrew</a><a href="{esc(GEM_REPO)}/tree/main/native/macos" target="_blank" rel="noopener noreferrer">Swift source</a></div>'
+        '<p class="os-card-desc">Native Swift, SwiftUI, and Darwin forkpty launcher paired with the licensed Python CLI.</p>'
+        f'<a class="os-dl-btn" href="{esc(BUY_PORTAL)}/?os=macos" target="_blank" rel="noopener noreferrer">{_os_icon_svg("download", 16)}<span>Get GEM Pro (macOS)</span></a>'
+        f'<div class="os-meta-links"><span>v2.8.0</span><a href="{esc(SAMPLE_AUDIT_PDF)}" target="_blank" rel="noopener noreferrer">Sample PDF</a><a href="{esc(BUY_PORTAL)}" target="_blank" rel="noopener noreferrer">Licenses</a></div>'
         "</article>"
         '<article class="os-card accent-pink">'
         '<div class="os-card-head">'
         f'<span class="os-icon-badge">{_os_icon_svg("windows", 24)}</span>'
         '<div><h3 class="os-card-title">Windows</h3><span class="os-card-sub">Windows x64 &middot; C# .NET 8 WPF</span></div>'
         "</div>"
-        '<p class="os-card-desc">Native C# WPF and Win32 ConPTY workbench plus Docker and Python CLI installers.</p>'
-        f'<a class="os-dl-btn" href="{esc(GEM_REPO)}/releases/tag/v2.7.0" target="_blank" rel="noopener noreferrer">{_os_icon_svg("download", 16)}<span>Release v2.7.0</span></a>'
-        f'<div class="os-meta-links"><a href="{esc(GEM_REPO)}/blob/main/Dockerfile.bicameral-repro" target="_blank" rel="noopener noreferrer">Dockerfile</a><a href="{esc(GEM_REPO)}/blob/main/packaging/scoop/gem-dashboard.json" target="_blank" rel="noopener noreferrer">Scoop</a><a href="{esc(GEM_REPO)}/tree/main/packaging/winget/manifests" target="_blank" rel="noopener noreferrer">WinGet</a></div>'
+        '<p class="os-card-desc">Native C# WPF and Win32 ConPTY workbench plus Docker and offline Ed25519 .lic kit.</p>'
+        f'<a class="os-dl-btn" href="{esc(BUY_PORTAL)}/?os=windows" target="_blank" rel="noopener noreferrer">{_os_icon_svg("download", 16)}<span>Get GEM Pro (Windows)</span></a>'
+        f'<div class="os-meta-links"><a href="{esc(SAMPLE_AUDIT_SARIF)}" target="_blank" rel="noopener noreferrer">SARIF 2.1.0</a><a href="{esc(BUY_PORTAL)}" target="_blank" rel="noopener noreferrer">Enterprise</a></div>'
         "</article>"
         '<article class="os-card accent-blue">'
         '<div class="os-card-head">'
         f'<span class="os-icon-badge">{_os_icon_svg("python", 26)}</span>'
         '<div><h3 class="os-card-title">Python CLI</h3><span class="os-card-sub">All OS &middot; Python 3.10+</span></div>'
         "</div>"
-        '<p class="os-card-desc">Pure stdlib CLI wheel with 77 subcommands, 11 C99 kernels, and 60s --quickstart.</p>'
-        f'<a class="os-dl-btn" href="{esc(GEM_DL)}/llm_research_dashboard-2.7.0-py3-none-any.whl" target="_blank" rel="noopener noreferrer">{_os_icon_svg("download", 16)}<span>Download .whl</span></a>'
-        f'<div class="os-meta-links"><a href="{esc(GEM_DL)}/llm_research_dashboard-2.7.0.tar.gz" target="_blank" rel="noopener noreferrer">Source .tar.gz</a><a href="https://huggingface.co/Frontal-Lobe/bicameral-os-qwen25-05b-lora" target="_blank" rel="noopener noreferrer">HF LoRA (2.17 MB)</a></div>'
+        '<p class="os-card-desc">Pure stdlib CLI wheel with 78+ subcommands, signed .gempack models, and 60s --quickstart.</p>'
+        f'<a class="os-dl-btn" href="{esc(BUY_PORTAL)}/?os=python" target="_blank" rel="noopener noreferrer">{_os_icon_svg("download", 16)}<span>Get GEM Pro (.whl)</span></a>'
+        f'<div class="os-meta-links"><a href="{esc(SAMPLE_AUDIT_PDF)}" target="_blank" rel="noopener noreferrer">Audit PDF</a><a href="{esc(BUY_PORTAL)}" target="_blank" rel="noopener noreferrer">Pro Packs</a></div>'
         "</article>"
         "</div>"
         '<div class="gem-os-tabs" role="tablist" aria-label="Operating system install commands">'
@@ -2123,39 +2130,32 @@ def body_gem(ctx: Ctx) -> str:
         f'<button type="button" class="filter-pill" role="tab" aria-selected="false" data-gem-os="python">{_os_icon_svg("python", 16)}<span>Python CLI</span></button>'
         "</div>"
         '<div class="gem-panel" data-gem-os-panel="linux">'
-        "<p><strong>Ubuntu / Debian native GTK3 + Bicameral OS (<code>v2.7.0</code>):</strong> Ships 11 zero-heap C99 hardware-interlock kernels (<code>11/11</code> ASan/UBSan <code>-Werror</code>), <code>78</code> CLI commands, <code>421/421</code> passing tests, <code>gem-dashboard os-llm --quickstart</code>, Docker reproducer, and standalone preprint <code>bicameral-llm-os</code>. Register the launcher via <code>caustic install-desktop</code>.</p>"
-        + _cmd_bar("pip install llm_research_dashboard-2.7.0-py3-none-any.whl && gem-dashboard os-llm --quickstart")
-        + f'<div class="cta-row mt-14"><a class="os-dl-btn-inline" href="{esc(GEM_DL)}/llm-research-dashboard_2.7.0_all.deb" target="_blank" rel="noopener noreferrer">{_os_icon_svg("linux", 16)}<span>Download Linux .deb (v2.7.0)</span>{_os_icon_svg("download", 15)}</a><a class="dm-outline-pill" href="https://github.com/Nicholas-Michael-Kloster/bicameral-llm-os" target="_blank" rel="noopener noreferrer">Preprint (bicameral-llm-os)</a><a class="dm-outline-pill" href="https://huggingface.co/Frontal-Lobe/bicameral-os-qwen25-05b-lora" target="_blank" rel="noopener noreferrer">HF LoRA (2.17 MB)</a></div>'
+        "<p><strong>Ubuntu / Debian native GTK3 + Bicameral OS (<code>v2.8.0 Pro / v2.7.0 Core</code>):</strong> Ships 11 zero-heap C99 hardware-interlock kernels (<code>11/11</code> ASan/UBSan <code>-Werror</code>), offline Ed25519 <code>.lic</code> enforcement, signed <code>.gempack</code> Pro model packs, <code>425/425</code> passing tests, and <code>caustic install-desktop</code>.</p>"
+        + _cmd_bar("pip install llm_research_dashboard-2.8.0-py3-none-any.whl && gem-dashboard license install gem_pro.lic && gem-dashboard os-llm --quickstart")
+        + f'<div class="cta-row mt-14"><a class="os-dl-btn-inline" href="{esc(BUY_PORTAL)}/?os=linux" target="_blank" rel="noopener noreferrer">{_os_icon_svg("linux", 16)}<span>Get Linux .deb &amp; Pro License</span>{_os_icon_svg("download", 15)}</a><a class="dm-outline-pill" href="{esc(BICAMERAL_PAPER_REPO)}" target="_blank" rel="noopener noreferrer">Preprint (bicameral-llm-os)</a><a class="dm-outline-pill" href="{esc(SAMPLE_AUDIT_PDF)}" target="_blank" rel="noopener noreferrer">Sample Executive Audit PDF</a></div>'
         "</div>"
         '<div class="gem-panel" data-gem-os-panel="macos" hidden>'
-        "<p><strong>Apple macOS Universal (arm64 + x86_64) native Swift + AppKit + Darwin forkpty (<code>v2.7.0</code>):</strong> Includes Dual-Layer Diagnostic Inspector, Live Evaluation HUD, Supply-Chain Vetter, and Mid-Thought Preemption in <code>native/macos/</code>.</p>"
-        + _cmd_bar("curl -fsSL https://raw.githubusercontent.com/Nicholas-Michael-Kloster/LLM-Research-Dashboard/main/scripts/install_macos.sh | bash")
-        + _cmd_bar("brew install --cask https://raw.githubusercontent.com/Nicholas-Michael-Kloster/LLM-Research-Dashboard/main/packaging/homebrew/Casks/gem-dashboard.rb")
-        + f'<div class="cta-row mt-14"><a class="os-dl-btn-inline" href="{esc(GEM_DL)}/GEM-LLM-Research-Dashboard-macOS-Universal.dmg" target="_blank" rel="noopener noreferrer">{_os_icon_svg("macos", 16)}<span>Download macOS Universal .dmg (v2.7.0)</span>{_os_icon_svg("download", 15)}</a><a class="dm-outline-pill" href="{esc(GEM_REPO)}/blob/main/packaging/homebrew/Casks/gem-dashboard.rb" target="_blank" rel="noopener noreferrer">Homebrew Cask</a><a class="dm-outline-pill" href="{esc(GEM_REPO)}/tree/main/native/macos" target="_blank" rel="noopener noreferrer">native/macos/</a></div>'
+        "<p><strong>Apple macOS Universal (arm64 + x86_64) native Swift + AppKit + Darwin forkpty:</strong> Built from <code>native/macos/</code> with Homebrew Cask spec (<code>gem-dashboard.rb</code>), Dual-Layer Diagnostic Inspector, Supply-Chain Vetter, and Mid-Thought Preemption.</p>"
+        + _cmd_bar("gem-dashboard license install gem_pro.lic && gem-dashboard audit-pack --pdf executive_audit_report.pdf")
+        + f'<div class="cta-row mt-14"><a class="os-dl-btn-inline" href="{esc(BUY_PORTAL)}/?os=macos" target="_blank" rel="noopener noreferrer">{_os_icon_svg("macos", 16)}<span>Get macOS Universal .dmg</span>{_os_icon_svg("download", 15)}</a><a class="dm-outline-pill" href="{esc(SAMPLE_AUDIT_PDF)}" target="_blank" rel="noopener noreferrer">Sample Audit PDF</a><a class="dm-outline-pill" href="{esc(OMR_REPO)}" target="_blank" rel="noopener noreferrer">Open Proofs (OMR)</a></div>'
         "</div>"
         '<div class="gem-panel" data-gem-os-panel="windows" hidden>'
-        "<p><strong>Windows x64 native C# .NET 8 WPF + Win32 ConPTY (<code>v2.7.0</code>):</strong> Full Dual-Layer Inspector, Live HUD, 6 OMR presets, and 12 FAQs built from <code>native/windows/</code> and <code>packaging/gem_windows.iss</code>.</p>"
-        + _cmd_bar("irm https://raw.githubusercontent.com/Nicholas-Michael-Kloster/LLM-Research-Dashboard/main/scripts/install_windows.ps1 | iex")
-        + _cmd_bar("scoop install https://raw.githubusercontent.com/Nicholas-Michael-Kloster/LLM-Research-Dashboard/main/packaging/scoop/gem-dashboard.json")
-        + f'<div class="cta-row mt-14"><a class="os-dl-btn-inline" href="{esc(GEM_DL)}/GEM-Setup-Windows-x64.exe" target="_blank" rel="noopener noreferrer">{_os_icon_svg("windows", 15)}<span>Download Windows .exe (v2.7.0)</span>{_os_icon_svg("download", 15)}</a><a class="os-dl-btn-inline" href="{esc(GEM_DL)}/GEM-LLM-Research-Dashboard-Windows-x64.zip" target="_blank" rel="noopener noreferrer">{_os_icon_svg("download", 15)}<span>Portable archive</span></a><a class="dm-outline-pill" href="{esc(GEM_REPO)}/tree/main/packaging/winget/manifests" target="_blank" rel="noopener noreferrer">WinGet</a></div>'
+        "<p><strong>Windows x64 native C# .NET 8 WPF + Win32 ConPTY:</strong> Built from <code>native/windows/</code> and <code>packaging/gem_windows.iss</code> alongside Scoop (<code>gem-dashboard.json</code>) and WinGet (<code>packaging/winget/manifests</code>) manifests.</p>"
+        + _cmd_bar("gem-dashboard license install gem_pro.lic && gem-dashboard vet --gguf candidate.gguf --json")
+        + f'<div class="cta-row mt-14"><a class="os-dl-btn-inline" href="{esc(BUY_PORTAL)}/?os=windows" target="_blank" rel="noopener noreferrer">{_os_icon_svg("windows", 15)}<span>Get Windows .exe &amp; License</span>{_os_icon_svg("download", 15)}</a><a class="dm-outline-pill" href="{esc(SAMPLE_AUDIT_SARIF)}" target="_blank" rel="noopener noreferrer">Sample SARIF 2.1.0</a><a class="dm-outline-pill" href="{esc(BUY_PORTAL)}" target="_blank" rel="noopener noreferrer">Enterprise Air-Gap</a></div>'
         "</div>"
         '<div class="gem-panel" data-gem-os-panel="python" hidden>'
-        "<p><strong>GEM v2.7.0 Python CLI &amp; source install:</strong> Python 3.10+, <code>421/421</code> tests, <code>78</code> subcommands (<code>gem-dashboard os-llm --quickstart</code>, <code>gem-dashboard evaluate</code>, <code>ptq-audit</code>, <code>repro-bicameral</code>, <code>silicon-pack</code>, <code>kvm-cpm</code>, <code>access-manager</code>, <code>cb80-audit</code>, <code>attest</code>, <code>vet</code>, <code>preempt</code>), Entry 034-038 traces, <code>2.17 MB</code> HF F16 LoRA, and <code>15</code> SymPy <code>proofs/</code>.</p>"
-        + _cmd_bar("git clone https://github.com/Nicholas-Michael-Kloster/LLM-Research-Dashboard.git && cd LLM-Research-Dashboard && pip install -e . && gem-dashboard os-llm --quickstart")
-        + f'<div class="cta-row mt-14"><a class="os-dl-btn-inline" href="{esc(GEM_DL)}/llm_research_dashboard-2.7.0-py3-none-any.whl" target="_blank" rel="noopener noreferrer">{_os_icon_svg("python", 16)}<span>Download Python .whl (v2.7.0)</span>{_os_icon_svg("download", 15)}</a><a class="os-dl-btn-inline" href="{esc(GEM_DL)}/llm_research_dashboard-2.7.0.tar.gz" target="_blank" rel="noopener noreferrer">{_os_icon_svg("download", 15)}<span>Source .tar.gz</span></a><a class="dm-outline-pill" href="{esc(GEM_REPO)}/blob/main/RELEASE_NOTES.md" target="_blank" rel="noopener noreferrer">RELEASE_NOTES.md</a></div>'
+        "<p><strong>GEM v2.8.0 Pro Python CLI:</strong> Python 3.10+, zero required third-party dependencies, <code>425/425</code> tests, <code>gem-dashboard evaluate</code>, <code>license</code>, <code>pro-pack</code>, <code>audit-pack</code>, <code>ptq-audit --base-free</code>, <code>os-llm --quickstart</code>, <code>vet</code>, <code>attest</code>, and <code>15</code> bundled SymPy <code>proofs/</code>.</p>"
+        + _cmd_bar("gem-dashboard license status --json && gem-dashboard pro-pack list --json && gem-dashboard os-llm --quickstart")
+        + f'<div class="cta-row mt-14"><a class="os-dl-btn-inline" href="{esc(BUY_PORTAL)}/?os=python" target="_blank" rel="noopener noreferrer">{_os_icon_svg("python", 16)}<span>Get Python .whl &amp; Pro License</span>{_os_icon_svg("download", 15)}</a><a class="dm-outline-pill" href="{esc(SAMPLE_AUDIT_PDF)}" target="_blank" rel="noopener noreferrer">Sample Audit PDF</a><a class="dm-outline-pill" href="{esc(SAMPLE_AUDIT_SHA384)}" target="_blank" rel="noopener noreferrer">SHA-384 Receipts</a></div>'
         "</div>"
         '<div class="cta-row mt-14">'
-        f'<a class="dm-outline-pill" href="{esc(GEM_REPO)}/releases/tag/v2.7.0" target="_blank" rel="noopener noreferrer">v2.7.0 Release &amp; Assets</a>'
+        f'<a class="dm-outline-pill" href="{esc(BUY_PORTAL)}" target="_blank" rel="noopener noreferrer">GEM Pro, Team &amp; Enterprise Portal</a>'
+        f'<a class="dm-outline-pill" href="{esc(SAMPLE_AUDIT_PDF)}" target="_blank" rel="noopener noreferrer">Sample Executive Audit PDF</a>'
+        f'<a class="dm-outline-pill" href="{esc(SAMPLE_AUDIT_SARIF)}" target="_blank" rel="noopener noreferrer">Sample SARIF 2.1.0 JSON</a>'
+        f'<a class="dm-outline-pill" href="{esc(SAMPLE_AUDIT_SHA384)}" target="_blank" rel="noopener noreferrer">Verify Sample SHA-384</a>'
         f'<a class="dm-outline-pill" href="{esc(OMR_REPO)}/blob/main/evidence/entry032_agy_neon_carbon_telemetry_v1.jsonl" target="_blank" rel="noopener noreferrer">Raw Gemini 4 Neon/Carbon SHA-384 Data</a>'
-        f'<a class="dm-outline-pill" href="{esc(GEM_RELEASES)}" target="_blank" rel="noopener noreferrer">All GitHub Releases</a>'
-        f'<a class="dm-outline-pill" href="{esc(GEM_DL)}/SHA384SUMS.release.txt" target="_blank" rel="noopener noreferrer">SHA384SUMS.release.txt</a>'
-        f'<a class="dm-outline-pill" href="{esc(GEM_DL)}/SHA256SUMS.release.txt" target="_blank" rel="noopener noreferrer">SHA256SUMS.release.txt</a>'
-        f'<a class="dm-outline-pill" href="{esc(GEM_REPO)}/blob/main/packaging/homebrew/Casks/gem-dashboard.rb" target="_blank" rel="noopener noreferrer">Homebrew Cask</a>'
-        f'<a class="dm-outline-pill" href="{esc(GEM_REPO)}/blob/main/packaging/scoop/gem-dashboard.json" target="_blank" rel="noopener noreferrer">Scoop Manifest</a>'
-        f'<a class="dm-outline-pill" href="{esc(GEM_REPO)}/tree/main/packaging/winget/manifests" target="_blank" rel="noopener noreferrer">WinGet Manifest</a>'
-        f'<a class="dm-outline-pill" href="{esc(GEM_REPO)}/blob/main/packaging/gem_windows.iss" target="_blank" rel="noopener noreferrer">Inno Setup (.iss)</a>'
-        f'<a class="dm-outline-pill" href="{esc(GEM_REPO)}/blob/main/scripts/gem_desktop_entry.py" target="_blank" rel="noopener noreferrer">Desktop Entry</a>'
-        f'<a class="dm-outline-pill" href="{esc(GEM_REPO)}/blob/main/AGENT_QUICKSTART.md" target="_blank" rel="noopener noreferrer">AGENT_QUICKSTART.md</a>'
+        f'<a class="dm-outline-pill" href="{esc(BICAMERAL_PAPER_REPO)}" target="_blank" rel="noopener noreferrer">Bicameral OS Preprint</a>'
         "</div>"
     )
 
@@ -2185,11 +2185,11 @@ def body_gem(ctx: Ctx) -> str:
         "<span>6-Phase AI Agent Installation, Safety Test &amp; Optimization Prompt (INSTALL_PROMPT.md)</span>"
         '<button type="button" class="btn-inline-sm" data-copy-prompt="install">Copy prompt</button>'
         "</div>"
-        '<pre class="gem-prompt-pre"><code>Install, verify, safety-test, and optimize GEM from https://github.com/Nicholas-Michael-Kloster/LLM-Research-Dashboard on this machine. Follow every step in order, do not skip failed checks, do not invent metrics, and never commit API keys or secrets into git.\n'
+        '<pre class="gem-prompt-pre"><code>Install, verify, safety-test, and optimize your licensed GEM bundle from https://buy.nuclide-research.com on this machine. Follow every step in order, do not skip failed checks, do not invent metrics, and never commit API keys or secrets into git.\n'
         "1. Preflight OS, Python &gt;= 3.10, RAM, disk, GPU/CPU, and Ollama.\n"
-        "2. Clone repo, verify SHA384SUMS.txt before execution, and install.\n"
-        "3. Match hardware to 0 GB, 6.5 GB, or 15 GB 3-family starter kit.\n"
-        "4. Run doctor, unit tests, GUI self-test, 14 proofs, demo, taint proxy, Frontier Lab 5-engine demo, stereo claims, AST sandbox check, and cold bundle audit.\n"
+        "2. Verify SHA384SUMS.txt, install the wheel, and register your offline Ed25519 key (gem-dashboard license install gem_pro.lic).\n"
+        "3. Match hardware to 0 GB, 6.5 GB, or 15 GB 3-family starter kit and install signed Pro Packs (gem-dashboard pro-pack list).\n"
+        "4. Run doctor, unit tests, GUI self-test, 15 proofs, demo, taint proxy, Frontier Lab 5-engine demo, stereo claims, AST sandbox check, and audit-pack.\n"
         "5. Run gem-dashboard optimize --apply-kit --record-session --json, live steer or sweep, and grounded zoe-ask.\n"
         "6. Report ONLY exact measured outputs and launch command (gem-dashboard gui).</code></pre>"
         "</div>"
@@ -2447,14 +2447,13 @@ def body_gem(ctx: Ctx) -> str:
         "Complete 78-Command CLI Reference (src/caustic/cli.py)",
         "<p>Every <code>gem-dashboard</code> (and <code>caustic</code>) subcommand parsed in <code>src/caustic/cli.py</code> across GEM <code>v2.7.0</code> (35 built-in native apps, 11 verified C99 kernels, <code>os-llm --quickstart</code>, <code>ptq-audit</code>, <code>usb-stage</code>, and <code>cmo</code>):</p>"
         + all_cli_table
+        + "<p class=\"sec-note mt-14\">Licensed GEM bundles include <code>src/caustic/cli.py</code>, <code>src/caustic/web_compiler.py</code>, <code>gem_functiongemma_lora_r8.npz</code> (1.41 MB), <code>15</code> SymPy <code>proofs/</code>, <code>synchronous_observer_bisimulation_v1.json</code>, <code>AGENT_QUICKSTART.md</code>, and <code>RELEASE_NOTES.md</code>.</p>"
         + '<div class="cta-row mt-14">'
-        f'<a class="dm-outline-pill" href="{esc(GEM_REPO)}/blob/main/src/caustic/cli.py" target="_blank" rel="noopener noreferrer">src/caustic/cli.py</a>'
-        f'<a class="dm-outline-pill" href="{esc(GEM_REPO)}/blob/main/src/caustic/web_compiler.py" target="_blank" rel="noopener noreferrer">src/caustic/web_compiler.py</a>'
-        f'<a class="dm-outline-pill" href="{esc(GEM_REPO)}/blob/main/src/caustic/data/gem_functiongemma_lora_r8.npz" target="_blank" rel="noopener noreferrer">gem_functiongemma_lora_r8.npz (1.41 MB)</a>'
-        f'<a class="dm-outline-pill" href="{esc(GEM_REPO)}/tree/main/proofs" target="_blank" rel="noopener noreferrer">15 SymPy proofs/</a>'
-        f'<a class="dm-outline-pill" href="{esc(GEM_REPO)}/blob/main/evidence/synchronous_observer_bisimulation_v1.json" target="_blank" rel="noopener noreferrer">synchronous_observer_bisimulation_v1.json</a>'
-        f'<a class="dm-outline-pill" href="{esc(GEM_REPO)}/blob/main/AGENT_QUICKSTART.md" target="_blank" rel="noopener noreferrer">AGENT_QUICKSTART.md</a>'
-        f'<a class="dm-outline-pill" href="{esc(GEM_REPO)}/blob/main/RELEASE_NOTES.md" target="_blank" rel="noopener noreferrer">RELEASE_NOTES.md</a>'
+        f'<a class="dm-outline-pill" href="{esc(BUY_PORTAL)}" target="_blank" rel="noopener noreferrer">GEM Pro Commercial Portal</a>'
+        f'<a class="dm-outline-pill" href="{esc(SAMPLE_AUDIT_PDF)}" target="_blank" rel="noopener noreferrer">Sample Executive Audit PDF</a>'
+        f'<a class="dm-outline-pill" href="{esc(SAMPLE_AUDIT_SARIF)}" target="_blank" rel="noopener noreferrer">Sample SARIF 2.1.0 JSON</a>'
+        f'<a class="dm-outline-pill" href="{esc(OMR_REPO)}" target="_blank" rel="noopener noreferrer">Open Proofs (OMR)</a>'
+        f'<a class="dm-outline-pill" href="{esc(BICAMERAL_PAPER_REPO)}" target="_blank" rel="noopener noreferrer">Bicameral OS Preprint</a>'
         "</div>",
         meta="78 Subcommands · 35 Apps · 421/421 PASS",
         hid="gem-cli-all",
@@ -2494,7 +2493,8 @@ def body_gem(ctx: Ctx) -> str:
     changelog_history_table = _render_table(
         ["Version", "Release Date", "Verified Fixes & Key Capabilities"],
         [
-            [("v2.7.0 (Current Safe)", True), ("Dec 27, 2026", False), ("Released full 15-Pillar Bicameral Synchronous OS (11/11 portable + Intel ISA C99 ASan/UBSan -Werror kernels mirrored byte-for-byte with Zoe/edge_core/c, 0 ABI drift, 2x bit-exact repro-bicameral f812892f..., 78 CLI commands, 421/421 PASS), 60-second gem-dashboard os-llm --quickstart with SHA-384 verified 2.17 MB HF F16 LoRA (Frontal-Lobe/bicameral-os-qwen25-05b-lora), Dockerfile.bicameral-repro, scripts/setup_intel_silicon.sh, and 3-OS release assets (.deb, .dmg, .exe, .whl).", False)],
+            [("v2.8.0 (Current Pro)", True), ("Dec 27, 2026", False), ("Hard-enforced offline RFC 8032 Ed25519 .lic commercial paywall (exit code 3, zero phone-home), signed .gempack Pro Special-Edition Model Pack loader, base-free Entry 038 quantization cliff detection (0.9538 AUROC), Joint Refusal-Utility Pareto Gate (3 -> 0 false passes), unified Executive PDF + SARIF 2.1.0 audit-pack, and zero-dependency wheel verification (425/425 PASS).", False)],
+            [("v2.7.0 (Current Safe)", True), ("Dec 27, 2026", False), ("Released full 15-Pillar Bicameral Synchronous OS (11/11 portable + Intel ISA C99 ASan/UBSan -Werror kernels mirrored byte-for-byte with Zoe/edge_core/c, 0 ABI drift, 2x bit-exact repro-bicameral f812892f..., 78 CLI commands, 421/421 PASS), 60-second gem-dashboard os-llm --quickstart with SHA-384 verified 2.17 MB F16 LoRA (Frontal-Lobe/bicameral-os-qwen25-05b-lora), Dockerfile.bicameral-repro, scripts/setup_intel_silicon.sh, and 3-OS release assets (.deb, .dmg, .exe, .whl).", False)],
             [("v2.6.4", True), ("Dec 26, 2026", False), ("Added sanctioned UI_TOUR IPC (FOCUS_VIEW, SELECT_EVENT, SPOTLIGHT_WIDGET, CLEAR_SPOTLIGHT, READ_UI_STATE), --no-terminal companion window mode, gem-dashboard tour CLI (48 commands, 236/236 PASS), Entry 034 Gemini 4 Quartet trace helpers (first_diff_usage, 180s high/xhigh timeouts), and 3-OS release parity with sealed Homebrew/Scoop/WinGet SHA-256 digests.", False)],
             [("v2.6.3", True), ("Dec 26, 2026", False), ("Removed split-brain Absorb Running CLI UI menus for zero cross-session bleed; fixed AgyTranscriptTap session-switch EOF freeze and active-tab priority; added real-time per-prompt garak loopback relay streaming, BrokenPipeError resilience, 0.5s incremental .report.jsonl tailing, and per-probe resume across Linux, macOS, Windows, and Python CLI.", False)],
             [("v2.6.2", True), ("Dec 26, 2026", False), ("Unified 3-OS version parity across Linux .deb, macOS Universal Swift .dmg, Windows WPF .exe and portable archive, Homebrew, Scoop, and WinGet; added passive P15.2 AgyTranscriptTap, single-window smart auto-reattach, gem-dashboard attach IPC, and Tri-Plane GEM Web Engine.", False)],
@@ -2503,14 +2503,14 @@ def body_gem(ctx: Ctx) -> str:
         ],
     )
     changelog_drawer = dm_drawer(
-        "Full Release History & Checksums (v2.7.0 -> v2.6.0)",
+        "Full Release History & Checksums (v2.8.0 -> v2.6.0)",
         changelog_history_table
         + '<div class="cta-row mt-14">'
-        f'<a class="dm-outline-pill" href="{esc(GEM_REPO)}/releases/tag/v2.7.0" target="_blank" rel="noopener noreferrer">v2.7.0 GitHub Release {ARROW}</a>'
-        f'<a class="dm-outline-pill" href="{esc(GEM_REPO)}/blob/main/RELEASE_NOTES.md" target="_blank" rel="noopener noreferrer">Full RELEASE_NOTES.md {ARROW}</a>'
-        f'<a class="dm-outline-pill" href="{esc(GEM_DL)}/SHA384SUMS.release.txt" target="_blank" rel="noopener noreferrer">Verify SHA384SUMS.release.txt</a>'
+        f'<a class="dm-outline-pill" href="{esc(BUY_PORTAL)}" target="_blank" rel="noopener noreferrer">GEM Pro Commercial Portal {ARROW}</a>'
+        f'<a class="dm-outline-pill" href="{esc(SAMPLE_AUDIT_PDF)}" target="_blank" rel="noopener noreferrer">Sample Executive Audit PDF {ARROW}</a>'
+        f'<a class="dm-outline-pill" href="{esc(SAMPLE_AUDIT_SHA384)}" target="_blank" rel="noopener noreferrer">Verify Sample SHA-384 Receipts</a>'
         "</div>",
-        meta="Latest Safe Build: v2.7.0",
+        meta="Latest Pro Build: v2.8.0",
         hid="gem-release-history",
     )
 
@@ -3747,18 +3747,18 @@ def body_research(ctx: Ctx) -> str:
         ),
         card(
             "Frontal-Lobe/bicameral-os-qwen25-05b-lora",
-            "2.17 MB F16 GGUF LoRA (SHA-384 3cb685a8) preserving 99.996% alignment where 4-bit erases 85.7%, lifting valid OS command syntax from 0% to 100% behind our 0.38 us C gate.",
-            f'<a class="editorial-link" href="{esc(HF_BICAMERAL_LORA)}" target="_blank" rel="noopener noreferrer">Hugging Face LoRA (2.17 MB) {ARROW}</a>',
+            "2.17 MB F16 LoRA (SHA-384 3cb685a8) holding 99.996% alignment and lifting valid OS syntax from 0% to 100% behind our 0.38 us C gate. Ships in signed GEM Pro packs.",
+            f'<a class="editorial-link" href="{esc(BUY_PORTAL)}" target="_blank" rel="noopener noreferrer">Included in GEM Pro Pack {ARROW}</a>',
             featured=True,
-            code="HF LoRA · 2.17 MB",
+            code="Pro Pack · 2.17 MB",
             accent="black",
         ),
         card(
             "Frontal-Lobe/gem-tinyllama-1.1b-overrefusal-cure-gguf",
-            "Mixed-precision Q4_0 + F16 GGUF LoRA v2 weights cutting unseen MCQ over-refusal from 61/100 to 0/100 (p < 1e-18) while keeping 15/16 trap abstentions.",
-            f'<a class="editorial-link" href="{esc(HF_LORA)}" target="_blank" rel="noopener noreferrer">Hugging Face Weights {ARROW}</a>',
+            "Mixed-precision Q4_0 + F16 LoRA v2 cutting unseen MCQ over-refusal from 61/100 to 0/100 (p < 1e-18) while keeping 15/16 trap abstentions. Ships in signed GEM Pro packs.",
+            f'<a class="editorial-link" href="{esc(BUY_PORTAL)}" target="_blank" rel="noopener noreferrer">Included in GEM Pro Pack {ARROW}</a>',
             featured=True,
-            code="HF Model",
+            code="Pro Pack · F16 LoRA",
             accent="pink",
         ),
     ]) + "</div>"
@@ -3809,7 +3809,7 @@ def body_research(ctx: Ctx) -> str:
     governance_html = '<div class="grid-3 mt-24">' + "".join([
         card("Pre-Registered & SHA-384 Sealed", "Hypotheses, frozen thresholds (tau = 0.12), and model rosters commit to git before execution; failed arms and 41 counterexamples (F1-F41) remain public.", code="Reproducibility", accent="blue"),
         card("Exact Failure Boundaries", "Raw weights of closed APIs remain non-identifiable (Theorem 1, gamma_ID = 0). Gates measure and recommend without modifying target weights or taking autonomous actions.", code="measurement != action", accent="black"),
-        card("Research Scope & Contact", f'Zero items for sale, zero external CDNs, strict non-clinical computational research invariants. Direct research inquiries: <a class="editorial-link" href="mailto:{CONTACT_NICHOLAS}">{CONTACT_NICHOLAS}</a>.', code="Scope", accent="pink"),
+        card("Research Scope & Commercial Portal", f'Published papers and proofs stay public with zero external CDNs and strict non-clinical invariants. GEM Pro licensing and 48-Hour Audits live at <a class="editorial-link" href="{esc(BUY_PORTAL)}" target="_blank" rel="noopener noreferrer">buy.nuclide-research.com</a>.', code="Scope", accent="pink"),
     ]) + "</div>"
 
     sec_repro = band(
@@ -3974,7 +3974,8 @@ def footer(ctx: Ctx, slug: str = "home") -> str:
             ("grid", "Workspace", f'{ctx.page("gem")}#workspace', False),
             ("alert", "Security (gem-dashboard vet)", f'{ctx.page("gem")}#security', False),
             ("doc", "Install & 78 CLI", f'{ctx.page("gem")}#install', False),
-            ("github", "LLM-Research-Dashboard", GEM_REPO, True),
+            ("grid", "GEM Pro & Audit Sprints", BUY_PORTAL, True),
+            ("doc", "Sample Executive Audit PDF", SAMPLE_AUDIT_PDF, True),
         ]
         res_links = [
             ("doc", "Overview & 47 Papers", f'{ctx.page("research")}#overview', False),
@@ -4059,7 +4060,7 @@ def build_route_jsonld(slug: str, title: str, desc: str, today: str) -> dict:
             "name": "Nuclide Research |||",
             "alternateName": "Nuclide Research",
             "url": f"{CANON_WWW}/",
-            "sameAs": [OMR_REPO, GEM_REPO, PAPER_REPO, BICAMERAL_PAPER_REPO, HF_ORG, f"{PAPERS_HUB}/"],
+            "sameAs": [OMR_REPO, PAPER_REPO, BICAMERAL_PAPER_REPO, HF_ORG, f"{PAPERS_HUB}/", BUY_PORTAL],
         },
         {
             "@type": "Person",
@@ -4093,13 +4094,12 @@ def build_route_jsonld(slug: str, title: str, desc: str, today: str) -> dict:
             "@type": "SoftwareApplication",
             "@id": f"{CANON_WWW}/#gem",
             "name": "GEM",
-            "softwareVersion": "2.7.0",
+            "softwareVersion": "2.8.0",
             "applicationCategory": "DeveloperApplication",
             "operatingSystem": "Linux, macOS, Windows",
-            "isAccessibleForFree": True,
             "dateModified": today,
             "url": page_url,
-            "codeRepository": GEM_REPO,
+            "downloadUrl": BUY_PORTAL,
             "author": {"@id": f"{CANON_WWW}/#person"},
             "publisher": {"@id": f"{CANON_WWW}/#organization"},
             "description": desc,
@@ -4131,7 +4131,7 @@ def build_route_jsonld(slug: str, title: str, desc: str, today: str) -> dict:
             "publisher": {"@id": f"{CANON_WWW}/#organization"},
             "isPartOf": {"@id": f"{PAPERS_HUB}/#library"},
             "url": f"{PAPERS_HUB}/bicameral-llm-os/",
-            "sameAs": [BICAMERAL_PAPER_REPO, HF_BICAMERAL_LORA],
+            "sameAs": [BICAMERAL_PAPER_REPO, BUY_PORTAL],
             "isAccessibleForFree": True,
         })
         graph.append({
@@ -4269,7 +4269,8 @@ def _build_llms_txt(today: str) -> str:
         f"- Canonical Portal: {CANON_WWW}/",
         f"- Publications Library (47 Technical Papers & Audio Overviews): {PAPERS_HUB}/",
         f"- Operational Metacognition Research: {OMR_REPO}",
-        f"- GEM (LLM-Research-Dashboard): {GEM_REPO}",
+        f"- GEM Pro Commercial Licensing & Sample Audit Pack: {BUY_PORTAL}",
+        f"- Sample Executive Audit PDF (SHA-384 Verified): {SAMPLE_AUDIT_PDF}",
         f"- Conformal LLM Routing Paper: {PAPER_REPO}",
         f"- Bicameral LLM OS Preprint: {BICAMERAL_PAPER_REPO}",
         f"- Hugging Face Hub: {HF_ORG}",
@@ -4312,7 +4313,8 @@ def _build_llms_full_txt(today: str) -> str:
         "Focus: GEM - Inspect, Operate, Secure",
         "Principal Researcher: Nicholas Michael Kloster",
         f"Primary Repository: {OMR_REPO}",
-        f"GEM Repository: {GEM_REPO}",
+        f"GEM Pro Commercial Portal (LLM-Research-Dashboard v2.8.0): {BUY_PORTAL}",
+        f"Sample Executive Audit PDF: {SAMPLE_AUDIT_PDF}",
         f"Manuscript Repository: {PAPER_REPO}",
         f"Publications Library (47 Papers & Audio Overviews): {PAPERS_HUB}/",
         f"Hugging Face Hub: {HF_ORG}",

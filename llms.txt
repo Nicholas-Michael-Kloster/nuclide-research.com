@@ -6,7 +6,8 @@
 - Canonical Portal: https://www.nuclide-research.com/
 - Publications Library (47 Technical Papers & Audio Overviews): https://papers.nuclide-research.com/
 - Operational Metacognition Research: https://github.com/Nicholas-Michael-Kloster/Operational-Metacognition-Research
-- GEM (LLM-Research-Dashboard): https://github.com/Nicholas-Michael-Kloster/LLM-Research-Dashboard
+- GEM Pro Commercial Licensing & Sample Audit Pack: https://buy.nuclide-research.com
+- Sample Executive Audit PDF (SHA-384 Verified): https://buy.nuclide-research.com/sample-audit-report.pdf
 - Conformal LLM Routing Paper: https://github.com/Nicholas-Michael-Kloster/conformal-llm-routing
 - Bicameral LLM OS Preprint: https://github.com/Nicholas-Michael-Kloster/bicameral-llm-os
 - Hugging Face Hub: https://huggingface.co/Frontal-Lobe

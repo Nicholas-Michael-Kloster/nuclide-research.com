@@ -4,7 +4,8 @@ Portal: https://www.nuclide-research.com/
 Focus: GEM - Inspect, Operate, Secure
 Principal Researcher: Nicholas Michael Kloster
 Primary Repository: https://github.com/Nicholas-Michael-Kloster/Operational-Metacognition-Research
-GEM Repository: https://github.com/Nicholas-Michael-Kloster/LLM-Research-Dashboard
+GEM Pro Commercial Portal (LLM-Research-Dashboard v2.8.0): https://buy.nuclide-research.com
+Sample Executive Audit PDF: https://buy.nuclide-research.com/sample-audit-report.pdf
 Manuscript Repository: https://github.com/Nicholas-Michael-Kloster/conformal-llm-routing
 Publications Library (47 Papers & Audio Overviews): https://papers.nuclide-research.com/
 Hugging Face Hub: https://huggingface.co/Frontal-Lobe
