@@ -254,8 +254,8 @@ test("First-party /media/* edge routes strictly allowlist screenshots, art, and 
 
 test("Upstream version query forwarding cache-busts warm Cloudflare PoPs while rejecting unsafe tokens", () => {
   const base = "https://raw.githubusercontent.com/Nicholas-Michael-Kloster/nuclide-research.com/main/og-image-1200x630.png";
-  assert.equal(SOCIAL_CARD_VERSION, "20261227p");
-  assert.equal(appendVersionQuery(base, "20261227p", SOCIAL_CARD_VERSION), `${base}?v=20261227p`);
+  assert.equal(SOCIAL_CARD_VERSION, "20261228a");
+  assert.equal(appendVersionQuery(base, "20261228a", SOCIAL_CARD_VERSION), `${base}?v=20261228a`);
   assert.equal(appendVersionQuery(base, null, SOCIAL_CARD_VERSION), `${base}?v=${SOCIAL_CARD_VERSION}`);
   assert.equal(appendVersionQuery(base, "../bad&x=1", SOCIAL_CARD_VERSION), `${base}?v=${SOCIAL_CARD_VERSION}`);
   assert.equal(appendVersionQuery(base, "bad token", ""), base);

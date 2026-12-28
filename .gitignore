@@ -3,6 +3,7 @@ __pycache__/
 .DS_Store
 node_modules/
 .wrangler/
+workers/edge-assets/
 
 AGENTS.md
 GEMINI.md

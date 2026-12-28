@@ -18,8 +18,13 @@ routes = [
   { pattern = "www.nuclide-research.com/*", zone_name = "nuclide-research.com" }
 ]
 
+[assets]
+directory = "./edge-assets"
+binding = "ASSETS"
+run_worker_first = true
+
 [vars]
-PAYWALL_FRONTDOOR_MODE = "true"
+PAYWALL_FRONTDOOR_MODE = "false"
 ENABLE_BOT_PRE_RENDER = "false"
 BUY_ORIGIN = "https://buy.nuclide-research.com"
 SALES_EMAIL = "ablation@nuclide-research.com"

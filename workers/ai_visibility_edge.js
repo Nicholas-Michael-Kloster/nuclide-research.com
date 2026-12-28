@@ -23,8 +23,9 @@ export const INDEXNOW_KEY = "nuclide-indexnow-2026-4a9c7e1b8f0d";
 export const PAPERS_HUB_ORIGIN = "https://papers.nuclide-research.com";
 export const WWW_ORIGIN = "https://www.nuclide-research.com";
 export const BUY_ORIGIN = "https://buy.nuclide-research.com";
-export const SOCIAL_CARD_VERSION = "20261227p";
+export const SOCIAL_CARD_VERSION = "20261228a";
 export const PAYWALL_PASSTHROUGH_TO_BUY = Object.freeze([
+  "/audit-sprint-offer.pdf",
   "/sample-audit-report.pdf",
   "/sample-audit-findings.sarif.json",
   "/SHA384SUMS.sample-audit.txt",
@@ -133,31 +134,31 @@ const SCRIPT_CLOSE_RE = new RegExp("<" + "/script", "gi");
 
 export const ROUTE_SOCIAL_META = Object.freeze({
   "/": Object.freeze({
-    title: "Nuclide Research ||| GEM v2.7.0: AI OS on Your Intel CPU",
+    title: "Nuclide Research ||| · GEM-47 Appliances & GEM Core-47",
     description:
-      "Hardware-isolated AI operating system and 35-app desktop workstation on your Intel laptop CPU: 0.38 us C gate, 12 models with 0 swap, 2.17 MB HF LoRA, and 60s quickstart.",
+      "Adapt, Advance, Surpass. GEM Core-47 (C47) fits inside a Commodore 64's 64 KB RAM with 16.2 KB spare, securing modern AI on x86 and ARM64.",
     url: `${WWW_ORIGIN}/`,
     image: `${WWW_ORIGIN}/og-image-1200x630.png?v=${SOCIAL_CARD_VERSION}`,
     imageAlt:
-      "Nuclide Research ||| GEM v2.7.0 social card: Intel CPU AI OS, 0.38 us C gate, 12 models with zero swap, and 2.17 MB HF LoRA"
+      "Nuclide Research ||| GEM-47 social card: Adapt, Advance, Surpass, GEM Core-47 (C47 < C64), 16.2 KB spare RAM"
   }),
   "/research": Object.freeze({
-    title: "GEM Benchmarks, 47 Papers & Proofs · Nuclide Research |||",
+    title: "GEM-47 & GEM Benchmarks · Nuclide Research |||",
     description:
-      "47 published papers, 160+ machine-checked proofs, 38 sealed studies, and 62 tested models including 94.7% quantization cliff detection, 4.1x lower memory error, and narrated audio overviews.",
+      "Adapt, Advance, Surpass. 47 papers, 160+ proofs, 38 sealed studies, and 62 tested models: 94.7% cliff recall and 1.0000 backdoor AUROC.",
     url: `${WWW_ORIGIN}/research/`,
     image: `${WWW_ORIGIN}/og-research-1200x630.png?v=${SOCIAL_CARD_VERSION}`,
     imageAlt:
-      "Nuclide Research ||| GEM Benchmarks and Proofs social card: 47 papers, 76+ SymPy proofs, 62 tested models, and Entries 001 to 038"
+      "Nuclide Research ||| GEM Benchmarks social card: 47 papers, 160+ proofs, 62 tested models, Entries 001 to 038"
   }),
   "/gem": Object.freeze({
-    title: "GEM v2.7.0 Features & 60s CPU Setup · Nuclide Research |||",
+    title: "GEM-47 & GEM Studio · Nuclide Research |||",
     description:
-      "Inspect, Operate, Secure. Intel CPU AI OS and 35-app native workstation with 78 CLI commands, 11 C99 kernels, 2.17 MB HF LoRA, charts, PDF briefs, slides, and backdoor vetting.",
+      "Adapt, Advance, Surpass. GEM-47 appliances powered by GEM Core-47 alongside 36 native GEM Studio apps and 4-layer backdoor verification.",
     url: `${WWW_ORIGIN}/gem/`,
     image: `${WWW_ORIGIN}/og-gem-1200x630.png?v=${SOCIAL_CARD_VERSION}`,
     imageAlt:
-      "Nuclide Research ||| GEM v2.7.0 Features social card: 421/421 tests, 78 CLI commands, and 4-layer backdoor vetting"
+      "Nuclide Research ||| GEM-47 & GEM Studio social card: 47 KB safety kernel, 36 native apps, 4-layer backdoor vet"
   })
 });
 
@@ -743,7 +744,7 @@ code{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:12.5px;ba
   <section class="hero">
     <span class="lock-pill">Private Commercial Vault &middot; Offline Ed25519 .lic Access</span>
     <h1>GEM Pro: Commercial Licensing &amp; Access Gate</h1>
-    <div class="motto"><span class="mb">Inspect</span><span class="md">&middot;</span><span class="mk">Operate</span><span class="md">&middot;</span><span class="mp">Secure</span></div>
+    <div class="motto"><span class="mb">Adapt</span><span class="md">&middot;</span><span class="mk">Advance</span><span class="md">&middot;</span><span class="mp">Surpass</span></div>
     <p>GEM compiled binaries, base-free quantization cliff engines, supply-chain auditing pipelines, and Founder-signed <code>.gempack</code> Special-Edition Security Models are gated exclusively for licensed subscribers. Zero source repositories and zero proprietary weights are hosted publicly.</p>
     <div class="hero-ctas">
       <a class="btn primary" href="${buyOrigin}/api/checkout?sku=gem-pro">Purchase GEM Pro ($299/yr)</a>
@@ -1038,6 +1039,25 @@ function decodeBase64Bytes(b64) {
   return out;
 }
 
+async function fetchFromWorkerAssets(env, assetPath, headersInit) {
+  if (!env || !env.ASSETS || typeof env.ASSETS.fetch !== "function") {
+    return null;
+  }
+  try {
+    const clean = assetPath.startsWith("/") ? assetPath : `/${assetPath}`;
+    const resp = await env.ASSETS.fetch(new Request(`https://assets.local${clean}`, {
+      method: "GET",
+      headers: headersInit || undefined
+    }));
+    if (resp && (resp.ok || resp.status === 206)) {
+      return resp;
+    }
+  } catch (_) {
+    return null;
+  }
+  return null;
+}
+
 export default {
   async fetch(request, env = {}, _ctx) {
     if (request.method !== "GET" && request.method !== "HEAD") {
@@ -1078,11 +1098,12 @@ export default {
           headers: withSecurityHeaders({ "Content-Type": "image/svg+xml; charset=utf-8" }, "favicon-asset-embedded", 86400)
         });
       }
-      const favResp = await fetch(route.upstream, { cf: { cacheTtl: 86400 } });
+      const favAssetResp = await fetchFromWorkerAssets(env, route.path);
+      const favResp = favAssetResp || await fetch(route.upstream, { cf: { cacheTtl: 86400 } });
       if (favResp.ok) {
         return new Response(request.method === "HEAD" ? null : favResp.body, {
           status: 200,
-          headers: withSecurityHeaders({ "Content-Type": route.contentType }, "favicon-asset", 86400)
+          headers: withSecurityHeaders({ "Content-Type": route.contentType }, favAssetResp ? "favicon-asset-edge" : "favicon-asset", 86400)
         });
       }
       return new Response("Not Found", { status: 404 });
@@ -1092,8 +1113,9 @@ export default {
       const reqHeaders = new Headers();
       const rangeHdr = request.headers.get("Range");
       if (rangeHdr) reqHeaders.set("Range", rangeHdr);
+      const edgeMediaResp = await fetchFromWorkerAssets(env, route.path, reqHeaders);
       const mediaUpstream = appendVersionQuery(route.upstream, url.searchParams.get("v"));
-      const mediaResp = await fetch(mediaUpstream, {
+      const mediaResp = edgeMediaResp || await fetch(mediaUpstream, {
         headers: reqHeaders,
         cf: { cacheTtl: 86400 }
       });
@@ -1106,7 +1128,7 @@ export default {
             "Cross-Origin-Resource-Policy": "cross-origin",
             "Accept-Ranges": "bytes"
           },
-          "first-party-media",
+          edgeMediaResp ? "first-party-media-edge" : "first-party-media",
           hasVersion ? 31536000 : 86400
         );
         respHeaders.set(
@@ -1165,12 +1187,13 @@ export default {
           headers: cardHeaders
         });
       }
+      const edgeCardResp = await fetchFromWorkerAssets(env, route.path);
       const cardUpstream = appendVersionQuery(
         route.upstream,
         url.searchParams.get("v"),
         SOCIAL_CARD_VERSION
       );
-      const cardResp = await fetch(cardUpstream, { cf: { cacheTtl: 86400 } });
+      const cardResp = edgeCardResp || await fetch(cardUpstream, { cf: { cacheTtl: 86400 } });
       if (cardResp.ok) {
         const cardHeaders = withSecurityHeaders(
           {
@@ -1178,7 +1201,7 @@ export default {
             "Access-Control-Allow-Origin": "*",
             "Cross-Origin-Resource-Policy": "cross-origin"
           },
-          "social-card-asset",
+          edgeCardResp ? "social-card-edge" : "social-card-asset",
           86400
         );
         const cl = cardResp.headers.get("Content-Length");
@@ -1226,14 +1249,15 @@ export default {
           headers: withSecurityHeaders({ "Content-Type": spec.contentType }, "ai-discovery-indexnow", spec.cacheSeconds)
         });
       }
-      let upstreamResp = await fetch(spec.upstream, { cf: { cacheTtl: spec.cacheSeconds } });
+      const edgeDiscoveryResp = await fetchFromWorkerAssets(env, route.path);
+      let upstreamResp = edgeDiscoveryResp || await fetch(spec.upstream, { cf: { cacheTtl: spec.cacheSeconds } });
       if (!upstreamResp.ok && spec.fallback) {
         upstreamResp = await fetch(spec.fallback, { cf: { cacheTtl: spec.cacheSeconds } });
       }
       if (upstreamResp.ok) {
         return new Response(request.method === "HEAD" ? null : upstreamResp.body, {
           status: 200,
-          headers: withSecurityHeaders({ "Content-Type": spec.contentType }, "ai-discovery-llms", spec.cacheSeconds)
+          headers: withSecurityHeaders({ "Content-Type": spec.contentType }, edgeDiscoveryResp ? "ai-discovery-llms-edge" : "ai-discovery-llms", spec.cacheSeconds)
         });
       }
     }

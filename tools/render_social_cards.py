@@ -27,7 +27,8 @@ REPO_ROOT = Path(__file__).resolve().parent.parent
 FONT_WOFF2 = REPO_ROOT / "assets" / "fonts" / "google-sans-flex.woff2"
 SHOT_THREE_COL = REPO_ROOT / "assets" / "screenshots" / "gem-three-column.webp"
 SHOT_DUAL_OPTICS = REPO_ROOT / "assets" / "screenshots" / "gem-dual-layer-inspector.webp"
-SHOT_BICAMERAL = REPO_ROOT / "assets" / "screenshots" / "gem-bicameral-systat.webp"
+SHOT_BICAMERAL = REPO_ROOT / "assets" / "screenshots" / "gem-chart-core47-zoom.webp"
+SHOT_SCI_TOMO = REPO_ROOT / "assets" / "screenshots" / "gem-chart-science-tomography.webp"
 SHOT_VET = REPO_ROOT / "assets" / "screenshots" / "gem-supply-chain-vet.webp"
 ART_LANDSCAPE = REPO_ROOT / "assets" / "art" / "story-science-landscape.webp"
 ART_RIDGES = REPO_ROOT / "assets" / "art" / "story-ti-ridges.webp"
@@ -447,35 +448,35 @@ def _build_home_html(font_uri: str, shot_uri: str) -> str:
         <div class="brand-row">
           {_gem_emblem_svg(34)}
           <span class="brand-name">Nuclide Research <span class="brand-bars"><span class="blue">|</span><span class="white">|</span><span class="pink">|</span></span></span>
-          <span class="route-tag">AI · Enterprise · Federal Band 14</span>
+          <span class="route-tag">ICS/SCADA · Medical · Band 14</span>
         </div>
         <div class="copy-stack">
-          <h1 class="gem-h1">GEM</h1>
-          <div class="motto"><span class="blue">Inspect</span> <span class="amp">&middot;</span> <span class="white">Operate</span> <span class="amp">&middot;</span> <span class="pink">Secure</span></div>
-          <p class="dek">Hardware-isolated local AI OS for frontier labs, air-gapped enterprises, and federal Band 14 field ops (FirstNet, GETS/WPS, CISA CyHy, ITDRC, FEMA): 0.38 us C gate and 12 zero-swap local models.</p>
+          <h1 class="gem-h1">GEM-47</h1>
+          <div class="motto"><span class="blue">Adapt</span> <span class="amp">&middot;</span> <span class="white">Advance</span> <span class="amp">&middot;</span> <span class="pink">Surpass</span></div>
+          <p class="dek">Air-gapped AI appliances with a 47 KB hardware-isolated safety kernel. GEM Core-47 (C47) fits inside Commodore 64 RAM with 16.2 KB spare.</p>
           <div class="chips">
-            <span class="chip"><span class="dot dot-blue"></span>0.38 us C99 Gate</span>
-            <span class="chip"><span class="dot dot-white"></span>Ed25519 + SARIF 2.1.0</span>
-            <span class="chip"><span class="dot dot-pink"></span>Band 14 · 0 Cloud Egress</span>
+            <span class="chip"><span class="dot dot-blue"></span>C47 (47.8 KB) &lt; C64</span>
+            <span class="chip"><span class="dot dot-pink"></span>16.2 KB Spare RAM</span>
+            <span class="chip"><span class="dot dot-white"></span>x86 + ARM64 (4.6 ms)</span>
           </div>
         </div>
         <div class="domain-bar">
           <span class="domain-host">www.nuclide-research.com</span>
-          <span>425/425 Tests · 36 Apps · 78 CLI</span>
+          <span>12/12 Self-Test · 0.38 us Gate</span>
         </div>
       </div>
       <div class="right-col">
         <div class="stage-frame">
           <div class="frame-chrome">
             <div class="frame-bars"><span class="bar-b"></span><span class="bar-k"></span><span class="bar-p"></span></div>
-            <span class="frame-title">GEM v2.7.0 · Intel CPU SYSTAT + 1-Bit Logic Trace</span>
+            <span class="frame-title">MADE IN GEM · Core-47 Under-64 KB Proof</span>
           </div>
           <div class="frame-media">
             <img src="{shot_uri}" alt="">
           </div>
           <div class="frame-foot">
-            <span><strong>Core 0 OS · Cores 1-2 AI · Core 3 C Gate</strong></span>
-            <span class="badge-pill">2.17 MB HF LoRA</span>
+            <span><strong>GEM Core-47 · 0 B Heap · 12 Local Models · 0 Cloud</strong></span>
+            <span class="badge-pill">C47 &lt; C64</span>
           </div>
         </div>
       </div>
@@ -554,21 +555,21 @@ def _build_gem_html(font_uri: str, shot_uri: str, vet_uri: str) -> str:
         <div class="brand-row">
           {_gem_emblem_svg(34)}
           <span class="brand-name">Nuclide Research <span class="brand-bars"><span class="blue">|</span><span class="white">|</span><span class="pink">|</span></span></span>
-          <span class="route-tag">GEM v2.8.0 · Enterprise &amp; Band 14</span>
+          <span class="route-tag">GEM v2.8.1 · ICS/SCADA &amp; Medical</span>
         </div>
         <div class="copy-stack">
-          <h1 class="gem-h1">GEM Features</h1>
-          <div class="motto"><span class="blue">Inspect</span> <span class="amp">&middot;</span> <span class="white">Operate</span> <span class="amp">&middot;</span> <span class="pink">Secure</span></div>
-          <p class="dek">Zero-egress native desktop workstation for AI research, air-gapped DevSecOps, and FirstNet Band 14 / GETS-WPS / CISA CyHy / ITDRC / FEMA field operations: 36 apps, local comms, and 4-layer backdoor vetting.</p>
+          <h1 class="gem-h1">GEM Studio</h1>
+          <div class="motto"><span class="blue">Adapt</span> <span class="amp">&middot;</span> <span class="white">Advance</span> <span class="amp">&middot;</span> <span class="pink">Surpass</span></div>
+          <p class="dek">GEM-47 appliances powered by GEM Core-47 (C47 &lt; C64) alongside 36 native apps, 12 zero-swap local models, and 4-layer backdoor verification.</p>
           <div class="chips">
-            <span class="chip"><span class="dot dot-blue"></span>425/425 Tests</span>
+            <span class="chip"><span class="dot dot-blue"></span>36 Native Apps · 0 Swap</span>
             <span class="chip"><span class="dot dot-pink"></span>1.0000 Backdoor AUROC</span>
-            <span class="chip"><span class="dot dot-white"></span>Band 14 · Offline .lic</span>
+            <span class="chip"><span class="dot dot-white"></span>ICS · Bio-OT · Band 14</span>
           </div>
         </div>
         <div class="domain-bar">
           <span class="domain-host">www.nuclide-research.com/gem</span>
-          <span>Workspace · Security · Install</span>
+          <span>GEM-47 · Studio · Security</span>
         </div>
       </div>
       <div class="right-col">
@@ -1028,13 +1029,14 @@ def render_all() -> None:
     shot_uri = _b64_uri(SHOT_THREE_COL, "image/webp")
     dual_uri = _b64_uri(SHOT_DUAL_OPTICS, "image/webp")
     bicameral_uri = _b64_uri(SHOT_BICAMERAL, "image/webp")
+    sci_uri = _b64_uri(SHOT_SCI_TOMO, "image/webp")
     vet_uri = _b64_uri(SHOT_VET, "image/webp")
     art_uri = _b64_uri(ART_LANDSCAPE, "image/webp")
     ridges_uri = _b64_uri(ART_RIDGES, "image/webp")
 
     specs = [
         ("og-image-1200x630.png", _build_home_html(font_uri, bicameral_uri)),
-        ("og-research-1200x630.png", _build_research_html(font_uri, art_uri)),
+        ("og-research-1200x630.png", _build_research_html(font_uri, sci_uri)),
         ("og-gem-1200x630.png", _build_gem_html(font_uri, shot_uri, vet_uri)),
         ("og-bicameral-os-1200x630.png", _build_bicameral_os_html(font_uri, bicameral_uri)),
         ("og-entry037-1200x630.png", _build_entry037_html(font_uri, art_uri)),
