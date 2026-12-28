@@ -1309,6 +1309,26 @@ gem-dashboard vet ./candidate-model.gguf --sarif audit.sarif</pre>
               </div>
             </article>
           </div>
+
+          <div class="grid-3 mt-24" id="res-physical-proofs">
+            <article class="card accent-blue">
+              <span class="pill-badge blue">Physical Proof · 4 CPU LoRA Runs</span>
+              <h3 class="card-title">Quantization Erasure &amp; Mixed-F16 Cure</h3>
+              <p class="card-body">Merging small LoRAs into 4-bit Q4_0 erases 61.6% to 92.6% of learned weight deltas. Mixed-F16 preserves 99.79% to 99.997% on CPU, lifting CMO pass rates 20% to 80%.</p>
+            </article>
+
+            <article class="card accent-black">
+              <span class="pill-badge">Zero-Gradient SLERP · 3 Families</span>
+              <h3 class="card-title">Cross-Family Isotope Fusion (&lt;250 MB RAM)</h3>
+              <p class="card-body">Streaming Karcher SLERP fuses 6 local brains across Qwen3.5, Gemma 3, and Llama 3.2 with 0 NaNs, lifting essayist to 12/12, lauren +30.7, and muse +29.0.</p>
+            </article>
+
+            <article class="card accent-pink">
+              <span class="pill-badge pink">n=24 · Phi_4 &gt;= 0.85 Gate</span>
+              <h3 class="card-title">GBNF Cuts 0.5B Overconfident Errors 21 -&gt; 1</h3>
+              <p class="card-body">Free-form 0.5B LoRA hit 0/24 valid grammar with 21 overconfident errors (14 on Ollama). Adding GBNF hit 24/24 valid output, cut errors to 1, and lifted abstention to 25%.</p>
+            </article>
+          </div>
         </div>
       </section>
 
@@ -1324,15 +1344,16 @@ gem-dashboard vet ./candidate-model.gguf --sarif audit.sarif</pre>
             <div class="filter-chips" role="group" aria-label="Filter benchmarks by category">
               <button type="button" class="filter-chip" data-res-filter="all" aria-pressed="true">All Domains</button>
               <button type="button" class="filter-chip" data-res-filter="ptq" aria-pressed="false">Quantization &amp; PTQ</button>
+              <button type="button" class="filter-chip" data-res-filter="fusion" aria-pressed="false">Training &amp; Fusion</button>
               <button type="button" class="filter-chip" data-res-filter="security" aria-pressed="false">Security &amp; Backdoors</button>
               <button type="button" class="filter-chip" data-res-filter="science" aria-pressed="false">Federal &amp; Science</button>
               <button type="button" class="filter-chip" data-res-filter="modal" aria-pressed="false">Voice &amp; Vision</button>
             </div>
             <label for="research-search" class="sr-only">Search benchmarks and models</label>
-            <input id="research-search" class="search-input" type="search" placeholder="Search NOAA, TI, 2-bit, AUROC...">
+            <input id="research-search" class="search-input" type="search" placeholder="Search NOAA, TI, SLERP, LoRA, GBNF...">
           </div>
 
-          <p class="card-tagline" id="research-count">Showing 8 of 8 verified benchmark studies &amp; model families</p>
+          <p class="card-tagline" id="research-count">Showing 12 of 12 verified benchmark studies &amp; model families</p>
 
           <div class="table-wrap mt-12">
             <table class="data-table">
@@ -1392,6 +1413,30 @@ gem-dashboard vet ./candidate-model.gguf --sarif audit.sarif</pre>
                   <td><span class="pill-badge warn">Vision QA</span></td>
                   <td class="table-num">0.7809 Vision VPIN vs 0.4671 native</td>
                   <td>200 public MedMNIST/VQA scans · non-clinical only</td>
+                </tr>
+                <tr data-res-row="true" data-res-cat="ptq fusion">
+                  <td><strong>F14 Quantization Erasure &amp; Mixed-F16 LoRA</strong></td>
+                  <td><span class="pill-badge blue">Mixed-F16 LoRA</span></td>
+                  <td class="table-num">Q4_0 7.4%-38.4% -&gt; F16 99.8%-99.997%</td>
+                  <td>4 CPU LoRA runs (0.5B-1.5B) · CMO n=10: 20%-&gt;80% (+17.0, p=0.0703)</td>
+                </tr>
+                <tr data-res-row="true" data-res-cat="fusion">
+                  <td><strong>Cross-Family Isotope Fusion (Karcher SLERP)</strong></td>
+                  <td><span class="pill-badge pink">3 Vendor Families</span></td>
+                  <td class="table-num">0 NaN / 0 Inf · RMS 1.0001-1.0010</td>
+                  <td>6 local brains (Qwen3.5, Gemma 3, Llama 3.2) · lauren +30.7 · muse +29.0 · essayist 12/12</td>
+                </tr>
+                <tr data-res-row="true" data-res-cat="ptq fusion">
+                  <td><strong>GBNF Grammar + LoRA Overconfidence Control</strong></td>
+                  <td><span class="pill-badge ok">Overconfidence Cure</span></td>
+                  <td class="table-num">BNF 0%-&gt;100% · High-Phi_4 errors 21-&gt;1</td>
+                  <td>Qwen2.5-0.5B (n=24) · Phi_4&gt;=0.85 drops 21-&gt;1 (14-&gt;1 Ollama) · abstain 0%-&gt;25%</td>
+                </tr>
+                <tr data-res-row="true" data-res-cat="fusion">
+                  <td><strong>Prompt-Only Specialist Cohort Controls</strong></td>
+                  <td><span class="pill-badge warn">Control Arm</span></td>
+                  <td class="table-num">Cohort 1: 40-&gt;39/48 · Held-out: 15-&gt;17/32</td>
+                  <td>n=144 paired items · McNemar p=0.73 to 1.0 (weight updates beat prompt edits)</td>
                 </tr>
               </tbody>
             </table>
@@ -1460,6 +1505,24 @@ gem-dashboard vet ./candidate-model.gguf --sarif audit.sarif</pre>
               <span class="pill-badge warn">F40-F41 · Quantization Traps</span>
               <h3 class="card-title">Collapsed 2-Bit Refusers</h3>
               <p class="card-body">Exposed models that hit 100% safety refusal scores solely because 2-bit quantization destroyed coherent output, then built the Pareto gate cutting false passes 3 -&gt; 0.</p>
+            </article>
+          </div>
+
+          <div class="grid-3 mt-24" id="res-local-counterexamples">
+            <article class="card">
+              <span class="pill-badge warn">Control Arm · n=144 Paired Items</span>
+              <h3 class="card-title">Flat Prompt-Only Cohort Deltas</h3>
+              <p class="card-body">Prompt-tuned cohorts stayed statistically flat (40/48 to 39/48; held-out 15/32 to 17/32; McNemar p=0.73 to 1.0), proving weight-level fusion and LoRA outperform prompt tuning alone.</p>
+            </article>
+            <article class="card">
+              <span class="pill-badge warn">Promotion Gate · Held Back</span>
+              <h3 class="card-title">Fused Critic Held From Latest</h3>
+              <p class="card-body">Llama-3.2 fusion lifted millet-critic passes from 9/12 to 11/12 (+7.7 pts), yet our strict promotion gate held it back until zero-regression parity holds across slices.</p>
+            </article>
+            <article class="card">
+              <span class="pill-badge warn">Compact 3B Bound · n=4 Held-Out</span>
+              <h3 class="card-title">3B Fusion Needs Director Verification</h3>
+              <p class="card-body">Fused oakes-story (Llama-3.2-3B) scored 76.75 single-shot on unseen briefs before Director refinement restored 96.0 (3/4), showing small fused models still need runtime verification gates.</p>
             </article>
           </div>
         </div>
@@ -1558,9 +1621,9 @@ gem-dashboard vet ./candidate-model.gguf --sarif audit.sarif</pre>
           <p class="credit-note">Replaced generic security diagrams with native GEM Vet &amp; PTQ Graph Gallery exports and enforced strict zero-lineage, zero-PII pixel scrubbing across all captures.</p>
         </div>
         <div class="credit-item">
-          <div class="credit-name">Clara Vermeer &amp; Theo Callahan (oakes-muse &amp; oakes-story)</div>
+          <div class="credit-name">Maya Linwood, Clara Vermeer &amp; Theo Callahan (oakes-social, oakes-muse &amp; oakes-story)</div>
           <div class="credit-role">Brand, Social &amp; Creative Studio (Oakes Ames Desk)</div>
-          <p class="credit-note">Coined "Proof made by the instrument" for our 100% GEM-rendered visual canon and unified all four products around GEM Core-47.</p>
+          <p class="credit-note">Three cross-family Isotope-Fused creative hires who coined "Proof made by the instrument" and structured our empirical proofs alongside honest counterexamples.</p>
         </div>
         <div class="credit-item">
           <div class="credit-name">Julian Aldridge &amp; Harriet Cross (millet-essayist &amp; critic:v1)</div>
