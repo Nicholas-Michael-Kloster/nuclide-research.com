@@ -79,6 +79,7 @@ const EXPECTED_GEM_SHOTS = [
   "gem-starter-kits-guides.webp",
   "gem-supply-chain-vet.webp",
   "gem-three-column.webp",
+  "gem-tracking-2d-matrix.webp",
   "gem-web-engine.webp",
   "gem-wordchart-core47-brief.webp",
   "gem-wordchart-studio.webp"
@@ -114,7 +115,7 @@ function assertBalancedHtmlScripts(htmlStr, label) {
   assert.equal(openCount, closeCount, `${label} has mismatched <script> (${openCount}) vs </script> (${closeCount}) tags`);
 }
 
-test("Clean 3-route static structure with 23 Made-Inside-GEM WebP visuals, 9 1200x630 social cards, and valid JS", () => {
+test("Clean 3-route static structure with 24 Made-Inside-GEM WebP visuals, 9 1200x630 social cards, and valid JS", () => {
   const htmlFiles = walkFiles(REPO_ROOT)
     .filter((f) => f.endsWith(".html"))
     .map((f) => path.relative(REPO_ROOT, f).replace(/\\/g, "/"))
@@ -140,7 +141,7 @@ test("Clean 3-route static structure with 23 Made-Inside-GEM WebP visuals, 9 120
 
   const shotsDir = path.join(REPO_ROOT, "assets", "screenshots");
   const actualShots = fs.readdirSync(shotsDir).sort();
-  assert.deepEqual(actualShots, [...EXPECTED_GEM_SHOTS].sort(), "assets/screenshots must contain strictly the 23 pixel-audited Made-Inside-GEM WebP views");
+  assert.deepEqual(actualShots, [...EXPECTED_GEM_SHOTS].sort(), "assets/screenshots must contain strictly the 24 pixel-audited Made-Inside-GEM WebP views");
   for (const shot of EXPECTED_GEM_SHOTS) {
     assert.ok(fs.statSync(path.join(shotsDir, shot)).size > 1000, `GEM view ${shot} is unexpectedly small`);
   }
@@ -317,6 +318,7 @@ test("GEM-47 Adapt Advance Surpass architecture, 62 models, 38 entries, F1-F41 l
     "assets/screenshots/gem-live-comms-voice.webp",
     "assets/screenshots/gem-live-artline-studio.webp",
     "assets/screenshots/gem-three-column.webp",
+    "assets/screenshots/gem-tracking-2d-matrix.webp",
     "https://papers.nuclide-research.com/",
     "https://buy.nuclide-research.com/"
   ]) {
