@@ -581,14 +581,17 @@ def render_page(rel_css: str, rel_root: str, canonical: str, today: str) -> str:
   <script type="application/ld+json">{json_ld}</script>
 </head>
 <body>
+  <input class="tab-radio" type="radio" name="nuclide-tab" id="tab-downloads" checked>
+  <input class="tab-radio" type="radio" name="nuclide-tab" id="tab-history-of-gem">
+  <input class="tab-radio" type="radio" name="nuclide-tab" id="tab-research-data">
+
   <header class="site-header">
     <div class="wrap header-inner">
       <a class="brand" href="/">Nuclide Research</a>
       <nav class="top-nav" aria-label="Primary navigation">
-        <a href="#downloads">Downloads</a>
-        <a href="#gem-telemetry">Visual Telemetry</a>
-        <a href="#research-data">Research Data</a>
-        <a href="#datasets-models">Datasets &amp; Models</a>
+        <label class="tab-nav-btn" for="tab-downloads">Downloads</label>
+        <label class="tab-nav-btn" for="tab-history-of-gem">History of GEM</label>
+        <label class="tab-nav-btn" for="tab-research-data">Research Data</label>
         <a href="#links">Links</a>
       </nav>
     </div>
@@ -606,130 +609,146 @@ def render_page(rel_css: str, rel_root: str, canonical: str, today: str) -> str:
       </div>
     </section>
 
-    <section class="section" id="downloads">
+    <div class="tab-bar-wrap">
       <div class="wrap">
-        <div class="section-head">
-          <h2>Downloads</h2>
-          <span class="section-meta">Direct SHA-384 verified packages</span>
-        </div>
-        <div class="dl-list">
-          {chr(10).join(dl_cards)}
-        </div>
-        <div class="verify-bar">
-          <span>Verify files: <code>sha384sum -c SHA384SUMS.downloads.txt</code></span>
-          <a class="btn btn-muted" href="/downloads/SHA384SUMS.downloads.txt">SHA384SUMS.downloads.txt</a>
+        <div class="tab-bar" role="tablist" aria-label="Site tabs">
+          <label class="tab-pill" for="tab-downloads">Downloads</label>
+          <label class="tab-pill" for="tab-history-of-gem">History of GEM</label>
+          <label class="tab-pill" for="tab-research-data">Research Data</label>
         </div>
       </div>
-    </section>
+    </div>
 
-    <section class="section" id="gem-telemetry">
-      <div class="wrap">
-        <div class="section-head">
-          <h2>GEM: Three-Way Visual Telemetry for AI Hardware</h2>
-          <span class="section-meta">Balma &amp; Fitler (1986) -&gt; 2026 AI Hardware</span>
+    <div class="tab-panel" id="panel-downloads" role="tabpanel" aria-label="Downloads">
+      <section class="section" id="downloads">
+        <div class="wrap">
+          <div class="section-head">
+            <h2>Downloads</h2>
+            <span class="section-meta">Direct SHA-384 verified packages</span>
+          </div>
+          <div class="dl-list">
+            {chr(10).join(dl_cards)}
+          </div>
+          <div class="verify-bar">
+            <span>Verify files: <code>sha384sum -c SHA384SUMS.downloads.txt</code></span>
+            <a class="btn btn-muted" href="/downloads/SHA384SUMS.downloads.txt">SHA384SUMS.downloads.txt</a>
+          </div>
         </div>
-        <p class="prose-lead">Historically (1985), Digital Research marketed GEM as a portable graphical operating environment so one application could run across IBM PC (8086) and Atari ST (68000) hardware. Structurally, Balma &amp; Fitler (1986) describe an architecture already built as a complete visual telemetry bus. In 1985, the hardware underneath had no AI on it, so that telemetry only drove screen drivers, plotters, and desk accessories. Once the hardware carries local AI and connects to external AI, the exact same GEM layer becomes a three-way visual telemetry bus readable by us (humans), internal AI (local hardware), and external AI (remote models and peers).</p>
-        <pre class="arch-diagram" aria-label="GEM three-way visual telemetry architecture diagram">{esc(GEM_TELEMETRY_DIAGRAM)}</pre>
+      </section>
+    </div>
 
-        <h3 class="subhead">The 5 Primitives in Balma &amp; Fitler (1986) That Make GEM Visual Telemetry</h3>
-        <div class="primitive-list">
-          <article class="primitive-card">
-            <div class="primitive-head">
-              <h4 class="primitive-title">1. Mandatory State Mediation</h4>
-              <span class="primitive-cite">Ch. 1, p. 12</span>
-            </div>
-            <p class="primitive-body">GEM forbids applications from calling DOS console I/O directly. Balma &amp; Fitler state the reason explicitly: &quot;GEM needs complete control of these devices in order to consistently monitor and keep track of their internal state.&quot;</p>
-          </article>
-          <article class="primitive-card">
-            <div class="primitive-head">
-              <h4 class="primitive-title">2. Single-Choke-Point Event Collection</h4>
-              <span class="primitive-cite">Ch. 1 p. 19; Ch. 2 pp. 29-50</span>
-            </div>
-            <p class="primitive-body">Every keyboard press, mouse motion, button click, bounding-box entry or exit, timer tick, and window or menu action is funneled through one uniform collector, <code>evnt_multi()</code>, rather than scattered across hardware-specific loops.</p>
-          </article>
-          <article class="primitive-card primitive-card-wide">
-            <div class="primitive-head">
-              <h4 class="primitive-title">3. Built-In 6-Byte Binary Telemetry Recording &amp; Replay</h4>
-              <span class="primitive-cite">Ch. 2, pp. 107, 109-111</span>
-            </div>
-            <p class="primitive-body">GEM AES includes a built-in session telemetry recorder. <code>appl_trecord(ap_trmem, ap_trcount)</code> captures live interactions as compact 6-byte records (<code>WORD</code> type + <code>LONG</code> payload), and <code>appl_tplay()</code> feeds that recorded stream straight back into the environment at configurable speed:</p>
-            <ul class="primitive-records">
-              <li><code>0</code> = timer (elapsed milliseconds)</li>
-              <li><code>1</code> = mouse button (up/down state + click count)</li>
-              <li><code>2</code> = mouse coordinates (X, Y)</li>
-              <li><code>3</code> = keyboard (character + Shift/Ctrl/Alt state)</li>
-            </ul>
-          </article>
-          <article class="primitive-card">
-            <div class="primitive-head">
-              <h4 class="primitive-title">4. Structured Visual Semantics Instead of Raw Pixels</h4>
-              <span class="primitive-cite">Ch. 2 pp. 65-92; Ch. 3 &amp; Ch. 6</span>
-            </div>
-            <p class="primitive-body">On the UI side, menus, dialogs, icons, and fields live as explicit AES <code>OBJECT</code> trees (<code>.RSC</code> resource files) instead of opaque bitmaps. On the graphics side, VDI maps every visual onto a device-independent 15-bit coordinate grid (<code>0..32767</code> NDC space) and logs vector drawing commands to disk as <code>.GEM</code> Metafiles.</p>
-          </article>
-          <article class="primitive-card">
-            <div class="primitive-head">
-              <h4 class="primitive-title">5. Inter-Process Observation Pipe</h4>
-              <span class="primitive-cite">Ch. 2, pp. 107-111</span>
-            </div>
-            <p class="primitive-body">Co-resident processes (desk accessories in 1985; local or external AI agents today) discover active applications and exchange structured messages over AES pipes via <code>appl_find()</code>, <code>appl_read()</code>, and <code>appl_write()</code>.</p>
-          </article>
-        </div>
+    <div class="tab-panel" id="panel-history-of-gem" role="tabpanel" aria-label="History of GEM">
+      <section class="section" id="history-of-gem">
+        <div class="wrap">
+          <div class="section-head">
+            <h2>History of GEM</h2>
+            <span class="section-meta">Balma &amp; Fitler (1986) -&gt; 2026 AI Hardware</span>
+          </div>
+          <p class="prose-lead">Historically (1985), Digital Research marketed GEM as a portable graphical operating environment so one application could run across IBM PC (8086) and Atari ST (68000) hardware. Structurally, however, Balma &amp; Fitler (1986) describe an architecture already built as a complete visual telemetry layer. In 1985, the hardware underneath had no AI on it, so that telemetry only drove screen drivers, plotters, and desk accessories. Once the hardware itself carries local AI and connects to external AI, the exact same GEM layer becomes a three-way visual telemetry bus readable by us (humans), internal AI (local hardware), and external AI (remote models/peers).</p>
+          <pre class="arch-diagram" aria-label="GEM three-way visual telemetry architecture diagram">{esc(GEM_TELEMETRY_DIAGRAM)}</pre>
 
-        <h3 class="subhead">Why That Matters on AI Hardware Today (Three Consumers, One Stream)</h3>
-        <p class="prose-lead">Instead of burning vision tokens scraping lossy screenshots, collecting structured GEM-style visual telemetry feeds one canonical stream back into modern AI-enabled silicon for three distinct interpreters:</p>
-        <div class="consumer-grid">
-          {chr(10).join(consumer_cards)}
-        </div>
-      </div>
-    </section>
+          <h3 class="subhead">The Exact 1986 Primitives in Balma &amp; Fitler That Make It Visual Telemetry</h3>
+          <div class="primitive-list">
+            <article class="primitive-card">
+              <div class="primitive-head">
+                <h4 class="primitive-title">1. Mandatory State Mediation</h4>
+                <span class="primitive-cite">Ch. 1, p. 12</span>
+              </div>
+              <p class="primitive-body">GEM forbids applications from calling DOS console I/O directly. Balma &amp; Fitler state the reason explicitly: &quot;GEM needs complete control of these devices in order to consistently monitor and keep track of their internal state.&quot;</p>
+            </article>
+            <article class="primitive-card">
+              <div class="primitive-head">
+                <h4 class="primitive-title">2. Single-Choke-Point Event Collection</h4>
+                <span class="primitive-cite">Ch. 1 p. 19; Ch. 2 pp. 29-50</span>
+              </div>
+              <p class="primitive-body">Every keyboard press, mouse motion, button click, bounding-box entry/exit, timer tick, and window/menu action is funneled through one uniform event collector, <code>evnt_multi()</code>, rather than scattered across hardware-specific loops.</p>
+            </article>
+            <article class="primitive-card primitive-card-wide">
+              <div class="primitive-head">
+                <h4 class="primitive-title">3. Built-In Binary Telemetry Recording &amp; Replay</h4>
+                <span class="primitive-cite">Ch. 2, pp. 107, 109-111</span>
+              </div>
+              <p class="primitive-body">GEM AES literally includes a session telemetry recorder. <code>appl_trecord(ap_trmem, ap_trcount)</code> captures live user interactions as compact 6-byte records (<code>WORD</code> type + <code>LONG</code> payload), and <code>appl_tplay()</code> feeds that recorded stream right back into the environment at configurable speed:</p>
+              <ul class="primitive-records">
+                <li><code>0</code> = timer (elapsed milliseconds)</li>
+                <li><code>1</code> = mouse button (up/down state + click count)</li>
+                <li><code>2</code> = mouse coordinates (X, Y)</li>
+                <li><code>3</code> = keyboard (character + Shift/Ctrl/Alt state)</li>
+              </ul>
+            </article>
+            <article class="primitive-card">
+              <div class="primitive-head">
+                <h4 class="primitive-title">4. Structured Visual Semantics Instead of Raw Pixels</h4>
+                <span class="primitive-cite">Ch. 2 pp. 65-92; Ch. 3, Ch. 6 &amp; Appendix F</span>
+              </div>
+              <p class="primitive-body">Input/UI side: menus, dialogs, icons, and fields are stored as explicit AES <code>OBJECT</code> trees (<code>.RSC</code> resource files), not opaque bitmaps. Output/graphics side: VDI maps all visuals onto a device-independent 15-bit coordinate grid (<code>0..32767</code> NDC space) and can log every vector drawing command to disk as a <code>.GEM</code> Metafile.</p>
+            </article>
+            <article class="primitive-card">
+              <div class="primitive-head">
+                <h4 class="primitive-title">5. Inter-Process Observation Pipe</h4>
+                <span class="primitive-cite">Ch. 2, pp. 107-111</span>
+              </div>
+              <p class="primitive-body">Co-resident processes (desk accessories in 1985; local or external AI agents today) can discover active apps and exchange structured messages over AES pipes via <code>appl_find()</code>, <code>appl_read()</code>, and <code>appl_write()</code>.</p>
+            </article>
+          </div>
 
-    <section class="section" id="research-data">
-      <div class="wrap">
-        <div class="section-head">
-          <h2>Research Data &amp; Empirical Results</h2>
-          <span class="section-meta">Entries 001-038 &middot; F1-F41 Counterexamples</span>
+          <h3 class="subhead">Why That Matters on AI Hardware Today (Three Consumers, One Stream)</h3>
+          <p class="prose-lead">Instead of burning vision tokens scraping lossy screenshots, collecting structured GEM-style visual telemetry feeds one canonical stream back into modern AI-enabled silicon for three distinct interpreters:</p>
+          <div class="consumer-grid">
+            {chr(10).join(consumer_cards)}
+          </div>
         </div>
-        <div class="stat-grid">
-          {chr(10).join(stat_cards)}
-        </div>
-        <div class="data-table-wrap">
-          <table class="data-table">
-            <thead>
-              <tr>
-                <th scope="col">Study</th>
-                <th scope="col">Verified Empirical Result</th>
-                <th scope="col">Honest Limit &amp; Counterexamples</th>
-              </tr>
-            </thead>
-            <tbody>
-              {chr(10).join(finding_rows)}
-            </tbody>
-          </table>
-        </div>
-        <h3 class="subhead">Open-Source Research Data &amp; Proof Repositories</h3>
-        <div class="compact-grid">
-          {chr(10).join(repo_cards)}
-        </div>
-      </div>
-    </section>
+      </section>
+    </div>
 
-    <section class="section" id="datasets-models">
-      <div class="wrap">
-        <div class="section-head">
-          <h2>Hugging Face Datasets, Open Models &amp; Papers</h2>
-          <span class="section-meta">9 datasets &middot; 4 checkpoints &middot; 48 papers</span>
+    <div class="tab-panel" id="panel-research-data" role="tabpanel" aria-label="Research Data">
+      <section class="section" id="research-data">
+        <div class="wrap">
+          <div class="section-head">
+            <h2>Research Data &amp; Empirical Results</h2>
+            <span class="section-meta">Entries 001-038 &middot; F1-F41 Counterexamples</span>
+          </div>
+          <div class="stat-grid">
+            {chr(10).join(stat_cards)}
+          </div>
+          <div class="data-table-wrap">
+            <table class="data-table">
+              <thead>
+                <tr>
+                  <th scope="col">Study</th>
+                  <th scope="col">Verified Empirical Result</th>
+                  <th scope="col">Honest Limit &amp; Counterexamples</th>
+                </tr>
+              </thead>
+              <tbody>
+                {chr(10).join(finding_rows)}
+              </tbody>
+            </table>
+          </div>
+          <h3 class="subhead">Open-Source Research Data &amp; Proof Repositories</h3>
+          <div class="compact-grid">
+            {chr(10).join(repo_cards)}
+          </div>
         </div>
-        <h3 class="subhead">Public Datasets on Hugging Face (Frontal-Lobe)</h3>
-        <div class="compact-grid">
-          {chr(10).join(ds_cards)}
+      </section>
+
+      <section class="section" id="datasets-models">
+        <div class="wrap">
+          <div class="section-head">
+            <h2>Hugging Face Datasets, Open Models &amp; Papers</h2>
+            <span class="section-meta">9 datasets &middot; 4 checkpoints &middot; 48 papers</span>
+          </div>
+          <h3 class="subhead">Public Datasets on Hugging Face (Frontal-Lobe)</h3>
+          <div class="compact-grid">
+            {chr(10).join(ds_cards)}
+          </div>
+          <h3 class="subhead">Papers Archive &amp; Open-Weight Models</h3>
+          <div class="compact-grid">
+            {chr(10).join(pub_cards)}
+          </div>
         </div>
-        <h3 class="subhead">Papers Archive &amp; Open-Weight Models</h3>
-        <div class="compact-grid">
-          {chr(10).join(pub_cards)}
-        </div>
-      </div>
-    </section>
+      </section>
+    </div>
 
     <section class="section" id="links">
       <div class="wrap">

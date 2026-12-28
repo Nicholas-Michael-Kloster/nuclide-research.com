@@ -118,17 +118,100 @@ a:focus-visible {
   gap: 20px;
 }
 
-.top-nav a {
+.top-nav a,
+.top-nav .tab-nav-btn {
   font-size: 0.9rem;
   color: var(--ink-secondary);
   padding: 6px 0;
   border-bottom: 2px solid transparent;
+  cursor: pointer;
+  user-select: none;
   transition: color 0.15s ease, border-color 0.15s ease;
 }
 
-.top-nav a:hover {
+.top-nav a:hover,
+.top-nav .tab-nav-btn:hover {
   color: var(--ink);
   border-bottom-color: var(--maroon-border);
+}
+
+/* Pure-CSS Zero-JS Tab System (Strict CSP script-src 'none') */
+.tab-radio {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  padding: 0;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+.tab-bar-wrap {
+  border-bottom: 1px solid var(--border);
+  background-color: var(--surface);
+}
+
+.tab-bar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  padding: 14px 0;
+}
+
+.tab-pill {
+  display: inline-flex;
+  align-items: center;
+  min-height: 38px;
+  padding: 7px 16px;
+  border-radius: 5px;
+  font-size: 0.88rem;
+  font-weight: 600;
+  color: var(--ink-secondary);
+  background-color: var(--bg);
+  border: 1px solid var(--border-strong);
+  cursor: pointer;
+  user-select: none;
+  transition: background-color 0.15s ease, border-color 0.15s ease, color 0.15s ease;
+}
+
+.tab-pill:hover {
+  background-color: var(--maroon-tint);
+  border-color: var(--maroon-border);
+  color: var(--ink);
+}
+
+.tab-panel {
+  display: none;
+}
+
+#tab-downloads:checked ~ main #panel-downloads,
+#tab-history-of-gem:checked ~ main #panel-history-of-gem,
+#tab-research-data:checked ~ main #panel-research-data {
+  display: block;
+}
+
+#tab-downloads:checked ~ .site-header label[for="tab-downloads"],
+#tab-history-of-gem:checked ~ .site-header label[for="tab-history-of-gem"],
+#tab-research-data:checked ~ .site-header label[for="tab-research-data"] {
+  color: var(--ink);
+  border-bottom-color: var(--maroon-border);
+}
+
+#tab-downloads:checked ~ main label[for="tab-downloads"],
+#tab-history-of-gem:checked ~ main label[for="tab-history-of-gem"],
+#tab-research-data:checked ~ main label[for="tab-research-data"] {
+  background-color: var(--maroon);
+  border-color: var(--maroon-border);
+  color: var(--maroon-ink);
+}
+
+#tab-downloads:focus-visible ~ main label[for="tab-downloads"],
+#tab-history-of-gem:focus-visible ~ main label[for="tab-history-of-gem"],
+#tab-research-data:focus-visible ~ main label[for="tab-research-data"] {
+  outline: 2px solid var(--maroon-border);
+  outline-offset: 2px;
 }
 
 /* Hero */

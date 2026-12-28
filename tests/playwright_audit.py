@@ -47,6 +47,22 @@ def main() -> int:
                 if bg != "rgb(17, 17, 19)":
                     errors.append(f"{name} unexpected body bg: {bg}")
                 page.screenshot(path=f"/tmp/nuclide_maroon_{name}.png", full_page=(name == "desktop"))
+
+                # Verify zero-JS tab switching for History of GEM and Research Data
+                page.locator('.tab-bar label[for="tab-history-of-gem"]').click()
+                if not page.locator("#panel-history-of-gem").is_visible():
+                    errors.append(f"{name} History of GEM panel did not become visible on tab click")
+                if page.evaluate("() => document.documentElement.scrollWidth > window.innerWidth + 1"):
+                    errors.append(f"{name} horizontal overflow on History of GEM tab")
+                if name == "desktop":
+                    page.screenshot(path="/tmp/nuclide_history_of_gem_desktop.png", full_page=True)
+
+                page.locator('.tab-bar label[for="tab-research-data"]').click()
+                if not page.locator("#panel-research-data").is_visible():
+                    errors.append(f"{name} Research Data panel did not become visible on tab click")
+                if page.evaluate("() => document.documentElement.scrollWidth > window.innerWidth + 1"):
+                    errors.append(f"{name} horizontal overflow on Research Data tab")
+
                 page.close()
             browser.close()
     finally:

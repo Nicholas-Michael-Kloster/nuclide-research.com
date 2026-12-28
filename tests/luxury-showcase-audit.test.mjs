@@ -53,6 +53,8 @@ test("all HTML pages exist, enforce strict CSP, zero em dashes, zero paywall or 
     assert.ok(html.includes("appl_trecord("), `${rel} missing appl_trecord() primitive`);
     assert.ok(html.includes("Internal AI (Local Hardware)"), `${rel} missing Internal AI consumer`);
     assert.ok(html.includes("External AI (Remote / Peer Models)"), `${rel} missing External AI consumer`);
+    assert.ok(html.includes('for="tab-history-of-gem">History of GEM</label>'), `${rel} missing History of GEM tab`);
+    assert.ok(html.includes('id="panel-history-of-gem"'), `${rel} missing History of GEM tabpanel`);
     assert.ok(!html.includes("footer-scope"), `${rel} should not render visible raw key=value footer scope`);
   }
 });
