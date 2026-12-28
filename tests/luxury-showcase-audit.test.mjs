@@ -48,13 +48,8 @@ test("all HTML pages exist, enforce strict CSP, zero em dashes, zero paywall or 
     assert.ok(html.includes("@creative.intel"), `${rel} missing @creative.intel label`);
     assert.ok(html.includes("operational-metacognition-evals"), `${rel} missing HF dataset`);
     assert.ok(html.includes("nuclide-ptq-quantization-safety-cliff"), `${rel} missing PTQ HF dataset`);
-    assert.ok(html.includes("Balma &amp; Fitler"), `${rel} missing Balma & Fitler GEM visual telemetry reference`);
-    assert.ok(html.includes("evnt_multi()"), `${rel} missing evnt_multi() primitive`);
-    assert.ok(html.includes("appl_trecord("), `${rel} missing appl_trecord() primitive`);
-    assert.ok(html.includes("Internal AI (Local Hardware)"), `${rel} missing Internal AI consumer`);
-    assert.ok(html.includes("External AI (Remote / Peer Models)"), `${rel} missing External AI consumer`);
-    assert.ok(html.includes('for="tab-history-of-gem">History of GEM</label>'), `${rel} missing History of GEM tab`);
-    assert.ok(html.includes('id="panel-history-of-gem"'), `${rel} missing History of GEM tabpanel`);
+    assert.ok(!html.includes("History of GEM"), `${rel} should not include removed History of GEM block`);
+    assert.ok(!html.includes("Balma &amp; Fitler"), `${rel} should not include removed Balma & Fitler block`);
     assert.ok(!html.includes("footer-scope"), `${rel} should not render visible raw key=value footer scope`);
   }
 });

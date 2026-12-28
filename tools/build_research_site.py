@@ -1,14 +1,13 @@
 #!/usr/bin/env python3
 """Static site builder for Nuclide Research (www.nuclide-research.com).
 
-Generates one dark maroon and gray front-page download and research data portal:
-  - Plain-English GEM three-way visual telemetry architecture (Balma & Fitler, 1986 -> 2026)
+Generates one clean dark maroon and gray front-page download and research data portal:
   - Direct downloads hosted at /downloads/<file> via Cloudflare Worker Assets
   - Sealed empirical research data, findings, counterexamples, and 9 Hugging Face datasets
   - Verified channels: GitHub, Hugging Face, X (@nicholasplus), and TikTok (@creative.intel)
   - Zero external CDNs, strict CSP (zero inline style/script/on*=), zero U+2014 em dashes
   - Matching dark maroon and gray favicons and 1200x630 Open Graph social share cards
-  - All 7 non-clinical constitutional invariants preserved in metadata and footer
+  - All 7 non-clinical constitutional invariants preserved in machine-readable metadata
 """
 
 from __future__ import annotations
@@ -64,49 +63,6 @@ AI_CRAWLER_AGENTS = (
     "Applebot-Extended",
 )
 
-GEM_TELEMETRY_DIAGRAM = """                       HUMAN OPERATOR ("US")
-                  [visual perception, clicks, keys]
-                                |   ^
-                                v   |
-+-----------------------------------------------------------------------------+
-|                                    GEM                                      |
-|                                                                             |
-|  1. Total I/O Capture     : No direct DOS console bypass (Ch. 1, p. 12)     |
-|  2. Unified Event Funnel  : evnt_multi() mouse/key/rect/timer/msg (p. 19)   |
-|  3. 6-Byte Event Stream   : appl_trecord() / appl_tplay() (pp. 109-111)     |
-|  4. Structured Visuals    : AES OBJECT trees + VDI 15-bit NDC / .GEM files  |
-|  5. Process Message Pipe  : appl_find() / appl_read() / appl_write() (p.107)|
-+---------------------------------+-------------------------------------------+
-                                  |  structured visual & event telemetry
-                                  |  (guarded by pre(state) + taint tags)
-                                  v
-+-----------------------------------------------------------------------------+
-|                    AI-ENABLED HARDWARE SUBSTRATE (2026)                     |
-|                                                                             |
-|  [Internal AI (Local)]     [External AI (Remote)]      [Human ("US")]       |
-|  - On-device models/NPUs   - Frontier APIs / peers     - Live visual UI     |
-|  - Zero-pixel state read   - Cross-family auditing     - Reproducible plots |
-|  - Loopback/air-gapped     - Shared trace schema       - SHA-384 provenance |
-+-----------------------------------------------------------------------------+"""
-
-GEM_CONSUMERS: list[dict[str, str]] = [
-    {
-        "tag": "Consumer 1 · On Screen",
-        "title": 'Us (Humans)',
-        "desc": "Direct visual clarity on screen plus auditable, replayable interaction traces, vector figures, and SHA-384 provenance.",
-    },
-    {
-        "tag": "Consumer 2 · Local Silicon",
-        "title": "Internal AI (Local Hardware)",
-        "desc": "Reads compact zero-pixel object trees, 6-byte event streams, and drawing primitives directly on local CPU, GPU, or NPU hardware with low latency and zero cloud egress.",
-    },
-    {
-        "tag": "Consumer 3 · Peer Verification",
-        "title": "External AI (Remote / Peer Models)",
-        "desc": "Consumes the exact same structured telemetry schema for cross-family verification, disagreement detection, or remote analysis without guessing from lossy screenshots.",
-    },
-]
-
 # Official handles and channels
 CHANNEL_LINKS: list[dict[str, str]] = [
     {
@@ -124,13 +80,13 @@ CHANNEL_LINKS: list[dict[str, str]] = [
     {
         "platform": "X",
         "handle": "@nicholasplus",
-        "desc": "Research announcements, benchmark releases, and hardware-isolated AI engineering logs.",
+        "desc": "Research announcements, benchmark releases, and open-source engineering updates.",
         "url": X_URL,
     },
     {
         "platform": "TikTok",
         "handle": "@creative.intel",
-        "desc": "Short-form hardware builds, local AI demonstrations, and live visual telemetry walkthroughs.",
+        "desc": "Short-form hardware builds, local AI demonstrations, and live diagnostics.",
         "url": TIKTOK_URL,
     },
 ]
@@ -140,7 +96,7 @@ DOWNLOAD_SECTIONS: list[dict[str, Any]] = [
     {
         "name": "GEM",
         "version": "v2.8.0",
-        "desc": "Three-way visual telemetry environment and open-source AI desktop workbench for humans, local AI, and external peer models, with SHA-384 traces and model safety checks.",
+        "desc": "Open-source local AI workbench and model evaluation tools for Linux, macOS, and Python.",
         "files": [
             ("Linux (.deb)", "llm-research-dashboard_2.8.0_all.deb"),
             ("macOS (.dmg)", "GEM-LLM-Research-Dashboard-macOS-Universal.dmg"),
@@ -417,7 +373,7 @@ def build_json_ld(today: str) -> str:
                 "@id": f"{CANON_WWW}/#website",
                 "url": f"{CANON_WWW}/",
                 "name": "Nuclide Research",
-                "description": "GEM three-way visual telemetry for AI hardware (humans, local AI, and external AI), open-source downloads, 9 Hugging Face datasets, 4 open models, and 48 papers.",
+                "description": "Open-source GEM downloads, sealed research data, 9 Hugging Face datasets, 4 open models, and 48 papers from Nuclide Research.",
                 "publisher": {"@id": f"{CANON_WWW}/#organization"},
                 "dateModified": today,
             },
@@ -466,15 +422,6 @@ def render_page(rel_css: str, rel_root: str, canonical: str, today: str) -> str:
             f'  <div class="dl-actions">{"".join(btns)}</div>\n'
             "</article>"
         )
-
-    consumer_cards = [
-        '<article class="consumer-card">\n'
-        f'  <span class="consumer-tag">{esc(c["tag"])}</span>\n'
-        f'  <h4 class="consumer-title">{esc(c["title"])}</h4>\n'
-        f'  <p class="consumer-desc">{esc(c["desc"])}</p>\n'
-        "</article>"
-        for c in GEM_CONSUMERS
-    ]
 
     stat_cards = [
         '<div class="stat-card">\n'
@@ -555,8 +502,8 @@ def render_page(rel_css: str, rel_root: str, canonical: str, today: str) -> str:
   <meta name="referrer" content="strict-origin-when-cross-origin">
   <meta name="theme-color" content="#111113">
   <meta name="zoe-constitutional" content="{esc(CONSTITUTIONAL_META)}">
-  <title>Nuclide Research · GEM Visual Telemetry &amp; Open Research Data</title>
-  <meta name="description" content="GEM three-way visual telemetry for AI hardware (humans, local AI, and external AI), open-source downloads, sealed research data, 9 Hugging Face datasets, 4 open models, and 48 papers.">
+  <title>Nuclide Research · Open Downloads &amp; Research Data</title>
+  <meta name="description" content="Open-source GEM downloads, sealed empirical research data, 9 Hugging Face datasets, 4 open models, and 48 technical papers from Nuclide Research.">
   <link rel="canonical" href="{esc(canonical)}">
   <link rel="alternate" type="text/markdown" title="Nuclide Research llms.txt" href="{CANON_WWW}/llms.txt">
   <link rel="manifest" href="{esc(rel_root)}site.webmanifest">
@@ -567,31 +514,27 @@ def render_page(rel_css: str, rel_root: str, canonical: str, today: str) -> str:
   <meta property="og:site_name" content="Nuclide Research">
   <meta property="og:type" content="website">
   <meta property="og:url" content="{esc(canonical)}">
-  <meta property="og:title" content="Nuclide Research · GEM: Three-Way Visual Telemetry for AI Hardware">
-  <meta property="og:description" content="One structured visual telemetry stream readable by humans, local AI, and external AI (Balma &amp; Fitler 1986 -> 2026), plus 48 papers, 76 proofs, and 9 Hugging Face datasets.">
+  <meta property="og:title" content="Nuclide Research · Open Downloads &amp; Research Data">
+  <meta property="og:description" content="Open-source GEM downloads, 115 sealed evidence files, 76 SymPy proofs, 9 Hugging Face datasets, 4 open models, and 48 papers.">
   <meta property="og:image" content="{CANON_WWW}/og-image-1200x630.png">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:site" content="@nicholasplus">
-  <meta name="twitter:title" content="Nuclide Research · GEM: Three-Way Visual Telemetry for AI Hardware">
-  <meta name="twitter:description" content="One structured visual telemetry stream readable by humans, local AI, and external AI, plus open-source downloads, 9 Hugging Face datasets, and 48 papers.">
+  <meta name="twitter:title" content="Nuclide Research · Open Downloads &amp; Research Data">
+  <meta name="twitter:description" content="Open-source GEM downloads, sealed research data, 9 Hugging Face datasets, 4 open models, and 48 papers.">
   <meta name="twitter:image" content="{CANON_WWW}/og-image-1200x630.png">
   <link rel="stylesheet" href="{esc(rel_css)}">
   <script type="application/ld+json">{json_ld}</script>
 </head>
 <body>
-  <input class="tab-radio" type="radio" name="nuclide-tab" id="tab-downloads" checked>
-  <input class="tab-radio" type="radio" name="nuclide-tab" id="tab-history-of-gem">
-  <input class="tab-radio" type="radio" name="nuclide-tab" id="tab-research-data">
-
   <header class="site-header">
     <div class="wrap header-inner">
       <a class="brand" href="/">Nuclide Research</a>
       <nav class="top-nav" aria-label="Primary navigation">
-        <label class="tab-nav-btn" for="tab-downloads">Downloads</label>
-        <label class="tab-nav-btn" for="tab-history-of-gem">History of GEM</label>
-        <label class="tab-nav-btn" for="tab-research-data">Research Data</label>
+        <a href="#downloads">Downloads</a>
+        <a href="#research-data">Research Data</a>
+        <a href="#datasets-models">Datasets &amp; Models</a>
         <a href="#links">Links</a>
       </nav>
     </div>
@@ -602,153 +545,75 @@ def render_page(rel_css: str, rel_root: str, canonical: str, today: str) -> str:
       <div class="wrap">
         <div class="hero-rule" aria-hidden="true"></div>
         <h1>Nuclide Research</h1>
-        <p class="hero-sub">GEM turns the 1985 Digital Research graphical layer into a three-way visual telemetry bus for AI-enabled hardware, readable by humans, local AI, and external AI, paired with open downloads, sealed research data, and 48 technical papers.</p>
+        <p class="hero-sub">Open-source GEM downloads, sealed research data, Hugging Face datasets and models, and 48 technical papers.</p>
         <div class="handle-bar" aria-label="Official Nuclide Research handles">
           {chr(10).join(handle_pills)}
         </div>
       </div>
     </section>
 
-    <div class="tab-bar-wrap">
+    <section class="section" id="downloads">
       <div class="wrap">
-        <div class="tab-bar" role="tablist" aria-label="Site tabs">
-          <label class="tab-pill" for="tab-downloads">Downloads</label>
-          <label class="tab-pill" for="tab-history-of-gem">History of GEM</label>
-          <label class="tab-pill" for="tab-research-data">Research Data</label>
+        <div class="section-head">
+          <h2>Downloads</h2>
+          <span class="section-meta">Direct SHA-384 verified packages</span>
+        </div>
+        <div class="dl-list">
+          {chr(10).join(dl_cards)}
+        </div>
+        <div class="verify-bar">
+          <span>Verify files: <code>sha384sum -c SHA384SUMS.downloads.txt</code></span>
+          <a class="btn btn-muted" href="/downloads/SHA384SUMS.downloads.txt">SHA384SUMS.downloads.txt</a>
         </div>
       </div>
-    </div>
+    </section>
 
-    <div class="tab-panel" id="panel-downloads" role="tabpanel" aria-label="Downloads">
-      <section class="section" id="downloads">
-        <div class="wrap">
-          <div class="section-head">
-            <h2>Downloads</h2>
-            <span class="section-meta">Direct SHA-384 verified packages</span>
-          </div>
-          <div class="dl-list">
-            {chr(10).join(dl_cards)}
-          </div>
-          <div class="verify-bar">
-            <span>Verify files: <code>sha384sum -c SHA384SUMS.downloads.txt</code></span>
-            <a class="btn btn-muted" href="/downloads/SHA384SUMS.downloads.txt">SHA384SUMS.downloads.txt</a>
-          </div>
+    <section class="section" id="research-data">
+      <div class="wrap">
+        <div class="section-head">
+          <h2>Research Data &amp; Empirical Results</h2>
+          <span class="section-meta">Entries 001-038 &middot; F1-F41 Counterexamples</span>
         </div>
-      </section>
-    </div>
-
-    <div class="tab-panel" id="panel-history-of-gem" role="tabpanel" aria-label="History of GEM">
-      <section class="section" id="history-of-gem">
-        <div class="wrap">
-          <div class="section-head">
-            <h2>History of GEM</h2>
-            <span class="section-meta">Balma &amp; Fitler (1986) -&gt; 2026 AI Hardware</span>
-          </div>
-          <p class="prose-lead">Historically (1985), Digital Research marketed GEM as a portable graphical operating environment so one application could run across IBM PC (8086) and Atari ST (68000) hardware. Structurally, however, Balma &amp; Fitler (1986) describe an architecture already built as a complete visual telemetry layer. In 1985, the hardware underneath had no AI on it, so that telemetry only drove screen drivers, plotters, and desk accessories. Once the hardware itself carries local AI and connects to external AI, the exact same GEM layer becomes a three-way visual telemetry bus readable by us (humans), internal AI (local hardware), and external AI (remote models/peers).</p>
-          <pre class="arch-diagram" aria-label="GEM three-way visual telemetry architecture diagram">{esc(GEM_TELEMETRY_DIAGRAM)}</pre>
-
-          <h3 class="subhead">The Exact 1986 Primitives in Balma &amp; Fitler That Make It Visual Telemetry</h3>
-          <div class="primitive-list">
-            <article class="primitive-card">
-              <div class="primitive-head">
-                <h4 class="primitive-title">1. Mandatory State Mediation</h4>
-                <span class="primitive-cite">Ch. 1, p. 12</span>
-              </div>
-              <p class="primitive-body">GEM forbids applications from calling DOS console I/O directly. Balma &amp; Fitler state the reason explicitly: &quot;GEM needs complete control of these devices in order to consistently monitor and keep track of their internal state.&quot;</p>
-            </article>
-            <article class="primitive-card">
-              <div class="primitive-head">
-                <h4 class="primitive-title">2. Single-Choke-Point Event Collection</h4>
-                <span class="primitive-cite">Ch. 1 p. 19; Ch. 2 pp. 29-50</span>
-              </div>
-              <p class="primitive-body">Every keyboard press, mouse motion, button click, bounding-box entry/exit, timer tick, and window/menu action is funneled through one uniform event collector, <code>evnt_multi()</code>, rather than scattered across hardware-specific loops.</p>
-            </article>
-            <article class="primitive-card primitive-card-wide">
-              <div class="primitive-head">
-                <h4 class="primitive-title">3. Built-In Binary Telemetry Recording &amp; Replay</h4>
-                <span class="primitive-cite">Ch. 2, pp. 107, 109-111</span>
-              </div>
-              <p class="primitive-body">GEM AES literally includes a session telemetry recorder. <code>appl_trecord(ap_trmem, ap_trcount)</code> captures live user interactions as compact 6-byte records (<code>WORD</code> type + <code>LONG</code> payload), and <code>appl_tplay()</code> feeds that recorded stream right back into the environment at configurable speed:</p>
-              <ul class="primitive-records">
-                <li><code>0</code> = timer (elapsed milliseconds)</li>
-                <li><code>1</code> = mouse button (up/down state + click count)</li>
-                <li><code>2</code> = mouse coordinates (X, Y)</li>
-                <li><code>3</code> = keyboard (character + Shift/Ctrl/Alt state)</li>
-              </ul>
-            </article>
-            <article class="primitive-card">
-              <div class="primitive-head">
-                <h4 class="primitive-title">4. Structured Visual Semantics Instead of Raw Pixels</h4>
-                <span class="primitive-cite">Ch. 2 pp. 65-92; Ch. 3, Ch. 6 &amp; Appendix F</span>
-              </div>
-              <p class="primitive-body">Input/UI side: menus, dialogs, icons, and fields are stored as explicit AES <code>OBJECT</code> trees (<code>.RSC</code> resource files), not opaque bitmaps. Output/graphics side: VDI maps all visuals onto a device-independent 15-bit coordinate grid (<code>0..32767</code> NDC space) and can log every vector drawing command to disk as a <code>.GEM</code> Metafile.</p>
-            </article>
-            <article class="primitive-card">
-              <div class="primitive-head">
-                <h4 class="primitive-title">5. Inter-Process Observation Pipe</h4>
-                <span class="primitive-cite">Ch. 2, pp. 107-111</span>
-              </div>
-              <p class="primitive-body">Co-resident processes (desk accessories in 1985; local or external AI agents today) can discover active apps and exchange structured messages over AES pipes via <code>appl_find()</code>, <code>appl_read()</code>, and <code>appl_write()</code>.</p>
-            </article>
-          </div>
-
-          <h3 class="subhead">Why That Matters on AI Hardware Today (Three Consumers, One Stream)</h3>
-          <p class="prose-lead">Instead of burning vision tokens scraping lossy screenshots, collecting structured GEM-style visual telemetry feeds one canonical stream back into modern AI-enabled silicon for three distinct interpreters:</p>
-          <div class="consumer-grid">
-            {chr(10).join(consumer_cards)}
-          </div>
+        <div class="stat-grid">
+          {chr(10).join(stat_cards)}
         </div>
-      </section>
-    </div>
-
-    <div class="tab-panel" id="panel-research-data" role="tabpanel" aria-label="Research Data">
-      <section class="section" id="research-data">
-        <div class="wrap">
-          <div class="section-head">
-            <h2>Research Data &amp; Empirical Results</h2>
-            <span class="section-meta">Entries 001-038 &middot; F1-F41 Counterexamples</span>
-          </div>
-          <div class="stat-grid">
-            {chr(10).join(stat_cards)}
-          </div>
-          <div class="data-table-wrap">
-            <table class="data-table">
-              <thead>
-                <tr>
-                  <th scope="col">Study</th>
-                  <th scope="col">Verified Empirical Result</th>
-                  <th scope="col">Honest Limit &amp; Counterexamples</th>
-                </tr>
-              </thead>
-              <tbody>
-                {chr(10).join(finding_rows)}
-              </tbody>
-            </table>
-          </div>
-          <h3 class="subhead">Open-Source Research Data &amp; Proof Repositories</h3>
-          <div class="compact-grid">
-            {chr(10).join(repo_cards)}
-          </div>
+        <div class="data-table-wrap">
+          <table class="data-table">
+            <thead>
+              <tr>
+                <th scope="col">Study</th>
+                <th scope="col">Verified Empirical Result</th>
+                <th scope="col">Honest Limit &amp; Counterexamples</th>
+              </tr>
+            </thead>
+            <tbody>
+              {chr(10).join(finding_rows)}
+            </tbody>
+          </table>
         </div>
-      </section>
-
-      <section class="section" id="datasets-models">
-        <div class="wrap">
-          <div class="section-head">
-            <h2>Hugging Face Datasets, Open Models &amp; Papers</h2>
-            <span class="section-meta">9 datasets &middot; 4 checkpoints &middot; 48 papers</span>
-          </div>
-          <h3 class="subhead">Public Datasets on Hugging Face (Frontal-Lobe)</h3>
-          <div class="compact-grid">
-            {chr(10).join(ds_cards)}
-          </div>
-          <h3 class="subhead">Papers Archive &amp; Open-Weight Models</h3>
-          <div class="compact-grid">
-            {chr(10).join(pub_cards)}
-          </div>
+        <h3 class="subhead">Open-Source Research Data &amp; Proof Repositories</h3>
+        <div class="compact-grid">
+          {chr(10).join(repo_cards)}
         </div>
-      </section>
-    </div>
+      </div>
+    </section>
+
+    <section class="section" id="datasets-models">
+      <div class="wrap">
+        <div class="section-head">
+          <h2>Hugging Face Datasets, Open Models &amp; Papers</h2>
+          <span class="section-meta">9 datasets &middot; 4 checkpoints &middot; 48 papers</span>
+        </div>
+        <h3 class="subhead">Public Datasets on Hugging Face (Frontal-Lobe)</h3>
+        <div class="compact-grid">
+          {chr(10).join(ds_cards)}
+        </div>
+        <h3 class="subhead">Papers Archive &amp; Open-Weight Models</h3>
+        <div class="compact-grid">
+          {chr(10).join(pub_cards)}
+        </div>
+      </div>
+    </section>
 
     <section class="section" id="links">
       <div class="wrap">
@@ -847,11 +712,9 @@ def render_brand_assets() -> None:
     def build_social_card(eyebrow: str, headline: str, subline: str, cols: list[tuple[str, str, str]]) -> Image.Image:
         card = Image.new("RGB", (1200, 630), (17, 17, 19))
         draw = ImageDraw.Draw(card)
-        # Top maroon accent stripe + rule
         draw.rectangle([0, 0, 1200, 8], fill=(140, 35, 56))
         draw.rectangle([68, 52, 148, 59], fill=(140, 35, 56))
 
-        # Top-right compact 3-bar emblem (strictly clear of headline & subtitle)
         ex = 1060
         ey = 44
         draw.rounded_rectangle([ex, ey, ex + 72, ey + 72], radius=15, fill=(24, 24, 27), outline=(48, 48, 54), width=2)
@@ -863,7 +726,6 @@ def render_brand_assets() -> None:
         draw.text((68, 118), headline, fill=(236, 236, 239), font=f_title)
         draw.text((68, 186), subline, fill=(181, 181, 190), font=f_sub)
 
-        # 3 balanced consumer / pillar cards across the center (total width 1064px -> 3 x 340 + 2 x 22)
         cy0, cy1 = 250, 442
         cw = 340
         cgap = 22
@@ -874,7 +736,6 @@ def render_brand_assets() -> None:
             draw.rectangle([cx0 + 18, cy0, cx1 - 18, cy0 + 4], fill=(140, 35, 56))
             draw.text((cx0 + 22, cy0 + 22), tag, fill=(196, 140, 152), font=f_meta)
             draw.text((cx0 + 22, cy0 + 54), title, fill=(236, 236, 239), font=f_card_h)
-            # Wrap short description lines cleanly inside card
             words = desc.split()
             lines: list[str] = []
             cur = ""
@@ -890,7 +751,6 @@ def render_brand_assets() -> None:
             for li, ln in enumerate(lines[:3]):
                 draw.text((cx0 + 22, cy0 + 94 + li * 26), ln, fill=(165, 165, 176), font=f_card_b)
 
-        # Bottom handles + stats bar
         draw.rounded_rectangle([68, 480, 1132, 574], radius=10, fill=(34, 16, 21), outline=(140, 35, 56), width=2)
         draw.text(
             (92, 498),
@@ -907,29 +767,18 @@ def render_brand_assets() -> None:
         return card
 
     home_card = build_social_card(
-        "NUCLIDE RESEARCH  ·  BALMA & FITLER (1986) -> 2026 AI HARDWARE",
-        "GEM: Three-Way Visual Telemetry",
-        "One structured UI & event stream readable by humans, local AI, and external AI.",
+        "NUCLIDE RESEARCH  ·  OPEN-SOURCE AI SOFTWARE & RESEARCH DATA",
+        "Nuclide Research",
+        "Open GEM downloads, 115 sealed evidence files, 9 HF datasets, and 48 papers.",
         [
-            ("01 · HUMAN", "Us (Humans)", "Live visual UI, replayable 6-byte event traces, vector plots, and SHA-384 receipts."),
-            ("02 · LOCAL", "Internal AI", "Zero-pixel AES object trees and VDI primitives on local CPU, GPU, or NPU silicon."),
-            ("03 · PEERS", "External AI", "Shared telemetry schema for cross-family auditing without lossy screenshots."),
+            ("01 · SOFTWARE", "GEM v2.8.0", "Open-source desktop workbench and model tools for Linux, macOS, and Python."),
+            ("02 · DATA", "9 HF Datasets", "Sealed telemetry, PTQ cliffs, backdoor vetting, EdgeAI ONNX, and benchmarks."),
+            ("03 · PROOFS", "48 Papers · 76 Proofs", "Open-access manuscripts, F1-F41 counterexamples, and 4 GGUF checkpoints."),
         ],
     )
     home_card.save(REPO_ROOT / "og-image-1200x630.png", format="PNG", optimize=True)
     home_card.save(REPO_ROOT / "og-gem-1200x630.png", format="PNG", optimize=True)
-
-    research_card = build_social_card(
-        "NUCLIDE RESEARCH  ·  OPEN EMPIRICAL DATA & FORMAL PROOFS",
-        "Sealed Research Data & Datasets",
-        "48 papers, 76 SymPy proofs, 115 evidence files, and 9 Hugging Face datasets.",
-        [
-            ("01 · DATA", "9 HF Datasets", "Telemetry, PTQ cliffs, backdoor vetting, EdgeAI ONNX, and preemption traces."),
-            ("02 · PROOFS", "76 SymPy Proofs", "Zero-residual bounds, F1-F41 counterexamples, and offline reproduce_results.py."),
-            ("03 · MODELS", "Open Weights", "4 GGUF checkpoints on Frontal-Lobe plus signed Apache-2.0 F16 LoRA packs."),
-        ],
-    )
-    research_card.save(REPO_ROOT / "og-research-1200x630.png", format="PNG", optimize=True)
+    home_card.save(REPO_ROOT / "og-research-1200x630.png", format="PNG", optimize=True)
 
 
 def write_discovery_files(today: str) -> None:
@@ -965,7 +814,7 @@ def write_discovery_files(today: str) -> None:
     llms_lines = [
         "# Nuclide Research",
         "",
-        "> GEM turns the 1985 Digital Research graphical layer (Balma & Fitler, 1986) into a three-way visual telemetry bus for AI-enabled hardware, readable by humans, local AI, and external AI. Paired with open downloads, 115 sealed evidence files, 76 SymPy proofs, 9 Hugging Face datasets, 4 open models, and 48 papers.",
+        "> Open-source GEM downloads, sealed empirical research data, 9 Hugging Face datasets, 4 open models, 76 SymPy proofs, and 48 technical papers.",
         "",
         "## Official Handles & Portals",
         f"- Website: {CANON_WWW}/",
@@ -975,13 +824,6 @@ def write_discovery_files(today: str) -> None:
         f"- TikTok: {TIKTOK_URL} (@creative.intel)",
         f"- Publications Library (48 Papers): {PAPERS_HUB}/",
         f"- SHA-384 Checksums: {CANON_WWW}/downloads/SHA384SUMS.downloads.txt",
-        "",
-        "## GEM Three-Way Visual Telemetry Primitives (Balma & Fitler, 1986)",
-        "- 1. Mandatory State Mediation (Ch. 1, p. 12): No direct DOS console bypass so GEM tracks consistent internal state.",
-        "- 2. Unified Event Funnel (evnt_multi(), Ch. 1 p. 19; Ch. 2 pp. 29-50): Mouse, keyboard, bounding-box, timer, and window/menu events in one collector.",
-        "- 3. Built-In 6-Byte Telemetry Stream (appl_trecord() / appl_tplay(), Ch. 2 pp. 107, 109-111): WORD type + LONG payload (0=timer ms, 1=mouse button/clicks, 2=mouse X/Y, 3=keyboard + modifiers).",
-        "- 4. Structured Visual Semantics: AES OBJECT trees (.RSC, Ch. 2 pp. 65-92) and VDI 15-bit 0..32767 NDC space + .GEM Metafiles (Ch. 3, Ch. 6 & Appendix F).",
-        "- 5. Inter-Process Observation Pipe (appl_find(), appl_read(), appl_write(), Ch. 2 pp. 107-111): Co-resident agents exchange structured messages over AES pipes.",
         "",
         "## Direct Downloads",
     ]

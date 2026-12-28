@@ -1,6 +1,6 @@
 # Nuclide Research
 
-> GEM turns the 1985 Digital Research graphical layer (Balma & Fitler, 1986) into a three-way visual telemetry bus for AI-enabled hardware, readable by humans, local AI, and external AI. Paired with open downloads, 115 sealed evidence files, 76 SymPy proofs, 9 Hugging Face datasets, 4 open models, and 48 papers.
+> Open-source GEM downloads, sealed empirical research data, 9 Hugging Face datasets, 4 open models, 76 SymPy proofs, and 48 technical papers.
 
 ## Official Handles & Portals
 - Website: https://www.nuclide-research.com/
@@ -11,15 +11,8 @@
 - Publications Library (48 Papers): https://papers.nuclide-research.com/
 - SHA-384 Checksums: https://www.nuclide-research.com/downloads/SHA384SUMS.downloads.txt
 
-## GEM Three-Way Visual Telemetry Primitives (Balma & Fitler, 1986)
-- 1. Mandatory State Mediation (Ch. 1, p. 12): No direct DOS console bypass so GEM tracks consistent internal state.
-- 2. Unified Event Funnel (evnt_multi(), Ch. 1 p. 19; Ch. 2 pp. 29-50): Mouse, keyboard, bounding-box, timer, and window/menu events in one collector.
-- 3. Built-In 6-Byte Telemetry Stream (appl_trecord() / appl_tplay(), Ch. 2 pp. 107, 109-111): WORD type + LONG payload (0=timer ms, 1=mouse button/clicks, 2=mouse X/Y, 3=keyboard + modifiers).
-- 4. Structured Visual Semantics: AES OBJECT trees (.RSC, Ch. 2 pp. 65-92) and VDI 15-bit 0..32767 NDC space + .GEM Metafiles (Ch. 3, Ch. 6 & Appendix F).
-- 5. Inter-Process Observation Pipe (appl_find(), appl_read(), appl_write(), Ch. 2 pp. 107-111): Co-resident agents exchange structured messages over AES pipes.
-
 ## Direct Downloads
-- GEM (v2.8.0): Three-way visual telemetry environment and open-source AI desktop workbench for humans, local AI, and external peer models, with SHA-384 traces and model safety checks. Files: /downloads/llm-research-dashboard_2.8.0_all.deb, /downloads/GEM-LLM-Research-Dashboard-macOS-Universal.dmg, /downloads/llm_research_dashboard-2.8.0-py3-none-any.whl, /downloads/llm_research_dashboard-2.8.0.tar.gz, /downloads/SHA384SUMS.release.txt
+- GEM (v2.8.0): Open-source local AI workbench and model evaluation tools for Linux, macOS, and Python. Files: /downloads/llm-research-dashboard_2.8.0_all.deb, /downloads/GEM-LLM-Research-Dashboard-macOS-Universal.dmg, /downloads/llm_research_dashboard-2.8.0-py3-none-any.whl, /downloads/llm_research_dashboard-2.8.0.tar.gz, /downloads/SHA384SUMS.release.txt
 - Research Data & Proofs Archive (v2.7.0): 115 sealed JSON and JSONL evidence files, 20 benchmark suites, 23 SymPy proof scripts, data dictionary, logbook, and reproduction script. Files: /downloads/omr-research-data.tar.gz, /downloads/sample-audit-report.pdf, /downloads/SHA384SUMS.downloads.txt
 - Open-Weight LoRA & Model Packs (v2027.01): Ed25519 and SHA-384 verified Apache-2.0 Qwen2.5-0.5B F16 LoRA bundles and FunctionGemma rank-8 adapter weights. Files: /downloads/gem-pro-security-2027.01.gempack, /downloads/gem-pro-starter-2027.01.gempack, /downloads/gem_functiongemma_lora_r8.npz
 
