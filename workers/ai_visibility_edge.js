@@ -149,7 +149,7 @@ export default {
         "X-Content-Type-Options": "nosniff",
         "X-Frame-Options": "DENY",
         "Referrer-Policy": "strict-origin-when-cross-origin",
-        "Cache-Control": "public, max-age=300",
+        "Cache-Control": "no-cache, no-store, must-revalidate",
         "X-Nuclide-Edge": "direct-home"
       });
       return new Response(request.method === "HEAD" ? null : asset.body, {
