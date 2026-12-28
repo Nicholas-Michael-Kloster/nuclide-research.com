@@ -266,13 +266,13 @@ export const DEEP_LINK_ROUTES = Object.freeze({
     parentPath: "/research",
     tab: "overview",
     target: "sec-publications",
-    title: "Formal Verification of Bounded OS Kernels · Nuclide Research |||",
+    title: "Formal Verification of Bounded Safety Kernels · Nuclide Research |||",
     description:
-      "Machine-checked lockstep verification of FlexOS, DR-DOS 3.41, Concurrent CP/M-86, and 15-bit GSX graphics with zero divergences across 1,000-op traces and 0.385 us C99 gates.",
+      "Machine-checked lockstep verification of 47 KB zero-heap safety kernels, deterministic schedulers, and bounded graphics engines with zero divergences across 1,000-op traces and 0.385 us C99 gates.",
     url: `${WWW_ORIGIN}/research/formal-os`,
     image: `${WWW_ORIGIN}/og-formal-os-1200x630.png?v=${SOCIAL_CARD_VERSION}`,
     imageAlt:
-      "Nuclide Research ||| Formal OS verification social card covering FlexOS, DR-DOS 3.41, Concurrent CP/M-86, 15-bit GSX graphics, and 24 SymPy proofs"
+      "Nuclide Research ||| Formal kernel verification social card covering 47 KB zero-heap safety kernels, x86 and ARM64 lockstep proofs, 0.385 us C99 gates, and 24 SymPy proofs"
   }),
   "/research/audio": Object.freeze({
     parentPath: "/research",

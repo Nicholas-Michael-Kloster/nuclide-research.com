@@ -20,7 +20,7 @@
 - [Full Publications Library (47 Searchable PDFs)](https://papers.nuclide-research.com/): Google Scholar citable catalog with BibTeX and 160+ machine-checked proofs.
 - [Conformal Risk Control for Black-Box LLM Routing (23 pp., 19 Proofs)](https://papers.nuclide-research.com/conformal-llm-routing/): 0.9917 AUROC without logprobs; 81:0 local transfer + 32:2 cloud transfer.
 - [Bicameral Synchronous Control & Quantization Cliffs (12 pp., 6 Proofs)](https://papers.nuclide-research.com/bicameral-llm-os/): 94.7% abrupt cliff detection (0.9538 AUROC), 0.385 us Core-3 gate, 4.1x lower memory error.
-- [Formal Verification of Bounded OS & Graphics Kernels (4 Papers, 24 Proofs)](https://papers.nuclide-research.com/flexos-formal-verification/): Lockstep verification of FlexOS, DR-DOS 3.41, Concurrent CP/M-86, and 15-bit GSX graphics.
+- [Formal Verification of Bounded Safety Kernels (4 Papers, 24 Proofs)](https://papers.nuclide-research.com/): Machine-checked lockstep verification of 47 KB zero-heap safety kernels, deterministic schedulers, and bounded raster engines.
 - [Multi-Agent Semantic Collapse & Protocol Soundness (2 Papers, 13 Proofs)](https://papers.nuclide-research.com/cluster-bandpass-kkt-semantic-collapse/): 0.00% multi-LLM tail leak over 300 rounds; protocol verification precision 75.6% -> 94.6%.
 - [Narrated Audio Overviews](https://papers.nuclide-research.com/#audio-overviews): Accessible Volume uncertainty optics, Capped-Tsallis bandpass slating, and Halbwachs synchronous verification.
 

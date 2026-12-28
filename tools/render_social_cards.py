@@ -863,8 +863,8 @@ def _build_papers_library_html(font_uri: str, art_uri: str) -> str:
             </div>
             <div class="proof-row row-white">
               <div class="proof-label">
-                <span class="proof-kicker">Formal OS &amp; Audio Briefings · 47 PDFs</span>
-                <span class="proof-name">FlexOS, DR-DOS, CP/M-86 &amp; Audio Series</span>
+                <span class="proof-kicker">Formal Kernel &amp; Audio Briefings · 47 PDFs</span>
+                <span class="proof-name">Bounded Zero-Heap Kernels &amp; Audio Series</span>
               </div>
               <span class="proof-val">160+ Proofs</span>
             </div>
@@ -955,17 +955,17 @@ def _build_formal_os_html(font_uri: str) -> str:
           <span class="route-tag">Formal OS · 4 Papers · 24 Proofs</span>
         </div>
         <div class="copy-stack">
-          <h1>Verified Bounded OS</h1>
+          <h1>Verified Bounded Kernels</h1>
           <div class="motto"><span class="blue">24 SymPy Proofs</span> <span class="amp">&middot;</span> <span class="pink">0 / 1,000 Divergences</span></div>
-          <p class="dek">Machine-checked lockstep verification of FlexOS, DR-DOS 3.41, Concurrent CP/M-86, and 15-bit GSX graphics kernels with zero-heap C99 interlocks and Intel VT-x KVM proofs.</p>
+          <p class="dek">Machine-checked lockstep verification of 47 KB zero-heap safety kernels, deterministic schedulers, and bounded graphics engines with sub-microsecond C99 hardware interlocks.</p>
           <div class="chips">
-            <span class="chip"><span class="dot dot-blue"></span>FlexOS &amp; DR-DOS 3.41</span>
-            <span class="chip"><span class="dot dot-white"></span>CP/M-86 &amp; GSX 15-Bit</span>
+            <span class="chip"><span class="dot dot-blue"></span>47 KB Zero-Heap</span>
+            <span class="chip"><span class="dot dot-white"></span>x86 &amp; ARM64 Lockstep</span>
             <span class="chip"><span class="dot dot-pink"></span>0.385 us C99 Gate</span>
           </div>
         </div>
         <div class="domain-bar">
-          <span class="domain-host">papers.nuclide-research.com/flexos-formal-verification</span>
+          <span class="domain-host">papers.nuclide-research.com</span>
           <span>4 Papers</span>
         </div>
       </div>
@@ -974,27 +974,27 @@ def _build_formal_os_html(font_uri: str) -> str:
           <div class="stage-frame">
             <div class="frame-chrome">
               <div class="frame-bars"><span class="bar-b"></span><span class="bar-k"></span><span class="bar-p"></span></div>
-              <span class="frame-title">LOCKSTEP VERIFICATION · 4 BOUNDED OS KERNELS</span>
+              <span class="frame-title">LOCKSTEP VERIFICATION · BOUNDED SAFETY KERNELS</span>
             </div>
             <div class="res-proof-rows">
               <div class="proof-row row-blue">
                 <div class="proof-label">
-                  <span class="proof-kicker">FlexOS 286/386 &amp; Core-0 VT-x Enclave</span>
+                  <span class="proof-kicker">GEM Core-47 &amp; Hardware-Isolated Enclave</span>
                   <span class="proof-name">ISR -&gt; ASR, W^X &amp; Halbwachs Observers</span>
                 </div>
                 <span class="proof-val">0 / 1,000 Drift</span>
               </div>
               <div class="proof-row row-white">
                 <div class="proof-label">
-                  <span class="proof-kicker">Concurrent CP/M-86 &amp; DR-DOS 3.41</span>
-                  <span class="proof-name">Method-3 XIOS, INT E0h &amp; Memory Lockstep</span>
+                  <span class="proof-kicker">Deterministic x86 &amp; ARM64 Silicon Proof</span>
+                  <span class="proof-name">Zero-Heap Static BSS &amp; 12/12 Silicon BIST</span>
                 </div>
                 <span class="proof-val">100% Exact</span>
               </div>
               <div class="proof-row row-pink">
                 <div class="proof-label">
-                  <span class="proof-kicker">15-Bit Integer NDC GSX &amp; CB-80/CB-86</span>
-                  <span class="proof-name">14-Digit Packed BCD &amp; Deterministic VDI</span>
+                  <span class="proof-kicker">Fixed-Point Arithmetic &amp; Bounded Raster</span>
+                  <span class="proof-name">14-Digit Exact Arithmetic &amp; Clipping Proof</span>
                 </div>
                 <span class="proof-val">24 Proofs</span>
               </div>

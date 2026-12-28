@@ -197,13 +197,22 @@ test("Zero legacy content bleed, zero lineage leaks in public HTML/JS/CSS, zero 
     ["CP/M", /\bCP\/M\b/i],
     ["MP/M", /\bMP\/M\b/i],
     ["FlexOS", /\bFlexOS\b/i],
+    ["FlexNet", /\bFlexNet\b/i],
+    ["DR-DOS", /\bDR-DOS\b/i],
+    ["GSX", /\bGSX\b/i],
+    ["XIOS", /\bXIOS\b/i],
     ["Concurrent DOS", /\bConcurrent\s+DOS\b/i],
     ["Digital Research", /\bDigital\s+Research\b/i],
+    ["Kildall", /\bKildall\b/i],
     ["SYSTAT", /\bSYSTAT\b/],
     ["SYSDAT", /\bSYSDAT\b/],
-    ["CB-80", /\bCB-80\b/i],
+    ["CB-80", /\bCB-?80\b/i],
     ["8086", /\b8086\b/],
     ["ccpm", /\bccpm\b/i],
+    ["genccpm", /\bgenccpm\b/i],
+    ["cdos", /\bcdos\b/i],
+    ["drnet", /\bdrnet\b/i],
+    ["Pillar 16", /\bPillar\s+16\b/i],
     ["Draughts", /\bDraughts\b/i],
     ["Rome OS", /\bRome\s+OS\b/i]
   ];
@@ -238,7 +247,15 @@ test("Zero legacy content bleed, zero lineage leaks in public HTML/JS/CSS, zero 
     for (const [label, re] of hygieneForbidden) {
       assert.equal(re.test(raw), false, `${rel} contains forbidden hygiene pattern [${label}]`);
     }
-    if (EXPECTED_HTML_PAGES.includes(rel) || rel === "luxury.css" || rel === "assets/nuclide-app.js") {
+    if (
+      EXPECTED_HTML_PAGES.includes(rel) ||
+      rel === "luxury.css" ||
+      rel === "assets/nuclide-app.js" ||
+      rel === "llms.txt" ||
+      rel === "llms-full.txt" ||
+      rel === "workers/ai_visibility_edge.js" ||
+      rel === "tools/render_social_cards.py"
+    ) {
       const visible = raw.replace(/<script\b[^>]*type=["']application\/ld\+json["'][^>]*>[\s\S]*?<\/script>/gi, " ");
       for (const [label, re] of publicLineageForbidden) {
         assert.equal(re.test(visible), false, `${rel} contains secret-lineage term [${label}]`);
