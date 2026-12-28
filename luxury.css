@@ -519,10 +519,18 @@ pre,
   border-radius: 10px;
   background: var(--surface-card, rgba(255, 255, 255, 0.035));
   border: 1px solid rgba(255, 255, 255, 0.12);
+  font-family: inherit;
   font-size: clamp(0.96rem, 1.3vw, 1.08rem);
   font-weight: 500;
   color: var(--ink-pri, #F5F7FA);
   line-height: 1.35;
+  cursor: pointer;
+  transition: transform 150ms ease, border-color 150ms ease, background 150ms ease;
+}
+
+.hero-pillar:hover {
+  transform: translateY(-2px);
+  background: rgba(255, 255, 255, 0.07);
 }
 
 .hero-pillar .pillar-num {
@@ -534,12 +542,20 @@ pre,
   border-color: rgba(59, 130, 246, 0.45);
 }
 
+.hero-pillar.pillar-blue:hover {
+  border-color: rgba(59, 130, 246, 0.90);
+}
+
 .hero-pillar.pillar-blue .pillar-num {
   color: var(--gem-blue-ink);
 }
 
 .hero-pillar.pillar-white {
   border-color: rgba(245, 247, 250, 0.30);
+}
+
+.hero-pillar.pillar-white:hover {
+  border-color: rgba(245, 247, 250, 0.78);
 }
 
 .hero-pillar.pillar-white .pillar-num {
@@ -550,8 +566,17 @@ pre,
   border-color: rgba(236, 72, 153, 0.45);
 }
 
+.hero-pillar.pillar-pink:hover {
+  border-color: rgba(236, 72, 153, 0.90);
+}
+
 .hero-pillar.pillar-pink .pillar-num {
   color: var(--gem-pink-ink);
+}
+
+.card.is-clickable,
+.card-interactive {
+  cursor: pointer;
 }
 
 /* Sub-Page Hero */

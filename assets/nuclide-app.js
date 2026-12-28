@@ -507,6 +507,7 @@
     var imgs = document.querySelectorAll("[data-zoomable]");
     for (var i = 0; i < imgs.length; i++) {
       imgs[i].addEventListener("click", function (ev) {
+        ev.stopPropagation();
         var el = ev.currentTarget;
         openLb(el.getAttribute("src"), el.getAttribute("alt"), el.getAttribute("data-zoom-title"));
       });
@@ -549,8 +550,27 @@
     });
   }
 
+  /* ===== 11. Full-Surface Clickable Cards (Product & Mission Cards) ===== */
+  function wireInteractiveCards() {
+    var cards = document.querySelectorAll(".card");
+    for (var i = 0; i < cards.length; i++) {
+      (function (card) {
+        var cta = card.querySelector("[data-jump-tab]");
+        if (!cta) return;
+        card.classList.add("is-clickable");
+        card.addEventListener("click", function (ev) {
+          if (ev.target && ev.target.closest && ev.target.closest("button, a, [data-zoomable], input, summary")) {
+            return;
+          }
+          cta.click();
+        });
+      })(cards[i]);
+    }
+  }
+
   document.addEventListener("DOMContentLoaded", function () {
     wireNavigation();
+    wireInteractiveCards();
     wireHeroGraphSwitcher();
     wireDomainSwitcher();
     wireCapabilitiesGallery();
