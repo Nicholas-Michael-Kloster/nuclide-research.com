@@ -1,14 +1,5 @@
-# Cloudflare Worker configuration for Nuclide Research Social Cards + AI Visibility Edge Layer
-# Proxies https://www.nuclide-research.com/* in front of New Google Sites (ghs.googlehosted.com)
-# so social crawlers (X, Discord, Slack, LinkedIn, iMessage) receive 1200x630 summary_large_image
-# cards while humans receive the exact zero-white-bar New Google Sites pages.
-#
-# Activation (Cloudflare Free, $0/month):
-#   1. Add nuclide-research.com to Cloudflare Free and update nameservers in Squarespace Domains.
-#   2. Set DNS: CNAME www -> ghs.googlehosted.com (Proxied / Orange Cloud) + apex redirect -> https://www.nuclide-research.com.
-#   3. Uncomment `routes` below and run:
-#        npx wrangler login
-#        npx wrangler deploy --config workers/wrangler.toml
+# Cloudflare Worker for https://www.nuclide-research.com/
+# Serves the dark maroon & gray single-page download site and /downloads/* directly from Worker Assets.
 
 name = "nuclide-ai-visibility-edge"
 main = "ai_visibility_edge.js"
@@ -22,12 +13,3 @@ routes = [
 directory = "./edge-assets"
 binding = "ASSETS"
 run_worker_first = true
-
-[vars]
-PAYWALL_FRONTDOOR_MODE = "false"
-ENABLE_BOT_PRE_RENDER = "false"
-BUY_ORIGIN = "https://buy.nuclide-research.com"
-SALES_EMAIL = "ablation@nuclide-research.com"
-INDEXNOW_KEY = "nuclide-indexnow-2026-4a9c7e1b8f0d"
-SITEMAP_LASTMOD = "2026-12-27"
-STATIC_MIRROR_ORIGIN = "https://raw.githubusercontent.com/Nicholas-Michael-Kloster/nuclide-research.com/main"
