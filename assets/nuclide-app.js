@@ -171,7 +171,11 @@
         "Engineered for operational alignment with NIST SP 800-82 Rev. 3, IEC 62443, and NERC CIP workflows.",
         "Boots directly from air-gapped USB, El Torito ISO (1.8 MiB), or ELF with SHA-384 verification cards."
       ],
-      notice: "Engineering alignment only: references to NIST SP 800-82 Rev. 3, IEC 62443, and NERC CIP do not imply formal certification or agency endorsement. Zero PLC actuation authority."
+      notice: "Engineering alignment only: references to NIST SP 800-82 Rev. 3, IEC 62443, and NERC CIP do not imply formal certification or agency endorsement. Zero PLC actuation authority.",
+      file: "gem-dual-layer-inspector.webp",
+      bar: "GEM WORKBENCH · Live 14-Model Loop Preemption & Distributional Simplex",
+      alt: "Native GEM Workbench inspecting 14 local cross-family models with live LOOP PREEMPTED spiral guard and Output Distribution Simplex bars",
+      caption: "Figure 3 · Native GEM Workbench enforcing 0.38 us loop preemption and cross-family consensus with zero PLC write path."
     },
     medical: {
       eyebrow: "Medical Equipment & Hospital Biomedical OT · Read-Only Non-Clinical",
@@ -184,7 +188,11 @@
         "Aligned with IEC 81001-5-1, FDA Section 524B cybersecurity principles, and HIPAA air-gap isolation.",
         "Supports up to 12 local models on 16 GB RAM with 0 disk swap for offline equipment manuals and QA logs."
       ],
-      notice: "Strict Non-Clinical Scope: GEM-47 Bio is NOT a medical device (SaMD), NOT FDA-cleared for clinical diagnosis or patient treatment, and holds zero write or actuation authority over patient-connected devices (advisory_only=True; clinical_action_authorized=False; cure_claim=False)."
+      notice: "Strict Non-Clinical Scope: GEM-47 Bio is NOT a medical device (SaMD), NOT FDA-cleared for clinical diagnosis or patient treatment, and holds zero write or actuation authority over patient-connected devices (advisory_only=True; clinical_action_authorized=False; cure_claim=False).",
+      file: "gem-three-column.webp",
+      bar: "GEM WORKBENCH · Air-Gapped Local Verification & Early Exit Commit",
+      alt: "Native GEM Workbench verifying local open-weight models with Early Exit Commit and Output Distribution Simplex with zero cloud PHI egress",
+      caption: "Figure 3 · Native GEM Workbench auditing local open-weight models with 0 cloud PHI egress and verified early exit."
     },
     federal: {
       eyebrow: "Federal Band 14 & Field Operations · ARM64 Handheld + USB",
@@ -197,7 +205,11 @@
         "Engineered for operational alignment with CISA GETS/WPS, InfraGard, CISA Cyber Hygiene, ITDRC, FEMA, and DHS Section 508.",
         "Pairs with local loopback voice AI featuring 0.9588 Audio VPIN and O(1) instant operator barge-in."
       ],
-      notice: "Engineering alignment only: references to AT&T FirstNet Band 14, CISA GETS/WPS, CISA Cyber Hygiene, ITDRC, FEMA, and DHS Section 508 do not imply agency endorsement, affiliation, or formal FedRAMP/ATO accreditation."
+      notice: "Engineering alignment only: references to AT&T FirstNet Band 14, CISA GETS/WPS, CISA Cyber Hygiene, ITDRC, FEMA, and DHS Section 508 do not imply agency endorsement, affiliation, or formal FedRAMP/ATO accreditation.",
+      file: "gem-live-comms-voice.webp",
+      bar: "GEM STUDIO · Loopback Voice AI, Dead-Mic Veto & Band 14 Barge-In",
+      alt: "Native GEM Studio Loopback Voice and Video Comms blocking dead-mic silence hallucinations at 1.0000 AUROC with Purdue Level 3.5 BIST parity",
+      caption: "Figure 3 · Native GEM Studio loopback voice console blocking dead-mic hallucinations pre-inference with zero cloud traffic."
     }
   };
 
@@ -209,6 +221,9 @@
     var profileEl = document.getElementById("dom-profile");
     var listEl = document.getElementById("dom-bullets");
     var noticeEl = document.getElementById("dom-notice");
+    var mediaImg = document.getElementById("dom-media-img");
+    var mediaBar = document.getElementById("dom-media-bar");
+    var mediaCap = document.getElementById("dom-media-caption");
 
     function renderDomain(key) {
       var d = DOMAIN_DATA[key] || DOMAIN_DATA.ics;
@@ -217,6 +232,13 @@
       if (descEl) descEl.textContent = d.desc;
       if (profileEl) profileEl.textContent = d.profile;
       if (noticeEl) noticeEl.textContent = d.notice;
+      if (mediaImg && d.file) {
+        mediaImg.setAttribute("src", mediaUrl(d.file));
+        mediaImg.setAttribute("alt", d.alt || "");
+        mediaImg.setAttribute("data-zoom-title", d.bar || "");
+      }
+      if (mediaBar && d.bar) mediaBar.textContent = d.bar;
+      if (mediaCap && d.caption) mediaCap.textContent = d.caption;
       if (listEl) {
         while (listEl.firstChild) listEl.removeChild(listEl.firstChild);
         for (var i = 0; i < d.bullets.length; i++) {
