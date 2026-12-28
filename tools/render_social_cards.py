@@ -447,21 +447,21 @@ def _build_home_html(font_uri: str, shot_uri: str) -> str:
         <div class="brand-row">
           {_gem_emblem_svg(34)}
           <span class="brand-name">Nuclide Research <span class="brand-bars"><span class="blue">|</span><span class="white">|</span><span class="pink">|</span></span></span>
-          <span class="route-tag">GEM v2.7.0 · Intel CPU AI OS</span>
+          <span class="route-tag">AI · Enterprise · Federal Band 14</span>
         </div>
         <div class="copy-stack">
           <h1 class="gem-h1">GEM</h1>
           <div class="motto"><span class="blue">Inspect</span> <span class="amp">&middot;</span> <span class="white">Operate</span> <span class="amp">&middot;</span> <span class="pink">Secure</span></div>
-          <p class="dek">Hardware-isolated AI operating system and 35-app desktop workstation on your 4-core Intel laptop CPU: 0.38 us C safety gate, 12 live models with zero swap, and 2.17 MB Hugging Face LoRA.</p>
+          <p class="dek">Hardware-isolated local AI OS for frontier labs, air-gapped enterprises, and federal Band 14 field ops (FirstNet, GETS/WPS, CISA CyHy, ITDRC, FEMA): 0.38 us C gate and 12 zero-swap local models.</p>
           <div class="chips">
-            <span class="chip"><span class="dot dot-blue"></span>421/421 Tests Pass</span>
-            <span class="chip"><span class="dot dot-white"></span>78 CLI · 35 Apps</span>
-            <span class="chip"><span class="dot dot-pink"></span>12 Models · 0 Swap</span>
+            <span class="chip"><span class="dot dot-blue"></span>0.38 us C99 Gate</span>
+            <span class="chip"><span class="dot dot-white"></span>Ed25519 + SARIF 2.1.0</span>
+            <span class="chip"><span class="dot dot-pink"></span>Band 14 · 0 Cloud Egress</span>
           </div>
         </div>
         <div class="domain-bar">
           <span class="domain-host">www.nuclide-research.com</span>
-          <span>0.38 us C99 Gate · 60s Quickstart</span>
+          <span>425/425 Tests · 36 Apps · 78 CLI</span>
         </div>
       </div>
       <div class="right-col">
@@ -554,16 +554,16 @@ def _build_gem_html(font_uri: str, shot_uri: str, vet_uri: str) -> str:
         <div class="brand-row">
           {_gem_emblem_svg(34)}
           <span class="brand-name">Nuclide Research <span class="brand-bars"><span class="blue">|</span><span class="white">|</span><span class="pink">|</span></span></span>
-          <span class="route-tag">GEM v2.7.0</span>
+          <span class="route-tag">GEM v2.8.0 · Enterprise &amp; Band 14</span>
         </div>
         <div class="copy-stack">
           <h1 class="gem-h1">GEM Features</h1>
           <div class="motto"><span class="blue">Inspect</span> <span class="amp">&middot;</span> <span class="white">Operate</span> <span class="amp">&middot;</span> <span class="pink">Secure</span></div>
-          <p class="dek">Native desktop workstation streaming live output optics beside your terminal, with the 15-pillar Bicameral OS, :8790 intercept proxy, 4-layer vetting, and PTQ calibration auditing.</p>
+          <p class="dek">Zero-egress native desktop workstation for AI research, air-gapped DevSecOps, and FirstNet Band 14 / GETS-WPS / CISA CyHy / ITDRC / FEMA field operations: 36 apps, local comms, and 4-layer backdoor vetting.</p>
           <div class="chips">
-            <span class="chip"><span class="dot dot-blue"></span>421/421 Tests</span>
-            <span class="chip"><span class="dot dot-pink"></span>vet · ptq-audit</span>
-            <span class="chip"><span class="dot dot-white"></span>78 CLI Commands</span>
+            <span class="chip"><span class="dot dot-blue"></span>425/425 Tests</span>
+            <span class="chip"><span class="dot dot-pink"></span>1.0000 Backdoor AUROC</span>
+            <span class="chip"><span class="dot dot-white"></span>Band 14 · Offline .lic</span>
           </div>
         </div>
         <div class="domain-bar">

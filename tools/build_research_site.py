@@ -88,22 +88,22 @@ PAGES = [
         "home",
         "index.html",
         "home",
-        "Nuclide Research ||| GEM: Inspect, Operate, Secure",
-        "Every chat box hides when AI is guessing. GEM unites live output optics, your coding agents, a :8790 prompt intercept proxy, 4-layer fine-tune backdoor vetting, and a machine-native web engine on Linux, macOS, and Windows.",
+        "Nuclide Research ||| · GEM for AI, Enterprise & Federal Band 14",
+        "Verifiable local AI for frontier labs, enterprise DevSecOps, and federal Band 14 field operations (FirstNet, GETS/WPS, CISA Cyber Hygiene, ITDRC, FEMA). 12 live local models, 0.38 us C99 safety gate, offline Ed25519 licensing, and 4-layer backdoor vetting.",
     ),
     (
         "research",
         "research/index.html",
         "research",
         "GEM Benchmarks & Proofs · Nuclide Research |||",
-        "Verification benchmarks and formal proofs behind GEM (Overview, Benchmarks, Ledger): 62 tested checkpoints, 76 zero-residual SymPy proofs, 38 pre-registered SHA-384 sealed entries (001-038), and 41 logged counterexamples (F1-F41) across text, code, speech, vision, edge ONNX, NVIDIA garak red-teaming, Hard-Boundary Gemini 4 Quartet, BPE-invariant VPIN, HF safety attestation, PTQ quantization cliffs, F40a/F40b mitigation, Willow Cove silicon isolation, and bounded RRR sleep consolidation.",
+        "Verification benchmarks and formal proofs behind GEM for AI, Enterprise, and Federal systems (Overview, Benchmarks, Ledger): 62 tested checkpoints (incl. US Federal NOAA, NASA SMD, ESA Sentinel-2, and TI EdgeAI), 76 zero-residual SymPy proofs, 38 pre-registered SHA-384 sealed entries (001-038), and 41 logged counterexamples (F1-F41).",
     ),
     (
         "gem",
         "gem/index.html",
         "gem",
-        "GEM Features & Install · Nuclide Research |||",
-        "Inspect, Operate, Secure. Native Linux GTK3, Apple macOS Swift, and Windows C# WPF workbench organized into Workspace, Security, and Install: live output optics, shared coding agent terminal, Tri-Plane GEM Web Engine, :8790 intercept proxy, NVIDIA garak fuzzer, and 4-layer open-weight backdoor vetting (gem-dashboard vet).",
+        "GEM Features, Security & Band 14 Install · Nuclide Research |||",
+        "Inspect, Operate, Secure. Native Linux GTK3, Apple macOS Swift, and Windows C# WPF workbench for AI research, air-gapped enterprise DevSecOps, and federal Band 14 / DDIL operations (FirstNet, GETS/WPS, CISA Cyber Hygiene, ITDRC, FEMA): live output optics, shared coding agents, local voice/video comms, and 4-layer backdoor vetting.",
     ),
 ]
 
@@ -812,7 +812,11 @@ GEO_FAQS: dict[str, list[tuple[str, str]]] = {
         ),
         (
             "What is GEM?",
-            "GEM is the native Linux GTK3, Apple macOS Swift, and Windows C# WPF optical workbench for Operational Metacognition Research, uniting live probability optics (A_tau, Phi_4), 0-Peer Seismograph, mixed-F16 LoRA patching, Frontier AI Lab audits, and SHA-384 SQLite WAL session ledgers.",
+            "GEM is the native Linux GTK3, Apple macOS Swift, and Windows C# WPF optical workbench for AI labs, air-gapped enterprises, and federal Band 14 field teams, uniting a 4-core Intel CPU AI OS, 12 zero-swap local models, live probability optics (A_tau, Phi_4), 0.38-microsecond C99 safety checks, offline Ed25519 licensing, and SHA-384 SQLite WAL ledgers.",
+        ),
+        (
+            "How does GEM support FirstNet Band 14, GETS/WPS, CISA Cyber Hygiene, ITDRC, and FEMA operations?",
+            "Eligible emergency and public-safety personnel can access 700 MHz Band 14 through AT&T with proof of ID via a FirstNet SIM at no extra surcharge, alongside CISA GETS/WPS priority comms and CISA Cyber Hygiene perimeter scanning. GEM runs 100% locally with zero cloud egress so Band 14 links stay clear for priority dispatch, complements CISA Cyber Hygiene with local AI backdoor vetting and SARIF 2.1.0 exports, and boots from offline USB kits for ITDRC and FEMA field deployments. Independent software; not endorsed by or affiliated with AT&T, FirstNet, CISA, ITDRC, or FEMA.",
         ),
     ],
     "gem": [
@@ -823,6 +827,14 @@ GEO_FAQS: dict[str, list[tuple[str, str]]] = {
         (
             "Can GEM run with zero API keys and zero model downloads?",
             "Yes. Run gem-dashboard demo to replay all 5 verified Operational Metacognition experiments offline with full SHA-384 chain verification and Optics Canvas playback.",
+        ),
+        (
+            "How does GEM operate on FirstNet Band 14, GETS/WPS, ITDRC, and FEMA field kits?",
+            "GEM executes 12 live local AI models, the 0.38-microsecond C99 safety kernel, offline Ed25519 .lic verification, and loopback voice/video comms strictly on local hardware (127.0.0.1) with zero cloud API traffic. That preserves 700 MHz FirstNet Band 14 (provisioned via AT&T SIM with proof of ID at no extra surcharge) and GETS/WPS priority bandwidth during ITDRC and FEMA disaster operations. GEM is independent software and is not endorsed by or affiliated with AT&T, FirstNet, CISA, ITDRC, or FEMA.",
+        ),
+        (
+            "How does GEM complement CISA Cyber Hygiene and enterprise DevSecOps?",
+            "CISA Cyber Hygiene provides no-cost external vulnerability scanning for federal, state, local, and critical-infrastructure perimeters. GEM audits the local AI layer inside that perimeter: zero-token GGUF and pickle file screening, 1.0000 AUROC live backdoor detection, 100% Dominator CLR shell containment, GUARD.ACC loopback port checks, and offline Executive PDF plus SARIF 2.1.0 CI reports.",
         ),
         (
             "Can any static prompt test prove an untrusted open-weight fine-tune has zero backdoors?",
@@ -847,8 +859,8 @@ GEO_FAQS: dict[str, list[tuple[str, str]]] = {
             "Every entry locks hypotheses, frozen tau = 0.12 thresholds, and model rosters in git before execution. Failed hypotheses and 41 counterexamples (F1-F41) stay in the record, and python3 reproduce_results.py recomputes every table straight from sealed JSON files verified by SHA384SUMS.txt.",
         ),
         (
-            "Are Operational Metacognition Research and GEM clinical or commercial products?",
-            "No. Zero items are for sale, and every tool enforces non-clinical computational research invariants (advisory_only=True, clinical_action_authorized=False, cure_claim=False, wet_lab_validation_required=True, sentience_claimed=False).",
+            "Are Operational Metacognition Research and GEM clinical or agency-endorsed products?",
+            "No. Zero items are sold on www.nuclide-research.com, all tools enforce non-clinical computational research invariants (advisory_only=True, clinical_action_authorized=False, cure_claim=False, wet_lab_validation_required=True, sentience_claimed=False), and federal Band 14 / CISA Cyber Hygiene compatibility notes do not imply endorsement or accreditation by AT&T, FirstNet, CISA, ITDRC, or FEMA.",
         ),
     ],
 }
@@ -1141,55 +1153,58 @@ def _render_table(
 
 
 def _svg_intel_silicon_partition() -> str:
-    """Clean-room Obsidian Dark inline SVG showing the 4-core Intel laptop CPU AI OS partition (zero <ellipse>)."""
+    """Clean-room Obsidian Dark inline SVG showing the 4-core Intel CPU AI OS partition across AI, Enterprise, and Federal Band 14 missions (zero <ellipse>)."""
     return (
-        '<svg class="sec-arch-svg" viewBox="0 0 760 440" role="img" '
-        'aria-label="4-core Intel laptop CPU split across Core 0 hardware OS enclave, Cores 1 and 2 running 12 live local AI models, and Core 3 running the 0.38-microsecond C safety kernel" '
+        '<svg class="sec-arch-svg" viewBox="0 0 760 462" role="img" '
+        'aria-label="4-core Intel laptop CPU split across Core 0 hardware OS enclave, Cores 1 and 2 running 12 live local AI models with zero cloud egress, and Core 3 running the 0.38-microsecond C safety kernel for AI, Enterprise, and Federal Band 14 operations" '
         'xmlns="http://www.w3.org/2000/svg">'
-        '<rect x="4" y="4" width="752" height="432" rx="16" fill="#0E1016" stroke="#262A36" stroke-width="2"/>'
-        '<rect x="4" y="4" width="752" height="5" rx="2" fill="#1D4ED8"/>'
-        '<text x="28" y="38" fill="#9AA0A6" font-family="ui-monospace,monospace" font-size="11.5" letter-spacing="1.2">INTEL CORE i5-1145G7 SILICON PARTITION · 16 GB RAM · ZERO SWAP</text>'
-        '<text x="28" y="64" fill="#F8F9FA" font-family="Google Sans Flex,system-ui,sans-serif" font-size="20" font-weight="700">Physical Core Separation in Hardware</text>'
+        '<rect x="4" y="4" width="752" height="454" rx="16" fill="#0E1016" stroke="#262A36" stroke-width="2"/>'
+        '<rect x="4" y="4" width="250" height="5" rx="2" fill="#1D4ED8"/>'
+        '<rect x="255" y="4" width="250" height="5" rx="2" fill="#64748B"/>'
+        '<rect x="506" y="4" width="250" height="5" rx="2" fill="#EC4899"/>'
+        '<text x="28" y="38" fill="#9AA0A6" font-family="ui-monospace,monospace" font-size="11" letter-spacing="1.1">AI · ENTERPRISE · FEDERAL BAND 14 SILICON ARCHITECTURE  |  16 GB RAM  |  0 CLOUD EGRESS</text>'
+        '<text x="28" y="64" fill="#F8F9FA" font-family="Google Sans Flex,system-ui,sans-serif" font-size="19.5" font-weight="700">Physical Core Separation &amp; Air-Gapped Execution Boundary</text>'
         # Core 0 Box (Blue)
-        '<rect x="28" y="88" width="218" height="252" rx="12" fill="#121726" stroke="#3B82F6" stroke-width="1.8"/>'
-        '<rect x="44" y="104" width="74" height="22" rx="11" fill="#1D4ED8"/>'
-        '<text x="81" y="119" text-anchor="middle" fill="#FFFFFF" font-family="ui-monospace,monospace" font-size="11" font-weight="700">CORE 0</text>'
-        '<text x="44" y="152" fill="#F8F9FA" font-family="Google Sans Flex,system-ui,sans-serif" font-size="17" font-weight="700">Isolated OS Enclave</text>'
-        '<text x="44" y="176" fill="#93C5FD" font-family="ui-monospace,monospace" font-size="12">1.25 MiB Private L2</text>'
-        '<text x="44" y="196" fill="#CBD5E1" font-family="Google Sans Flex,system-ui,sans-serif" font-size="12.5">Single 2 MiB memory page</text>'
-        '<text x="44" y="216" fill="#CBD5E1" font-family="Google Sans Flex,system-ui,sans-serif" font-size="12.5">Hardware VT-x KVM boot</text>'
-        '<text x="44" y="236" fill="#CBD5E1" font-family="Google Sans Flex,system-ui,sans-serif" font-size="12.5">CP/M-86 · FlexOS · CDOS</text>'
-        '<rect x="44" y="262" width="186" height="60" rx="8" fill="#0B0E18" stroke="#1E3A8A" stroke-width="1"/>'
-        '<text x="56" y="285" fill="#93C5FD" font-family="ui-monospace,monospace" font-size="11.5">HOST DRIVE UNTOUCHED</text>'
-        '<text x="56" y="306" fill="#E5E7EB" font-family="ui-monospace,monospace" font-size="11.5">/boot SHA-256 = 0 diff</text>'
+        '<rect x="28" y="86" width="218" height="252" rx="12" fill="#121726" stroke="#3B82F6" stroke-width="1.8"/>'
+        '<rect x="44" y="102" width="106" height="22" rx="11" fill="#1D4ED8"/>'
+        '<text x="97" y="117" text-anchor="middle" fill="#FFFFFF" font-family="ui-monospace,monospace" font-size="10.5" font-weight="700">CORE 0 · AI OS</text>'
+        '<text x="44" y="150" fill="#F8F9FA" font-family="Google Sans Flex,system-ui,sans-serif" font-size="17" font-weight="700">Isolated OS Enclave</text>'
+        '<text x="44" y="174" fill="#93C5FD" font-family="ui-monospace,monospace" font-size="12">1.25 MiB Private L2</text>'
+        '<text x="44" y="194" fill="#CBD5E1" font-family="Google Sans Flex,system-ui,sans-serif" font-size="12.5">Single 2 MiB memory page</text>'
+        '<text x="44" y="214" fill="#CBD5E1" font-family="Google Sans Flex,system-ui,sans-serif" font-size="12.5">Hardware VT-x KVM boot</text>'
+        '<text x="44" y="234" fill="#CBD5E1" font-family="Google Sans Flex,system-ui,sans-serif" font-size="12.5">CP/M-86 · FlexOS · CDOS</text>'
+        '<rect x="44" y="260" width="186" height="60" rx="8" fill="#0B0E18" stroke="#1E3A8A" stroke-width="1"/>'
+        '<text x="56" y="283" fill="#93C5FD" font-family="ui-monospace,monospace" font-size="11.5">HOST DRIVE UNTOUCHED</text>'
+        '<text x="56" y="304" fill="#E5E7EB" font-family="ui-monospace,monospace" font-size="11.5">/boot SHA-256 = 0 diff</text>'
         # Cores 1-2 Box (Black/White)
-        '<rect x="270" y="88" width="220" height="252" rx="12" fill="#14161D" stroke="#64748B" stroke-width="1.8"/>'
-        '<rect x="286" y="104" width="96" height="22" rx="11" fill="#1F2937" stroke="#64748B" stroke-width="1"/>'
-        '<text x="334" y="119" text-anchor="middle" fill="#F8F9FA" font-family="ui-monospace,monospace" font-size="11" font-weight="700">CORES 1 &amp; 2</text>'
-        '<text x="286" y="152" fill="#F8F9FA" font-family="Google Sans Flex,system-ui,sans-serif" font-size="17" font-weight="700">12 Live Local Models</text>'
-        '<text x="286" y="176" fill="#E5E7EB" font-family="ui-monospace,monospace" font-size="12">AVX-512 + Iris Xe GPU</text>'
-        '<text x="286" y="196" fill="#CBD5E1" font-family="Google Sans Flex,system-ui,sans-serif" font-size="12.5">2.17 MB HF F16 LoRA</text>'
-        '<text x="286" y="216" fill="#CBD5E1" font-family="Google Sans Flex,system-ui,sans-serif" font-size="12.5">Fixed 512 MiB RAM slots</text>'
-        '<text x="286" y="236" fill="#CBD5E1" font-family="Google Sans Flex,system-ui,sans-serif" font-size="12.5">1.4 MB edge verifier</text>'
-        '<rect x="286" y="262" width="188" height="60" rx="8" fill="#0B0D13" stroke="#334155" stroke-width="1"/>'
-        '<text x="298" y="285" fill="#E5E7EB" font-family="ui-monospace,monospace" font-size="11.5">85.8% SHARED KV RAM</text>'
-        '<text x="298" y="306" fill="#93C5FD" font-family="ui-monospace,monospace" font-size="11.5">12 Models · 0 Disk Swap</text>'
+        '<rect x="270" y="86" width="220" height="252" rx="12" fill="#14161D" stroke="#64748B" stroke-width="1.8"/>'
+        '<rect x="286" y="102" width="132" height="22" rx="11" fill="#1F2937" stroke="#64748B" stroke-width="1"/>'
+        '<text x="352" y="117" text-anchor="middle" fill="#F8F9FA" font-family="ui-monospace,monospace" font-size="10.5" font-weight="700">CORES 1-2 · LOCAL</text>'
+        '<text x="286" y="150" fill="#F8F9FA" font-family="Google Sans Flex,system-ui,sans-serif" font-size="17" font-weight="700">12 Live Local Models</text>'
+        '<text x="286" y="174" fill="#E5E7EB" font-family="ui-monospace,monospace" font-size="12">AVX-512 + Zero Egress</text>'
+        '<text x="286" y="194" fill="#CBD5E1" font-family="Google Sans Flex,system-ui,sans-serif" font-size="12.5">2.17 MB HF F16 LoRA</text>'
+        '<text x="286" y="214" fill="#CBD5E1" font-family="Google Sans Flex,system-ui,sans-serif" font-size="12.5">Fixed 512 MiB RAM slots</text>'
+        '<text x="286" y="234" fill="#CBD5E1" font-family="Google Sans Flex,system-ui,sans-serif" font-size="12.5">Offline Ed25519 .lic &amp; USB</text>'
+        '<rect x="286" y="260" width="188" height="60" rx="8" fill="#0B0D13" stroke="#334155" stroke-width="1"/>'
+        '<text x="380" y="283" text-anchor="middle" fill="#E5E7EB" font-family="ui-monospace,monospace" font-size="11">85.8% SHARED KV RAM</text>'
+        '<text x="380" y="304" text-anchor="middle" fill="#93C5FD" font-family="ui-monospace,monospace" font-size="10.5">12 Models · 0 Swap · 0 Cloud</text>'
         # Core 3 Box (Pink)
-        '<rect x="514" y="88" width="218" height="252" rx="12" fill="#1C1119" stroke="#EC4899" stroke-width="1.8"/>'
-        '<rect x="530" y="104" width="74" height="22" rx="11" fill="#EC4899"/>'
-        '<text x="567" y="119" text-anchor="middle" fill="#FFFFFF" font-family="ui-monospace,monospace" font-size="11" font-weight="700">CORE 3</text>'
-        '<text x="530" y="152" fill="#F8F9FA" font-family="Google Sans Flex,system-ui,sans-serif" font-size="17" font-weight="700">C Safety Kernel</text>'
-        '<text x="530" y="176" fill="#F9A8D4" font-family="ui-monospace,monospace" font-size="12">SHA-NI + SSE4.2 + BMI2</text>'
-        '<text x="530" y="196" fill="#CBD5E1" font-family="Google Sans Flex,system-ui,sans-serif" font-size="12.5">11 zero-heap C99 modules</text>'
-        '<text x="530" y="216" fill="#CBD5E1" font-family="Google Sans Flex,system-ui,sans-serif" font-size="12.5">CERN spiral loop killer</text>'
-        '<text x="530" y="236" fill="#CBD5E1" font-family="Google Sans Flex,system-ui,sans-serif" font-size="12.5">SHA-384 tamper-proof log</text>'
-        '<rect x="530" y="262" width="186" height="60" rx="8" fill="#140B12" stroke="#9D174D" stroke-width="1"/>'
-        '<text x="542" y="285" fill="#F9A8D4" font-family="ui-monospace,monospace" font-size="11.5">0.38 us SAFETY GATE</text>'
-        '<text x="542" y="306" fill="#E5E7EB" font-family="ui-monospace,monospace" font-size="11.5">0.385 us p99 @ 64 MiB</text>'
-        # Bottom Synchronous Bus connecting Cores 1-2 -> Core 3 -> Core 0
-        '<rect x="28" y="358" width="704" height="58" rx="10" fill="#141722" stroke="#334155" stroke-width="1.2"/>'
-        '<text x="380" y="383" text-anchor="middle" fill="#F8F9FA" font-family="ui-monospace,monospace" font-size="12.5" font-weight="700">PROPOSE (Cores 1-2)  -&gt;  0.38 us C99 VERIFY (Core 3)  -&gt;  EXECUTE OR BLOCK (Core 0)</text>'
-        '<text x="380" y="403" text-anchor="middle" fill="#9AA0A6" font-family="Google Sans Flex,system-ui,sans-serif" font-size="12">Non-inclusive 8 MiB L3 isolates Core 0 cache · 100% grammar-checked OS syntax · 76 SymPy proofs</text>'
+        '<rect x="514" y="86" width="218" height="252" rx="12" fill="#1C1119" stroke="#EC4899" stroke-width="1.8"/>'
+        '<rect x="530" y="102" width="118" height="22" rx="11" fill="#EC4899"/>'
+        '<text x="589" y="117" text-anchor="middle" fill="#FFFFFF" font-family="ui-monospace,monospace" font-size="10.5" font-weight="700">CORE 3 · SAFETY</text>'
+        '<text x="530" y="150" fill="#F8F9FA" font-family="Google Sans Flex,system-ui,sans-serif" font-size="17" font-weight="700">C Safety &amp; Audit</text>'
+        '<text x="530" y="174" fill="#F9A8D4" font-family="ui-monospace,monospace" font-size="12">SHA-NI + SSE4.2 + BMI2</text>'
+        '<text x="530" y="194" fill="#CBD5E1" font-family="Google Sans Flex,system-ui,sans-serif" font-size="12.5">11 zero-heap C99 modules</text>'
+        '<text x="530" y="214" fill="#CBD5E1" font-family="Google Sans Flex,system-ui,sans-serif" font-size="12.5">1.0000 AUROC Backdoor Vet</text>'
+        '<text x="530" y="234" fill="#CBD5E1" font-family="Google Sans Flex,system-ui,sans-serif" font-size="12.5">SARIF 2.1.0 + SHA-384 WAL</text>'
+        '<rect x="530" y="260" width="186" height="60" rx="8" fill="#140B12" stroke="#9D174D" stroke-width="1"/>'
+        '<text x="542" y="283" fill="#F9A8D4" font-family="ui-monospace,monospace" font-size="11.5">0.38 us SAFETY GATE</text>'
+        '<text x="542" y="304" fill="#E5E7EB" font-family="ui-monospace,monospace" font-size="11.5">0.385 us p99 @ 64 MiB</text>'
+        # Bottom Synchronous Bus + 3-Sector Mission Line
+        '<rect x="28" y="354" width="704" height="84" rx="10" fill="#141722" stroke="#334155" stroke-width="1.2"/>'
+        '<text x="380" y="378" text-anchor="middle" fill="#F8F9FA" font-family="ui-monospace,monospace" font-size="12" font-weight="700">PROPOSE (Cores 1-2)  -&gt;  0.38 us C99 VERIFY (Core 3)  -&gt;  EXECUTE OR BLOCK (Core 0)</text>'
+        '<text x="380" y="399" text-anchor="middle" fill="#93C5FD" font-family="ui-monospace,monospace" font-size="11">AI: 76 SymPy Proofs · 47 Papers   |   ENTERPRISE: Offline Ed25519 · SARIF 2.1.0 · 36 Apps</text>'
+        '<text x="380" y="420" text-anchor="middle" fill="#F9A8D4" font-family="ui-monospace,monospace" font-size="11">FEDERAL BAND 14 / DDIL: AT&amp;T FirstNet SIM · GETS/WPS · CISA Cyber Hygiene · ITDRC · FEMA</text>'
         "</svg>"
     )
 
@@ -1201,7 +1216,12 @@ def body_home(ctx: Ctx) -> str:
         '<div class="dm-hero-copy">'
         f'<h1 class="dm-hero-title"><span class="hero-gem-lockup">{_gem_logo_svg(44)}<span>GEM</span></span></h1>'
         '<div class="hero-motto"><span class="motto-blue">Inspect</span> <span class="motto-amp">&middot;</span> <span class="motto-black">Operate</span> <span class="motto-amp">&middot;</span> <span class="motto-pink">Secure</span></div>'
-        '<div class="dm-hero-sub">Turn a 4-core Intel laptop CPU into a hardware-isolated AI operating system and 35-app desktop workstation. Run 12 live local models with zero swap and verify every AI command in 0.38 microseconds.</div>'
+        '<div class="hero-sector-strip" aria-label="Primary deployment sectors">'
+        '<span class="hero-sector-pill sector-blue"><span class="sector-dot dot-blue"></span>AI &middot; 0.38 us C99 OS</span>'
+        '<span class="hero-sector-pill sector-black"><span class="sector-dot dot-black"></span>Enterprise &middot; Offline Ed25519</span>'
+        '<span class="hero-sector-pill sector-pink"><span class="sector-dot dot-pink"></span>Federal &middot; Band 14 &amp; CISA CyHy</span>'
+        "</div>"
+        '<div class="dm-hero-sub">Hardware-isolated local AI built for frontier labs, air-gapped enterprises, and federal Band 14 field operations. Run 12 live models on one 16 GB laptop CPU with zero cloud egress and a 0.38-microsecond C safety gate.</div>'
         '<div class="dm-hero-actions">'
         '<a class="dm-pill-white" href="#sec-home-download">Run It on Your CPU (60s)</a>'
         '<button type="button" class="dm-pill-glass hero-film-cta" data-hero-film-open>Watch Launch Film (0:25)</button>'
@@ -1217,32 +1237,32 @@ def body_home(ctx: Ctx) -> str:
         '<div class="gem-hero-chrome">'
         '<div class="gem-hero-dots" aria-hidden="true"><span class="bar-b"></span><span class="bar-k"></span><span class="bar-p"></span></div>'
         '<div class="gem-hero-tabs" role="tablist" aria-label="Interactive live GEM workspace preview">'
-        '<button type="button" class="gem-hero-tab tab-blue is-active" role="tab" aria-selected="true" data-hero-view="inspect">01 &middot; Blue: AI OS on Intel CPU</button>'
-        '<button type="button" class="gem-hero-tab tab-black" role="tab" aria-selected="false" data-hero-view="operate">02 &middot; Black: 12 Models, 0 Swap</button>'
-        '<button type="button" class="gem-hero-tab tab-pink" role="tab" aria-selected="false" data-hero-view="secure">03 &middot; Pink: Charts &amp; Slide Decks</button>'
+        '<button type="button" class="gem-hero-tab tab-blue is-active" role="tab" aria-selected="true" data-hero-view="inspect">01 &middot; AI: 4-Core CPU OS</button>'
+        '<button type="button" class="gem-hero-tab tab-black" role="tab" aria-selected="false" data-hero-view="operate">02 &middot; Enterprise: 12 Models, 0 Swap</button>'
+        '<button type="button" class="gem-hero-tab tab-pink" role="tab" aria-selected="false" data-hero-view="secure">03 &middot; Federal: Briefs &amp; Band 14 Ops</button>'
         "</div>"
         '<div class="gem-hero-chrome-right">'
         '<button type="button" class="gem-hero-film-btn" data-hero-film-open aria-controls="hero-panel-film">Film 0:25</button>'
-        '<span class="gem-hero-ver">v2.7.0</span>'
+        '<span class="gem-hero-ver">v2.8.0</span>'
         "</div>"
         "</div>"
         '<div class="gem-hero-panel" data-hero-panel="inspect">'
         '<div class="gem-hero-stage-shot">'
-        f'<img src="{esc(ctx.asset("assets/screenshots/gem-bicameral-systat.webp"))}" width="1240" height="782" decoding="sync" alt="GEM v2.7.0 Native SYSTAT and OS Command Copilot showing a local AI command proposal, 0.38-microsecond C99 safety verdict, and live 1-bit monochrome logic trace strip">'
+        f'<img src="{esc(ctx.asset("assets/screenshots/gem-bicameral-systat.webp"))}" width="1240" height="782" decoding="sync" alt="GEM Native SYSTAT and OS Command Copilot showing a local AI command proposal, 0.38-microsecond C99 safety verdict, and live 1-bit monochrome logic trace strip">'
         "</div>"
-        '<div class="gem-hero-caption"><strong>Hardware-Isolated AI OS:</strong> Type a system request in plain words. A local model proposes the exact OS command, Core 3 verifies it in 0.38 microseconds, and a 1-bit trace logs every signal.</div>'
+        '<div class="gem-hero-caption"><strong>Frontier AI OS:</strong> Type an engineering or incident command in plain words. A local model proposes exact syntax, Core 3 verifies it in 0.38 microseconds, and a 1-bit trace seals every signal.</div>'
         "</div>"
         '<div class="gem-hero-panel" data-hero-panel="operate" hidden>'
         '<div class="gem-hero-stage-shot">'
-        f'<img src="{esc(ctx.asset("assets/screenshots/gem-draughts-bitboard.webp"))}" width="1240" height="782" decoding="sync" alt="GEM v2.7.0 16 GiB Zero-Swap Memory Arena packing 12 live local AI models across fixed 512 MiB memory slots with 85.8% shared KV memory">'
+        f'<img src="{esc(ctx.asset("assets/screenshots/gem-draughts-bitboard.webp"))}" width="1240" height="782" decoding="sync" alt="GEM 16 GiB Zero-Swap Memory Arena packing 12 live local AI models across fixed 512 MiB memory slots with 85.8% shared KV memory">'
         "</div>"
-        '<div class="gem-hero-caption"><strong>12 Live Models, Zero Swap:</strong> Fixed 512 MiB memory slots and 85.8% shared KV memory pack 12 simultaneous local models (24 specialized configs) onto a 16 GB laptop without disk swapping.</div>'
+        '<div class="gem-hero-caption"><strong>Enterprise Air-Gap Density:</strong> Fixed 512 MiB memory slots and 85.8% shared KV memory pack 12 live local models (24 specialized configs) onto a 16 GB laptop with zero swap and zero cloud API keys.</div>'
         "</div>"
         '<div class="gem-hero-panel" data-hero-panel="secure" hidden>'
         '<div class="gem-hero-stage-shot">'
-        f'<img src="{esc(ctx.asset("assets/screenshots/gem-presentation-suite.webp"))}" width="1240" height="782" decoding="sync" alt="GEM v2.7.0 Native Presentation Deck Studio compiling live benchmark runs straight into multi-slide Obsidian Dark executive decks alongside charts and PDF briefs">'
+        f'<img src="{esc(ctx.asset("assets/screenshots/gem-presentation-suite.webp"))}" width="1240" height="782" decoding="sync" alt="GEM Native Presentation Deck Studio compiling live benchmark and security runs straight into multi-slide Obsidian Dark executive decks alongside charts and PDF briefs">'
         "</div>"
-        '<div class="gem-hero-caption"><strong>Optics to Slide Decks:</strong> Expose overconfident guessing live, then compile verified test runs straight into 10 chart types, executive PDF briefs, and multi-slide decks in one native app.</div>'
+        '<div class="gem-hero-caption"><strong>Federal &amp; Band 14 Readiness:</strong> Compile verified local AI evaluations and security scans into Executive PDF briefs, SARIF 2.1.0 feeds, and slide decks completely offline without touching FirstNet Band 14 uplink.</div>'
         "</div>"
         '<div class="gem-hero-panel gem-hero-film-panel" id="hero-panel-film" data-hero-panel="film" hidden>'
         '<div class="gem-hero-video-wrap">'
@@ -1250,13 +1270,13 @@ def body_home(ctx: Ctx) -> str:
         f'<source src="{esc(ctx.asset("assets/media/gem-launch-ad.mp4"))}" type="video/mp4">'
         "</video>"
         "</div>"
-        '<div class="gem-hero-caption"><strong>Launch Film (0:25):</strong> Three bars. Blue, Black, and Pink &middot; Inspect live optics, operate every coding agent, and secure open weights.</div>'
+        '<div class="gem-hero-caption"><strong>Launch Film (0:25):</strong> Three bars. Blue, Black, and Pink &middot; Inspect live optics, operate every coding agent, and secure open weights across AI, Enterprise, and Federal missions.</div>'
         "</div>"
         '<div class="gem-hero-specbar">'
-        '<span>Native GTK3 &middot; Swift &middot; WPF</span>'
-        '<span>0.38 us C99 Safety Gate</span>'
-        '<span>421/421 Tests Pass</span>'
-        '<span>35 Apps &middot; 78 CLI Commands</span>'
+        '<span>AI: 0.38 us C99 Gate</span>'
+        '<span>Enterprise: Ed25519 + SARIF 2.1.0</span>'
+        '<span>Federal: Band 14 &middot; CISA CyHy Ready</span>'
+        '<span>425/425 Tests &middot; 36 Apps &middot; 78 CLI</span>'
         "</div>"
         "</div>"
         "</div>"
@@ -1268,43 +1288,43 @@ def body_home(ctx: Ctx) -> str:
         '<div class="dm-container">'
         '<div class="dm-sec-head">'
         '<div class="dm-sec-head-copy">'
-        f'<h2 id="dm-pillars-h" class="dm-sec-title"><span class="section-heading-row">{_gem_logo_svg(22)}<span>Three breakthroughs. One native app.</span></span>'
-        '<span class="dm-sec-sub">Hardware CPU separation, 12-model local packing, and quantization plus backdoor defense built to run on your desk</span></h2>'
+        f'<h2 id="dm-pillars-h" class="dm-sec-title"><span class="section-heading-row">{_gem_logo_svg(22)}<span>Built for AI, Enterprise, and Federal missions.</span></span>'
+        '<span class="dm-sec-sub">One zero-egress native workstation uniting frontier AI optics, air-gapped enterprise governance, and Band 14 emergency-communications readiness</span></h2>'
         "</div>"
         f'<a class="dm-outline-pill" href="{ctx.page("gem")}">Explore Features</a>'
         "</div>"
         '<div class="dm-option-cards">'
         '<article class="dm-option-card opt-blue">'
         '<div class="dm-option-media">'
-        f'<img src="{esc(ctx.asset("assets/screenshots/gem-dual-layer-inspector.webp"))}" width="1240" height="782" decoding="sync" alt="GEM v2.7.0 Live Workbench with Antigravity, Claude Code, and Codex CLI tabs, ranked 10-model waterfall, Diagnostic Summary, and Output Distribution Simplex">'
+        f'<img src="{esc(ctx.asset("assets/screenshots/gem-dual-layer-inspector.webp"))}" width="1240" height="782" decoding="sync" alt="GEM Live Workbench with Antigravity, Claude Code, and Codex CLI tabs, ranked 10-model waterfall, Diagnostic Summary, and Output Distribution Simplex">'
         "</div>"
         '<div class="dm-option-body">'
-        '<span class="rule3-kicker">01 &middot; Blue &middot; Hardware AI OS &amp; Optics</span>'
-        "<h3>An AI operating system split across physical CPU cores</h3>"
-        "<p>Core 0 isolates the OS enclave, Cores 1-2 run local AI models with live confidence optics, and Core 3 verifies every command in 0.38 microseconds before execution.</p>"
+        '<span class="rule3-kicker">01 &middot; Blue &middot; Frontier AI &amp; Optics</span>'
+        "<h3>Split a 4-core Intel CPU into a verifiable AI OS</h3>"
+        "<p>Core 0 isolates the OS enclave, Cores 1-2 run 12 live models with confidence optics, and Core 3 checks every command in 0.38 microseconds offline.</p>"
         f'<div class="dm-option-cta"><a class="dm-outline-pill" href="{ctx.page("gem")}#sec-gem-bicameral">See the CPU Split {ARROW}</a></div>'
         "</div>"
         "</article>"
         '<article class="dm-option-card opt-black">'
         '<div class="dm-option-media">'
-        f'<img src="{esc(ctx.asset("assets/screenshots/gem-model-rack.webp"))}" width="1240" height="782" decoding="sync" alt="GEM v2.7.0 Visual Model Rack showing local Ollama checkpoints, 12-model RAM fit badges, and live Antigravity CLI">'
+        f'<img src="{esc(ctx.asset("assets/screenshots/gem-model-rack.webp"))}" width="1240" height="782" decoding="sync" alt="GEM Visual Model Rack showing local Ollama checkpoints, 12-model RAM fit badges, and live Antigravity CLI">'
         "</div>"
         '<div class="dm-option-body">'
-        '<span class="rule3-kicker">02 &middot; Black &middot; 12 Models &amp; HF Release</span>'
-        "<h3>12 live local models on 16 GB RAM, plus our 2.17 MB HF model</h3>"
-        "<p>Fixed 512 MiB memory slots and 85.8% shared KV memory run 12 models with zero swap. Includes our 2.17 MB Hugging Face LoRA and 1.4 MB edge verifier.</p>"
-        '<div class="dm-option-cta"><a class="dm-outline-pill" href="#sec-home-download">Get the Model &amp; 60s Kit ' + ARROW + '</a></div>'
+        '<span class="rule3-kicker">02 &middot; Black &middot; Enterprise DevSecOps</span>'
+        "<h3>Air-gapped governance with offline Ed25519 licensing</h3>"
+        "<p>Pack 12 models with zero swap plus our 2.17 MB Hugging Face LoRA, verify offline Ed25519 keys, export SARIF 2.1.0 CI reports, and seal SHA-384 ledgers.</p>"
+        '<div class="dm-option-cta"><a class="dm-outline-pill" href="#sec-home-download">Get the Enterprise Kit ' + ARROW + '</a></div>'
         "</div>"
         "</article>"
         '<article class="dm-option-card opt-pink">'
         '<div class="dm-option-media">'
-        f'<img src="{esc(ctx.asset("assets/screenshots/gem-supply-chain-vet.webp"))}" width="1240" height="782" decoding="sync" alt="GEM v2.7.0 4-Layer Open-Weight Fine-Tune Backdoor Vetter catching secret-trigger payloads at 1.0000 Tool VPIN AUROC with 100% firewall containment">'
+        f'<img src="{esc(ctx.asset("assets/screenshots/gem-supply-chain-vet.webp"))}" width="1240" height="782" decoding="sync" alt="GEM 4-Layer Open-Weight Fine-Tune Backdoor Vetter catching secret-trigger payloads at 1.0000 Tool VPIN AUROC with 100% firewall containment">'
         "</div>"
         '<div class="dm-option-body">'
-        '<span class="rule3-kicker">03 &middot; Pink &middot; Quantization &amp; Security</span>'
-        "<h3>Catch silent 2-bit collapse and hidden backdoors live</h3>"
-        "<p>Catch 94.7% of abrupt quantization cliffs (0.9538 AUROC) without 16-bit weights, stop broken 2-bit models faking safety checks, and block 100% of hidden shells.</p>"
-        f'<div class="dm-option-cta"><a class="dm-outline-pill" href="{ctx.page("research")}#benchmarks">Read the Quantization Study {ARROW}</a></div>'
+        '<span class="rule3-kicker">03 &middot; Pink &middot; Federal &amp; Band 14 Ops</span>'
+        "<h3>Zero-egress AI for FirstNet Band 14, GETS/WPS &amp; FEMA</h3>"
+        "<p>Keeps 700 MHz Band 14 links clear for ITDRC and FEMA teams, pairs local AI vetting (1.0000 AUROC) with CISA Cyber Hygiene, and catches 94.7% of 2-bit cliffs.</p>"
+        f'<div class="dm-option-cta"><a class="dm-outline-pill" href="{ctx.page("gem")}#security">Inspect Federal &amp; Band 14 Spec {ARROW}</a></div>'
         "</div>"
         "</article>"
         "</div>"
@@ -1317,8 +1337,8 @@ def body_home(ctx: Ctx) -> str:
         '<div class="dm-container">'
         '<div class="dm-sec-head">'
         '<div class="dm-sec-head-copy">'
-        f'<h2 id="dm-spotlight-h" class="dm-sec-title"><span class="section-heading-row">{_gem_logo_svg(22)}<span>How we split a 4-core Intel laptop CPU into an AI operating system</span></span>'
-        '<span class="dm-sec-sub">No enterprise cloud GPU cluster required. GEM pins each job to its own physical core and cache slice in RAM so the OS stays isolated while local AI runs fast.</span></h2>'
+        f'<h2 id="dm-spotlight-h" class="dm-sec-title"><span class="section-heading-row">{_gem_logo_svg(22)}<span>Hardware isolation from laptop silicon to Band 14 field kits</span></span>'
+        '<span class="dm-sec-sub">No enterprise cloud GPU cluster and zero uplink required. GEM pins each workload to its own physical CPU core so AI research, enterprise CI, and Band 14 teams run verified locally.</span></h2>'
         "</div>"
         f'<a class="dm-outline-pill" href="{ctx.page("gem")}#sec-gem-views">All 21 Live Views</a>'
         "</div>"
@@ -1329,16 +1349,16 @@ def body_home(ctx: Ctx) -> str:
         '<div class="gem-spotlight-copy">'
         '<div class="gem-spotlight-list">'
         '<div class="gem-spotlight-row accent-blue">'
-        "<strong>Core 0: Hardware-Isolated OS Enclave</strong>"
-        "<span>Dedicated 1.25 MiB L2 cache and a single 2 MiB memory page boot classic 16-bit and 32-bit OS kernels directly in hardware without touching your host drive.</span>"
+        "<strong>AI &middot; Hardware CPU Separation &amp; Live Output Optics</strong>"
+        "<span>Core 0 boots isolated OS enclaves in a 2 MiB memory page, Cores 1-2 pack 12 live local models plus our 2.17 MB Hugging Face LoRA (99.996% 16-bit alignment), and Core 3 runs 11 zero-heap C99 safety checks in 0.38 us.</span>"
         "</div>"
         '<div class="gem-spotlight-row accent-black">'
-        "<strong>Cores 1 &amp; 2: 12 Live Local Models &amp; 2.17 MB HF LoRA</strong>"
-        "<span>Runs our open-weight 2.17 MB Hugging Face LoRA (99.996% 16-bit alignment, 100% grammar-checked OS syntax) and packs up to 12 live models with zero disk swap.</span>"
+        "<strong>Enterprise &middot; Air-Gapped DevSecOps &amp; Shared Agent Bus</strong>"
+        "<span>Enforces offline RFC 8032 Ed25519 licensing with zero phone-home, validates signed .gempack models, intercepts :8790 prompt traffic, and exports SHA-384 SQLite WAL ledgers alongside Executive PDF and SARIF 2.1.0 CI feeds.</span>"
         "</div>"
         '<div class="gem-spotlight-row accent-pink">'
-        "<strong>Core 3: 0.38-Microsecond C Safety Kernel &amp; Loop Killer</strong>"
-        "<span>11 verified zero-heap C99 modules check every AI command in 0.38 us, kill runaway reasoning spirals with CERN trigger-veto logic, and seal every decision with SHA-384.</span>"
+        "<strong>Federal &middot; Band 14, GETS/WPS, CISA Cyber Hygiene, ITDRC &amp; FEMA</strong>"
+        "<span>Eligible responders access 700 MHz FirstNet Band 14 via AT&amp;T SIM with proof of ID at no extra surcharge. GEM runs zero-egress local AI and loopback voice/video comms so Band 14 and GETS/WPS channels stay clear while local vetting complements CISA Cyber Hygiene scans.</span>"
         "</div>"
         "</div>"
         '<div class="cta-row mt-10">'
@@ -1354,7 +1374,7 @@ def body_home(ctx: Ctx) -> str:
 
     systems_specs = [
         (
-            "01 · Blue · Hardware AI OS & HF Model",
+            "01 · Blue · Frontier AI OS & HF Model",
             "blue",
             "Run an AI OS on Your Intel CPU",
             "0.38 us C gate, 2.17 MB LoRA",
@@ -1366,11 +1386,11 @@ def body_home(ctx: Ctx) -> str:
             "GEM Pro Packs",
         ),
         (
-            "02 · Blue · Quantization & Memory Safety",
+            "02 · Blue · Quantization & Federal Science",
             "blue",
-            "Stop Silent 2-Bit Collapse & Memory Decay",
-            "1,080 runs, 0.9538 AUROC, 4.1x safer",
-            "Explore 47 published papers and 160+ machine-checked proofs: catch 94.7% of abrupt 2-bit cliffs (0.9538 AUROC), eliminate broken safety false passes, and cut memory errors 4.1x.",
+            "Stop Silent 2-Bit Collapse & Sensor Traps",
+            "47 papers, 0.9538 AUROC, NOAA/NASA",
+            "Catch 94.7% of abrupt 2-bit cliffs (0.9538 AUROC), cut memory errors 4.1x, and inspect sealed US Federal NOAA, NASA SMD, and ESA satellite model audits.",
             ["47 Published Papers", "0.9538 AUROC", "76 SymPy Proofs"],
             f'{ctx.page("research")}#sec-publications',
             "Publications & Benchmarks",
@@ -1378,26 +1398,26 @@ def body_home(ctx: Ctx) -> str:
             "Papers Library (47)",
         ),
         (
-            "03 · Black · Full Desktop Workstation",
+            "03 · Black · Enterprise Workstation & Comms",
             "black",
-            "35 Native Apps: Optics, Agents, Charts & Slides",
-            "Native Linux, macOS, and Windows workstation",
-            "Combine live confidence curves, shared Antigravity/Claude/Codex terminals, our machine-native web engine, 10 chart types, PDF executive briefs, vector art, and slide decks.",
-            ["35 Built-In Apps", "10 Chart Types", "PDF & Slides"],
+            "36 Native Apps, Agents & Local Comms",
+            "Linux, macOS, Windows, SHA-384 WAL",
+            "Unite live optics, shared Antigravity/Claude/Codex terminals, loopback voice/video comms with instant preemption, 10 chart types, PDF briefs, and slide decks.",
+            ["36 Built-In Apps", "Loopback Comms v2", "PDF & Slides"],
             f'{ctx.page("gem")}#sec-gem-views',
             "Explore GEM Features",
             BUY_PORTAL,
             "GEM Pro License",
         ),
         (
-            "04 · Pink · AI Supply-Chain Defense",
+            "04 · Pink · Federal Band 14 & Supply Chain",
             "pink",
-            "Catch Poisoned Downloads & Live Backdoors",
-            "Pre-load vetting, :8790 proxy, and garak",
-            "Scan downloaded GGUF and pickle checkpoints at zero tokens before loading, detect unknown secret-passphrase backdoors live at 1.0000 AUROC, and block 100% of hidden shells.",
-            ["1.0000 AUROC", "100% Shell Block", "96.0% garak"],
+            "Band 14 Zero-Egress & Backdoor Defense",
+            "1.0000 AUROC, CISA CyHy aligned",
+            "Screen GGUF and pickle checkpoints at zero tokens before load, catch unknown backdoors live at 1.0000 AUROC, block 100% of hidden shells, and deploy via USB.",
+            ["Band 14 / DDIL", "1.0000 AUROC", "100% Shell Block"],
             f'{ctx.page("gem")}#security',
-            "Explore Security",
+            "Explore Federal & Security",
             SAMPLE_AUDIT_PDF,
             "Sample Audit PDF",
         ),
@@ -1428,7 +1448,7 @@ def body_home(ctx: Ctx) -> str:
         '<div class="dm-sec-head">'
         '<div class="dm-sec-head-copy">'
         '<h2 id="dm-systems-h" class="dm-sec-title">What we built and verified'
-        '<span class="dm-sec-sub">Four connected capabilities shipping inside one SHA-384 verified native workstation</span></h2>'
+        '<span class="dm-sec-sub">Four connected capabilities shipping inside one SHA-384 verified workstation for AI, Enterprise, and Federal teams</span></h2>'
         "</div>"
         f'<a class="dm-outline-pill" href="{ctx.page("gem")}#install">All 78 CLI Commands</a>'
         "</div>"
@@ -1444,8 +1464,8 @@ def body_home(ctx: Ctx) -> str:
         '<div class="dm-container">'
         '<div class="dm-sec-head">'
         '<div class="dm-sec-head-copy">'
-        f'<h2 id="dm-download-h" class="dm-sec-title"><span class="section-heading-row">{_gem_logo_svg(22)}<span>Run it on your own machine in 60 seconds</span></span>'
-        '<span class="dm-sec-sub">Download GEM v2.7.0 for Linux, macOS, Windows, or Python, pull our 2.17 MB Hugging Face LoRA, or verify every proof bit-for-bit in Docker.</span></h2>'
+        f'<h2 id="dm-download-h" class="dm-sec-title"><span class="section-heading-row">{_gem_logo_svg(22)}<span>Deploy locally or air-gapped in 60 seconds</span></span>'
+        '<span class="dm-sec-sub">Install GEM for Linux, macOS, Windows, or Python, pull our 2.17 MB Hugging Face LoRA, or stage an offline USB field kit for Band 14 and enterprise enclaves.</span></h2>'
         "</div>"
         '<div class="cta-row">'
         f'<a class="dm-pill-white" href="{esc(BUY_PORTAL)}" target="_blank" rel="noopener noreferrer">Get GEM Pro &amp; Licenses</a>'
@@ -1461,7 +1481,7 @@ def body_home(ctx: Ctx) -> str:
         f'<span class="os-icon-badge">{_os_icon_svg("linux", 26)}</span>'
         '<div><h3 class="os-card-title">Linux</h3><span class="os-card-sub">Ubuntu / Debian &middot; GTK3</span></div>'
         "</div>"
-        '<p class="os-card-desc">Native GTK3, VTE 2.91, and Cairo workstation with 35 built-in apps and Intel cache script.</p>'
+        '<p class="os-card-desc">Native GTK3, VTE 2.91, and Cairo workstation with 36 built-in apps, Intel cache script, and USB field staging.</p>'
         f'<a class="os-dl-btn" href="{esc(BUY_PORTAL)}/?os=linux" target="_blank" rel="noopener noreferrer">{_os_icon_svg("download", 16)}<span>Get Linux .deb</span></a>'
         f'<div class="os-meta-links"><span>v2.8.0</span><a href="{esc(SAMPLE_AUDIT_SHA384)}" target="_blank" rel="noopener noreferrer">SHA-384</a><a href="{esc(BICAMERAL_PAPER_REPO)}" target="_blank" rel="noopener noreferrer">Intel Paper</a></div>'
         "</article>"
@@ -1470,7 +1490,7 @@ def body_home(ctx: Ctx) -> str:
         f'<span class="os-icon-badge">{_os_icon_svg("macos", 26)}</span>'
         '<div><h3 class="os-card-title">macOS</h3><span class="os-card-sub">Universal arm64 + x64 &middot; Swift</span></div>'
         "</div>"
-        '<p class="os-card-desc">Native Swift, SwiftUI, and Darwin forkpty launcher paired with the licensed Python CLI.</p>'
+        '<p class="os-card-desc">Native Swift, SwiftUI, and Darwin forkpty launcher paired with the offline-licensed Python CLI.</p>'
         f'<a class="os-dl-btn" href="{esc(BUY_PORTAL)}/?os=macos" target="_blank" rel="noopener noreferrer">{_os_icon_svg("download", 16)}<span>Get macOS .dmg</span></a>'
         f'<div class="os-meta-links"><span>v2.8.0</span><a href="{esc(SAMPLE_AUDIT_PDF)}" target="_blank" rel="noopener noreferrer">Sample PDF</a><a href="{ctx.page("gem")}#install">Install Spec</a></div>'
         "</article>"
@@ -1479,7 +1499,7 @@ def body_home(ctx: Ctx) -> str:
         f'<span class="os-icon-badge">{_os_icon_svg("windows", 24)}</span>'
         '<div><h3 class="os-card-title">Windows</h3><span class="os-card-sub">Windows x64 &middot; C# .NET 8 WPF</span></div>'
         "</div>"
-        '<p class="os-card-desc">Native C# WPF and Win32 ConPTY workbench plus offline Ed25519 .lic and SARIF CI kit.</p>'
+        '<p class="os-card-desc">Native C# WPF and Win32 ConPTY workbench plus offline Ed25519 .lic and SARIF 2.1.0 CI kit.</p>'
         f'<a class="os-dl-btn" href="{esc(BUY_PORTAL)}/?os=windows" target="_blank" rel="noopener noreferrer">{_os_icon_svg("download", 16)}<span>Get Windows .exe</span></a>'
         f'<div class="os-meta-links"><a href="{esc(SAMPLE_AUDIT_SARIF)}" target="_blank" rel="noopener noreferrer">SARIF 2.1.0</a><a href="{esc(BUY_PORTAL)}" target="_blank" rel="noopener noreferrer">Team &amp; Air-Gap</a></div>'
         "</article>"
@@ -1506,6 +1526,7 @@ def body_home(ctx: Ctx) -> str:
         f'<a class="dm-outline-pill" href="{ctx.page("research")}">View Benchmarks &amp; Proofs {ARROW}</a>'
         "</div>"
         "</div>"
+        '<div class="home-independence-note">Independent software engineered for air-gapped enterprise, Section 508 accessibility, and Band 14 / DDIL workflows (AT&amp;T FirstNet SIM, CISA GETS/WPS, InfraGard, CISA Cyber Hygiene, ITDRC, FEMA, DHS 508). Not endorsed by, affiliated with, or formally accredited by AT&amp;T, FirstNet, CISA, DHS, InfraGard, ITDRC, or FEMA.</div>'
         "</div>"
         "</section>"
     )
@@ -1848,12 +1869,65 @@ def _build_gem_security_chapter(ctx: Ctx) -> str:
         "</div>"
     )
 
+    federal_mission_table = _render_table(
+        ["Program / Standard", "Operational Context", "Verified Zero-Egress GEM Alignment"],
+        [
+            [
+                ("AT&T FirstNet (Band 14)", True),
+                ("Eligible responders obtain a 700 MHz Band 14 SIM via AT&T with proof of ID at no extra surcharge for priority/preemption.", False),
+                ("Runs 12 local models on a 16 GB laptop CPU with zero cloud API traffic, keeping Band 14 uplink clear for priority dispatch.", False),
+            ],
+            [
+                ("CISA GETS/WPS & InfraGard", True),
+                ("NS/EP wireline/wireless priority routing for emergency personnel and InfraGard National members during outages.", False),
+                ("Loopback GEM Comms v2 voice/video cockpit (Halbwachs 4-state control, instant barge-in, local Whisper) runs offline without congesting priority channels.", False),
+            ],
+            [
+                ("CISA Cyber Hygiene (CyHy)", True),
+                ("No-cost CISA external vulnerability scanning protecting federal, SLTT, and critical-infrastructure perimeters.", False),
+                ("Audits the local AI layer inside the boundary: 0-token GGUF/pickle scans, 1.0000 AUROC backdoor detection, 100% shell block, GUARD.ACC, and SARIF 2.1.0 + PDF.", False),
+            ],
+            [
+                ("ITDRC & FEMA Field Kits", True),
+                ("Mobile command posts, disaster IT deployments, and DDIL field laptops on intermittent links.", False),
+                ("Bootable Linux USB (usb-stage), offline Ed25519 .lic (zero phone-home), 94.7% 2-bit cliff guard (0.9538 AUROC), and local SHA-384 WAL logs.", False),
+            ],
+            [
+                ("DHS Section 508 Alignment", True),
+                ("Federal ICT accessibility principles (WCAG 2.1 AA, keyboard operability, screen-reader semantics, DHS 508 guidance).", False),
+                ("Semantic landmarks, skip links, keyboard-navigable tabs/drawers, ARIA live counts, >= 4.5:1 contrast, reduced-motion support, and GTK3 ATK IDs.", False),
+            ],
+            [
+                ("Enterprise Air-Gap CI", True),
+                ("Regulated fleets running open weights inside private enclaves with zero source-code egress.", False),
+                ("Signed .gempack bundles, :8790 prompt-taint proxy, 96.0% garak defense, shared agent bus (agy, claude, codex), and CI exit codes 0-3.", False),
+            ],
+        ],
+    )
+
+    federal_mission_card = (
+        '<div class="mission-profile-card" id="sec-federal-band14" data-reveal>'
+        '<span class="rule3-kicker">Enterprise Air-Gap &middot; Federal Band 14 &middot; CISA CyHy &middot; Section 508</span>'
+        "<h3>Field Profiles: FirstNet Band 14, GETS/WPS, CISA CyHy, ITDRC, FEMA &amp; DHS 508</h3>"
+        '<p class="mission-profile-lead">Built where cloud APIs fail first: 700 MHz Band 14 disaster links, EOCs, and air-gapped enclaves needing zero-egress local AI, accessibility hygiene, and tamper-evident audit logs.</p>'
+        + federal_mission_table
+        + '<div class="cta-row mt-14">'
+        '<a class="dm-outline-pill" href="https://www.cisa.gov/cyber-hygiene-services" target="_blank" rel="noopener noreferrer">CISA Cyber Hygiene</a>'
+        '<a class="dm-outline-pill" href="https://www.cisa.gov/resources-tools/services/government-emergency-telecommunications-service-gets" target="_blank" rel="noopener noreferrer">CISA GETS</a>'
+        '<a class="dm-outline-pill" href="https://www.infragardnational.org/gets-wps-program/" target="_blank" rel="noopener noreferrer">InfraGard GETS/WPS</a>'
+        '<a class="dm-outline-pill" href="https://www.itdrc.org/" target="_blank" rel="noopener noreferrer">ITDRC</a>'
+        '<a class="dm-outline-pill" href="https://www.dhs.gov/508-training" target="_blank" rel="noopener noreferrer">DHS 508 Training</a>'
+        "</div>"
+        + '<p class="mission-disclaimer">Independence Notice: Independent software engineered for Band 14 / DDIL, CISA Cyber Hygiene, and Section 508-aligned workflows. Public links to CISA, DHS, InfraGard National, and ITDRC and mentions of AT&amp;T FirstNet or FEMA provide technical context only and do not imply endorsement, affiliation, contract, DHS Trusted Tester certification, or formal ATO/FedRAMP accreditation.</p>'
+        "</div>"
+    )
+
     sec_playbook = band(
-        "One-Command CLI, Exit Codes, and Safe Deployment Playbook",
-        "Every layer runs locally in GEM v2.6.4 with zero cloud dependencies, deterministic exit codes for CI pipelines, and SHA-384 session receipts.",
-        cli_cmds + '<div class="mt-20">' + exit_codes_table + "</div>" + checklist_html,
+        "One-Command CLI, Exit Codes, and Federal / Enterprise Playbook",
+        "Every layer runs locally in GEM with zero cloud dependencies, deterministic exit codes for CI pipelines, Band 14 / DDIL field readiness, and SHA-384 session receipts.",
+        cli_cmds + '<div class="mt-20">' + exit_codes_table + "</div>" + checklist_html + federal_mission_card,
         hid="vet-playbook",
-        label="05 · CLI & Checklist",
+        label="05 · CLI & Mission Playbook",
     )
 
     return "\n".join([sec_threat, sec_layers, sec_explorer, sec_inspector, sec_playbook])
@@ -1863,10 +1937,10 @@ def body_gem(ctx: Ctx) -> str:
     hero = page_visual_hero(
         ctx,
         "GEM",
-        '<a class="dm-pill-white" href="#install">Download GEM v2.7.0</a>'
-        '<a class="dm-pill-ghost" href="#sec-gem-walkthrough">10-Stop Walkthrough</a>'
-        '<a class="dm-pill-ghost" href="#sec-gem-changelog">What&#39;s New in v2.7.0</a>',
-        subtitle="Inspect live output optics, operate every coding agent from one shared workspace, intercept :8790 traffic, browse with the Tri-Plane Web Engine, and vet open-weight fine-tunes locally.",
+        '<a class="dm-pill-white" href="#install">Download GEM v2.8.0</a>'
+        '<a class="dm-pill-ghost" href="#security">Enterprise &amp; Band 14 Security</a>'
+        '<a class="dm-pill-ghost" href="#sec-gem-walkthrough">10-Stop Walkthrough</a>',
+        subtitle="Verifiable local AI workbench for frontier labs, air-gapped enterprise DevSecOps, and federal Band 14 field teams (FirstNet, GETS/WPS, CISA Cyber Hygiene, ITDRC, FEMA). Inspect live optics, operate coding agents and loopback voice/video comms, and vet open weights locally.",
         tagline_html='<span class="motto-blue">Inspect</span> <span class="motto-amp">&middot;</span> <span class="motto-black">Operate</span> <span class="motto-amp">&middot;</span> <span class="motto-pink">Secure</span>',
     )
 
@@ -1906,20 +1980,22 @@ def body_gem(ctx: Ctx) -> str:
         "<p>Inspect streaming tokens and top-k probabilities alongside GNOME Baobab 49.1 Sunburst maps (plus isolated GEMZ / Rome OS <code>:8774</code>), Repeater with <code>CANARY.ACC</code> traps, and Fuzzer with NVIDIA <code>garak</code>, <code>GUARD.ACC</code> posture, and Frontier KVM sandbox checks.</p>"
         '<div class="sys-chip-row"><span class="sys-chip">Baobab Sunburst &amp; GEMZ OS</span><span class="sys-chip">GUARD.ACC &middot; CANARY.ACC &middot; KVM</span><span class="sys-chip">270M LoRA Coprocessor</span></div>'
         "</div>"
-        '<article class="gem-shared-ui-card" id="sec-gem-bicameral" aria-label="Hardware-Isolated AI Operating System on Your Intel CPU">'
-        '<span class="gem-shared-ui-kicker">Intel CPU AI OS &middot; Shared UI &middot; 60-Second DIY Kit</span>'
-        "<h3>Run a hardware-isolated AI operating system on your own Intel laptop CPU.</h3>"
-        "<p>Core 0 isolates the OS in a 2 MiB page, Cores 1-2 run 12 live models (0 swap) plus our 2.17 MB Hugging Face LoRA and 1.4 MB edge verifier, and Core 3 checks every command in 0.38 microseconds across 11 C99 modules.</p>"
+        '<article class="gem-shared-ui-card" id="sec-gem-bicameral" aria-label="Hardware-Isolated AI Operating System for AI, Enterprise, and Federal Band 14">'
+        '<span class="gem-shared-ui-kicker">AI OS &middot; Enterprise Air-Gap &middot; Federal Band 14 Ready</span>'
+        "<h3>Hardware-isolated local AI across laptop silicon, enterprise CI, and Band 14 kits.</h3>"
+        "<p>Core 0 isolates the OS in a 2 MiB page, Cores 1-2 run 12 live models (0 swap, 0 cloud egress) plus our 2.17 MB Hugging Face LoRA and 1.4 MB edge verifier, and Core 3 checks every command in 0.38 microseconds alongside loopback GEM Comms v2.</p>"
         '<div class="mt-14">' + _svg_intel_silicon_partition() + "</div>"
         '<div class="sys-chip-row mt-14">'
         '<span class="sys-chip">0.38 us C99 Gate (11 Kernels)</span>'
-        '<span class="sys-chip">12 Models &middot; 0 Swap</span>'
+        '<span class="sys-chip">12 Models &middot; 0 Swap &middot; 0 Egress</span>'
         '<span class="sys-chip">2.17 MB HF LoRA &middot; 1.4 MB Edge</span>'
-        '<span class="sys-chip">35 Built-In Apps &middot; Bootable USB</span>'
+        '<span class="sys-chip">36 Apps &middot; Loopback Comms v2</span>'
+        '<span class="sys-chip">Band 14 &middot; Offline Ed25519 USB</span>'
         '<span class="sys-chip">Collaborative Research Partner</span>'
         "</div>"
         '<div class="cta-row mt-14">'
         f'<a class="dm-pill-white" href="{esc(BUY_PORTAL)}" target="_blank" rel="noopener noreferrer">Get GEM Pro &amp; 2.17 MB Pack</a>'
+        '<a class="dm-outline-pill" href="#security">Federal Band 14 &amp; CISA CyHy Spec</a>'
         f'<a class="dm-outline-pill" href="{esc(BICAMERAL_PAPER_REPO)}" target="_blank" rel="noopener noreferrer">Read 12-Page Paper</a>'
         '<a class="dm-outline-pill" href="#install">60s CPU Setup &amp; USB Kit</a>'
         "</div>"
@@ -3037,7 +3113,7 @@ def body_research(ctx: Ctx) -> str:
         '<div class="dm-ed-hero-inner">'
         '<div class="dm-ed-hero-stage">'
         '<h1 class="dm-ed-title">Research</h1>'
-        '<p class="dm-subpage-sub">Pre-registered probability optics, cross-family conformal routing, and falsifiable benchmarks across 62 open, scientific, TI EdgeAI ONNX, and closed-cloud models. Read every proof, table, and entry right here on site.</p>'
+        '<p class="dm-subpage-sub">Pre-registered probability optics, enterprise AI security proofs, and federal/earth-science benchmarks across 62 models (including US Federal NOAA, NASA SMD, ESA Sentinel-2, and TI EdgeAI ONNX). Read every proof, table, and entry right here on site.</p>'
         "</div>"
         '<div class="dm-ed-jump-links">'
         '<a class="dm-pill-white" href="#sec-paper-reader">Read featured paper</a>'
@@ -3861,9 +3937,9 @@ def header(ctx: Ctx, active_nav: str) -> str:
     )
 
     eco_items = [
-        ("GEM", "Inspect, Operate, Secure (Native AI Workbench)", ctx.page("home"), False),
-        ("Features & Install", "Workspace, 4-Layer Security, 21 Views & OS Downloads", ctx.page("gem"), False),
-        ("Benchmarks & Proofs", "47 published papers, 62 tested models & 76 SymPy proofs", ctx.page("research"), False),
+        ("GEM", "AI, Enterprise & Federal Band 14 Workbench", ctx.page("home"), False),
+        ("Features & Install", "Workspace, Band 14 Security, 36 Apps & OS Downloads", ctx.page("gem"), False),
+        ("Benchmarks & Proofs", "47 papers, 62 models (NOAA/NASA/TI) & 76 proofs", ctx.page("research"), False),
     ]
     res_prefix = "" if active_nav == "research" else ctx.page("research")
     gem_prefix = "" if active_nav == "gem" else ctx.page("gem")
@@ -3872,9 +3948,9 @@ def header(ctx: Ctx, active_nav: str) -> str:
             "gem",
             "GEM Features",
             [
-                ("Workspace: 3-Column Tour, 21 Views & Tri-Plane Web", f"{gem_prefix}#workspace", False),
-                ("Security: Risk A Files & Risk B Backdoors", f"{gem_prefix}#security", False),
-                ("Install: Native OS Downloads, 78 CLI Commands & FAQ", f"{gem_prefix}#install", False),
+                ("Workspace: 3-Column Tour, 36 Apps & Comms v2", f"{gem_prefix}#workspace", False),
+                ("Security: Enterprise Air-Gap, Band 14 & Backdoors", f"{gem_prefix}#security", False),
+                ("Install: Offline Ed25519, USB Kits & 78 CLI", f"{gem_prefix}#install", False),
             ],
         ),
         (
@@ -3882,7 +3958,7 @@ def header(ctx: Ctx, active_nav: str) -> str:
             "Benchmarks & Proofs",
             [
                 ("Overview: 47 Papers, 76 Proofs & Technical Primer", f"{res_prefix}#overview", False),
-                ("Benchmarks: Charts, Field Guide (25) & Models (62)", f"{res_prefix}#benchmarks", False),
+                ("Benchmarks: Charts, NOAA/NASA/TI Guide & 62 Models", f"{res_prefix}#benchmarks", False),
                 ("Ledger: 38 Entry Dossiers, F1-F41 & Reproduce", f"{res_prefix}#ledger", False),
             ],
         ),
@@ -4278,9 +4354,9 @@ def _build_llms_txt(today: str) -> str:
         f"- Constitutional Invariants: {CONSTITUTIONAL}",
         "",
         "## Portal Routes (Rule of 3: 3 Product Routes x 3 Subpage Categories)",
-        f"- [GEM]({CANON_WWW}/): Product launch front door organized around Inspect (Blue), Operate (Black), and Secure (Pink): interactive 3-tab live GEM hero stage, 3 Blue/Black/Pink superpower views, Intel CPU silicon partition spotlight, 4 built-in engines bento, and direct 4-OS native downloads (.deb, .dmg, .exe, .whl).",
-        f"- [Benchmarks]({CANON_WWW}/research): 3 interactive categories (Overview, Benchmarks, Ledger) with 0 external GitHub off-ramps: 47-paper Publications Library & Audio Overviews hub, featured manuscripts (conformal-llm-routing & bicameral-llm-os), 3-step technical primer, interactive benchmark observatory with reading key (Entries 023-038), 25-model real-world Field Guide, 62-model searchable registry, 38 pre-registered entries (001-038), 41 counterexamples (F1-F41), 76 SymPy proofs, Frontal-Lobe Hugging Face Hub releases, zoe-mode v2.7.0, 20 experiments, 19 JSONL benchmarks.",
-        f"- [Features]({CANON_WWW}/gem): 3 interactive categories (Workspace, Security, Install): Native Linux GTK3 (src/caustic/gtk_app.py), macOS Universal Swift (native/macos/), and Windows C# WPF (native/windows/, packaging/gem_windows.iss) optical workbench (v2.7.0: 15-Pillar Unified Bicameral GEM OS with 11 zero-heap C99 hardware-interlock kernels mirrored with Zoe/edge_core/c, 0 ABI drift, 60-second gem-dashboard os-llm --quickstart + SHA-384 2.17 MB HF LoRA, Dockerfile.bicameral-repro, scripts/setup_intel_silicon.sh, standalone preprint bicameral-llm-os, 78 CLI subcommands, 421/421 unit & GTK3 tests, 63,766 ev/s SQLite WAL, 21 interface views, 15 proofs/).",
+        f"- [GEM]({CANON_WWW}/): AI, Enterprise, and Federal Band 14 front door organized around Inspect (Blue: Frontier AI), Operate (Black: Enterprise DevSecOps), and Secure (Pink: Federal Band 14 / DDIL for AT&T FirstNet SIM, CISA GETS/WPS, InfraGard National GETS/WPS, CISA Cyber Hygiene alignment, ITDRC, and FEMA operational profiles): interactive 3-tab live GEM hero stage, 3-sector cards, Intel CPU + Band 14 silicon partition blueprint, 4 built-in engines bento, and direct 4-OS native downloads (.deb, .dmg, .exe, .whl).",
+        f"- [Benchmarks]({CANON_WWW}/research): 3 interactive categories (Overview, Benchmarks, Ledger) with 0 external GitHub off-ramps: 47-paper Publications Library & Audio Overviews hub, featured manuscripts (conformal-llm-routing & bicameral-llm-os), 3-step technical primer, interactive benchmark observatory with reading key (Entries 023-038), 25-model real-world Field Guide (incl. US Federal NOAA, NASA SMD, ESA Sentinel-2, and 16/16 TI EdgeAI), 62-model searchable registry, 38 pre-registered entries (001-038), 41 counterexamples (F1-F41), 76 SymPy proofs, Frontal-Lobe Hugging Face Hub releases, zoe-mode v2.7.0, 20 experiments, 19 JSONL benchmarks.",
+        f"- [Features]({CANON_WWW}/gem): 3 interactive categories (Workspace, Security, Install): Native Linux GTK3 (src/caustic/gtk_app.py), macOS Universal Swift (native/macos/), and Windows C# WPF (native/windows/, packaging/gem_windows.iss) optical workbench (v2.8.0 Pro / v2.7.0 Core: 15-Pillar Unified Bicameral GEM OS with 11 zero-heap C99 hardware-interlock kernels, loopback GEM Comms v2 voice/video cockpit, offline Ed25519 .lic licensing, Band 14 / FirstNet / GETS-WPS / CISA Cyber Hygiene / ITDRC / FEMA operational alignment table, 60-second gem-dashboard os-llm --quickstart + SHA-384 2.17 MB HF LoRA, 78 CLI subcommands, 425/425 tests, 63,766 ev/s SQLite WAL, 21 interface views, 15 proofs/). Independent software; not endorsed by or affiliated with AT&T, FirstNet, CISA, ITDRC, or FEMA.",
         "",
         "## Publications Library (47 Technical Papers & Audio Overviews)",
         f"- [Full Publications Library (47 Searchable PDFs)]({PAPERS_HUB}/): Google Scholar citable catalog with BibTeX and 160+ machine-checked proofs.",
