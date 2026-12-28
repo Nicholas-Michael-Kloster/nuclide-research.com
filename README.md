@@ -1,6 +1,6 @@
-# Nuclide Research ||| (`www.nuclide-research.com`)
+# Nuclide Research (`www.nuclide-research.com`)
 
-Single-page dark maroon and gray download site for **`Nuclide Research |||`**, serving direct software installers, standalone tools, model weights, and research paper links from Cloudflare Worker Assets with strict CSP, zero external CDNs, and SHA-384 verification manifests.
+Single-page dark maroon and gray download site for **Nuclide Research**, serving direct software installers, standalone tools, model weights, and research paper links from Cloudflare Worker Assets with strict CSP, zero external CDNs, and SHA-384 verification manifests.
 
 ## Build & Verify
 

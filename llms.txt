@@ -1,4 +1,4 @@
-# Nuclide Research |||
+# Nuclide Research
 
 > Direct downloads for GEM, Ablation, Zoe, Lume, systems tools, model weights, and 48 research papers.
 

@@ -32,7 +32,7 @@ test("worker serves index.html with strict CSP and /downloads/ with Content-Disp
       async fetch(req) {
         const p = new URL(req.url).pathname;
         if (p === "/index.html") {
-          return new Response("<!doctype html><html><body>Nuclide Research |||</body></html>", { status: 200 });
+          return new Response("<!doctype html><html><body>Nuclide Research</body></html>", { status: 200 });
         }
         if (p === "/downloads/test.tar.gz") {
           return new Response("archive-bytes", { status: 200, headers: { "Content-Length": "13" } });

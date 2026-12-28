@@ -27,7 +27,8 @@ test("all HTML pages exist, enforce strict CSP, zero em dashes, zero paywall or 
     assert.ok(!/\sstyle\s*=/i.test(html), `${rel} contains inline style=`);
     assert.ok(!/\son[a-z]+\s*=/i.test(html), `${rel} contains inline event handler`);
     assert.ok(html.includes(REQUIRED_CONSTITUTIONAL), `${rel} missing constitutional meta`);
-    assert.ok(html.includes("Nuclide Research |||"), `${rel} missing canonical wordmark`);
+    assert.ok(html.includes("Nuclide Research"), `${rel} missing brand name`);
+    assert.ok(!html.includes("|||"), `${rel} still contains |||`);
     assert.ok(html.includes("/downloads/"), `${rel} missing direct /downloads/ links`);
 
     // Zero paywall, checkout, or "now free" copy

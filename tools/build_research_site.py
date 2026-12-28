@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Static site builder for Nuclide Research ||| (www.nuclide-research.com).
+"""Static site builder for Nuclide Research (www.nuclide-research.com).
 
 Generates a single dark maroon and gray front-page download layout with:
   - Direct local downloads hosted at /downloads/<file> via Cloudflare Worker Assets
@@ -290,7 +290,7 @@ def build_json_ld(today: str) -> str:
             {
                 "@type": "Organization",
                 "@id": f"{CANON_WWW}/#organization",
-                "name": "Nuclide Research |||",
+                "name": "Nuclide Research",
                 "url": f"{CANON_WWW}/",
                 "email": "ablation@nuclide-research.com",
                 "logo": f"{CANON_WWW}/android-chrome-512x512.png",
@@ -306,7 +306,7 @@ def build_json_ld(today: str) -> str:
                 "@type": "WebSite",
                 "@id": f"{CANON_WWW}/#website",
                 "url": f"{CANON_WWW}/",
-                "name": "Nuclide Research |||",
+                "name": "Nuclide Research",
                 "description": "Direct software, tool, model, and research paper downloads from Nuclide Research.",
                 "publisher": {"@id": f"{CANON_WWW}/#organization"},
                 "dateModified": today,
@@ -393,7 +393,7 @@ def render_page(rel_css: str, rel_root: str, canonical: str, today: str) -> str:
   <meta name="referrer" content="strict-origin-when-cross-origin">
   <meta name="theme-color" content="#111113">
   <meta name="zoe-constitutional" content="{esc(CONSTITUTIONAL_META)}">
-  <title>Nuclide Research ||| · Downloads</title>
+  <title>Nuclide Research · Downloads</title>
   <meta name="description" content="Direct downloads for GEM, Ablation, Zoe, Lume, research papers, weights, and systems tools from Nuclide Research.">
   <link rel="canonical" href="{esc(canonical)}">
   <link rel="alternate" type="text/markdown" title="Nuclide Research llms.txt" href="{CANON_WWW}/llms.txt">
@@ -402,16 +402,16 @@ def render_page(rel_css: str, rel_root: str, canonical: str, today: str) -> str:
   <link rel="icon" type="image/png" sizes="32x32" href="{esc(rel_root)}favicon-32x32.png">
   <link rel="icon" type="image/png" sizes="16x16" href="{esc(rel_root)}favicon-16x16.png">
   <link rel="apple-touch-icon" sizes="180x180" href="{esc(rel_root)}apple-touch-icon.png">
-  <meta property="og:site_name" content="Nuclide Research |||">
+  <meta property="og:site_name" content="Nuclide Research">
   <meta property="og:type" content="website">
   <meta property="og:url" content="{esc(canonical)}">
-  <meta property="og:title" content="Nuclide Research ||| · Downloads">
+  <meta property="og:title" content="Nuclide Research · Downloads">
   <meta property="og:description" content="Direct downloads for GEM, Ablation, Zoe, Lume, research papers, weights, and systems tools from Nuclide Research.">
   <meta property="og:image" content="{CANON_WWW}/og-image-1200x630.png">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
   <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:title" content="Nuclide Research ||| · Downloads">
+  <meta name="twitter:title" content="Nuclide Research · Downloads">
   <meta name="twitter:description" content="Direct downloads for GEM, Ablation, Zoe, Lume, research papers, weights, and systems tools.">
   <meta name="twitter:image" content="{CANON_WWW}/og-image-1200x630.png">
   <link rel="stylesheet" href="{esc(rel_css)}">
@@ -420,10 +420,7 @@ def render_page(rel_css: str, rel_root: str, canonical: str, today: str) -> str:
 <body>
   <header class="site-header">
     <div class="wrap header-inner">
-      <a class="brand" href="/">
-        <span>Nuclide Research</span>
-        <span class="brand-bars" aria-hidden="true"><span class="bar-1">|</span><span class="bar-2">|</span><span class="bar-3">|</span></span>
-      </a>
+      <a class="brand" href="/">Nuclide Research</a>
       <nav class="top-nav" aria-label="Downloads navigation">
         <a href="#software">Software</a>
         <a href="#tools">Tools</a>
@@ -437,7 +434,7 @@ def render_page(rel_css: str, rel_root: str, canonical: str, today: str) -> str:
     <section class="hero">
       <div class="wrap">
         <div class="hero-rule" aria-hidden="true"></div>
-        <h1>Nuclide Research |||</h1>
+        <h1>Nuclide Research</h1>
         <p class="hero-sub">Software installers, standalone tools, model weights, and research papers ready for direct download.</p>
       </div>
     </section>
@@ -486,7 +483,7 @@ def render_page(rel_css: str, rel_root: str, canonical: str, today: str) -> str:
   <footer class="site-footer">
     <div class="wrap">
       <div class="footer-row">
-        <span>Nuclide Research |||</span>
+        <span>Nuclide Research</span>
         <div class="footer-links">
           <a href="{PAPERS_HUB}/" target="_blank" rel="noopener noreferrer">Papers</a>
           <a href="{HF_ORG}" target="_blank" rel="noopener noreferrer">Models</a>
@@ -566,7 +563,7 @@ def render_brand_assets() -> None:
         f_meta = f_title
     _ = font_path
 
-    draw.text((72, 134), "Nuclide Research |||", fill=(236, 236, 239), font=f_title)
+    draw.text((72, 134), "Nuclide Research", fill=(236, 236, 239), font=f_title)
     draw.text(
         (72, 232),
         "Software, tools, model weights, and research papers.",
@@ -595,7 +592,7 @@ def render_brand_assets() -> None:
 
 def write_discovery_files(today: str) -> None:
     rob_lines = [
-        "# Nuclide Research ||| - Crawl & Discovery Policy",
+        "# Nuclide Research - Crawl & Discovery Policy",
         f"# Updated: {today}",
         "",
     ]
@@ -624,7 +621,7 @@ def write_discovery_files(today: str) -> None:
     (REPO_ROOT / f"{INDEXNOW_KEY}.txt").write_text(f"{INDEXNOW_KEY}\n", encoding="utf-8")
 
     llms_lines = [
-        "# Nuclide Research |||",
+        "# Nuclide Research",
         "",
         "> Direct downloads for GEM, Ablation, Zoe, Lume, systems tools, model weights, and 48 research papers.",
         "",

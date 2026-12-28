@@ -1,4 +1,4 @@
-# Nuclide Research ||| - Crawl & Discovery Policy
+# Nuclide Research - Crawl & Discovery Policy
 # Updated: 2026-12-28
 
 User-agent: OAI-SearchBot

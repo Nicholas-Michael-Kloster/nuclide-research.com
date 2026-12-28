@@ -1,5 +1,5 @@
 /**
- * Nuclide Research ||| - Edge Static Site & Direct Downloads Worker
+ * Nuclide Research - Edge Static Site & Direct Downloads Worker
  *
  * Serves https://www.nuclide-research.com/ directly from Cloudflare Worker Assets:
  *   - Single dark maroon and gray front-page download layout (/index.html + /luxury.css)
