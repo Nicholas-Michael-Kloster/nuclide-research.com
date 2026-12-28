@@ -501,73 +501,48 @@ pre,
 }
 
 .hero-pillars {
-  list-style: none;
-  margin: 6px 0 4px;
+  margin: 8px auto 6px;
   padding: 0;
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: center;
-  gap: 12px;
-  max-width: 920px;
+  display: inline-flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 8px;
 }
 
 .hero-pillar {
   display: inline-flex;
-  align-items: center;
-  gap: 8px;
-  padding: 10px 16px;
-  border-radius: 10px;
-  background: var(--surface-card, rgba(255, 255, 255, 0.035));
-  border: 1px solid rgba(255, 255, 255, 0.12);
+  align-items: baseline;
+  gap: 10px;
+  padding: 2px 0;
+  border: none;
+  border-radius: 0;
+  background: transparent;
   font-family: inherit;
-  font-size: clamp(0.96rem, 1.3vw, 1.08rem);
-  font-weight: 500;
-  color: var(--ink-pri, #F5F7FA);
-  line-height: 1.35;
+  font-size: clamp(1.08rem, 1.55vw, 1.32rem);
+  font-weight: 400;
+  color: var(--ink-sec, #D4DAE4);
+  line-height: 1.4;
+  text-align: left;
   cursor: pointer;
-  transition: transform 150ms ease, border-color 150ms ease, background 150ms ease;
+  transition: color 150ms ease, transform 150ms ease;
 }
 
 .hero-pillar:hover {
-  transform: translateY(-2px);
-  background: rgba(255, 255, 255, 0.07);
+  color: var(--ink-pri, #FFFFFF);
+  transform: translateX(3px);
 }
 
 .hero-pillar .pillar-num {
   font-family: var(--font-mono);
-  font-weight: 700;
-}
-
-.hero-pillar.pillar-blue {
-  border-color: rgba(59, 130, 246, 0.45);
-}
-
-.hero-pillar.pillar-blue:hover {
-  border-color: rgba(59, 130, 246, 0.90);
+  font-weight: 600;
 }
 
 .hero-pillar.pillar-blue .pillar-num {
   color: var(--gem-blue-ink);
 }
 
-.hero-pillar.pillar-white {
-  border-color: rgba(245, 247, 250, 0.30);
-}
-
-.hero-pillar.pillar-white:hover {
-  border-color: rgba(245, 247, 250, 0.78);
-}
-
 .hero-pillar.pillar-white .pillar-num {
   color: var(--gem-black-ink);
-}
-
-.hero-pillar.pillar-pink {
-  border-color: rgba(236, 72, 153, 0.45);
-}
-
-.hero-pillar.pillar-pink:hover {
-  border-color: rgba(236, 72, 153, 0.90);
 }
 
 .hero-pillar.pillar-pink .pillar-num {
