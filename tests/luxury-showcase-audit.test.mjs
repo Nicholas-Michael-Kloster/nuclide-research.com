@@ -313,19 +313,17 @@ test("GEM-47 Adapt Advance Surpass architecture, 62 models, 38 entries, F1-F41 l
   const fontFiles = fs.readdirSync(path.join(REPO_ROOT, "assets/fonts"));
   assert.equal(fontFiles.some((f) => /MonoLisa.*\.woff2/i.test(f)), false, "assets/fonts/ must not contain MonoLisa*.woff2");
 
-  // Key GEM-47, GEM Core-47, Adapt · Advance · Surpass & Made-Inside-GEM content checks
+  // Key GEM-47, GEM Core-47, Hero Pillars & Made-Inside-GEM content checks
   for (const tok of [
     "GEM-47",
     "GEM Core-47",
     "C47",
     "16.2 KB",
     "Commodore 64",
-    "motto-blue",
-    "motto-black",
-    "motto-pink",
-    "Adapt",
-    "Advance",
-    "Surpass",
+    "GEM gives you something Frontier AI Labs can't",
+    "AI that writes onto your Silicon Chip",
+    "Operating System",
+    "Graphics Unified Interface",
     "brand-bars",
     "assets/screenshots/gem-chart-core47-zoom.webp",
     "assets/screenshots/gem-wordchart-core47-brief.webp",

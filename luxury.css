@@ -185,11 +185,25 @@ pre,
 }
 
 .header-inner {
-  display: flex;
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
   align-items: center;
-  justify-content: space-between;
   gap: 16px;
   min-height: 68px;
+}
+
+.header-inner .header-actions {
+  justify-self: end;
+}
+
+@media (max-width: 960px) {
+  .header-inner {
+    display: flex;
+    justify-content: flex-end;
+  }
+  .header-spacer {
+    display: none;
+  }
 }
 
 .brand-mark {
@@ -501,51 +515,39 @@ pre,
 }
 
 .hero-pillars {
-  margin: 8px auto 6px;
+  margin: 10px auto 8px;
   padding: 0;
-  display: inline-flex;
+  display: flex;
   flex-direction: column;
-  align-items: flex-start;
+  align-items: center;
   gap: 8px;
 }
 
 .hero-pillar {
-  display: inline-flex;
-  align-items: baseline;
-  gap: 10px;
-  padding: 2px 0;
+  display: inline-block;
+  padding: 2px 6px;
   border: none;
   border-radius: 0;
   background: transparent;
   font-family: inherit;
-  font-size: clamp(1.08rem, 1.55vw, 1.32rem);
+  font-size: clamp(1.10rem, 1.6vw, 1.36rem);
   font-weight: 400;
   color: var(--ink-sec, #D4DAE4);
   line-height: 1.4;
-  text-align: left;
+  text-align: center;
   cursor: pointer;
-  transition: color 150ms ease, transform 150ms ease;
+  transition: color 150ms ease, opacity 150ms ease;
 }
 
 .hero-pillar:hover {
   color: var(--ink-pri, #FFFFFF);
-  transform: translateX(3px);
 }
 
-.hero-pillar .pillar-num {
-  font-family: var(--font-mono);
-  font-weight: 600;
-}
-
-.hero-pillar.pillar-blue .pillar-num {
+.hero-pillar.pillar-blue:hover {
   color: var(--gem-blue-ink);
 }
 
-.hero-pillar.pillar-white .pillar-num {
-  color: var(--gem-black-ink);
-}
-
-.hero-pillar.pillar-pink .pillar-num {
+.hero-pillar.pillar-pink:hover {
   color: var(--gem-pink-ink);
 }
 
