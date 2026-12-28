@@ -329,36 +329,39 @@
   /* ===== 6. Install OS Switcher + Copy Buttons ===== */
   var INSTALL_CMDS = {
     linux: {
-      title: "Linux (Ubuntu / Debian / Fedora) · Native Workstation + CLI",
-      cmd: "pip install --upgrade gem-dashboard\ngem-dashboard doctor && gem-dashboard gui\n# Air-gapped supply-chain check:\ngem-dashboard vet ./candidate-model.gguf --sarif audit.sarif"
+      title: "Linux (Ubuntu / Debian / Fedora) · Licensed Wheel + Offline Ed25519 .lic",
+      cmd: "# Download your licensed bundle from https://buy.nuclide-research.com\nsha384sum -c SHA384SUMS.bundle.txt\npip install ./gem_dashboard-*.whl\ngem-dashboard license install ./gem_pro.lic && gem-dashboard doctor && gem-dashboard gui"
     },
     macos: {
-      title: "macOS (Apple Silicon & Intel Universal) · Native Swift App",
-      cmd: "brew install --cask nuclide-research/tap/gem-dashboard\n# Or verify & launch via CLI:\ngem-dashboard doctor && gem-dashboard ptq-audit --base-free"
+      title: "macOS (Apple Silicon & Intel Universal) · Signed Native Swift DMG",
+      cmd: "# Download GEM-macOS-Universal.dmg from https://buy.nuclide-research.com\nshasum -a 384 -c SHA384SUMS.bundle.txt\nopen ./GEM-macOS-Universal.dmg\ngem-dashboard license install ./gem_pro.lic && gem-dashboard doctor"
     },
     windows: {
-      title: "Windows 11 (x64) · Native .NET 8 WPF + ConPTY",
-      cmd: "winget install NuclideResearch.GEM\n# Offline license activation (zero phone-home):\ngem-dashboard license install .\\gem_pro.lic"
+      title: "Windows 11 (x64) · Signed Native .NET 8 WPF Installer",
+      cmd: "# Download GEM-Setup-Windows-x64.exe from https://buy.nuclide-research.com\nGet-FileHash .\\GEM-Setup-Windows-x64.exe -Algorithm SHA384\n.\\GEM-Setup-Windows-x64.exe\ngem-dashboard license install .\\gem_pro.lic"
     },
-    airgap: {
+    cli: {
       title: "Air-Gapped USB / GEM-47 Appliance Stage (Zero Network)",
       cmd: "sha384sum -c SHA384SUMS.bundle.txt\ngem-dashboard license install ./license/gem_pro.lic\ngem-dashboard pro-pack install ./pro_packs/gem-pro-security.gempack\ngem-dashboard audit-pack ./candidate.gguf --pdf report.pdf --sarif audit.sarif"
     }
   };
+  INSTALL_CMDS.airgap = INSTALL_CMDS.cli;
 
   function wireInstallTabs() {
-    var btns = document.querySelectorAll("[data-install-os]");
-    var titleEl = document.getElementById("install-code-title");
-    var codeEl = document.getElementById("install-code-block");
+    var btns = document.querySelectorAll("[data-os-tab], [data-install-os]");
+    var titleEl = document.getElementById("install-cmd-label") || document.getElementById("install-code-title");
+    var codeEl = document.getElementById("install-cmd-pre") || document.getElementById("install-code-block");
 
     for (var i = 0; i < btns.length; i++) {
       btns[i].addEventListener("click", function (ev) {
-        var key = ev.currentTarget.getAttribute("data-install-os");
+        var el = ev.currentTarget;
+        var key = el.getAttribute("data-os-tab") || el.getAttribute("data-install-os") || "linux";
         var cfg = INSTALL_CMDS[key] || INSTALL_CMDS.linux;
         if (titleEl) titleEl.textContent = cfg.title;
         if (codeEl) codeEl.textContent = cfg.cmd;
         for (var j = 0; j < btns.length; j++) {
-          btns[j].setAttribute("aria-selected", btns[j].getAttribute("data-install-os") === key ? "true" : "false");
+          var bKey = btns[j].getAttribute("data-os-tab") || btns[j].getAttribute("data-install-os");
+          btns[j].setAttribute("aria-selected", bKey === key ? "true" : "false");
         }
       });
     }

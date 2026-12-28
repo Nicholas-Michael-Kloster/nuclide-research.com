@@ -298,6 +298,18 @@ test("GEM-47 Adapt Advance Surpass architecture, 62 models, 38 entries, F1-F41 l
   assert.equal((researchHtml.match(/data-entry-id="/g) || []).length, 38, "research/index.html expected 38 entry rows");
   assert.equal((researchHtml.match(/data-ce-id="/g) || []).length, 41, "research/index.html expected 41 counterexample cards");
 
+  // Stealth / Proprietary IP lock: zero private GitHub repo URLs or non-existent public package installs in public HTML/JS
+  for (const [label, content] of [
+    ["index.html", homeHtml],
+    ["gem/index.html", gemHtml],
+    ["research/index.html", researchHtml],
+    ["assets/nuclide-data.js", dataJs],
+    ["assets/nuclide-app.js", fs.readFileSync(path.join(REPO_ROOT, "assets/nuclide-app.js"), "utf8")]
+  ]) {
+    assert.equal(/github\.com\/Nicholas-Michael-Kloster/i.test(content), false, `${label} must not expose private GitHub repo URLs`);
+    assert.equal(/pip install --upgrade gem-dashboard|brew install --cask nuclide-research|winget install NuclideResearch/i.test(content), false, `${label} must not emit 404 public package-manager install commands`);
+  }
+
   // Zero clickable GitHub links anywhere on /research/ (and / and /gem/)
   for (const [label, htmlStr] of [["index.html", homeHtml], ["gem/index.html", gemHtml], ["research/index.html", researchHtml]]) {
     const ghAnchors = htmlStr.match(/<a\b[^>]*href=["'][^"']*github\.com[^"']*["'][^>]*>/gi) || [];

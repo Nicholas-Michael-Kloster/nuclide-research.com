@@ -987,13 +987,13 @@
           <div class="golden-split">
             <div class="code-panel">
               <div class="code-bar">
-                <span class="code-label" id="install-cmd-label">Linux (Ubuntu / Debian / Fedora) · Native Workstation + CLI</span>
+                <span class="code-label" id="install-cmd-label">Linux (Ubuntu / Debian / Fedora) · Licensed Wheel + Offline Ed25519 .lic</span>
                 <button type="button" class="copy-btn" data-copy-target="install-cmd-pre">Copy Commands</button>
               </div>
-              <pre class="code-pre" id="install-cmd-pre">pip install --upgrade gem-dashboard
-gem-dashboard doctor &amp;&amp; gem-dashboard gui
-# Air-gapped supply-chain check:
-gem-dashboard vet ./candidate-model.gguf --sarif audit.sarif</pre>
+              <pre class="code-pre" id="install-cmd-pre"># Download your licensed bundle from https://buy.nuclide-research.com
+sha384sum -c SHA384SUMS.bundle.txt
+pip install ./gem_dashboard-*.whl
+gem-dashboard license install ./gem_pro.lic &amp;&amp; gem-dashboard doctor &amp;&amp; gem-dashboard gui</pre>
             </div>
 
             <figure class="gem-artifact-frame gem-figure">

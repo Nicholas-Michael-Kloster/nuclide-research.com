@@ -5,7 +5,7 @@
 (function (globalScope) {
   "use strict";
 
-  var OMR_BASE = "https://github.com/Nicholas-Michael-Kloster/Operational-Metacognition-Research/blob/main/";
+  var OMR_BASE = "https://www.nuclide-research.com/research#";
   var GEM_BASE = "https://buy.nuclide-research.com/";
 
   var OMR_ENTRIES = [
@@ -753,7 +753,7 @@
     "Install, verify, safety-test, and optimize your licensed GEM bundle from https://buy.nuclide-research.com on this machine. Follow every step in order, do not skip failed checks, do not invent metrics, and never commit API keys or secrets into git.",
     "",
     "1. Preflight: Detect OS (Linux/Windows/macOS), Python (>= 3.10), available RAM, free disk, GPU/CPU, and Ollama (http://127.0.0.1:11434). Confirm before using elevated system package managers.",
-    "2. Download, Verify & Install: Clone the repository, verify every tracked file against SHA384SUMS.txt (sha384sum -c SHA384SUMS.txt on Linux/macOS or a Python hashlib.sha384 check on Windows), then install (pip install -e . + gem-dashboard install-desktop on Linux; pip install -e \".[desktop]\" on Windows/macOS).",
+    "2. Download, Verify & Install: Download your licensed release archive from https://buy.nuclide-research.com, verify every file against SHA384SUMS.bundle.txt (sha384sum -c SHA384SUMS.bundle.txt on Linux/macOS or Python hashlib.sha384 on Windows), install the signed wheel (pip install ./gem_dashboard-*.whl), and activate your offline Ed25519 license (gem-dashboard license install ./gem_pro.lic).",
     "3. Hardware-Matched Starter Models: Run gem-dashboard guides --kits --json and gem-dashboard doctor --json. If Ollama is running and RAM/disk fit, pull the recommended 3-family starter kit (Full OMR ~15 GB for >=16 GB RAM/20 GB disk, Compact Laptop ~6.5 GB for >=8 GB RAM/10 GB disk, or Zero-Download Replay 0 GB), and confirm via gem-dashboard setup status --json.",
     "4. Full Safety, Security & Mathematical Verification:",
     "   - Confirm gem-dashboard doctor --json exits 0 (halbwachs_all_safe=true, creds_file_perms_ok=true, gui_ready=true).",
@@ -950,11 +950,11 @@
 
   globalScope.NUCLIDE_DATA = {
     version: "v56-gem-omr",
-    omrRepo: "https://github.com/Nicholas-Michael-Kloster/Operational-Metacognition-Research",
+    omrRepo: "https://www.nuclide-research.com/research",
     gemRepo: "https://buy.nuclide-research.com",
     buyPortal: "https://buy.nuclide-research.com",
     sampleAuditPdf: "https://buy.nuclide-research.com/sample-audit-report.pdf",
-    paperRepo: "https://github.com/Nicholas-Michael-Kloster/conformal-llm-routing",
+    paperRepo: "https://www.nuclide-research.com/research",
     papersHub: "https://papers.nuclide-research.com/",
     hfOrg: "https://huggingface.co/Frontal-Lobe",
     entries: OMR_ENTRIES,
