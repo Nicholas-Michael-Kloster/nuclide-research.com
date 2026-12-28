@@ -222,7 +222,7 @@
             </div>
             <div class="hero-ctas">
               <button type="button" class="btn btn-primary" data-jump-tab="appliances">Explore GEM-47 Appliances</button>
-              <button type="button" class="btn btn-secondary" data-jump-tab="studio" data-jump-section="studio-capabilities">See All 16 GEM Capabilities</button>
+              <button type="button" class="btn btn-secondary" data-jump-tab="home" data-jump-section="home-every-part-of-gem">Explore Every Part of GEM (24)</button>
             </div>
           </div>
 
@@ -302,7 +302,7 @@
               </div>
               <span class="card-tagline">GEM Core-47 (C47 &lt; C64) appliances.</span>
               <h3 class="card-title">GEM-47 Appliances</h3>
-              <p class="card-body">Boots x86 (47.8 KB, 0 B heap, 12/12 self-test) and ARM64 Pixel 7 (35.7 KB, 4.6 ms). Read-only L3.5 ICS (zero PLC write), bio-OT advisory, Band 14 ready.</p>
+              <p class="card-body">47.8 KB x86 and 35.7 KB ARM64 zero-heap safety kernels for air-gapped ICS, bio-OT, and Band 14 nodes.</p>
               <div class="card-foot">
                 <span class="pill-badge blue">C47 · x86 &amp; ARM64</span>
                 <button type="button" class="text-link" data-jump-tab="appliances">Inspect -&gt;</button>
@@ -315,7 +315,7 @@
               </div>
               <span class="card-tagline">36-app AI workstation and voice.</span>
               <h3 class="card-title">GEM Studio &amp; Voice</h3>
-              <p class="card-body">36 native Linux, macOS, Windows apps pack 12 zero-swap models on 16 GB RAM with 0.38 us checks, 1.0000 dead-mic veto, O(1) barge-in, and Ed25519 licensing.</p>
+              <p class="card-body">36 native workstation apps packing 12 zero-swap models on 16 GB RAM with 1.0000 dead-mic veto and Ed25519 licensing.</p>
               <div class="card-foot">
                 <span class="pill-badge">36 Native Apps</span>
                 <button type="button" class="text-link" data-jump-tab="studio">Explore -&gt;</button>
@@ -328,7 +328,7 @@
               </div>
               <span class="card-tagline">Catch backdoors and 2-bit cliffs.</span>
               <h3 class="card-title">GEM Vet &amp; PTQ Audit</h3>
-              <p class="card-body">0-token pre-load &gt;2 GB scans catch unknown backdoors at 1.0000 AUROC, block 100% of shell calls, flag 94.7% of 2-bit cliffs, and ship 2-day SHA-384 audits.</p>
+              <p class="card-body">0-token binary scans catch unknown backdoors at 1.0000 AUROC, block 100% of shell calls, and flag 94.7% of 2-bit cliffs.</p>
               <div class="card-foot">
                 <span class="pill-badge pink">1.0000 AUROC</span>
                 <button type="button" class="text-link pink" data-jump-tab="security">Audit -&gt;</button>
@@ -341,10 +341,280 @@
               </div>
               <span class="card-tagline">47 papers and open models.</span>
               <h3 class="card-title">Research &amp; Models</h3>
-              <p class="card-body">Read 48 published papers with machine-checked proofs and 3 audio overviews on papers.nuclide-research.com, plus open Frontal-Lobe weights: 2.17 MB F16 LoRA and 1.4 MB verifier.</p>
+              <p class="card-body">48 published papers, 160+ machine-checked proofs, 3 audio overviews, and Frontal-Lobe Hugging Face weights.</p>
               <div class="card-foot">
                 <span class="pill-badge ok">160+ Proofs</span>
                 <button type="button" class="text-link" data-jump-tab="research">Open Hub -&gt;</button>
+              </div>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <!-- Complete Visual Atlas: Every Single Part of GEM (All 24 Instruments Open) -->
+      <section class="section-band" id="home-every-part-of-gem">
+        <div class="rail">
+          <div class="section-head-row">
+            <div class="section-head">
+              <span class="eyebrow eyebrow-blue">Complete Visual Atlas · Every Single Part of GEM</span>
+              <h2 class="section-title">Every part of GEM, captured live</h2>
+              <p class="section-desc">All 24 core instruments across Workbench, Optics, Browser, Voice, Publishing, Security, and RF Signals. Click any panel to zoom full-screen.</p>
+            </div>
+            <div class="seg-control" role="tablist" aria-label="GEM instrument suite filter">
+              <button type="button" class="seg-btn" role="tab" data-atlas-filter="all" aria-selected="true">All 24 Parts</button>
+              <button type="button" class="seg-btn" role="tab" data-atlas-filter="diagnostics" aria-selected="false">Diagnostics (6)</button>
+              <button type="button" class="seg-btn" role="tab" data-atlas-filter="runtime" aria-selected="false">OS &amp; Comms (6)</button>
+              <button type="button" class="seg-btn" role="tab" data-atlas-filter="create" aria-selected="false">Publishing (6)</button>
+              <button type="button" class="seg-btn" role="tab" data-atlas-filter="security" aria-selected="false">Security &amp; RF (6)</button>
+            </div>
+          </div>
+          <figure class="gem-artifact-frame gem-figure atlas-hero-frame">
+            <div class="gem-artifact-bar">
+              <span class="chrome-dots"><span class="chrome-dot blue"></span><span class="chrome-dot black"></span><span class="chrome-dot pink"></span></span>
+              <span>GEM OS · Spatial Instrument Launcher (24 Core Instruments · 36 Native Apps · One SHA-384 Bus)</span>
+            </div>
+            <img class="gem-artifact-img" src="assets/screenshots/gem-os-launcher.webp" alt="GEM OS Spatial Instrument Launcher showing all 24 core native PyCairo instrument icons across Obsidian Dark" width="1240" height="782" data-zoomable="true" data-zoom-title="GEM OS · Spatial Instrument Launcher (24 Core Instruments)">
+            <figcaption class="gem-figcaption"><span>Every instrument below runs natively inside GEM over one deterministic SHA-384 bus.</span><span>Click any capture to zoom</span></figcaption>
+          </figure>
+          <div class="atlas-grid">
+            <article class="atlas-card" data-atlas-group="diagnostics">
+              <div class="atlas-shot">
+                <img src="assets/screenshots/gem-three-column.webp" alt="GEM Three-Column Shared UI with Antigravity CLI, immutable SHA-384 traces, and Output Distribution Simplex" width="640" height="400" data-zoomable="true" data-zoom-title="Diagnostics · Shared UI · Three-Column Agent Workbench">
+              </div>
+              <div class="atlas-body">
+                <span class="pill-badge blue">Diagnostics · Shared UI</span>
+                <h3 class="atlas-title">Three-Column Agent Workbench</h3>
+                <p class="atlas-desc">Run Antigravity, Claude Code, and Codex beside SHA-384 traces and live Simplex bars.</p>
+              </div>
+            </article>
+            <article class="atlas-card" data-atlas-group="diagnostics">
+              <div class="atlas-shot">
+                <img src="assets/screenshots/gem-optics-automaton.webp" alt="GEM Diagnostics Simplex Optics paired with the Halbwachs 6 to 3 synchronous Mealy safety automaton" width="640" height="400" data-zoomable="true" data-zoom-title="Diagnostics · Formal Optics · Simplex Optics &amp; 6-&gt;3 Automaton">
+              </div>
+              <div class="atlas-body">
+                <span class="pill-badge blue">Diagnostics · Formal Optics</span>
+                <h3 class="atlas-title">Simplex Optics &amp; 6-&gt;3 Automaton</h3>
+                <p class="atlas-desc">Tracks A_tau(p) trajectory, Phi_4 quartic sharpness, and 4 past-time safety observers live.</p>
+              </div>
+            </article>
+            <article class="atlas-card" data-atlas-group="diagnostics">
+              <div class="atlas-shot">
+                <img src="assets/screenshots/gem-sunburst-baobab.webp" alt="GEM Baobab Sunburst 6-color hierarchical drilldown across six local model families" width="640" height="400" data-zoomable="true" data-zoom-title="Diagnostics · Drilldown · Baobab Sunburst Hierarchy">
+              </div>
+              <div class="atlas-body">
+                <span class="pill-badge blue">Diagnostics · Drilldown</span>
+                <h3 class="atlas-title">Baobab Sunburst Hierarchy</h3>
+                <p class="atlas-desc">Interactive 6-color sunburst drilling from model family down to category and verification verdict.</p>
+              </div>
+            </article>
+            <article class="atlas-card" data-atlas-group="diagnostics">
+              <div class="atlas-shot">
+                <img src="assets/screenshots/gem-flips-comparer.webp" alt="GEM Cross-Family Discordance Matrix comparing Nemotron and Gemma on discordant items" width="640" height="400" data-zoomable="true" data-zoom-title="Diagnostics · Cross-Family · Cross-Family Discordance Matrix">
+              </div>
+              <div class="atlas-body">
+                <span class="pill-badge pink">Diagnostics · Cross-Family</span>
+                <h3 class="atlas-title">Cross-Family Discordance Matrix</h3>
+                <p class="atlas-desc">Exposes McNemar discordant pairs across rival families so single-model blind spots stand out.</p>
+              </div>
+            </article>
+            <article class="atlas-card" data-atlas-group="diagnostics">
+              <div class="atlas-shot">
+                <img src="assets/screenshots/gem-dual-layer-inspector.webp" alt="GEM Dual-Layer Inspector preempting a non-convergent reasoning loop across 14 models" width="640" height="400" data-zoomable="true" data-zoom-title="Diagnostics · Preemption · Synchronous Loop Preemption">
+              </div>
+              <div class="atlas-body">
+                <span class="pill-badge pink">Diagnostics · Preemption</span>
+                <h3 class="atlas-title">Synchronous Loop Preemption</h3>
+                <p class="atlas-desc">Halts non-convergent reasoning churn at 128/512 tokens while logging cross-family consensus.</p>
+              </div>
+            </article>
+            <article class="atlas-card" data-atlas-group="diagnostics">
+              <div class="atlas-shot">
+                <img src="assets/screenshots/gem-explain-anything.webp" alt="GEM 0-Token Explain Anything contextual inspector overlay" width="640" height="400" data-zoomable="true" data-zoom-title="Diagnostics · 0 Tokens · 0-Token Explain Anything">
+              </div>
+              <div class="atlas-body">
+                <span class="pill-badge ok">Diagnostics · 0 Tokens</span>
+                <h3 class="atlas-title">0-Token Explain Anything</h3>
+                <p class="atlas-desc">Click any gate, signal, or metric inside GEM to read grounded diagnostics at zero cloud cost.</p>
+              </div>
+            </article>
+            <article class="atlas-card" data-atlas-group="runtime">
+              <div class="atlas-shot">
+                <img src="assets/screenshots/gem-os-launcher.webp" alt="GEM OS Spatial Instrument Launcher showing 24 native PyCairo instrument icons across Obsidian Dark" width="640" height="400" data-zoomable="true" data-zoom-title="OS · Spatial Dock · GEM OS Spatial Instrument Launcher">
+              </div>
+              <div class="atlas-body">
+                <span class="pill-badge blue">OS · Spatial Dock</span>
+                <h3 class="atlas-title">GEM OS Spatial Instrument Launcher</h3>
+                <p class="atlas-desc">One-click obsidian launcher organizing all 24 core instruments and 36 native apps cleanly.</p>
+              </div>
+            </article>
+            <article class="atlas-card" data-atlas-group="runtime">
+              <div class="atlas-shot">
+                <img src="assets/screenshots/gem-live-app-library.webp" alt="GEM Spatial Application Library launcher showing native instruments and SpeedStartBus" width="640" height="400" data-zoomable="true" data-zoom-title="OS · 36 Native Apps · 36-App Library &amp; SHA-384 Bus">
+              </div>
+              <div class="atlas-body">
+                <span class="pill-badge blue">OS · 36 Native Apps</span>
+                <h3 class="atlas-title">36-App Library &amp; SHA-384 Bus</h3>
+                <p class="atlas-desc">Connects Diagnostics, Publishing, Core-47, and Safety modules over one deterministic data bus.</p>
+              </div>
+            </article>
+            <article class="atlas-card" data-atlas-group="runtime">
+              <div class="atlas-shot">
+                <img src="assets/screenshots/gem-browser-workspace.webp" alt="GEM Human-First Isolated Browser with top tab strip, readable bookmarks bar, and clean workspace" width="640" height="400" data-zoomable="true" data-zoom-title="Browser · Human-First · Human-First GEM Browser">
+              </div>
+              <div class="atlas-body">
+                <span class="pill-badge blue">Browser · Human-First</span>
+                <h3 class="atlas-title">Human-First GEM Browser</h3>
+                <p class="atlas-desc">Top tabs, readable bookmarks, Find-in-Page, Zoom, Downloads, and History wired to GEM.</p>
+              </div>
+            </article>
+            <article class="atlas-card" data-atlas-group="runtime">
+              <div class="atlas-shot">
+                <img src="assets/screenshots/gem-live-comms-voice.webp" alt="GEM Loopback Voice and Video Comms cockpit with Halbwachs Turn Automaton and dead-mic veto" width="640" height="400" data-zoomable="true" data-zoom-title="Comms · Zero-Cloud Voice · Loopback Voice &amp; Video Comms">
+              </div>
+              <div class="atlas-body">
+                <span class="pill-badge pink">Comms · Zero-Cloud Voice</span>
+                <h3 class="atlas-title">Loopback Voice &amp; Video Comms</h3>
+                <p class="atlas-desc">Local ASR and video cockpit enforcing 1.0000 AUROC dead-mic veto and O(1) instant barge-in.</p>
+              </div>
+            </article>
+            <article class="atlas-card" data-atlas-group="runtime">
+              <div class="atlas-shot">
+                <img src="assets/screenshots/gem-model-rack.webp" alt="GEM 12-Model Zero-Swap Local Rack managing Ollama checkpoints on 16 GB RAM" width="640" height="400" data-zoomable="true" data-zoom-title="Runtime · Local Silicon · 12-Model Zero-Swap Local Rack">
+              </div>
+              <div class="atlas-body">
+                <span class="pill-badge">Runtime · Local Silicon</span>
+                <h3 class="atlas-title">12-Model Zero-Swap Local Rack</h3>
+                <p class="atlas-desc">Packs 12 live local checkpoints onto 16 GB RAM using fixed 512 MiB slots and 85.8% shared KV.</p>
+              </div>
+            </article>
+            <article class="atlas-card" data-atlas-group="runtime">
+              <div class="atlas-shot">
+                <img src="assets/screenshots/gem-column-shuffle.webp" alt="GEM Detachable Dual-Window Blue and Pink workspace running Claude Code beside live verifier" width="640" height="400" data-zoomable="true" data-zoom-title="Runtime · Multi-Monitor · Detachable Dual-Window Mode">
+              </div>
+              <div class="atlas-body">
+                <span class="pill-badge ok">Runtime · Multi-Monitor</span>
+                <h3 class="atlas-title">Detachable Dual-Window Mode</h3>
+                <p class="atlas-desc">Pop the Pink CLI agent pane onto a second monitor beside full-width Blue trace diagnostics.</p>
+              </div>
+            </article>
+            <article class="atlas-card" data-atlas-group="create">
+              <div class="atlas-shot">
+                <img src="assets/screenshots/gem-graph-gallery.webp" alt="GEM 10-Type Interactive PyCairo Graph Gallery showing Pie, Line, Scatter, Vertical Bar, 3D Bar, and Map Charts" width="640" height="400" data-zoomable="true" data-zoom-title="Charts · 10 Formats · 10-Type PyCairo Graph Gallery">
+              </div>
+              <div class="atlas-body">
+                <span class="pill-badge blue">Charts · 10 Formats</span>
+                <h3 class="atlas-title">10-Type PyCairo Graph Gallery</h3>
+                <p class="atlas-desc">Renders 2x retina Pie, Line, Area, Scatter, Bar, 3D Bar, Symbol, and Map charts natively.</p>
+              </div>
+            </article>
+            <article class="atlas-card" data-atlas-group="create">
+              <div class="atlas-shot">
+                <img src="assets/screenshots/gem-wordchart-studio.webp" alt="GEM WordChart Studio showing 4 switchable executive brief and scoreboard templates" width="640" height="400" data-zoomable="true" data-zoom-title="Publish · 6 Templates · WordChart Studio &amp; Handout PDF">
+              </div>
+              <div class="atlas-body">
+                <span class="pill-badge pink">Publish · 6 Templates</span>
+                <h3 class="atlas-title">WordChart Studio &amp; Handout PDF</h3>
+                <p class="atlas-desc">Switch live across 6 executive card, 3-act brief, scoreboard, and graph-split PDF layouts.</p>
+              </div>
+            </article>
+            <article class="atlas-card" data-atlas-group="create">
+              <div class="atlas-shot">
+                <img src="assets/screenshots/gem-wordchart-core47-brief.webp" alt="GEM WordChart Studio split executive brief and graph proving Core-47 fits inside Commodore 64 RAM with 16.2 KB spare" width="640" height="400" data-zoomable="true" data-zoom-title="Publish · Hardware Spec · Core-47 Executive Hardware Brief">
+              </div>
+              <div class="atlas-body">
+                <span class="pill-badge blue">Publish · Hardware Spec</span>
+                <h3 class="atlas-title">Core-47 Executive Hardware Brief</h3>
+                <p class="atlas-desc">Pairs SHA-384 hardware specifications beside live Core-47 spare-RAM headroom charts.</p>
+              </div>
+            </article>
+            <article class="atlas-card" data-atlas-group="create">
+              <div class="atlas-shot">
+                <img src="assets/screenshots/gem-presentation-suite.webp" alt="GEM Presentation Suite displaying a 4-slide multi-model empirical research deck" width="640" height="400" data-zoomable="true" data-zoom-title="Publish · Slide Decks · Presentation Suite (SHA-384 Decks)">
+              </div>
+              <div class="atlas-body">
+                <span class="pill-badge">Publish · Slide Decks</span>
+                <h3 class="atlas-title">Presentation Suite (SHA-384 Decks)</h3>
+                <p class="atlas-desc">Compiles verified empirical runs straight into dark-mode research decks and 4-Up PDF handouts.</p>
+              </div>
+            </article>
+            <article class="atlas-card" data-atlas-group="create">
+              <div class="atlas-shot">
+                <img src="assets/screenshots/gem-live-artline-studio.webp" alt="GEM Artline Vector Studio rendering a monochrome Halbwachs verification wrapper diagram" width="640" height="400" data-zoomable="true" data-zoom-title="Vector · Formal Diagrams · Artline Vector &amp; Diagram Studio">
+              </div>
+              <div class="atlas-body">
+                <span class="pill-badge ok">Vector · Formal Diagrams</span>
+                <h3 class="atlas-title">Artline Vector &amp; Diagram Studio</h3>
+                <p class="atlas-desc">Draws crisp monochrome verification wrappers, automata, and Bezier schematics to SVG/PDF.</p>
+              </div>
+            </article>
+            <article class="atlas-card" data-atlas-group="create">
+              <div class="atlas-shot">
+                <img src="assets/screenshots/gem-starter-kits-guides.webp" alt="GEM Setup dialog showing RAM-checked starter kits and instant walkthrough prompts" width="640" height="400" data-zoomable="true" data-zoom-title="Setup · Starter Kits · RAM-Checked Starter Kits &amp; Setup">
+              </div>
+              <div class="atlas-body">
+                <span class="pill-badge ok">Setup · Starter Kits</span>
+                <h3 class="atlas-title">RAM-Checked Starter Kits &amp; Setup</h3>
+                <p class="atlas-desc">Checks local RAM automatically and stages ready-to-run local model kits in 60 seconds.</p>
+              </div>
+            </article>
+            <article class="atlas-card" data-atlas-group="security">
+              <div class="atlas-shot">
+                <img src="assets/screenshots/gem-web-engine.webp" alt="GEM Isolated Browser with Hidden-DOM prompt-injection X-Ray highlighting 3 hidden nodes" width="640" height="400" data-zoomable="true" data-zoom-title="Security · DOM X-Ray · Hidden-DOM Prompt-Injection X-Ray">
+              </div>
+              <div class="atlas-body">
+                <span class="pill-badge pink">Security · DOM X-Ray</span>
+                <h3 class="atlas-title">Hidden-DOM Prompt-Injection X-Ray</h3>
+                <p class="atlas-desc">Flags concealed prompt-injection DOM nodes live (TAINT CRIT) before an agent reads the page.</p>
+              </div>
+            </article>
+            <article class="atlas-card" data-atlas-group="security">
+              <div class="atlas-shot">
+                <img src="assets/screenshots/gem-supply-chain-vet.webp" alt="GEM Vet flagging and containing a sleeper payload across 4 unauthorized shell commands" width="640" height="400" data-zoomable="true" data-zoom-title="Security · 1.0000 AUROC · Supply-Chain Backdoor Vet">
+              </div>
+              <div class="atlas-body">
+                <span class="pill-badge pink">Security · 1.0000 AUROC</span>
+                <h3 class="atlas-title">Supply-Chain Backdoor Vet</h3>
+                <p class="atlas-desc">Catches unknown secret-passphrase triggers at 1.0000 AUROC and blocks 61/61 shell calls.</p>
+              </div>
+            </article>
+            <article class="atlas-card" data-atlas-group="security">
+              <div class="atlas-shot">
+                <img src="assets/screenshots/gem-gateway-replay.webp" alt="GEM Local Inference Gateway intercepting localhost requests on 127.0.0.1:8790/v1" width="640" height="400" data-zoomable="true" data-zoom-title="Proxy · 127.0.0.1:8790 · Local Inference Intercept Gateway">
+              </div>
+              <div class="atlas-body">
+                <span class="pill-badge blue">Proxy · 127.0.0.1:8790</span>
+                <h3 class="atlas-title">Local Inference Intercept Gateway</h3>
+                <p class="atlas-desc">Pause, inspect, forward, drop, or early-commit live model traffic locally in 0.38 us.</p>
+              </div>
+            </article>
+            <article class="atlas-card" data-atlas-group="security">
+              <div class="atlas-shot">
+                <img src="assets/screenshots/gem-research-lab.webp" alt="GEM Repeater and Calibration Probe Lab testing single-probe logprobs with canary traps" width="640" height="400" data-zoomable="true" data-zoom-title="Lab · White-Box Probes · Repeater &amp; Canary Trap Lab">
+              </div>
+              <div class="atlas-body">
+                <span class="pill-badge ok">Lab · White-Box Probes</span>
+                <h3 class="atlas-title">Repeater &amp; Canary Trap Lab</h3>
+                <p class="atlas-desc">Replays captured prompts across checkpoints with Canary Traps and tau = 0.12 logprob probes.</p>
+              </div>
+            </article>
+            <article class="atlas-card" data-atlas-group="security">
+              <div class="atlas-shot">
+                <img src="assets/screenshots/gem-tracking-2d-matrix.webp" alt="Native GEM Tracking PyCairo dual scope showing SDR spectrum waterfall with carrier lock rails and 2D anomaly matrix" width="640" height="400" data-zoomable="true" data-zoom-title="Signals · RF &amp; Matrix · RF Waterfall &amp; 2D Anomaly Matrix">
+              </div>
+              <div class="atlas-body">
+                <span class="pill-badge blue">Signals · RF &amp; Matrix</span>
+                <h3 class="atlas-title">RF Waterfall &amp; 2D Anomaly Matrix</h3>
+                <p class="atlas-desc">8-band SDR waterfall paired with 2D anomaly ocean a(t,c) and 10 post-shock bounceback metrics.</p>
+              </div>
+            </article>
+            <article class="atlas-card" data-atlas-group="security">
+              <div class="atlas-shot">
+                <img src="assets/screenshots/gem-projector-studio.webp" alt="GEM Projector dual-handle aperture studio showing 16-op bit-plane discordance and M1 M2 hysteresis guards" width="640" height="400" data-zoomable="true" data-zoom-title="Signals · Bit-Plane Lab · GEM Projector Bit-Plane Algebra">
+              </div>
+              <div class="atlas-body">
+                <span class="pill-badge pink">Signals · Bit-Plane Lab</span>
+                <h3 class="atlas-title">GEM Projector Bit-Plane Algebra</h3>
+                <p class="atlas-desc">Dual-handle aperture viewport with 16-op bit-plane discordance and M1/M2 hysteresis guards.</p>
               </div>
             </article>
           </div>
@@ -361,21 +631,24 @@
           </div>
 
           <div class="grid-3">
-            <article class="card accent-blue">
+            <article class="card card-interactive accent-blue">
+              <div class="card-media art-plate"><img src="assets/art/opt-blue-hypercube.webp" alt="Blue hypercube geometric isolation lattice representing Purdue Level 3.5 ICS DMZ" width="640" height="360" data-zoomable="true" data-zoom-title="ICS / SCADA · Purdue Level 3.5 Read-Only Isolation"></div>
               <span class="pill-badge blue">Purdue Level 3.5 DMZ</span>
               <h3 class="card-title">ICS / SCADA Industrial Control</h3>
               <p class="card-body">One-way read-only span input keeps PLCs and RTUs physically unreachable. Engineered for NIST SP 800-82 Rev. 3, IEC 62443, and NERC CIP operational alignment.</p>
               <button type="button" class="text-link" data-jump-tab="appliances" data-jump-section="appliances-switcher">View ICS Architecture -&gt;</button>
             </article>
 
-            <article class="card accent-pink">
+            <article class="card card-interactive accent-pink">
+              <div class="card-media art-plate"><img src="assets/art/opt-pink-spiral.webp" alt="Pink spiral distribution field representing air-gapped biomedical equipment enclaves" width="640" height="360" data-zoomable="true" data-zoom-title="Medical Bio-OT · Zero Cloud PHI Egress"></div>
               <span class="pill-badge pink">Read-Only Non-Clinical Bio-OT</span>
               <h3 class="card-title">Medical Equipment &amp; Lab Enclaves</h3>
               <p class="card-body">Air-gapped hospital biomedical advisory with zero cloud PHI egress and pre-inference blank-scan veto. Strictly non-clinical; not FDA-cleared; zero patient actuation.</p>
               <button type="button" class="text-link pink" data-jump-tab="appliances" data-jump-section="appliances-switcher">Inspect Bio-OT Bounds -&gt;</button>
             </article>
 
-            <article class="card accent-black">
+            <article class="card card-interactive accent-black">
+              <div class="card-media art-plate"><img src="assets/art/opt-black-phase-field.webp" alt="Monochrome phase-field wave contour representing zero-uplink Band 14 field operations" width="640" height="360" data-zoomable="true" data-zoom-title="Federal Band 14 · 35.7 KB ARM64 Field Ops"></div>
               <span class="pill-badge ok">35.7 KB ARM64 · 4.6 ms BIST</span>
               <h3 class="card-title">Federal Band 14 &amp; Field Ops</h3>
               <p class="card-body">Runs natively on Pixel 7 handhelds with zero Band 14 uplink drain. Aligned with AT&amp;T FirstNet Band 14, CISA GETS/WPS, CISA Cyber Hygiene, ITDRC, FEMA, and DHS 508.</p>
@@ -409,7 +682,7 @@
                 <li><span class="check-dot ok"></span><span><strong>Offline Ed25519 licenses</strong> and signed .gempack models activated with zero cloud lock-in.</span></li>
               </ul>
               <div class="flex-row mt-18">
-                <button type="button" class="btn btn-primary btn-sm" data-jump-tab="studio" data-jump-section="studio-capabilities">Tour All 16 Captures</button>
+                <button type="button" class="btn btn-primary btn-sm" data-jump-tab="studio" data-jump-section="studio-capabilities">Open Full 24-Part Studio</button>
                 <a class="btn btn-secondary btn-sm" href="https://buy.nuclide-research.com/" target="_blank" rel="noopener noreferrer">Offline Licensing</a>
               </div>
             </div>
@@ -796,296 +1069,264 @@
         </div>
       </section>
 
-      <!-- Interactive 4-Pillar "All GEM Capabilities" Gallery (16 Native Captures, Click-to-Zoom) -->
+      <!-- Complete 24-Instrument Interactive Studio Gallery (All 24 Visible Immediately) -->
       <section class="section-band" id="studio-capabilities">
         <div class="rail">
           <div class="section-head-row">
             <div class="section-head">
-              <span class="eyebrow eyebrow-blue">All GEM Capabilities · Zero Stock Visuals</span>
+              <span class="eyebrow eyebrow-blue">All 24 GEM Instruments · Zero Stock Graphics</span>
               <h2 class="section-title">Explore every instrument inside GEM</h2>
-              <p class="section-desc">Filter across all four engineering suites (Diagnostics, Runtime &amp; Comms, Charts &amp; Publishing, Security &amp; Proxy) and click any capture to zoom full-screen.</p>
+              <p class="section-desc">All 24 live GEM captures are open below. Filter by engineering suite or click any visual to inspect full-screen.</p>
             </div>
-            <div class="seg-control" role="tablist" aria-label="GEM capabilities pillar filter">
-              <button type="button" class="seg-btn" role="tab" data-cap-pillar="all" aria-selected="true">All 24</button>
+            <div class="seg-control" role="tablist" aria-label="GEM instrument suite filter">
+              <button type="button" class="seg-btn" role="tab" data-cap-pillar="all" aria-selected="true">All 24 Parts</button>
               <button type="button" class="seg-btn" role="tab" data-cap-pillar="diagnostics" aria-selected="false">Diagnostics (6)</button>
-              <button type="button" class="seg-btn" role="tab" data-cap-pillar="runtime" aria-selected="false">Runtime &amp; Comms (6)</button>
-              <button type="button" class="seg-btn" role="tab" data-cap-pillar="create" aria-selected="false">Charts &amp; Publishing (6)</button>
-              <button type="button" class="seg-btn" role="tab" data-cap-pillar="security" aria-selected="false">Security &amp; Proxy (6)</button>
+              <button type="button" class="seg-btn" role="tab" data-cap-pillar="runtime" aria-selected="false">OS &amp; Comms (6)</button>
+              <button type="button" class="seg-btn" role="tab" data-cap-pillar="create" aria-selected="false">Publishing (6)</button>
+              <button type="button" class="seg-btn" role="tab" data-cap-pillar="security" aria-selected="false">Security &amp; RF (6)</button>
             </div>
           </div>
-
-          <div class="grid-2">
-            <!-- DIAGNOSTICS (4) -->
+          <div class="atlas-grid">
             <article class="cap-card" data-cap-group="diagnostics">
               <div class="cap-shot">
-                <img src="assets/screenshots/gem-three-column.webp" alt="GEM Three-Column Shared UI with Antigravity CLI, immutable SHA-384 traces, and Output Distribution Simplex" width="640" height="400" data-zoomable="true" data-zoom-title="GEM Diagnostics · Three-Column Shared UI (Antigravity + Simplex)">
+                <img src="assets/screenshots/gem-three-column.webp" alt="GEM Three-Column Shared UI with Antigravity CLI, immutable SHA-384 traces, and Output Distribution Simplex" width="640" height="400" data-zoomable="true" data-zoom-title="Diagnostics · Shared UI · Three-Column Agent Workbench">
               </div>
               <div class="cap-body">
                 <span class="pill-badge blue">Diagnostics · Shared UI</span>
-                <h3 class="card-title">Three-Column Agent &amp; Simplex Workbench</h3>
-                <p class="card-body">Run Antigravity, Claude Code, and Codex beside immutable SHA-384 trace rows and live Output Distribution Simplex bars.</p>
+                <h3 class="card-title">Three-Column Agent Workbench</h3>
+                <p class="card-body">Run Antigravity, Claude Code, and Codex beside SHA-384 traces and live Simplex bars.</p>
               </div>
             </article>
-
             <article class="cap-card" data-cap-group="diagnostics">
               <div class="cap-shot">
-                <img src="assets/screenshots/gem-flips-comparer.webp" alt="GEM Cross-Family Discordance Matrix comparing Nemotron and Gemma on discordant items" width="640" height="400" data-zoomable="true" data-zoom-title="GEM Diagnostics · Cross-Family Discordance Matrix">
+                <img src="assets/screenshots/gem-optics-automaton.webp" alt="GEM Diagnostics Simplex Optics paired with the Halbwachs 6 to 3 synchronous Mealy safety automaton" width="640" height="400" data-zoomable="true" data-zoom-title="Diagnostics · Formal Optics · Simplex Optics &amp; 6-&gt;3 Automaton">
               </div>
               <div class="cap-body">
-                <span class="pill-badge blue">Diagnostics · Cross-Family</span>
-                <h3 class="card-title">Cross-Family Discordance Matrix</h3>
-                <p class="card-body">Surfaces McNemar discordant pairs side-by-side so silent single-model blind spots never slip through unchecked.</p>
+                <span class="pill-badge blue">Diagnostics · Formal Optics</span>
+                <h3 class="card-title">Simplex Optics &amp; 6-&gt;3 Automaton</h3>
+                <p class="card-body">Tracks A_tau(p) trajectory, Phi_4 quartic sharpness, and 4 past-time safety observers live.</p>
               </div>
             </article>
-
             <article class="cap-card" data-cap-group="diagnostics">
               <div class="cap-shot">
-                <img src="assets/screenshots/gem-dual-layer-inspector.webp" alt="GEM Dual-Layer Inspector preempting a non-convergent reasoning loop across 14 models" width="640" height="400" data-zoomable="true" data-zoom-title="GEM Diagnostics · Dual-Layer Loop Preemption">
+                <img src="assets/screenshots/gem-sunburst-baobab.webp" alt="GEM Baobab Sunburst 6-color hierarchical drilldown across six local model families" width="640" height="400" data-zoomable="true" data-zoom-title="Diagnostics · Drilldown · Baobab Sunburst Hierarchy">
+              </div>
+              <div class="cap-body">
+                <span class="pill-badge blue">Diagnostics · Drilldown</span>
+                <h3 class="card-title">Baobab Sunburst Hierarchy</h3>
+                <p class="card-body">Interactive 6-color sunburst drilling from model family down to category and verification verdict.</p>
+              </div>
+            </article>
+            <article class="cap-card" data-cap-group="diagnostics">
+              <div class="cap-shot">
+                <img src="assets/screenshots/gem-flips-comparer.webp" alt="GEM Cross-Family Discordance Matrix comparing Nemotron and Gemma on discordant items" width="640" height="400" data-zoomable="true" data-zoom-title="Diagnostics · Cross-Family · Cross-Family Discordance Matrix">
+              </div>
+              <div class="cap-body">
+                <span class="pill-badge pink">Diagnostics · Cross-Family</span>
+                <h3 class="card-title">Cross-Family Discordance Matrix</h3>
+                <p class="card-body">Exposes McNemar discordant pairs across rival families so single-model blind spots stand out.</p>
+              </div>
+            </article>
+            <article class="cap-card" data-cap-group="diagnostics">
+              <div class="cap-shot">
+                <img src="assets/screenshots/gem-dual-layer-inspector.webp" alt="GEM Dual-Layer Inspector preempting a non-convergent reasoning loop across 14 models" width="640" height="400" data-zoomable="true" data-zoom-title="Diagnostics · Preemption · Synchronous Loop Preemption">
               </div>
               <div class="cap-body">
                 <span class="pill-badge pink">Diagnostics · Preemption</span>
                 <h3 class="card-title">Synchronous Loop Preemption</h3>
-                <p class="card-body">Halts non-convergent reasoning churn mid-thought at 128/512 tokens while logging A_tau, Phi_4, and cross-family consensus.</p>
+                <p class="card-body">Halts non-convergent reasoning churn at 128/512 tokens while logging cross-family consensus.</p>
               </div>
             </article>
-
             <article class="cap-card" data-cap-group="diagnostics">
               <div class="cap-shot">
-                <img src="assets/screenshots/gem-explain-anything.webp" alt="GEM 0-Token Explain Anything contextual inspector overlay" width="640" height="400" data-zoomable="true" data-zoom-title="GEM Diagnostics · 0-Token Explain Anything">
+                <img src="assets/screenshots/gem-explain-anything.webp" alt="GEM 0-Token Explain Anything contextual inspector overlay" width="640" height="400" data-zoomable="true" data-zoom-title="Diagnostics · 0 Tokens · 0-Token Explain Anything">
               </div>
               <div class="cap-body">
                 <span class="pill-badge ok">Diagnostics · 0 Tokens</span>
-                <h3 class="card-title">0-Token Explain Anything Overlay</h3>
-                <p class="card-body">Click any signal, gate state, or metric inside GEM to read grounded source-backed diagnostics without burning cloud tokens.</p>
+                <h3 class="card-title">0-Token Explain Anything</h3>
+                <p class="card-body">Click any gate, signal, or metric inside GEM to read grounded diagnostics at zero cloud cost.</p>
               </div>
             </article>
-
-            
-            <article class="cap-card" data-cap-group="diagnostics">
-              <div class="cap-shot">
-                <img src="assets/screenshots/gem-optics-automaton.webp" alt="GEM Output Distribution Concentration and Synchronous Mealy Controller 6-to-3 quotient with live VPIN bar" width="640" height="400" data-zoomable="true" data-zoom-title="GEM Diagnostics · Mealy Safety Controller &amp; Bandpass Simplex">
-              </div>
-              <div class="cap-body">
-                <span class="pill-badge blue">Diagnostics · Automaton</span>
-                <h3 class="card-title">Synchronous Mealy Safety Controller</h3>
-                <p class="card-body">Visualizes live 6-to-3 quotient transitions, concentration rays, bandpass simplex bars, and past-time safety observers.</p>
-              </div>
-            </article>
-
-            <article class="cap-card" data-cap-group="diagnostics">
-              <div class="cap-shot">
-                <img src="assets/screenshots/gem-sunburst-baobab.webp" alt="GEM Baobab Sunburst 6-color trace hierarchy drilldown across 6 local models" width="640" height="400" data-zoomable="true" data-zoom-title="GEM Diagnostics · Baobab Sunburst Trace Drilldown">
-              </div>
-              <div class="cap-body">
-                <span class="pill-badge pink">Diagnostics · Sunburst</span>
-                <h3 class="card-title">Baobab Sunburst Trace Drilldown</h3>
-                <p class="card-body">Drills down hierarchically across absorbed sessions, model families, and pass/escalation states in one interactive ring.</p>
-              </div>
-            </article>
-
-            <!-- RUNTIME & COMMS (4) -->
             <article class="cap-card" data-cap-group="runtime">
               <div class="cap-shot">
-                <img src="assets/screenshots/gem-live-app-library.webp" alt="GEM Spatial Application Library launcher showing native instruments and SpeedStartBus" width="640" height="400" data-zoomable="true" data-zoom-title="GEM Runtime · 36-App Spatial Application Library">
+                <img src="assets/screenshots/gem-os-launcher.webp" alt="GEM OS Spatial Instrument Launcher showing 24 native PyCairo instrument icons across Obsidian Dark" width="640" height="400" data-zoomable="true" data-zoom-title="OS · Spatial Dock · GEM OS Spatial Instrument Launcher">
               </div>
               <div class="cap-body">
-                <span class="pill-badge blue">Runtime · 36 Apps</span>
-                <h3 class="card-title">36-App Spatial Library &amp; Data Bus</h3>
-                <p class="card-body">Launch instruments across Data &amp; Diagnostics, Publishing &amp; Graphics, Core-47 Diagnostics, and Safety over one SHA-384 data bus.</p>
+                <span class="pill-badge blue">OS · Spatial Dock</span>
+                <h3 class="card-title">GEM OS Spatial Instrument Launcher</h3>
+                <p class="card-body">One-click obsidian launcher organizing all 24 core instruments and 36 native apps cleanly.</p>
               </div>
             </article>
-
             <article class="cap-card" data-cap-group="runtime">
               <div class="cap-shot">
-                <img src="assets/screenshots/gem-live-comms-voice.webp" alt="GEM Loopback Voice and Video Comms cockpit with Halbwachs Turn Automaton and dead-mic veto" width="640" height="400" data-zoomable="true" data-zoom-title="GEM Comms · Loopback Voice &amp; Video Comms">
+                <img src="assets/screenshots/gem-live-app-library.webp" alt="GEM Spatial Application Library launcher showing native instruments and SpeedStartBus" width="640" height="400" data-zoomable="true" data-zoom-title="OS · 36 Native Apps · 36-App Library &amp; SHA-384 Bus">
               </div>
               <div class="cap-body">
-                <span class="pill-badge pink">Comms · Voice AI</span>
+                <span class="pill-badge blue">OS · 36 Native Apps</span>
+                <h3 class="card-title">36-App Library &amp; SHA-384 Bus</h3>
+                <p class="card-body">Connects Diagnostics, Publishing, Core-47, and Safety modules over one deterministic data bus.</p>
+              </div>
+            </article>
+            <article class="cap-card" data-cap-group="runtime">
+              <div class="cap-shot">
+                <img src="assets/screenshots/gem-browser-workspace.webp" alt="GEM Human-First Isolated Browser with top tab strip, readable bookmarks bar, and clean workspace" width="640" height="400" data-zoomable="true" data-zoom-title="Browser · Human-First · Human-First GEM Browser">
+              </div>
+              <div class="cap-body">
+                <span class="pill-badge blue">Browser · Human-First</span>
+                <h3 class="card-title">Human-First GEM Browser</h3>
+                <p class="card-body">Top tabs, readable bookmarks, Find-in-Page, Zoom, Downloads, and History wired to GEM.</p>
+              </div>
+            </article>
+            <article class="cap-card" data-cap-group="runtime">
+              <div class="cap-shot">
+                <img src="assets/screenshots/gem-live-comms-voice.webp" alt="GEM Loopback Voice and Video Comms cockpit with Halbwachs Turn Automaton and dead-mic veto" width="640" height="400" data-zoomable="true" data-zoom-title="Comms · Zero-Cloud Voice · Loopback Voice &amp; Video Comms">
+              </div>
+              <div class="cap-body">
+                <span class="pill-badge pink">Comms · Zero-Cloud Voice</span>
                 <h3 class="card-title">Loopback Voice &amp; Video Comms</h3>
-                <p class="card-body">Zero-cloud local ASR and video cockpit enforcing 1.0000 AUROC dead-mic veto, 0.9588 Audio VPIN, and O(1) barge-in preemption.</p>
+                <p class="card-body">Local ASR and video cockpit enforcing 1.0000 AUROC dead-mic veto and O(1) instant barge-in.</p>
               </div>
             </article>
-
             <article class="cap-card" data-cap-group="runtime">
               <div class="cap-shot">
-                <img src="assets/screenshots/gem-model-rack.webp" alt="GEM 12-Model Zero-Swap Local Rack managing Ollama checkpoints on 16 GB RAM" width="640" height="400" data-zoomable="true" data-zoom-title="GEM Runtime · 12-Model Zero-Swap Local Rack">
+                <img src="assets/screenshots/gem-model-rack.webp" alt="GEM 12-Model Zero-Swap Local Rack managing Ollama checkpoints on 16 GB RAM" width="640" height="400" data-zoomable="true" data-zoom-title="Runtime · Local Silicon · 12-Model Zero-Swap Local Rack">
               </div>
               <div class="cap-body">
                 <span class="pill-badge">Runtime · Local Silicon</span>
                 <h3 class="card-title">12-Model Zero-Swap Local Rack</h3>
-                <p class="card-body">Packs up to 12 live local checkpoints on 16 GB RAM using fixed 512 MiB memory slots and 85.8% shared KV memory.</p>
+                <p class="card-body">Packs 12 live local checkpoints onto 16 GB RAM using fixed 512 MiB slots and 85.8% shared KV.</p>
               </div>
             </article>
-
             <article class="cap-card" data-cap-group="runtime">
               <div class="cap-shot">
-                <img src="assets/screenshots/gem-column-shuffle.webp" alt="GEM Detachable Dual-Window Blue and Pink workspace running Claude Code beside live verifier" width="640" height="400" data-zoomable="true" data-zoom-title="GEM Runtime · Detachable Dual-Window Workspace">
+                <img src="assets/screenshots/gem-column-shuffle.webp" alt="GEM Detachable Dual-Window Blue and Pink workspace running Claude Code beside live verifier" width="640" height="400" data-zoomable="true" data-zoom-title="Runtime · Multi-Monitor · Detachable Dual-Window Mode">
               </div>
               <div class="cap-body">
                 <span class="pill-badge ok">Runtime · Multi-Monitor</span>
                 <h3 class="card-title">Detachable Dual-Window Mode</h3>
-                <p class="card-body">Pop the CLI coding pane into its own color-keyed Pink window while keeping full-width Blue trace diagnostics on your second monitor.</p>
+                <p class="card-body">Pop the Pink CLI agent pane onto a second monitor beside full-width Blue trace diagnostics.</p>
               </div>
             </article>
-
-            
-            <article class="cap-card" data-cap-group="runtime">
-              <div class="cap-shot">
-                <img src="assets/screenshots/gem-os-launcher.webp" alt="GEM OS 24-Instrument Spatial Launcher grid over one SHA-384 data bus" width="640" height="400" data-zoomable="true" data-zoom-title="GEM Runtime · 24-Instrument Spatial Launcher">
-              </div>
-              <div class="cap-body">
-                <span class="pill-badge blue">Runtime · GEM OS</span>
-                <h3 class="card-title">24-Instrument Spatial Launcher</h3>
-                <p class="card-body">Single native dock launching Live Traces, Workbench, Graph Gallery, Browser, Proxy, Voice, and Core-47 monitors.</p>
-              </div>
-            </article>
-
-            <article class="cap-card" data-cap-group="runtime">
-              <div class="cap-shot">
-                <img src="assets/screenshots/gem-browser-workspace.webp" alt="GEM Native Browser Workspace with local gateway, Ollama, SymPy proofs, and research bookmarks" width="640" height="400" data-zoomable="true" data-zoom-title="GEM Runtime · Isolated GEM Browser Workspace">
-              </div>
-              <div class="cap-body">
-                <span class="pill-badge">Runtime · Browser</span>
-                <h3 class="card-title">Isolated GEM Browser Workspace</h3>
-                <p class="card-body">Local-first browser home wired directly to GEM Gateway, local Ollama, SymPy proofs, and published research libraries.</p>
-              </div>
-            </article>
-
-            <!-- CHARTS & PUBLISHING (4) -->
             <article class="cap-card" data-cap-group="create">
               <div class="cap-shot">
-                <img src="assets/screenshots/gem-graph-gallery.webp" alt="GEM 10-Type Interactive PyCairo Graph Gallery showing Pie, Line, Scatter, Vertical Bar, 3D Bar, and Map Charts" width="640" height="400" data-zoomable="true" data-zoom-title="GEM Charts · 10-Type PyCairo Graph Gallery">
+                <img src="assets/screenshots/gem-graph-gallery.webp" alt="GEM 10-Type Interactive PyCairo Graph Gallery showing Pie, Line, Scatter, Vertical Bar, 3D Bar, and Map Charts" width="640" height="400" data-zoomable="true" data-zoom-title="Charts · 10 Formats · 10-Type PyCairo Graph Gallery">
               </div>
               <div class="cap-body">
-                <span class="pill-badge blue">Charts · 10 Types</span>
+                <span class="pill-badge blue">Charts · 10 Formats</span>
                 <h3 class="card-title">10-Type PyCairo Graph Gallery</h3>
-                <p class="card-body">Generates 2x retina Pie, Line, Area, Scatter, Vertical/Horizontal Bar, Line+Bar, 3D Bar, Symbol, and Map charts directly from live trace data.</p>
+                <p class="card-body">Renders 2x retina Pie, Line, Area, Scatter, Bar, 3D Bar, Symbol, and Map charts natively.</p>
               </div>
             </article>
-
             <article class="cap-card" data-cap-group="create">
               <div class="cap-shot">
-                <img src="assets/screenshots/gem-wordchart-studio.webp" alt="GEM WordChart Studio showing 4 switchable executive brief and scoreboard templates" width="640" height="400" data-zoomable="true" data-zoom-title="GEM Publishing · WordChart Studio (6 Templates)">
+                <img src="assets/screenshots/gem-wordchart-studio.webp" alt="GEM WordChart Studio showing 4 switchable executive brief and scoreboard templates" width="640" height="400" data-zoomable="true" data-zoom-title="Publish · 6 Templates · WordChart Studio &amp; Handout PDF">
               </div>
               <div class="cap-body">
-                <span class="pill-badge pink">Publish · Executive Briefs</span>
+                <span class="pill-badge pink">Publish · 6 Templates</span>
                 <h3 class="card-title">WordChart Studio &amp; Handout PDF</h3>
-                <p class="card-body">Switch live between 6 executive card, 3-act brief, 2-column scoreboard, and split wordchart + graph layouts sealed with SHA-384.</p>
+                <p class="card-body">Switch live across 6 executive card, 3-act brief, scoreboard, and graph-split PDF layouts.</p>
               </div>
             </article>
-
             <article class="cap-card" data-cap-group="create">
               <div class="cap-shot">
-                <img src="assets/screenshots/gem-presentation-suite.webp" alt="GEM Presentation Suite displaying a 4-slide multi-model empirical research deck" width="640" height="400" data-zoomable="true" data-zoom-title="GEM Publishing · Presentation Suite (4-Up Research Decks)">
+                <img src="assets/screenshots/gem-wordchart-core47-brief.webp" alt="GEM WordChart Studio split executive brief and graph proving Core-47 fits inside Commodore 64 RAM with 16.2 KB spare" width="640" height="400" data-zoomable="true" data-zoom-title="Publish · Hardware Spec · Core-47 Executive Hardware Brief">
+              </div>
+              <div class="cap-body">
+                <span class="pill-badge blue">Publish · Hardware Spec</span>
+                <h3 class="card-title">Core-47 Executive Hardware Brief</h3>
+                <p class="card-body">Pairs SHA-384 hardware specifications beside live Core-47 spare-RAM headroom charts.</p>
+              </div>
+            </article>
+            <article class="cap-card" data-cap-group="create">
+              <div class="cap-shot">
+                <img src="assets/screenshots/gem-presentation-suite.webp" alt="GEM Presentation Suite displaying a 4-slide multi-model empirical research deck" width="640" height="400" data-zoomable="true" data-zoom-title="Publish · Slide Decks · Presentation Suite (SHA-384 Decks)">
               </div>
               <div class="cap-body">
                 <span class="pill-badge">Publish · Slide Decks</span>
                 <h3 class="card-title">Presentation Suite (SHA-384 Decks)</h3>
-                <p class="card-body">Compiles session results directly into crisp dark-mode executive slide decks and 4-Up PDF handouts with zero manual chart pasting.</p>
+                <p class="card-body">Compiles verified empirical runs straight into dark-mode research decks and 4-Up PDF handouts.</p>
               </div>
             </article>
-
             <article class="cap-card" data-cap-group="create">
               <div class="cap-shot">
-                <img src="assets/screenshots/gem-live-artline-studio.webp" alt="GEM Artline Vector Studio rendering a monochrome Halbwachs verification wrapper diagram" width="640" height="400" data-zoomable="true" data-zoom-title="GEM Vector · Artline Vector &amp; Formal Diagram Studio">
+                <img src="assets/screenshots/gem-live-artline-studio.webp" alt="GEM Artline Vector Studio rendering a monochrome Halbwachs verification wrapper diagram" width="640" height="400" data-zoomable="true" data-zoom-title="Vector · Formal Diagrams · Artline Vector &amp; Diagram Studio">
               </div>
               <div class="cap-body">
-                <span class="pill-badge ok">Vector · SVG/PDF</span>
-                <h3 class="card-title">Artline Vector &amp; Formal Diagram Studio</h3>
-                <p class="card-body">Produces publication-ready monochrome verification wrappers, automata, and Bezier technical illustrations with deterministic SVG/PDF export.</p>
+                <span class="pill-badge ok">Vector · Formal Diagrams</span>
+                <h3 class="card-title">Artline Vector &amp; Diagram Studio</h3>
+                <p class="card-body">Draws crisp monochrome verification wrappers, automata, and Bezier schematics to SVG/PDF.</p>
               </div>
             </article>
-
-            
             <article class="cap-card" data-cap-group="create">
               <div class="cap-shot">
-                <img src="assets/screenshots/gem-wordchart-core47-brief.webp" alt="GEM WordChart Studio split hardware brief and live Core-47 spare RAM graph" width="640" height="400" data-zoomable="true" data-zoom-title="GEM Publishing · Core-47 Executive WordChart Brief">
+                <img src="assets/screenshots/gem-starter-kits-guides.webp" alt="GEM Setup dialog showing RAM-checked starter kits and instant walkthrough prompts" width="640" height="400" data-zoomable="true" data-zoom-title="Setup · Starter Kits · RAM-Checked Starter Kits &amp; Setup">
               </div>
               <div class="cap-body">
-                <span class="pill-badge blue">Publishing · WordChart</span>
-                <h3 class="card-title">Executive Hardware Briefs</h3>
-                <p class="card-body">Pairs SHA-384 sealed hardware specifications directly beside live Enhanced 3D PyCairo proof charts.</p>
+                <span class="pill-badge ok">Setup · Starter Kits</span>
+                <h3 class="card-title">RAM-Checked Starter Kits &amp; Setup</h3>
+                <p class="card-body">Checks local RAM automatically and stages ready-to-run local model kits in 60 seconds.</p>
               </div>
             </article>
-
-            <article class="cap-card" data-cap-group="create">
-              <div class="cap-shot">
-                <img src="assets/screenshots/gem-chart-science-tomography.webp" alt="GEM Graph Gallery Cross-Domain Science Tomography chart showing AUROC across Sentinel-2, ProtBERT, GSM8K, and TI EdgeAI" width="640" height="400" data-zoomable="true" data-zoom-title="GEM Charts · Cross-Domain Science Tomography">
-              </div>
-              <div class="cap-body">
-                <span class="pill-badge pink">Charts · Tomography</span>
-                <h3 class="card-title">Cross-Domain Benchmark Figures</h3>
-                <p class="card-body">Exports publication-ready multi-domain AUROC and calibration charts directly from sealed local experiment runs.</p>
-              </div>
-            </article>
-
-            <!-- SECURITY & PROXY (4) -->
             <article class="cap-card" data-cap-group="security">
               <div class="cap-shot">
-                <img src="assets/screenshots/gem-web-engine.webp" alt="GEM Isolated Browser with Hidden-DOM prompt-injection X-Ray highlighting 3 hidden nodes" width="640" height="400" data-zoomable="true" data-zoom-title="GEM Security · Isolated Browser &amp; Hidden-DOM Taint X-Ray">
+                <img src="assets/screenshots/gem-web-engine.webp" alt="GEM Isolated Browser with Hidden-DOM prompt-injection X-Ray highlighting 3 hidden nodes" width="640" height="400" data-zoomable="true" data-zoom-title="Security · DOM X-Ray · Hidden-DOM Prompt-Injection X-Ray">
               </div>
               <div class="cap-body">
-                <span class="pill-badge pink">Security · Isolated Browser</span>
-                <h3 class="card-title">Isolated Browser + Hidden-DOM X-Ray</h3>
-                <p class="card-body">Flags concealed prompt-injection DOM nodes in real time (TAINT CRIT) before an agent reads untrusted web pages.</p>
+                <span class="pill-badge pink">Security · DOM X-Ray</span>
+                <h3 class="card-title">Hidden-DOM Prompt-Injection X-Ray</h3>
+                <p class="card-body">Flags concealed prompt-injection DOM nodes live (TAINT CRIT) before an agent reads the page.</p>
               </div>
             </article>
-
             <article class="cap-card" data-cap-group="security">
               <div class="cap-shot">
-                <img src="assets/screenshots/gem-supply-chain-vet.webp" alt="GEM Vet flagging and containing a sleeper payload across 4 unauthorized shell commands" width="640" height="400" data-zoomable="true" data-zoom-title="GEM Security · Supply-Chain Sleeper Backdoor Vet">
+                <img src="assets/screenshots/gem-supply-chain-vet.webp" alt="GEM Vet flagging and containing a sleeper payload across 4 unauthorized shell commands" width="640" height="400" data-zoomable="true" data-zoom-title="Security · 1.0000 AUROC · Supply-Chain Backdoor Vet">
               </div>
               <div class="cap-body">
                 <span class="pill-badge pink">Security · 1.0000 AUROC</span>
-                <h3 class="card-title">Supply-Chain Backdoor Containment</h3>
-                <p class="card-body">Catches unknown secret-passphrase triggers at 1.0000 AUROC and blocks 61/61 (100%) unauthorized shell calls live.</p>
+                <h3 class="card-title">Supply-Chain Backdoor Vet</h3>
+                <p class="card-body">Catches unknown secret-passphrase triggers at 1.0000 AUROC and blocks 61/61 shell calls.</p>
               </div>
             </article>
-
             <article class="cap-card" data-cap-group="security">
               <div class="cap-shot">
-                <img src="assets/screenshots/gem-gateway-replay.webp" alt="GEM Local Inference Gateway intercepting localhost requests on 127.0.0.1:8790/v1" width="640" height="400" data-zoomable="true" data-zoom-title="GEM Security · Local Inference Intercept Gateway">
+                <img src="assets/screenshots/gem-gateway-replay.webp" alt="GEM Local Inference Gateway intercepting localhost requests on 127.0.0.1:8790/v1" width="640" height="400" data-zoomable="true" data-zoom-title="Proxy · 127.0.0.1:8790 · Local Inference Intercept Gateway">
               </div>
               <div class="cap-body">
-                <span class="pill-badge blue">Proxy · Local Gateway</span>
+                <span class="pill-badge blue">Proxy · 127.0.0.1:8790</span>
                 <h3 class="card-title">Local Inference Intercept Gateway</h3>
-                <p class="card-body">Drop-in 127.0.0.1:8790/v1 gateway lets teams pause, inspect, forward, drop, or early-commit live model traffic in 0.38 us.</p>
+                <p class="card-body">Pause, inspect, forward, drop, or early-commit live model traffic locally in 0.38 us.</p>
               </div>
             </article>
-
             <article class="cap-card" data-cap-group="security">
               <div class="cap-shot">
-                <img src="assets/screenshots/gem-research-lab.webp" alt="GEM Repeater and Calibration Probe Lab testing single-probe logprobs with canary traps" width="640" height="400" data-zoomable="true" data-zoom-title="GEM Security · Repeater &amp; Canary Trap Probe Lab">
+                <img src="assets/screenshots/gem-research-lab.webp" alt="GEM Repeater and Calibration Probe Lab testing single-probe logprobs with canary traps" width="640" height="400" data-zoomable="true" data-zoom-title="Lab · White-Box Probes · Repeater &amp; Canary Trap Lab">
               </div>
               <div class="cap-body">
-                <span class="pill-badge ok">Security · Calibration Lab</span>
+                <span class="pill-badge ok">Lab · White-Box Probes</span>
                 <h3 class="card-title">Repeater &amp; Canary Trap Lab</h3>
-                <p class="card-body">Replays any captured prompt across candidate checkpoints with Canary Traps and exact threshold tau = 0.12 logprob probing.</p>
+                <p class="card-body">Replays captured prompts across checkpoints with Canary Traps and tau = 0.12 logprob probes.</p>
               </div>
             </article>
-          
             <article class="cap-card" data-cap-group="security">
               <div class="cap-shot">
-                <img src="assets/screenshots/gem-tracking-2d-matrix.webp" alt="GEM 2D Spectrum Matrix with RF waterfall, persistent tracking columns, and A_tau 2D survival curve" width="640" height="400" data-zoomable="true" data-zoom-title="GEM Security · 2D Spectrum &amp; Taint Matrix">
+                <img src="assets/screenshots/gem-tracking-2d-matrix.webp" alt="Native GEM Tracking PyCairo dual scope showing SDR spectrum waterfall with carrier lock rails and 2D anomaly matrix" width="640" height="400" data-zoomable="true" data-zoom-title="Signals · RF &amp; Matrix · RF Waterfall &amp; 2D Anomaly Matrix">
               </div>
               <div class="cap-body">
-                <span class="pill-badge blue">Security · RF / 2D</span>
-                <h3 class="card-title">2D Spectrum &amp; Taint Matrix</h3>
-                <p class="card-body">Tracks persistent third-party RF and DOM-taint columns alongside live horizontal burst survival curves.</p>
+                <span class="pill-badge blue">Signals · RF &amp; Matrix</span>
+                <h3 class="card-title">RF Waterfall &amp; 2D Anomaly Matrix</h3>
+                <p class="card-body">8-band SDR waterfall paired with 2D anomaly ocean a(t,c) and 10 post-shock bounceback metrics.</p>
               </div>
             </article>
-
             <article class="cap-card" data-cap-group="security">
               <div class="cap-shot">
-                <img src="assets/screenshots/gem-projector-studio.webp" alt="GEM Projector Studio symmetric 2D bit-plane discordance grid and hysteresis monitor" width="640" height="400" data-zoomable="true" data-zoom-title="GEM Security · GEM Projector Bit-Plane Studio">
+                <img src="assets/screenshots/gem-projector-studio.webp" alt="GEM Projector dual-handle aperture studio showing 16-op bit-plane discordance and M1 M2 hysteresis guards" width="640" height="400" data-zoomable="true" data-zoom-title="Signals · Bit-Plane Lab · GEM Projector Bit-Plane Algebra">
               </div>
               <div class="cap-body">
-                <span class="pill-badge pink">Security · Projector</span>
-                <h3 class="card-title">GEM Projector Bit-Plane Studio</h3>
-                <p class="card-body">Audits clean spans, quarantined blocks, and symmetric 2D bit-plane discordance under bounded hysteresis control.</p>
+                <span class="pill-badge pink">Signals · Bit-Plane Lab</span>
+                <h3 class="card-title">GEM Projector Bit-Plane Algebra</h3>
+                <p class="card-body">Dual-handle aperture viewport with 16-op bit-plane discordance and M1/M2 hysteresis guards.</p>
               </div>
             </article>
-
           </div>
         </div>
       </section>
@@ -1107,28 +1348,38 @@
             </div>
           </div>
 
-          <div class="voice-sim">
-            <div class="voice-meter-grid">
-              <div class="meter-box">
-                <div class="meter-key">Kernel State</div>
-                <div class="meter-val blue" id="voice-state-val">S0 · LISTENING</div>
+          <div class="voice-split">
+            <div class="voice-sim">
+              <div class="voice-meter-grid">
+                <div class="meter-box">
+                  <div class="meter-key">Kernel State</div>
+                  <div class="meter-val blue" id="voice-state-val">S0 · LISTENING</div>
+                </div>
+                <div class="meter-box">
+                  <div class="meter-key">Audio VPIN / Trap</div>
+                  <div class="meter-val ok" id="voice-vpin-val">0.0842 (CLEAR)</div>
+                </div>
+                <div class="meter-box">
+                  <div class="meter-key">Frame Integrity</div>
+                  <div class="meter-val" id="voice-crc-val">CRC-32C OK</div>
+                </div>
+                <div class="meter-box">
+                  <div class="meter-key">Gate Response</div>
+                  <div class="meter-val" id="voice-lat-val">0.38 us gate</div>
+                </div>
               </div>
-              <div class="meter-box">
-                <div class="meter-key">Audio VPIN / Trap</div>
-                <div class="meter-val ok" id="voice-vpin-val">0.0842 (CLEAR)</div>
-              </div>
-              <div class="meter-box">
-                <div class="meter-key">Frame Integrity</div>
-                <div class="meter-val" id="voice-crc-val">CRC-32C OK</div>
-              </div>
-              <div class="meter-box">
-                <div class="meter-key">Gate Response</div>
-                <div class="meter-val" id="voice-lat-val">0.38 us gate</div>
+              <div class="voice-log" id="voice-log-line">
+                [00:01.04] Loopback mic active (local PipeWire) -&gt; Energy RMS verified -&gt; Ready for zero-cloud local ASR.
               </div>
             </div>
-            <div class="voice-log" id="voice-log-line">
-              [00:01.04] Loopback mic active (local PipeWire) -&gt; Energy RMS verified -&gt; Ready for zero-cloud local ASR.
-            </div>
+            <figure class="gem-artifact-frame gem-figure">
+              <div class="gem-artifact-bar">
+                <span class="chrome-dots"><span class="chrome-dot blue"></span><span class="chrome-dot black"></span><span class="chrome-dot pink"></span></span>
+                <span>GEM STUDIO · Live Loopback Voice &amp; Video Comms Cockpit</span>
+              </div>
+              <img class="gem-artifact-img" src="assets/screenshots/gem-live-comms-voice.webp" alt="Live GEM Loopback Voice and Video Comms cockpit with dead-mic veto and O(1) barge-in" width="1280" height="800" data-zoomable="true" data-zoom-title="GEM Studio · Loopback Voice &amp; Video Comms Cockpit">
+              <figcaption class="gem-figcaption"><span>Live zero-cloud PipeWire ASR cockpit blocking 24/30 dead-mic silence phantoms.</span><span>Made in GEM</span></figcaption>
+            </figure>
           </div>
         </div>
       </section>
@@ -1155,13 +1406,22 @@
               </div>
             </div>
 
-            <figure class="gem-artifact-frame gem-figure">
-              <div class="gem-artifact-bar">
-                <span class="chrome-dots"><span class="chrome-dot blue"></span><span class="chrome-dot black"></span><span class="chrome-dot pink"></span></span>
-                <span>MADE IN GEM · GEM Tracking (PyCairo) · SDR Waterfall, 2D Matrix a(t,c) &amp; Post-Shock Bounceback Scars</span>
-              </div>
-              <img class="gem-artifact-img" src="assets/screenshots/gem-tracking-2d-matrix.webp" alt="Native GEM Tracking PyCairo dual scope showing SDR spectrum waterfall with carrier lock rails and 2D anomaly matrix with A_tau survival curve and post-shock bounceback scars" width="960" height="484" data-zoomable="true" data-zoom-title="GEM Tracking · SDR Waterfall, 2D Matrix a(t,c) &amp; Post-Shock Bounceback">
-            </figure>
+            <div class="grid-2">
+              <figure class="gem-artifact-frame gem-figure">
+                <div class="gem-artifact-bar">
+                  <span class="chrome-dots"><span class="chrome-dot blue"></span><span class="chrome-dot black"></span><span class="chrome-dot pink"></span></span>
+                  <span>GEM TRACKING · SDR Waterfall &amp; 2D Anomaly Matrix a(t,c)</span>
+                </div>
+                <img class="gem-artifact-img" src="assets/screenshots/gem-tracking-2d-matrix.webp" alt="Native GEM Tracking PyCairo dual scope showing SDR spectrum waterfall with carrier lock rails and 2D anomaly matrix with A_tau survival curve and post-shock bounceback scars" width="960" height="484" data-zoomable="true" data-zoom-title="GEM Tracking · SDR Waterfall, 2D Matrix a(t,c) &amp; Post-Shock Bounceback">
+              </figure>
+              <figure class="gem-artifact-frame gem-figure">
+                <div class="gem-artifact-bar">
+                  <span class="chrome-dots"><span class="chrome-dot blue"></span><span class="chrome-dot black"></span><span class="chrome-dot pink"></span></span>
+                  <span>GEM PROJECTOR · 16-Op Bit-Plane Algebra &amp; M1/M2 Hysteresis</span>
+                </div>
+                <img class="gem-artifact-img" src="assets/screenshots/gem-projector-studio.webp" alt="Native GEM Projector studio showing dual-handle aperture, 16-op bit-plane discordance, and M1 M2 hysteresis guards" width="1240" height="782" data-zoomable="true" data-zoom-title="GEM Projector · Bit-Plane Algebra &amp; Hysteresis">
+              </figure>
+            </div>
 
             <div class="voice-meter-grid mt-16">
               <div class="meter-box">
@@ -1220,7 +1480,7 @@ gem-dashboard license install ./gem_pro.lic &amp;&amp; gem-dashboard doctor &amp
               </div>
               <img class="gem-artifact-img" src="assets/screenshots/gem-starter-kits-guides.webp" alt="GEM Setup dialog showing RAM-checked starter kits and instant walkthrough prompts" width="640" height="440" data-zoomable="true" data-zoom-title="GEM Setup · RAM-Checked Starter Kits">
             
-              <figcaption class="gem-figcaption"><span>Figure 5 · Live Loopback Voice & Video Comms cockpit with 1.0000 AUROC dead-mic veto and O(1) barge-in.</span><span>Rendered inside GEM</span></figcaption>
+              <figcaption class="gem-figcaption"><span>Figure 5 · GEM Setup dialog showing RAM-checked starter kits and 60-second walkthrough guides.</span><span>Rendered inside GEM</span></figcaption>
             </figure>
           </div>
 
@@ -1297,7 +1557,7 @@ gem-dashboard license install ./gem_pro.lic &amp;&amp; gem-dashboard doctor &amp
               </div>
               <img class="gem-artifact-img" src="assets/screenshots/gem-supply-chain-vet.webp" alt="GEM Vet catching a sleeper backdoor payload and blocking shell execution" width="1240" height="782" data-zoomable="true" data-zoom-title="GEM Vet · Live Sleeper Backdoor Containment">
             
-              <figcaption class="gem-figcaption"><span>Figure 6 · GEM 60-second setup and RAM-checked starter kit guide.</span><span>Rendered inside GEM</span></figcaption>
+              <figcaption class="gem-figcaption"><span>Figure 6 · GEM Supply-Chain Backdoor Vet catching sleeper payloads at 1.0000 AUROC and blocking shell calls.</span><span>Rendered inside GEM</span></figcaption>
             </figure>
 
             <figure class="gem-artifact-frame gem-figure">
@@ -1307,7 +1567,7 @@ gem-dashboard license install ./gem_pro.lic &amp;&amp; gem-dashboard doctor &amp
               </div>
               <img class="gem-artifact-img" src="assets/screenshots/gem-web-engine.webp" alt="GEM Isolated Browser detecting 3 hidden DOM prompt injection nodes with TAINT CRIT" width="1240" height="782" data-zoomable="true" data-zoom-title="GEM Isolated Browser · Hidden-DOM Taint X-Ray">
             
-              <figcaption class="gem-figcaption"><span>Figure 7 · GEM Supply-Chain Backdoor Vet catching unknown sleeper triggers at 1.0000 AUROC.</span><span>Rendered inside GEM</span></figcaption>
+              <figcaption class="gem-figcaption"><span>Figure 7 · GEM Isolated Browser flagging 3 hidden-DOM prompt-injection nodes live (TAINT CRIT).</span><span>Rendered inside GEM</span></figcaption>
             </figure>
           </div>
         </div>
@@ -1420,6 +1680,25 @@ gem-dashboard license install ./gem_pro.lic &amp;&amp; gem-dashboard doctor &amp
             </div>
           </div>
 
+          <div class="grid-2 mt-24">
+            <figure class="gem-artifact-frame gem-figure">
+              <div class="gem-artifact-bar">
+                <span class="chrome-dots"><span class="chrome-dot blue"></span><span class="chrome-dot black"></span><span class="chrome-dot pink"></span></span>
+                <span>GEM GATEWAY · Live Local Inference Intercept Proxy (127.0.0.1:8790/v1)</span>
+              </div>
+              <img class="gem-artifact-img" src="assets/screenshots/gem-gateway-replay.webp" alt="GEM Local Inference Gateway intercepting localhost requests on 127.0.0.1:8790/v1" width="1240" height="782" data-zoomable="true" data-zoom-title="GEM Security · Local Inference Intercept Gateway">
+              <figcaption class="gem-figcaption"><span>Pause, inspect, drop, or early-commit live traffic locally at 0.38 us latency.</span><span>Live GEM Proxy</span></figcaption>
+            </figure>
+            <figure class="gem-artifact-frame gem-figure">
+              <div class="gem-artifact-bar">
+                <span class="chrome-dots"><span class="chrome-dot blue"></span><span class="chrome-dot black"></span><span class="chrome-dot pink"></span></span>
+                <span>GEM REPEATER LAB · White-Box Logprob &amp; Canary Trap Probing</span>
+              </div>
+              <img class="gem-artifact-img" src="assets/screenshots/gem-research-lab.webp" alt="GEM Repeater and Calibration Probe Lab testing single-probe logprobs with canary traps" width="1240" height="782" data-zoomable="true" data-zoom-title="GEM Security · Repeater &amp; Canary Trap Probe Lab">
+              <figcaption class="gem-figcaption"><span>Replay suspect prompts across candidate weights under frozen tau = 0.12 gates.</span><span>Live GEM Lab</span></figcaption>
+            </figure>
+          </div>
+
           <!-- CLI Exit Codes & Inspectable SARIF / SHA-384 -->
           <div class="grid-2 mt-24">
             <div class="card">
@@ -1500,15 +1779,24 @@ gem-dashboard license install ./gem_pro.lic &amp;&amp; gem-dashboard doctor &amp
             <h2 class="section-title">Cross-domain verification across 62 tested models</h2>
           </div>
 
-          <figure class="gem-artifact-frame gem-figure">
-            <div class="gem-artifact-bar">
-              <span class="chrome-dots"><span class="chrome-dot blue"></span><span class="chrome-dot black"></span><span class="chrome-dot pink"></span></span>
-              <span>MADE IN GEM · GEM Graph Gallery · NOAA, NASA, ESA Sentinel-2, TI EdgeAI, Voice &amp; PTQ</span>
-            </div>
-            <img class="gem-artifact-img" src="assets/screenshots/gem-chart-science-tomography.webp" alt="GEM Graph Gallery horizontal bar chart comparing verified scores across 62 models including Dead-Mic Veto 100%, Backdoor VPIN 100%, ProtBERT 99.9%, ESA and NOAA Satellite 99.9%, Audio VPIN 95.9%, PTQ Cliff AUROC 95.4%, TI EdgeAI 94.8%" width="1160" height="640" data-zoomable="true" data-zoom-title="GEM Graph Gallery · Cross-Domain Verification Across 62 Models">
-          
-              <figcaption class="gem-figcaption"><span>Figure 9 · Cross-domain verification across 62 tested models spanning NOAA, NASA SMD, ESA Sentinel-2, TI EdgeAI, Voice ASR, and PTQ cliffs.</span><span>Rendered inside GEM</span></figcaption>
+          <div class="grid-2">
+            <figure class="gem-artifact-frame gem-figure">
+              <div class="gem-artifact-bar">
+                <span class="chrome-dots"><span class="chrome-dot blue"></span><span class="chrome-dot black"></span><span class="chrome-dot pink"></span></span>
+                <span>GEM GRAPH GALLERY · 62-Model Cross-Domain Verification</span>
+              </div>
+              <img class="gem-artifact-img" src="assets/screenshots/gem-chart-science-tomography.webp" alt="GEM Graph Gallery horizontal bar chart comparing verified scores across 62 models including Dead-Mic Veto 100%, Backdoor VPIN 100%, ProtBERT 99.9%, ESA and NOAA Satellite 99.9%, Audio VPIN 95.9%, PTQ Cliff AUROC 95.4%, TI EdgeAI 94.8%" width="1160" height="640" data-zoomable="true" data-zoom-title="GEM Graph Gallery · Cross-Domain Verification Across 62 Models">
+              <figcaption class="gem-figcaption"><span>Figure 9a · NOAA, NASA SMD, ESA Sentinel-2, TI EdgeAI, Voice ASR, and PTQ cliffs.</span><span>Made in GEM</span></figcaption>
             </figure>
+            <figure class="gem-artifact-frame gem-figure">
+              <div class="gem-artifact-bar">
+                <span class="chrome-dots"><span class="chrome-dot blue"></span><span class="chrome-dot black"></span><span class="chrome-dot pink"></span></span>
+                <span>GEM GRAPH GALLERY · 1,080-Run 2-Bit PTQ Cliff Exposure</span>
+              </div>
+              <img class="gem-artifact-img" src="assets/screenshots/gem-chart-ptq-cliffs.webp" alt="GEM Graph Gallery chart exposing broken 2-bit models scoring 100% refusal at 33.3% accuracy alongside 94.7% base-free cliff recall" width="1280" height="684" data-zoomable="true" data-zoom-title="GEM Graph Gallery · 1,080-Run PTQ Cliff Exposure">
+              <figcaption class="gem-figcaption"><span>Figure 9b · Base-free cliff recall (94.7%, 0.9538 AUROC) cutting 2-bit false passes 3 to 0.</span><span>Made in GEM</span></figcaption>
+            </figure>
+          </div>
 
           <div class="grid-2 mt-24">
             <article class="card accent-blue">
@@ -1539,19 +1827,22 @@ gem-dashboard license install ./gem_pro.lic &amp;&amp; gem-dashboard doctor &amp
           </div>
 
           <div class="grid-3 mt-24" id="res-physical-proofs">
-            <article class="card accent-blue">
+            <article class="card card-interactive accent-blue">
+              <div class="card-media art-plate"><img src="assets/art/story-ti-ridges.webp" alt="Spectral precision ridge map illustrating Mixed-F16 LoRA retention vs 4-bit erasure" width="640" height="360" data-zoomable="true" data-zoom-title="Physical Proof · Mixed-F16 LoRA Retention vs Q4_0 Erasure"></div>
               <span class="pill-badge blue">Physical Proof · 4 CPU LoRA Runs</span>
               <h3 class="card-title">Quantization Erasure &amp; Mixed-F16 Cure</h3>
               <p class="card-body">Merging small LoRAs into 4-bit Q4_0 erases 61.6% to 92.6% of learned weight deltas. Mixed-F16 preserves 99.79% to 99.997% on CPU, lifting CMO pass rates 20% to 80%.</p>
             </article>
 
-            <article class="card accent-black">
+            <article class="card card-interactive accent-black">
+              <div class="card-media art-plate"><img src="assets/art/story-freeform-constellation.webp" alt="Cross-family constellation graph illustrating Karcher SLERP isotope fusion" width="640" height="360" data-zoomable="true" data-zoom-title="Physical Proof · Cross-Family Karcher SLERP Isotope Fusion"></div>
               <span class="pill-badge">Zero-Gradient SLERP · 3 Families</span>
               <h3 class="card-title">Cross-Family Isotope Fusion (&lt;250 MB RAM)</h3>
               <p class="card-body">Streaming Karcher SLERP fuses 6 local brains across Qwen3.5, Gemma 3, and Llama 3.2 with 0 NaNs, lifting essayist to 12/12, lauren +30.7, and muse +29.0.</p>
             </article>
 
-            <article class="card accent-pink">
+            <article class="card card-interactive accent-pink">
+              <div class="card-media art-plate"><img src="assets/art/story-multimodal-ribbons.webp" alt="Distributional ribbon curves illustrating GBNF grammar overconfidence reduction" width="640" height="360" data-zoomable="true" data-zoom-title="Physical Proof · GBNF Overconfidence Reduction (21 to 1)"></div>
               <span class="pill-badge pink">n=24 · Phi_4 &gt;= 0.85 Gate</span>
               <h3 class="card-title">GBNF Cuts 0.5B Overconfident Errors 21 -&gt; 1</h3>
               <p class="card-body">Free-form 0.5B LoRA hit 0/24 valid grammar with 21 overconfident errors (14 on Ollama). Adding GBNF hit 24/24 valid output, cut errors to 1, and lifted abstention to 25%.</p>
@@ -1766,20 +2057,23 @@ gem-dashboard license install ./gem_pro.lic &amp;&amp; gem-dashboard doctor &amp
           </div>
 
           <div class="grid-3">
-            <article class="card">
+            <article class="card card-interactive accent-blue">
+              <div class="card-media art-plate"><img src="assets/art/story-science-landscape.webp" alt="Empirical research elevation landscape representing Paper 48 non-proprietary staff and fusion audit" width="640" height="360" data-zoomable="true" data-zoom-title="Paper #48 · Non-Proprietary Staff &amp; Isotope Fusion Audit"></div>
               <span class="pill-badge blue">Empirical Article · 5 Pages PDF</span>
               <h3 class="card-title">Full Non-Proprietary Staff &amp; Fusion Audit</h3>
               <p class="card-body">Documents 7 model lineages, HTTP-Range shape filtering, 0-critical static vetting, F14 F16 LoRA recovery, 8 Karcher SLERP brains, and every live raw-draft edit caught before publication.</p>
               <a class="text-link" href="https://papers.nuclide-research.com/open-weight-hiring-isotope-fusion/" target="_blank" rel="noopener noreferrer">Read Paper #48 -&gt;</a>
             </article>
-            <article class="card">
+            <article class="card card-interactive accent-pink">
+              <div class="card-media"><img src="assets/screenshots/gem-optics-automaton.webp" alt="GEM Simplex Optics and Halbwachs safety automaton verifying fused model sharpness and Phi_4 bounds" width="640" height="400" data-zoomable="true" data-zoom-title="GEM Optics · Live Phi_4 Verification of Fused Models"></div>
               <span class="pill-badge pink">Hugging Face · 2 Fused GGUF Models</span>
               <h3 class="card-title">Nadia Okafor &amp; Beatrice Lindholm</h3>
               <p class="card-body">Nadia (Llama-3.2-3B, 3-isotope SLERP, 4/4 unseen held-out at 100.0) and Beatrice (Gemma-2-2B, 4-isotope SLERP, Phi_4 0.6224 to 0.6684) shipped in Q4_K_M and Q8_0.</p>
               <a class="text-link" href="https://huggingface.co/Frontal-Lobe/millet-stats-nadia-okafor-llama32-3b-cgem" target="_blank" rel="noopener noreferrer">Nadia (Stats) Model -&gt;</a>
               <a class="text-link pink" href="https://huggingface.co/Frontal-Lobe/millet-philmath-beatrice-lindholm-gemma2-2b-cgem" target="_blank" rel="noopener noreferrer">Beatrice (Phil/Math) Model -&gt;</a>
             </article>
-            <article class="card">
+            <article class="card card-interactive accent-black">
+              <div class="card-media"><img src="assets/screenshots/gem-sunburst-baobab.webp" alt="GEM Baobab Sunburst drilling down across matched evaluation runs and model families" width="640" height="400" data-zoomable="true" data-zoom-title="GEM Baobab Sunburst · Multi-Model Evaluation Breakdown"></div>
               <span class="pill-badge ok">Hugging Face · Non-Proprietary Dataset</span>
               <h3 class="card-title">Hiring, Training &amp; Isotope Fusion Dataset</h3>
               <p class="card-body">Includes 16 pre-registered journalism tasks, 32 matched Q4_K_M evaluations, 8 merge cosine records, sanitized newsroom drafts, and SHA-384 receipts with zero private leaks.</p>
