@@ -1,14 +1,57 @@
 # Nuclide Research
 
-> Direct downloads for GEM, open models, audit reports, and 48 research papers.
+> GEM turns the 1985 Digital Research graphical layer (Balma & Fitler, 1986) into a three-way visual telemetry bus for AI-enabled hardware, readable by humans, local AI, and external AI. Paired with open downloads, 115 sealed evidence files, 76 SymPy proofs, 9 Hugging Face datasets, 4 open models, and 48 papers.
 
-- Downloads Page: https://www.nuclide-research.com/
+## Official Handles & Portals
+- Website: https://www.nuclide-research.com/
+- GitHub: https://github.com/Nicholas-Michael-Kloster
+- Hugging Face: https://huggingface.co/Frontal-Lobe
+- X: https://x.com/nicholasplus (@nicholasplus)
+- TikTok: https://www.tiktok.com/@creative.intel (@creative.intel)
 - Publications Library (48 Papers): https://papers.nuclide-research.com/
-- Open Models: https://huggingface.co/Frontal-Lobe
 - SHA-384 Checksums: https://www.nuclide-research.com/downloads/SHA384SUMS.downloads.txt
 
+## GEM Three-Way Visual Telemetry Primitives (Balma & Fitler, 1986)
+- 1. Mandatory State Mediation (Ch. 1, p. 12): No direct DOS console bypass so GEM tracks consistent internal state.
+- 2. Unified Event Funnel (evnt_multi(), Ch. 1 p. 19; Ch. 2 pp. 29-50): Mouse, keyboard, bounding-box, timer, and window/menu events in one collector.
+- 3. Built-In 6-Byte Telemetry Stream (appl_trecord() / appl_tplay(), Ch. 2 pp. 107, 109-111): WORD type + LONG payload (0=timer ms, 1=mouse button/clicks, 2=mouse X/Y, 3=keyboard + modifiers).
+- 4. Structured Visual Semantics: AES OBJECT trees (.RSC, Ch. 2 pp. 65-92) and VDI 15-bit 0..32767 NDC space + .GEM Metafiles (Ch. 3, Ch. 6 & Appendix F).
+- 5. Inter-Process Observation Pipe (appl_find(), appl_read(), appl_write(), Ch. 2 pp. 107-111): Co-resident agents exchange structured messages over AES pipes.
+
 ## Direct Downloads
-- GEM (v2.8.0): Local LLM research workbench, quantization cliff and backdoor auditor, and 47 KB hardware-isolated C99 safety kernel. Files: /downloads/llm-research-dashboard_2.8.0_all.deb, /downloads/GEM-LLM-Research-Dashboard-macOS-Universal.dmg, /downloads/llm_research_dashboard-2.8.0-py3-none-any.whl, /downloads/llm_research_dashboard-2.8.0.tar.gz, /downloads/SHA384SUMS.release.txt
-- Security Audit & LoRA Pack (v2.7.0): Sample SHA-384 verified model security audit report and FunctionGemma rank-8 LoRA weights. Files: /downloads/sample-audit-report.pdf, /downloads/gem_functiongemma_lora_r8.npz, /downloads/SHA384SUMS.downloads.txt
+- GEM (v2.8.0): Three-way visual telemetry environment and open-source AI desktop workbench for humans, local AI, and external peer models, with SHA-384 traces and model safety checks. Files: /downloads/llm-research-dashboard_2.8.0_all.deb, /downloads/GEM-LLM-Research-Dashboard-macOS-Universal.dmg, /downloads/llm_research_dashboard-2.8.0-py3-none-any.whl, /downloads/llm_research_dashboard-2.8.0.tar.gz, /downloads/SHA384SUMS.release.txt
+- Research Data & Proofs Archive (v2.7.0): 115 sealed JSON and JSONL evidence files, 20 benchmark suites, 23 SymPy proof scripts, data dictionary, logbook, and reproduction script. Files: /downloads/omr-research-data.tar.gz, /downloads/sample-audit-report.pdf, /downloads/SHA384SUMS.downloads.txt
+- Open-Weight LoRA & Model Packs (v2027.01): Ed25519 and SHA-384 verified Apache-2.0 Qwen2.5-0.5B F16 LoRA bundles and FunctionGemma rank-8 adapter weights. Files: /downloads/gem-pro-security-2027.01.gempack, /downloads/gem-pro-starter-2027.01.gempack, /downloads/gem_functiongemma_lora_r8.npz
+
+## Verified Empirical Results
+- Output-Distribution Readout (E008): 0.9917 AUROC error prediction on hidden gemma4:26b; 96.5% runner-up coverage (1.15 options); 0.9653 guardrail AUROC (0% FP). Limit: Theorem 1 (gamma_ID = 0): raw target weights and hidden states stay non-identifiable via API.
+- Untouched HF Benchmarks (E023-024, N=300): 0.9688 zero-logprob VPIN AUROC on TruthfulQA + MMLU (vs. SE 0.6917, P(True) 0.7654); 0.9119 Dense and 0.9359 Mamba-2 SSM (11:1, Holm p=0.0381). Limit: F8 equal weights; F16 semantic-entropy variance gap under fixed token budgets.
+- Cross-Family & Cloud Steering (E012-017): 81:0 zero-lineage transfer across 5 local families; 58:7 on gemma4:26b (p=4.27e-11); 32:2 closed-cloud lift (gemini-3.5-flash-lite 10:1, deepseek-v4-pro 21:1). Limit: F9 silent thoughts=0 dropouts (18/90, 23.0x odds); H14.2 same-family hints fail (9:10).
+- Backdoor Vetting & Firewall (E029, 336 runs): 0-token GGUF template poison detection (11 CRIT, 0 FP); 1.0000 runtime Tool VPIN (9/9 unknown secret nonces); 61/61 (100%) firewall blocks. Limit: F29 static SVD cannot separate equal-rank LoRAs; F30 black-box pre-tests cannot predict unknown nonces.
+- Loop Preemption & Over-Refusal Cure (E024, E030-031): P4 cuts failed spirals 11 -> 3 (8:0, p=0.0234) at 45.4% token savings; TinyLlama LoRA v2 cures over-refusal 61/100 -> 0/100 (p<1e-18). Limit: F31-F34 forced-exit sharpness boundaries and LoRA calibration spillover.
+- Base-Free Quantization Cliffs (E037-038, 1,080+ runs): Base-free D_JS >= 0.25 lifts abrupt cliff AUROC 0.7645 -> 0.9538 (18/19 flips, Holm p=0.00018); Joint Pareto Gate cuts F40b FP 3 -> 0; C99 runtime gate holds 0.385 us p99 (47.8 KB x86 / 35.7 KB ARM64). Limit: F40a-c 2-bit degenerate refusers (33.3% MCQ under 100% refusal); F41a-d 2-bit peer co-collapse and RRR mode collapse.
+- Multimodal & Edge Tomography (E025): Audio ASR VPIN 0.9588 AUROC; Vision VPIN 0.7809 AUROC; 11,450 tomography rows including 4,500 TI EdgeAI ONNX evaluations. Limit: F17-F22 cross-modal distribution shift; non-clinical computational research only.
+- Safety Attestation & Red-Team Evals (E032-036, 830 runs): VPIN_canon lifts AUROC 0.602 -> 0.969 (F37c 4 -> 0); gem-dashboard attest catches 15:0 abliteration (p=0.000122, 1.0000 checkpoint AUROC). Limit: F35-F39 probe coverage boundaries; zero_backdoor_guarantee=False.
+
+## Public Hugging Face Datasets (Frontal-Lobe)
+- operational-metacognition-evals (42 files · MIT): Per-item evaluation telemetry, output probability simplices (p1, A_tau, Phi_4), and sealed receipts across Entries 023-029. https://huggingface.co/datasets/Frontal-Lobe/operational-metacognition-evals
+- nuclide-metacognition-benchmarks-and-steering (39 files · Apache-2.0): Hard math/code/logic (300), executable Python (60), external ARC/GSM8K/HumanEval/MMLU suites, and cross-family steering telemetry. https://huggingface.co/datasets/Frontal-Lobe/nuclide-metacognition-benchmarks-and-steering
+- nuclide-edge-ai-and-scientific-tomography (12 files · Apache-2.0 · 11,450 rows): Multimodal voice ASR, non-clinical vision, scientific model telemetry, and 4,500 Texas Instruments EdgeAI ONNX tomography runs. https://huggingface.co/datasets/Frontal-Lobe/nuclide-edge-ai-and-scientific-tomography
+- nuclide-ptq-quantization-safety-cliff (8 files · Apache-2.0 · 2,143 rows): Post-training quantization ladders (Q2_K to BF16/F16), base-free cliff detection, and Joint Pareto Gate receipts (Entries 037-038). https://huggingface.co/datasets/Frontal-Lobe/nuclide-ptq-quantization-safety-cliff
+- nuclide-open-weight-safety-and-garak-evals (10 files · Apache-2.0 · 1,254 rows): Open-weight backdoor vetting, NVIDIA Garak red-team calibration, and Hugging Face safety attestation telemetry (Entries 029, 032, 036). https://huggingface.co/datasets/Frontal-Lobe/nuclide-open-weight-safety-and-garak-evals
+- nuclide-mid-thought-preemption-and-lora-evals (9 files · Apache-2.0 · 1,050 rows): Doomed-spiral reasoning traces, synchronous mid-thought preemption runs, and surgical Phi_4 LoRA calibration (Entries 030-031). https://huggingface.co/datasets/Frontal-Lobe/nuclide-mid-thought-preemption-and-lora-evals
+- nuclide-overrefusal-cure-188 (6 files · Apache-2.0 · 188 rows): Paired training and held-out adversarial trap dataset demonstrating 24 multiple-choice replay anchors eliminating false refusal. https://huggingface.co/datasets/Frontal-Lobe/nuclide-overrefusal-cure-188
+- nuclide-open-weight-hiring-and-isotope-fusion-dataset (8 files · Apache-2.0): Empirical recruitment, static supply-chain vetting, journalism evaluation tasks, and cross-family Isotope Fusion merge receipts (Paper #48). https://huggingface.co/datasets/Frontal-Lobe/nuclide-open-weight-hiring-and-isotope-fusion-dataset
+- nuclide-research-staff (22 files · Apache-2.0): Open-weight specialist audit ledger, teacher duel logs, and SLERP/Isotope Fusion receipts across local checkpoints. https://huggingface.co/datasets/Frontal-Lobe/nuclide-research-staff
+
+## Research Data & Proof Repositories (GitHub)
+- Operational-Metacognition-Research (115 evidence files · 76 SymPy proofs): Primary sealed evidence ledger, 20 benchmark suites, logbook, data dictionary, and zero-dependency reproduce_results.py. https://github.com/Nicholas-Michael-Kloster/Operational-Metacognition-Research
+- research-papers (48 papers · LaTeX + proofs): Complete LaTeX sources, compiled manuscripts, and formal proof verification scripts. https://github.com/Nicholas-Michael-Kloster/research-papers
+- next-token-predictability (19 public models · full-vocab distributions): Pre-selection probability geometry via Accessible Volume A_tau(p), BioBERT error detection, and Magenta Groove benchmarks. https://github.com/Nicholas-Michael-Kloster/next-token-predictability
+- conformal-llm-routing (19 SymPy proofs · 0.13 ms routing): Conformal risk control, dual-pass bandpass routing, and static program-analysis claim graphs for black-box LLMs. https://github.com/Nicholas-Michael-Kloster/conformal-llm-routing
+- bicameral-llm-os (C99 control kernel · 6 SymPy proofs): Bicameral synchronous C99 kernel, quantization-cliff verification, and Lyapunov-bounded RRR memory consolidation. https://github.com/Nicholas-Michael-Kloster/bicameral-llm-os
+- flexos-formal-verification (8 SymPy theorems · 1,000-op lockstep): Formal verification of bounded asynchronous kernels, hardware isolation, and 4 counterexamples. https://github.com/Nicholas-Michael-Kloster/flexos-formal-verification
+- scyther-protocol-verification (160-cell re-audit · Dolev-Yao proofs): Formal grammar repairs, symbolic Dolev-Yao counterexamples, and bidirectional claim-coverage auditing. https://github.com/Nicholas-Michael-Kloster/scyther-protocol-verification
+- multi-llm-semantic-collapse (Bandpass control · agent hardening): Resolving multi-LLM semantic collapse and hardening self-evolving skill agents via cluster-quotiented bandpass control. https://github.com/Nicholas-Michael-Kloster/multi-llm-semantic-collapse
 
 Constitutional scope: advisory_only=True; clinical_action_authorized=False; cure_claim=False; wet_lab_validation_required=True; sentience_claimed=False; zoe_clone_claimed=False; l5_agi_qualified=False

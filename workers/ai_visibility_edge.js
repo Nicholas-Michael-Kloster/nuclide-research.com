@@ -42,6 +42,7 @@ export const DOWNLOAD_CONTENT_TYPES = Object.freeze({
   ".whl": "application/octet-stream",
   ".gz": "application/gzip",
   ".zip": "application/zip",
+  ".gempack": "application/zip",
   ".npz": "application/octet-stream",
   ".pdf": "application/pdf",
   ".txt": "text/plain; charset=utf-8",

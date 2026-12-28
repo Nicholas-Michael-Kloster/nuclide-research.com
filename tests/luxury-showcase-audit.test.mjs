@@ -38,6 +38,22 @@ test("all HTML pages exist, enforce strict CSP, zero em dashes, zero paywall or 
     assert.ok(!/formerly\s+paid|previously\s+paid|paywall/i.test(html), `${rel} contains paywall history wording`);
     assert.ok(!/\$\d/.test(html), `${rel} contains currency price`);
     assert.ok(!/gem_pro\.lic|GEM\s+Pro/i.test(html), `${rel} contains commercial tier copy`);
+
+    // Research data + official handles present
+    assert.ok(html.includes("/downloads/omr-research-data.tar.gz"), `${rel} missing OMR research data download`);
+    assert.ok(html.includes("https://github.com/Nicholas-Michael-Kloster"), `${rel} missing GitHub link`);
+    assert.ok(html.includes("https://huggingface.co/Frontal-Lobe"), `${rel} missing Hugging Face link`);
+    assert.ok(html.includes("https://x.com/nicholasplus"), `${rel} missing X handle link`);
+    assert.ok(html.includes("https://www.tiktok.com/@creative.intel"), `${rel} missing TikTok creative.intel link`);
+    assert.ok(html.includes("@creative.intel"), `${rel} missing @creative.intel label`);
+    assert.ok(html.includes("operational-metacognition-evals"), `${rel} missing HF dataset`);
+    assert.ok(html.includes("nuclide-ptq-quantization-safety-cliff"), `${rel} missing PTQ HF dataset`);
+    assert.ok(html.includes("Balma &amp; Fitler"), `${rel} missing Balma & Fitler GEM visual telemetry reference`);
+    assert.ok(html.includes("evnt_multi()"), `${rel} missing evnt_multi() primitive`);
+    assert.ok(html.includes("appl_trecord("), `${rel} missing appl_trecord() primitive`);
+    assert.ok(html.includes("Internal AI (Local Hardware)"), `${rel} missing Internal AI consumer`);
+    assert.ok(html.includes("External AI (Remote / Peer Models)"), `${rel} missing External AI consumer`);
+    assert.ok(!html.includes("footer-scope"), `${rel} should not render visible raw key=value footer scope`);
   }
 });
 
