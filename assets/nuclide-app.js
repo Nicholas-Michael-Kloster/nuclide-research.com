@@ -5,11 +5,11 @@
   "use strict";
 
   var VALID_TABS = ["home", "appliances", "studio", "security", "research"];
-  var MEDIA_CACHE_VER = "20261228b";
+  var MEDIA_CACHE_VER = "20261229a";
 
   /* Resolve local relative path OR first-party Cloudflare edge /media/screenshots/ base automatically */
   function getMediaBase() {
-    var probe = document.getElementById("hero-gem-chart-img");
+    var probe = document.getElementById("hero-facility-img") || document.getElementById("hero-gem-chart-img");
     if (probe) {
       var raw = probe.getAttribute("src") || "";
       var stripped = raw.split("?")[0];
@@ -112,7 +112,68 @@
     activateTab(hashTab || qTab || initialTab, false);
   }
 
-  /* ===== 2. Hero Native GEM Graph Gallery Switcher (100% Rendered Inside GEM) ===== */
+  /* ===== 2A. Front-Page GEM Research Facility Stage Switcher (Solo Facility <-> 50/50 AI + Human + Lume) ===== */
+  var FACILITY_VIEWS = {
+    home: {
+      file: "gem-facility-home.webp",
+      alt: "GEM Research Facility home screen showing Nuclide Research ||| masthead, Inspect, Operate, and Secure quick-launch zones, and bottom instrument dock",
+      bar: "Nuclide Research ||| · GEM Research Facility · Inspect · Operate · Secure",
+      sub: "One shared dark desktop where you and your AI inspect live model traces, browse with hidden-DOM taint X-Ray, run 12 local models, and speak over Lume voice.",
+      caption: "Figure 1 · GEM Research Facility home screen uniting Inspect, Operate, and Secure instruments over one SHA-384 bus."
+    },
+    split: {
+      file: "gem-facility-ai-human-split.webp",
+      alt: "GEM Research Facility 50/50 shared screen with Antigravity CLI and Lume voice controls on the left beside Nuclide Research ||| Inspect, Operate, and Secure instruments on the right",
+      bar: "Nuclide Research ||| · 50/50 Shared UI · Antigravity CLI + Lume Voice + GEM Research Facility",
+      sub: "Side-by-side collaboration: your AI agent and Lume voice bar work on the left while you share the exact same Inspect, Operate, and Secure instruments on the right.",
+      caption: "Figure 1 · Live 50/50 Human + AI view pairing Antigravity CLI and Lume voice readout beside the GEM Research Facility."
+    }
+  };
+
+  function wireFacilityViewSwitcher() {
+    var btns = document.querySelectorAll("[data-facility-view]");
+    var quickTriggers = document.querySelectorAll("[data-set-facility-view]");
+    var img = document.getElementById("hero-facility-img");
+    var bar = document.getElementById("hero-facility-bar");
+    var sub = document.getElementById("facility-stage-sub");
+    var cap = document.getElementById("hero-facility-caption");
+    var stage = document.getElementById("home-facility-stage");
+
+    function setFacilityView(key) {
+      var resolved = FACILITY_VIEWS[key] ? key : "home";
+      var cfg = FACILITY_VIEWS[resolved];
+      if (img) {
+        img.setAttribute("src", mediaUrl(cfg.file));
+        img.setAttribute("alt", cfg.alt);
+        img.setAttribute("data-zoom-title", cfg.bar);
+      }
+      if (bar) bar.textContent = cfg.bar;
+      if (sub) sub.textContent = cfg.sub;
+      if (cap) cap.textContent = cfg.caption;
+      for (var j = 0; j < btns.length; j++) {
+        btns[j].setAttribute("aria-pressed", btns[j].getAttribute("data-facility-view") === resolved ? "true" : "false");
+      }
+    }
+
+    for (var i = 0; i < btns.length; i++) {
+      btns[i].addEventListener("click", function (ev) {
+        setFacilityView(ev.currentTarget.getAttribute("data-facility-view"));
+      });
+    }
+
+    for (var k = 0; k < quickTriggers.length; k++) {
+      quickTriggers[k].addEventListener("click", function (ev) {
+        var el = ev.currentTarget;
+        var viewKey = el.getAttribute("data-set-facility-view") || "split";
+        setFacilityView(viewKey);
+        if (el.getAttribute("data-scroll-facility") === "true" && stage) {
+          stage.scrollIntoView({ behavior: "smooth", block: "nearest" });
+        }
+      });
+    }
+  }
+
+  /* ===== 2B. GEM-47 Tab Native GEM Graph Gallery Switcher (100% Rendered Inside GEM) ===== */
   var HERO_CHARTS = {
     zoom: {
       file: "gem-chart-core47-zoom.webp",
@@ -615,6 +676,7 @@
   document.addEventListener("DOMContentLoaded", function () {
     wireNavigation();
     wireInteractiveCards();
+    wireFacilityViewSwitcher();
     wireHeroGraphSwitcher();
     wireDomainSwitcher();
     wireCapabilitiesGallery();

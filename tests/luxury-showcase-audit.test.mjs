@@ -68,6 +68,8 @@ const EXPECTED_GEM_SHOTS = [
   "gem-column-shuffle.webp",
   "gem-dual-layer-inspector.webp",
   "gem-explain-anything.webp",
+  "gem-facility-ai-human-split.webp",
+  "gem-facility-home.webp",
   "gem-flips-comparer.webp",
   "gem-gateway-replay.webp",
   "gem-graph-gallery.webp",
@@ -120,7 +122,7 @@ function assertBalancedHtmlScripts(htmlStr, label) {
   assert.equal(openCount, closeCount, `${label} has mismatched <script> (${openCount}) vs </script> (${closeCount}) tags`);
 }
 
-test("Clean 3-route static structure with 29 Made-Inside-GEM WebP visuals, 9 1200x630 social cards, and valid JS", () => {
+test("Clean 3-route static structure with 31 Made-Inside-GEM WebP visuals, 9 1200x630 social cards, and valid JS", () => {
   const htmlFiles = walkFiles(REPO_ROOT)
     .filter((f) => f.endsWith(".html"))
     .map((f) => path.relative(REPO_ROOT, f).replace(/\\/g, "/"))
@@ -146,7 +148,7 @@ test("Clean 3-route static structure with 29 Made-Inside-GEM WebP visuals, 9 120
 
   const shotsDir = path.join(REPO_ROOT, "assets", "screenshots");
   const actualShots = fs.readdirSync(shotsDir).sort();
-  assert.deepEqual(actualShots, [...EXPECTED_GEM_SHOTS].sort(), "assets/screenshots must contain strictly the 29 pixel-audited Made-Inside-GEM WebP views");
+  assert.deepEqual(actualShots, [...EXPECTED_GEM_SHOTS].sort(), "assets/screenshots must contain strictly the 31 pixel-audited Made-Inside-GEM WebP views");
   for (const shot of EXPECTED_GEM_SHOTS) {
     assert.ok(fs.statSync(path.join(shotsDir, shot)).size > 1000, `GEM view ${shot} is unexpectedly small`);
   }
@@ -337,11 +339,16 @@ test("GEM-47 Adapt Advance Surpass architecture, 62 models, 38 entries, F1-F41 l
     "C47",
     "16.2 KB",
     "Commodore 64",
-    "GEM gives you something Frontier AI Labs can't",
-    "AI that writes onto your Silicon Chip",
-    "Operating System",
-    "Graphics Unified Interface",
+    "GEM: A Research Facility for AI and Human",
+    "A shared lab for AI &amp; you",
+    "GEM promotes your AI Assistant to",
+    "AI Research Collaborator",
+    "AI Research Partner",
+    "AI Research Colleague",
+    "AI Research Scientist",
+    "Runs like a desktop app. Built with its own 47.8 KB kernel.",
     "brand-bars",
+    "assets/screenshots/gem-facility-home.webp",
     "assets/screenshots/gem-chart-core47-zoom.webp",
     "assets/screenshots/gem-wordchart-core47-brief.webp",
     "assets/screenshots/gem-chart-vet-backdoor.webp",
@@ -374,6 +381,7 @@ test("All 3 HTML pages enforce Obsidian Dark strict CSP, 5-tab navigation, socia
     ["pretentious jargon", /\b(?:compendium|corpora?|treatise|inventory|telemetry|artifacts?)\b/i],
     ["retired motto", /\bOpen\s+Security\b/i],
     ["retired lockup", /Giving\s+You\s+Frontier\s+Insight/i],
+    ["writes onto silicon scare phrasing", /writes\s+(?:AI\s+)?onto\s+your\s+silicon/i],
     ["informal slang", /\b(?:confident\s+bluffs?|plain-English|Live\s+Confidence\s+Meter)\b/i]
   ];
 

@@ -23,7 +23,7 @@ export const INDEXNOW_KEY = "nuclide-indexnow-2026-4a9c7e1b8f0d";
 export const PAPERS_HUB_ORIGIN = "https://papers.nuclide-research.com";
 export const WWW_ORIGIN = "https://www.nuclide-research.com";
 export const BUY_ORIGIN = "https://buy.nuclide-research.com";
-export const SOCIAL_CARD_VERSION = "20261228a";
+export const SOCIAL_CARD_VERSION = "20261229a";
 export const PAYWALL_PASSTHROUGH_TO_BUY = Object.freeze([
   "/audit-sprint-offer.pdf",
   "/sample-audit-report.pdf",
@@ -134,13 +134,13 @@ const SCRIPT_CLOSE_RE = new RegExp("<" + "/script", "gi");
 
 export const ROUTE_SOCIAL_META = Object.freeze({
   "/": Object.freeze({
-    title: "Nuclide Research ||| · GEM-47 Appliances & GEM Core-47",
+    title: "Nuclide Research ||| · GEM: A Research Facility for AI and Human",
     description:
-      "Adapt, Advance, Surpass. GEM Core-47 (C47) fits inside a Commodore 64's 64 KB RAM with 16.2 KB spare, securing modern AI on x86 and ARM64.",
+      "Adapt, Advance, Surpass. GEM promotes your AI assistant to Collaborator, Partner, Colleague, and Scientist across 36 native instruments.",
     url: `${WWW_ORIGIN}/`,
     image: `${WWW_ORIGIN}/og-image-1200x630.png?v=${SOCIAL_CARD_VERSION}`,
     imageAlt:
-      "Nuclide Research ||| GEM-47 social card: Adapt, Advance, Surpass, GEM Core-47 (C47 < C64), 16.2 KB spare RAM"
+      "Nuclide Research ||| GEM: A Research Facility for AI and Human social card showing Inspect, Operate, and Secure instruments"
   }),
   "/research": Object.freeze({
     title: "GEM-47 & GEM Benchmarks · Nuclide Research |||",

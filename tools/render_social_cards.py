@@ -25,6 +25,7 @@ from playwright.sync_api import sync_playwright
 
 REPO_ROOT = Path(__file__).resolve().parent.parent
 FONT_WOFF2 = REPO_ROOT / "assets" / "fonts" / "google-sans-flex.woff2"
+SHOT_FACILITY_HOME = REPO_ROOT / "assets" / "screenshots" / "gem-facility-home.webp"
 SHOT_THREE_COL = REPO_ROOT / "assets" / "screenshots" / "gem-three-column.webp"
 SHOT_DUAL_OPTICS = REPO_ROOT / "assets" / "screenshots" / "gem-dual-layer-inspector.webp"
 SHOT_BICAMERAL = REPO_ROOT / "assets" / "screenshots" / "gem-chart-core47-zoom.webp"
@@ -448,35 +449,35 @@ def _build_home_html(font_uri: str, shot_uri: str) -> str:
         <div class="brand-row">
           {_gem_emblem_svg(34)}
           <span class="brand-name">Nuclide Research <span class="brand-bars"><span class="blue">|</span><span class="white">|</span><span class="pink">|</span></span></span>
-          <span class="route-tag">ICS/SCADA · Medical · Band 14</span>
+          <span class="route-tag">A Shared Lab for AI &amp; You</span>
         </div>
         <div class="copy-stack">
-          <h1 class="gem-h1">GEM-47</h1>
-          <div class="motto"><span class="blue">Adapt</span> <span class="amp">&middot;</span> <span class="white">Advance</span> <span class="amp">&middot;</span> <span class="pink">Surpass</span></div>
-          <p class="dek">Air-gapped AI appliances with a 47 KB hardware-isolated safety kernel. GEM Core-47 (C47) fits inside Commodore 64 RAM with 16.2 KB spare.</p>
+          <h1>GEM: A Research Facility for AI and Human</h1>
+          <div class="motto"><span class="blue">Inspect</span> <span class="amp">&middot;</span> <span class="white">Operate</span> <span class="amp">&middot;</span> <span class="pink">Secure</span></div>
+          <p class="dek">A shared lab for AI &amp; you. Promotes your AI Assistant to Collaborator, Partner, Colleague, and Research Scientist across 36 native apps, GEM Browser, and Lume voice.</p>
           <div class="chips">
-            <span class="chip"><span class="dot dot-blue"></span>C47 (47.8 KB) &lt; C64</span>
-            <span class="chip"><span class="dot dot-pink"></span>16.2 KB Spare RAM</span>
-            <span class="chip"><span class="dot dot-white"></span>x86 + ARM64 (4.6 ms)</span>
+            <span class="chip"><span class="dot dot-blue"></span>Collaborator &amp; Partner</span>
+            <span class="chip"><span class="dot dot-white"></span>GEM Browser + Lume</span>
+            <span class="chip"><span class="dot dot-pink"></span>Colleague &amp; Scientist</span>
           </div>
         </div>
         <div class="domain-bar">
           <span class="domain-host">www.nuclide-research.com</span>
-          <span>12/12 Self-Test · 0.38 us Gate</span>
+          <span>36 Native Apps · 48 Papers</span>
         </div>
       </div>
       <div class="right-col">
         <div class="stage-frame">
           <div class="frame-chrome">
             <div class="frame-bars"><span class="bar-b"></span><span class="bar-k"></span><span class="bar-p"></span></div>
-            <span class="frame-title">MADE IN GEM · Core-47 Under-64 KB Proof</span>
+            <span class="frame-title">Nuclide Research ||| · Inspect · Operate · Secure</span>
           </div>
           <div class="frame-media">
             <img src="{shot_uri}" alt="">
           </div>
           <div class="frame-foot">
-            <span><strong>GEM Core-47 · 0 B Heap · 12 Local Models · 0 Cloud</strong></span>
-            <span class="badge-pill">C47 &lt; C64</span>
+            <span><strong>Shared UI · 12 Local Models · 0 Cloud Lock-In</strong></span>
+            <span class="badge-pill">AI + Human</span>
           </div>
         </div>
       </div>
@@ -1026,6 +1027,7 @@ def _launch_chromium(p):
 
 def render_all() -> None:
     font_uri = _b64_uri(FONT_WOFF2, "font/woff2")
+    facility_uri = _b64_uri(SHOT_FACILITY_HOME, "image/webp")
     shot_uri = _b64_uri(SHOT_THREE_COL, "image/webp")
     dual_uri = _b64_uri(SHOT_DUAL_OPTICS, "image/webp")
     bicameral_uri = _b64_uri(SHOT_BICAMERAL, "image/webp")
@@ -1035,7 +1037,7 @@ def render_all() -> None:
     ridges_uri = _b64_uri(ART_RIDGES, "image/webp")
 
     specs = [
-        ("og-image-1200x630.png", _build_home_html(font_uri, bicameral_uri)),
+        ("og-image-1200x630.png", _build_home_html(font_uri, facility_uri)),
         ("og-research-1200x630.png", _build_research_html(font_uri, sci_uri)),
         ("og-gem-1200x630.png", _build_gem_html(font_uri, shot_uri, vet_uri)),
         ("og-bicameral-os-1200x630.png", _build_bicameral_os_html(font_uri, bicameral_uri)),

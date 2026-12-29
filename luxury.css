@@ -67,6 +67,7 @@
   --phi: var(--r3-phi);
   --rail-max: 1320px;
   --space-grid: var(--r3-triad);
+  --pad-card: var(--r3-triad);
   --rail-pad: clamp(20px, 3.6vw, 48px);
   --radius-lg: 24px;
   --radius-md: 18px;
@@ -550,6 +551,147 @@ pre,
 
 .hero-pillar.pillar-pink:hover {
   color: var(--gem-pink-ink);
+}
+
+.hero-role-lead {
+  font-size: clamp(0.98rem, 1.35vw, 1.14rem);
+  font-weight: 500;
+  color: var(--ink-muted);
+  letter-spacing: -0.01em;
+  margin-top: 2px;
+}
+
+.hero-role-row {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin: 2px auto 4px;
+}
+
+.hero-role-pill {
+  appearance: none;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 9px 16px;
+  border-radius: var(--radius-pill);
+  background: var(--surface);
+  border: 1px solid var(--border-strong);
+  color: var(--ink);
+  font-size: 0.92rem;
+  font-weight: 500;
+  letter-spacing: -0.01em;
+  cursor: pointer;
+  transition: transform 200ms var(--ease-quint), background-color 160ms var(--ease-std), border-color 160ms var(--ease-std), color 160ms var(--ease-std);
+}
+
+.hero-role-pill:hover {
+  transform: translateY(-2px);
+  background: var(--surface-hover);
+  border-color: var(--border-hover);
+}
+
+.hero-role-pill.role-blue {
+  border-color: var(--gem-blue-border);
+  color: var(--gem-blue-ink);
+  background: rgba(29, 78, 216, 0.12);
+}
+
+.hero-role-pill.role-blue:hover {
+  background: rgba(29, 78, 216, 0.22);
+  color: #93C5FD;
+}
+
+.hero-role-pill.role-silver {
+  border-color: rgba(229, 231, 235, 0.28);
+  color: var(--gem-black-ink);
+  background: rgba(255, 255, 255, 0.04);
+}
+
+.hero-role-pill.role-silver:hover {
+  background: rgba(255, 255, 255, 0.09);
+  color: #FFFFFF;
+}
+
+.hero-role-pill.role-pink {
+  border-color: var(--gem-pink-border);
+  color: var(--gem-pink-ink);
+  background: rgba(236, 72, 153, 0.12);
+}
+
+.hero-role-pill.role-pink:hover {
+  background: rgba(236, 72, 153, 0.22);
+  color: #F9A8D4;
+}
+
+.facility-stage-card {
+  max-width: 1140px;
+}
+
+.facility-stage-card .scale-title-wrap {
+  max-width: 660px;
+}
+
+/* Technical OS Architecture Band */
+.os-arch-split {
+  display: grid;
+  grid-template-columns: minmax(0, 1.02fr) minmax(0, 0.98fr);
+  gap: var(--triad);
+  align-items: stretch;
+  margin-bottom: var(--triad);
+}
+
+@media (max-width: 980px) {
+  .os-arch-split {
+    grid-template-columns: 1fr;
+  }
+}
+
+.os-ascii-card {
+  background: var(--code-bg);
+  border: 1px solid var(--border-strong);
+  border-radius: var(--radius-md);
+  padding: 20px 22px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.os-ascii-pre {
+  margin: 0;
+  overflow-x: auto;
+  font-family: var(--font-mono);
+  font-size: 0.77rem;
+  line-height: 1.48;
+  color: var(--ink-sec);
+}
+
+.os-mode-stack {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.os-mode-card {
+  background: var(--surface);
+  border: 1px solid var(--border-strong);
+  border-radius: var(--radius-md);
+  padding: 20px 22px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  flex: 1;
+}
+
+.os-mode-card.mode-blue {
+  border-left: 3px solid var(--gem-blue-ink);
+}
+
+.os-mode-card.mode-pink {
+  border-left: 3px solid var(--gem-pink-ink);
 }
 
 .card.is-clickable,

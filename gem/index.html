@@ -18,7 +18,7 @@
   <meta property="og:title" content="GEM-47 Appliances, GEM Studio &amp; Security · Nuclide Research |||">
   <meta property="og:description" content="Adapt, Advance, Surpass. GEM-47 air-gapped AI appliances powered by GEM Core-47 (C47 &lt; C64) alongside 36 native GEM Studio apps, 12 zero-swap local models, loopback voice AI, and 4-layer backdoor and quantization cliff verification.">
   <meta property="og:url" content="https://www.nuclide-research.com/gem/">
-  <meta property="og:image" content="https://www.nuclide-research.com/og-gem-1200x630.png?v=20261228a">
+  <meta property="og:image" content="https://www.nuclide-research.com/og-gem-1200x630.png?v=20261229a">
   <meta property="og:image:type" content="image/png">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
@@ -27,7 +27,7 @@
   <meta name="twitter:site" content="@nicholasplus">
   <meta name="twitter:title" content="GEM-47 Appliances, GEM Studio &amp; Security · Nuclide Research |||">
   <meta name="twitter:description" content="Adapt, Advance, Surpass. GEM-47 air-gapped AI appliances powered by GEM Core-47 (C47 &lt; C64) alongside 36 native GEM Studio apps, 12 zero-swap local models, loopback voice AI, and 4-layer backdoor and quantization cliff verification.">
-  <meta name="twitter:image" content="https://www.nuclide-research.com/og-gem-1200x630.png?v=20261228a">
+  <meta name="twitter:image" content="https://www.nuclide-research.com/og-gem-1200x630.png?v=20261229a">
   <meta name="twitter:image:alt" content="Nuclide Research ||| GEM-47 &amp; GEM Studio social card showing Adapt, Advance, Surpass, 47 KB GEM Core-47 safety kernel on x86 and ARM64, 36 native apps, and 4-layer gem-dashboard vet security">
   <link rel="icon" href="../favicon.ico" sizes="48x48">
   <link rel="icon" type="image/png" sizes="32x32" href="../favicon-32x32.png">
@@ -225,108 +225,109 @@
       <section class="hero-band">
         <div class="rail">
           <div class="hero-center">
-            <h2 class="hero-title">GEM gives you something Frontier AI Labs can't</h2>
-            <div class="hero-pillars" role="group" aria-label="Three things GEM gives you">
-              <button type="button" class="hero-pillar pillar-blue" data-jump-tab="appliances" data-jump-section="datasheet-drawer">AI that writes onto your Silicon Chip</button>
-              <button type="button" class="hero-pillar pillar-white" data-jump-tab="appliances">Operating System</button>
-              <button type="button" class="hero-pillar pillar-pink" data-jump-tab="studio" data-jump-section="studio-capabilities">Graphics Unified Interface</button>
+            <h2 class="hero-title">GEM: A Research Facility for AI and Human</h2>
+            <p class="hero-role-lead">A shared lab for AI &amp; you. GEM promotes your AI Assistant to</p>
+            <div class="hero-role-row" role="group" aria-label="Four research roles GEM unlocks for your AI Assistant">
+              <button type="button" class="hero-role-pill role-blue" data-set-facility-view="split" data-scroll-facility="true">AI Research Collaborator</button>
+              <button type="button" class="hero-role-pill role-silver" data-set-facility-view="split" data-scroll-facility="true">AI Research Partner</button>
+              <button type="button" class="hero-role-pill role-blue" data-jump-tab="studio" data-jump-section="studio-capabilities">AI Research Colleague</button>
+              <button type="button" class="hero-role-pill role-pink" data-jump-tab="research">AI Research Scientist</button>
             </div>
             <div class="hero-ctas">
-              <button type="button" class="btn btn-primary" data-jump-tab="appliances">Explore GEM-47 Appliances</button>
-              <button type="button" class="btn btn-secondary" data-jump-tab="home" data-jump-section="home-every-part-of-gem">Explore Every Part of GEM (24)</button>
+              <button type="button" class="btn btn-primary" data-set-facility-view="split" data-scroll-facility="true">See AI + Human Side-by-Side</button>
+              <button type="button" class="btn btn-secondary" data-jump-tab="home" data-jump-section="home-technical-os">Under the Hood: Technical OS Spec</button>
+              <button type="button" class="btn btn-ghost" data-jump-tab="home" data-jump-section="home-every-part-of-gem">All 24 Instruments</button>
             </div>
           </div>
 
-          <!-- 100% Native GEM Graph Gallery Hero Artifact (Zero Hand-Faked Web Charts) -->
-          <div class="scale-card" aria-label="Native GEM Graph Gallery proof comparing GEM Core-47 against Commodore 64 RAM and typical AI stacks">
+          <!-- Interactive Shared Research Facility Stage (Facility Home <-> 50/50 AI + Human + Lume) -->
+          <div id="home-facility-stage" class="scale-card facility-stage-card" aria-label="Live GEM Research Facility shared by human and AI">
             <div class="scale-head">
               <div class="scale-title-wrap">
                 <div class="flex-row">
-                  <h2 class="scale-title">GEM Core-47 Silicon Proof</h2>
-                  <span class="pill-badge blue">C47 (47.8 KB) &lt; C64 (64.0 KB)</span>
-                  <span class="pill-badge pink">16.2 KB Spare RAM</span>
+                  <h2 class="scale-title">A Shared Lab for AI &amp; You</h2>
+                  <span class="pill-badge blue">Inspect &middot; Operate &middot; Secure</span>
+                  <span class="pill-badge pink">Shared Human + AI Screen</span>
                 </div>
-                <p class="scale-sub" id="scale-subtitle">Blue shows static kernel size (35.7 KB ARM64 / 47.8 KB x86); Pink shows the 28.3 KB and 16.2 KB left over inside a Commodore 64's 64 KB RAM for a C64 program.</p>
+                <p class="scale-sub" id="facility-stage-sub">One shared dark desktop where you and your AI inspect live model traces, browse with hidden-DOM taint X-Ray, run 12 local models, and speak over Lume voice.</p>
               </div>
-              <div class="seg-control" role="group" aria-label="Native GEM chart view selector">
-                <button type="button" class="seg-btn" data-hero-chart="zoom" aria-pressed="true">Under 64 KB (C47 &lt; C64)</button>
-                <button type="button" class="seg-btn" data-hero-chart="log" aria-pressed="false">Log10 Scale (83,682x)</button>
-                <button type="button" class="seg-btn" data-hero-chart="brief" aria-pressed="false">GEM WordChart Brief</button>
+              <div class="seg-control" role="group" aria-label="GEM Research Facility view selector">
+                <button type="button" class="seg-btn" data-facility-view="home" aria-pressed="true">GEM Facility Home</button>
+                <button type="button" class="seg-btn" data-facility-view="split" aria-pressed="false">50/50 AI + Human + Lume</button>
               </div>
             </div>
 
             <figure class="gem-artifact-frame gem-figure">
               <div class="gem-artifact-bar">
                 <span class="chrome-dots"><span class="chrome-dot blue"></span><span class="chrome-dot black"></span><span class="chrome-dot pink"></span></span>
-                <span id="hero-gem-chart-bar">MADE IN GEM · GEM Graph Gallery (PyCairo) · Core-47 Under-64 KB Spare Headroom</span>
+                <span id="hero-facility-bar">Nuclide Research ||| &middot; GEM Research Facility &middot; Inspect &middot; Operate &middot; Secure</span>
               </div>
-              <img id="hero-gem-chart-img" class="gem-artifact-img" src="../assets/screenshots/gem-chart-core47-zoom.webp" alt="GEM Graph Gallery horizontal bar chart showing Core-47 ARM64 (35.7 KB) and Core-47 x86 (47.8 KB) fitting inside Commodore 64 64 KB RAM with 28.3 KB and 16.2 KB spare" width="1160" height="520" data-zoomable="true" data-zoom-title="MADE IN GEM · GEM Graph Gallery · Core-47 Under-64 KB Spare Headroom">
-            
-              <figcaption class="gem-figcaption"><span>Figure 1 · GEM Core-47 (35.7 KB ARM64 / 47.8 KB x86) vs. 64 KB Commodore 64 RAM with 28.3 KB and 16.2 KB spare.</span><span>Rendered inside GEM</span></figcaption>
+              <img id="hero-facility-img" class="gem-artifact-img" src="../assets/screenshots/gem-facility-home.webp" alt="GEM Research Facility home screen showing Nuclide Research ||| masthead, Inspect, Operate, and Secure quick-launch zones, and bottom instrument dock" width="1600" height="960" data-zoomable="true" data-zoom-title="Nuclide Research ||| · GEM Research Facility · Inspect · Operate · Secure">
+              <figcaption class="gem-figcaption"><span id="hero-facility-caption">Figure 1 &middot; GEM Research Facility home screen uniting Inspect, Operate, and Secure instruments over one SHA-384 bus.</span><span>Click to zoom</span></figcaption>
             </figure>
 
             <div class="gem-proof-caption">
-              <span>Proof made by the instrument: every graph and visual on this site is rendered natively inside GEM.</span>
-              <span>Click any GEM visual to zoom full-screen</span>
+              <span>You and your AI work on the exact same instruments, traces, browser tabs, and charts.</span>
+              <span>Toggle 50/50 AI + Human + Lume above or click to zoom</span>
             </div>
 
             <div class="scale-callout-row">
               <div class="scale-pill blue">
                 <div class="scale-pill-top">
-                  <span class="scale-pill-val">35.7 KB</span>
-                  <span class="scale-pill-tag">Core-47 ARM64</span>
+                  <span class="scale-pill-val">Inspect</span>
+                  <span class="scale-pill-tag">Live &middot; Dashboard &middot; Optics</span>
                 </div>
-                <p class="scale-pill-desc">Leaves 28.3 KB spare inside 64 KB. Runs 12/12 self-tests in 4.6 ms on physical Pixel 7 Tensor G2 with zero root.</p>
+                <p class="scale-pill-desc">See every model probability bar, cross-family check, and SHA-384 trace live instead of guessing from opaque chat text.</p>
               </div>
               <div class="scale-pill silver">
                 <div class="scale-pill-top">
-                  <span class="scale-pill-val">47.8 KB</span>
-                  <span class="scale-pill-tag">Core-47 x86 (C47)</span>
+                  <span class="scale-pill-val">Operate</span>
+                  <span class="scale-pill-tag">Browser &middot; Models &middot; Lume</span>
                 </div>
-                <p class="scale-pill-desc">Leaves 16.2 KB spare inside 64 KB. Boots BIOS, ISO, or ELF with 0 B heap, 12/12 BIST, and 0.38 us runtime checks.</p>
+                <p class="scale-pill-desc">Share one workspace across your coding CLI, isolated GEM Browser, 12 zero-swap local models, and 120+ local Lume voices.</p>
               </div>
               <div class="scale-pill pink">
                 <div class="scale-pill-top">
-                  <span class="scale-pill-val">64.0 KB</span>
-                  <span class="scale-pill-tag">C64 Reference</span>
+                  <span class="scale-pill-val">Secure</span>
+                  <span class="scale-pill-tag">Evals &middot; Intercept &middot; Fuzzer</span>
                 </div>
-                <p class="scale-pill-desc">Classic Commodore 64 RAM ceiling: 83,682x smaller than typical 4,000 MB AI stacks while protecting 2027-grade models.</p>
+                <p class="scale-pill-desc">Pause local traffic in 0.38 us, catch unknown backdoors at 1.0000 AUROC, and flag 94.7% of 2-bit quantization cliffs.</p>
               </div>
             </div>
           </div>
         </div>
       </section>
 
-      <!-- 4-Product Portfolio Showcase (100% Native GEM Visuals) -->
+      <!-- Four Shared Research Rooms Matching the Four AI Promotions -->
       <section class="section-band">
         <div class="rail">
           <div class="section-head">
-            <span class="eyebrow eyebrow-blue">Complete Product Suite · Made Inside GEM</span>
-            <h2 class="section-title">One GEM Core-47 safety kernel across four product lines</h2>
-            <p class="section-desc">Every product shares the same deterministic, fail-closed verification foundation from bare industrial silicon to native desktop apps, supply-chain model audits, and published research.</p>
+            <span class="eyebrow eyebrow-blue">A Shared Lab for AI &amp; You &middot; Four Research Rooms</span>
+            <h2 class="section-title">From chat assistant to side-by-side research scientist</h2>
+            <p class="section-desc">Give your AI the exact same instruments you use: live probability optics, an isolated browser with prompt-taint X-Ray, 0-token backdoor audits, and publication-grade charts.</p>
           </div>
 
           <div class="grid-4">
             <article class="card card-interactive accent-blue">
               <div class="card-media">
-                <img src="../assets/screenshots/gem-wordchart-core47-brief.webp" alt="GEM WordChart Studio executive brief and graph for GEM-47 appliances" width="640" height="400" data-zoomable="true" data-zoom-title="GEM WordChart Studio · GEM-47 Hardware Brief">
+                <img src="../assets/screenshots/gem-three-column.webp" alt="GEM Studio native three-column shared lab with live verification traces" width="640" height="400" data-zoomable="true" data-zoom-title="GEM Studio · Three-Column Shared UI">
               </div>
-              <span class="card-tagline">GEM Core-47 (C47 &lt; C64) appliances.</span>
-              <h3 class="card-title">GEM-47 Appliances</h3>
-              <p class="card-body">47.8 KB x86 and 35.7 KB ARM64 zero-heap safety kernels for air-gapped ICS, bio-OT, and Band 14 nodes.</p>
+              <span class="card-tagline">AI Research Collaborator.</span>
+              <h3 class="card-title">3-Column Shared Lab</h3>
+              <p class="card-body">Run Antigravity, Claude Code, and Codex right beside live SHA-384 traces, Lume voice readout, and Simplex bars.</p>
               <div class="card-foot">
-                <span class="pill-badge blue">C47 · x86 &amp; ARM64</span>
-                <button type="button" class="text-link" data-jump-tab="appliances">Inspect -&gt;</button>
+                <span class="pill-badge blue">Shared UI</span>
+                <button type="button" class="text-link" data-jump-tab="studio">Open Studio -&gt;</button>
               </div>
             </article>
 
             <article class="card card-interactive accent-black">
               <div class="card-media">
-                <img src="../assets/screenshots/gem-three-column.webp" alt="GEM Studio native three-column workstation with live verification traces" width="640" height="400" data-zoomable="true" data-zoom-title="GEM Studio · Three-Column Shared UI">
+                <img src="../assets/screenshots/gem-browser-workspace.webp" alt="GEM Browser and Lume Voice shared workspace with top tabs and isolated browsing" width="640" height="400" data-zoomable="true" data-zoom-title="GEM Browser &amp; Lume Voice · Shared Workspace">
               </div>
-              <span class="card-tagline">36-app AI workstation and voice.</span>
-              <h3 class="card-title">GEM Studio &amp; Voice</h3>
-              <p class="card-body">36 native workstation apps packing 12 zero-swap models on 16 GB RAM with 1.0000 dead-mic veto and Ed25519 licensing.</p>
+              <span class="card-tagline">AI Research Partner.</span>
+              <h3 class="card-title">GEM Browser &amp; Lume Voice</h3>
+              <p class="card-body">Browse together with hidden-DOM prompt-taint X-Ray, 12 zero-swap local models on 16 GB RAM, and 1.0000 dead-mic veto.</p>
               <div class="card-foot">
                 <span class="pill-badge">36 Native Apps</span>
                 <button type="button" class="text-link" data-jump-tab="studio">Explore -&gt;</button>
@@ -337,8 +338,8 @@
               <div class="card-media">
                 <img src="../assets/screenshots/gem-supply-chain-vet.webp" alt="GEM Vet catching an unknown backdoor payload before execution" width="640" height="400" data-zoomable="true" data-zoom-title="GEM Vet · Live Sleeper Payload Containment">
               </div>
-              <span class="card-tagline">Catch backdoors and 2-bit cliffs.</span>
-              <h3 class="card-title">GEM Vet &amp; PTQ Audit</h3>
+              <span class="card-tagline">AI Research Colleague.</span>
+              <h3 class="card-title">Backdoor &amp; Cliff Vetting</h3>
               <p class="card-body">0-token binary scans catch unknown backdoors at 1.0000 AUROC, block 100% of shell calls, and flag 94.7% of 2-bit cliffs.</p>
               <div class="card-foot">
                 <span class="pill-badge pink">1.0000 AUROC</span>
@@ -350,15 +351,149 @@
               <div class="card-media">
                 <img src="../assets/screenshots/gem-graph-gallery.webp" alt="GEM 10-Type Interactive PyCairo Graph Gallery showcasing 6 analytical chart formats" width="640" height="400" data-zoomable="true" data-zoom-title="GEM Graph Gallery · 10-Type Analytical Chart Engine">
               </div>
-              <span class="card-tagline">47 papers and open models.</span>
-              <h3 class="card-title">Research &amp; Models</h3>
-              <p class="card-body">48 published papers, 160+ machine-checked proofs, 3 audio overviews, and Frontal-Lobe Hugging Face weights.</p>
+              <span class="card-tagline">AI Research Scientist.</span>
+              <h3 class="card-title">Charts, Decks &amp; 48 Papers</h3>
+              <p class="card-body">10-type PyCairo Graph Gallery, WordChart PDFs, slide decks, 48 published papers, 160+ proofs, and 62 tested models.</p>
               <div class="card-foot">
                 <span class="pill-badge ok">160+ Proofs</span>
                 <button type="button" class="text-link" data-jump-tab="research">Open Hub -&gt;</button>
               </div>
             </article>
           </div>
+        </div>
+      </section>
+
+      <!-- Technical Marketing Drift: Built With Its Own Kernel, Runs Like a Desktop App -->
+      <section class="section-band" id="home-technical-os">
+        <div class="rail">
+          <div class="section-head">
+            <span class="eyebrow eyebrow-blue">Under the Hood &middot; Engineered Like an Operating System</span>
+            <h2 class="section-title">Runs like a desktop app. Built with its own 47.8 KB kernel.</h2>
+            <p class="section-desc">Most AI tools are thin chat wrappers around a remote API. GEM gives you and your AI a self-contained local operating environment that launches in one second on Linux, macOS, or Windows with zero reboot and zero changes to your drive.</p>
+          </div>
+
+          <div class="grid-3">
+            <article class="card accent-blue">
+              <span class="pill-badge blue">Own C99 Kernel &middot; Zero Reboot</span>
+              <h3 class="card-title">47.8 KB Safety Kernel Inside</h3>
+              <p class="card-body">Technically an OS under the hood: zero dynamic heap, 12/12 self-tests, and a 0.38 us gate that halts runaway reasoning spirals early. Run it as a normal desktop app or boot it standalone air-gapped.</p>
+              <div class="card-foot">
+                <span class="mono">0.385 us p99</span>
+                <button type="button" class="text-link" data-jump-tab="appliances">GEM-47 Mode -&gt;</button>
+              </div>
+            </article>
+
+            <article class="card accent-black">
+              <span class="pill-badge">16 GB Laptop &middot; Zero Swap</span>
+              <h3 class="card-title">12 Live Local Models at Once</h3>
+              <p class="card-body">Skip cloud rate limits and SSD swap thrashing. GEM's deterministic 512 MiB slot scheduler shares 85.8% of KV memory so rival open-weight model families cross-check each other locally in real time.</p>
+              <div class="card-foot">
+                <span class="mono">85.8% Shared KV</span>
+                <button type="button" class="text-link" data-jump-tab="studio">Model Rack -&gt;</button>
+              </div>
+            </article>
+
+            <article class="card accent-pink">
+              <span class="pill-badge pink">63,766 Events/s &middot; Tamper-Evident</span>
+              <h3 class="card-title">One Shared SHA-384 Data Bus</h3>
+              <p class="card-body">Your coding CLI, isolated GEM Browser (with hidden-DOM prompt-taint X-Ray), Lume voice engine, and 36 native apps stream over one hash-chained SQLite WAL ledger you can audit, replay, or publish.</p>
+              <div class="card-foot">
+                <span class="mono">1.0000 Vet AUROC</span>
+                <button type="button" class="text-link pink" data-jump-tab="security">Security Spec -&gt;</button>
+              </div>
+            </article>
+          </div>
+
+          <details class="drawer mt-24">
+            <summary>
+              <span>Open Full Kernel, Memory &amp; Bus Architecture Spec (For Systems &amp; Security Engineers)</span>
+              <span class="pill-badge blue">C99 &middot; WAL &middot; Dual-Mode</span>
+            </summary>
+            <div class="drawer-body">
+              <div class="os-arch-split">
+                <div class="os-ascii-card">
+                  <div class="flex-row">
+                    <span class="pill-badge blue">4-Layer Kernel-to-Userland Stack</span>
+                    <span class="pill-badge ok">11/11 ASan &amp; UBSan Clean</span>
+                  </div>
+                  <pre class="os-ascii-pre"><code>+---------------------------------------------------------------+
+| USERLAND SHELL (36 Native Apps Shared by Human &amp; AI Agent)    |
+| Live Traces · Optics · GEM Browser · CLI + Lume · Graphs/PDF  |
++---------------------------------------------------------------+
+| DETERMINISTIC IPC &amp; IMMUTABLE LEDGER BUS                      |
+| SHA-384 Hash-Chained JSONL + SQLite WAL (63,766.4 events/s)   |
++---------------------------------------------------------------+
+| MEMORY ARENA, VIRTUAL CONSOLES &amp; AUDIO SUBSYSTEM              |
+| 12 Models in 512 MiB Slots (0 Swap · 85.8% KV) + VCs + Lume   |
++---------------------------------------------------------------+
+| GEM CORE-47 KERNEL (47.8 KB x86 · 35.7 KB ARM64 · 32 KB WASM) |
+| Static BSS Only (0 B malloc) · 0.385 us p99 Gate · 12/12 BIST |
++-------------------------------+-------------------------------+
+| Hosted App Mode (Default)     | Standalone Boot (Optional)    |
+| Linux · macOS · Windows       | GEM-47 1.8M ISO / 1.44M BIOS  |
+| 0 Reboot · /boot Untouched    | Air-Gapped ICS &amp; Field Nodes  |
++-------------------------------+-------------------------------+</code></pre>
+                </div>
+
+                <div class="os-mode-stack">
+                  <article class="os-mode-card mode-blue">
+                    <span class="pill-badge blue">Mode 1 &middot; Hosted Desktop App (Default)</span>
+                    <h3 class="card-title">Instant launch on Ubuntu, macOS, and Windows</h3>
+                    <p class="card-body">Opens in one second beside your existing apps with zero disk repartitioning, zero /boot edits, and zero firmware changes while giving you and your AI a dedicated OS-grade research environment.</p>
+                  </article>
+                  <article class="os-mode-card mode-pink">
+                    <span class="pill-badge pink">Mode 2 &middot; Standalone Air-Gapped Boot (Optional)</span>
+                    <h3 class="card-title">Same 47.8 KB Core-47 kernel boots bare hardware</h3>
+                    <p class="card-body">Smaller than a Commodore 64's 64 KB RAM (with 16.2 KB spare), the exact same zero-heap C99 safety kernel boots from a 1.8 MiB ISO, 1.44 MiB BIOS image, or 35.7 KB ARM64 binary for isolated enclaves.</p>
+                  </article>
+                </div>
+              </div>
+
+              <div class="table-wrap">
+                <table class="data-table" aria-label="GEM Operating System kernel and subsystem technical specifications">
+                  <thead>
+                    <tr>
+                      <th>Subsystem</th>
+                      <th>Engineering Mechanism</th>
+                      <th>Measured Specification</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    <tr>
+                      <td class="mono-cell">GEM Core-47 Kernel</td>
+                      <td>Freestanding C99 static BSS kernel (zero dynamic malloc/free, CRC-32C link checks, 12/12 power-on self-test).</td>
+                      <td class="mono-cell">47.8 KB x86 &middot; 35.7 KB ARM64 (4.6 ms) &middot; 32 KB wasm32</td>
+                    </tr>
+                    <tr>
+                      <td class="mono-cell">Synchronous Safety Gate</td>
+                      <td>Loop-free Halbwachs 6-&gt;3 Mealy controller (C0_READY -&gt; C1_ESCALATED -&gt; C2_CONTAINED) with strict 1-turn pre(state) delay.</td>
+                      <td class="mono-cell">0.381 us p99 idle &middot; 0.385 us p99 under 64 MiB DRAM load</td>
+                    </tr>
+                    <tr>
+                      <td class="mono-cell">Zero-Swap Model Arena</td>
+                      <td>Deterministic 512 MiB slot allocator + 2 MiB hugepages packing 12 live local open-weight models on 16 GB RAM.</td>
+                      <td class="mono-cell">0 B disk swap &middot; 85.8% shared KV memory reduction</td>
+                    </tr>
+                    <tr>
+                      <td class="mono-cell">SHA-384 IPC &amp; WAL Bus</td>
+                      <td>Tamper-evident prev_sha384 -&gt; event_sha384 hash chain streaming live across CLI agents, GEM Browser, and 36 GUI apps.</td>
+                      <td class="mono-cell">63,766.4 events/s (50k burst) &middot; 0.008 ms p95 lookup</td>
+                    </tr>
+                    <tr>
+                      <td class="mono-cell">Virtual Consoles &amp; Lume</td>
+                      <td>Multi-tab VTE/ConPTY multiplexer (DYNAMIC / BUFFERED / HOLD) paired with C99 Lume 5-band EQ &amp; 120+ local voices.</td>
+                      <td class="mono-cell">1.0000 AUROC dead-mic silence veto &middot; O(1) &lt; 1 us barge-in</td>
+                    </tr>
+                    <tr>
+                      <td class="mono-cell">Browser &amp; Vetting Wall</td>
+                      <td>Isolated WebKit2GTK GEM Browser (loopback 256-bit token, hidden-DOM X-Ray) + 4-layer GGUF/SVD/VPIN/CLR model firewall.</td>
+                      <td class="mono-cell">1.0000 AUROC unknown backdoor catch &middot; 61/61 shell block</td>
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
+            </div>
+          </details>
         </div>
       </section>
 
@@ -490,10 +625,10 @@
             </article>
             <article class="atlas-card" data-atlas-group="runtime">
               <div class="atlas-shot">
-                <img src="../assets/screenshots/gem-model-rack.webp" alt="GEM 12-Model Zero-Swap Local Rack managing Ollama checkpoints on 16 GB RAM" width="640" height="400" data-zoomable="true" data-zoom-title="Runtime · Local Silicon · 12-Model Zero-Swap Local Rack">
+                <img src="../assets/screenshots/gem-model-rack.webp" alt="GEM 12-Model Zero-Swap Local Rack managing Ollama checkpoints on 16 GB RAM" width="640" height="400" data-zoomable="true" data-zoom-title="Runtime · Local Models · 12-Model Zero-Swap Local Rack">
               </div>
               <div class="atlas-body">
-                <span class="pill-badge">Runtime · Local Silicon</span>
+                <span class="pill-badge">Runtime · Local Models</span>
                 <h3 class="atlas-title">12-Model Zero-Swap Local Rack</h3>
                 <p class="atlas-desc">Packs 12 live local checkpoints onto 16 GB RAM using fixed 512 MiB slots and 85.8% shared KV.</p>
               </div>
@@ -632,43 +767,6 @@
         </div>
       </section>
 
-      <!-- Three Mission Environments -->
-      <section class="section-band">
-        <div class="rail">
-          <div class="section-head">
-            <span class="eyebrow">Mission Environments</span>
-            <h2 class="section-title">Engineered for industrial, biomedical, and field isolation</h2>
-            <p class="section-desc">Zero cloud uplink, zero outbound actuation, and explicit regulatory boundaries across every environment where ordinary AI stacks fail safety review.</p>
-          </div>
-
-          <div class="grid-3">
-            <article class="card card-interactive accent-blue">
-              <div class="card-media art-plate"><img src="../assets/art/opt-blue-hypercube.webp" alt="Blue hypercube geometric isolation lattice representing Purdue Level 3.5 ICS DMZ" width="640" height="360" data-zoomable="true" data-zoom-title="ICS / SCADA · Purdue Level 3.5 Read-Only Isolation"></div>
-              <span class="pill-badge blue">Purdue Level 3.5 DMZ</span>
-              <h3 class="card-title">ICS / SCADA Industrial Control</h3>
-              <p class="card-body">One-way read-only span input keeps PLCs and RTUs physically unreachable. Engineered for NIST SP 800-82 Rev. 3, IEC 62443, and NERC CIP operational alignment.</p>
-              <button type="button" class="text-link" data-jump-tab="appliances" data-jump-section="appliances-switcher">View ICS Architecture -&gt;</button>
-            </article>
-
-            <article class="card card-interactive accent-pink">
-              <div class="card-media art-plate"><img src="../assets/art/opt-pink-spiral.webp" alt="Pink spiral distribution field representing air-gapped biomedical equipment enclaves" width="640" height="360" data-zoomable="true" data-zoom-title="Medical Bio-OT · Zero Cloud PHI Egress"></div>
-              <span class="pill-badge pink">Read-Only Non-Clinical Bio-OT</span>
-              <h3 class="card-title">Medical Equipment &amp; Lab Enclaves</h3>
-              <p class="card-body">Air-gapped hospital biomedical advisory with zero cloud PHI egress and pre-inference blank-scan veto. Strictly non-clinical; not FDA-cleared; zero patient actuation.</p>
-              <button type="button" class="text-link pink" data-jump-tab="appliances" data-jump-section="appliances-switcher">Inspect Bio-OT Bounds -&gt;</button>
-            </article>
-
-            <article class="card card-interactive accent-black">
-              <div class="card-media art-plate"><img src="../assets/art/opt-black-phase-field.webp" alt="Monochrome phase-field wave contour representing zero-uplink Band 14 field operations" width="640" height="360" data-zoomable="true" data-zoom-title="Federal Band 14 · 35.7 KB ARM64 Field Ops"></div>
-              <span class="pill-badge ok">35.7 KB ARM64 · 4.6 ms BIST</span>
-              <h3 class="card-title">Federal Band 14 &amp; Field Ops</h3>
-              <p class="card-body">Runs natively on Pixel 7 handhelds with zero Band 14 uplink drain. Aligned with AT&amp;T FirstNet Band 14, CISA GETS/WPS, CISA Cyber Hygiene, ITDRC, FEMA, and DHS 508.</p>
-              <button type="button" class="text-link" data-jump-tab="appliances" data-jump-section="appliances-switcher">See Band 14 Profile -&gt;</button>
-            </article>
-          </div>
-        </div>
-      </section>
-
       <!-- Golden Spotlight: Live 36-App Spatial Library -->
       <section class="section-band">
         <div class="rail">
@@ -676,25 +774,24 @@
             <figure class="gem-artifact-frame gem-figure">
               <div class="gem-artifact-bar">
                 <span class="chrome-dots"><span class="chrome-dot blue"></span><span class="chrome-dot black"></span><span class="chrome-dot pink"></span></span>
-                <span>GEM LIVE CAPTURE · 36-App Spatial Application Library (SHA-384 SpeedStart Bus)</span>
+                <span>GEM LIVE CAPTURE &middot; 36-App Spatial Application Library (SHA-384 SpeedStart Bus)</span>
               </div>
               <img class="gem-artifact-img" src="../assets/screenshots/gem-live-app-library.webp" alt="Live capture of GEM Spatial Application Library showing Live Traces, Graph Gallery, Wordchart Studio, Presentation Decks, Artline Vectors, Core-47 Monitor, and SpeedStartBus" width="1280" height="800" data-zoomable="true" data-zoom-title="GEM Spatial Application Library · 36 Native Instruments">
-            
-              <figcaption class="gem-figcaption"><span>Figure 2 · Live GEM 36-App Spatial Application Library running native instruments over one SHA-384 data bus.</span><span>Rendered inside GEM</span></figcaption>
+              <figcaption class="gem-figcaption"><span>Figure 2 &middot; Live GEM 36-App Spatial Application Library running native instruments over one SHA-384 data bus.</span><span>Rendered inside GEM</span></figcaption>
             </figure>
 
             <div class="card">
-              <span class="eyebrow eyebrow-pink">36 Native Instruments · One Unified Bus</span>
-              <h2 class="section-title">Not a toy chat window: an entire AI research workstation</h2>
-              <p class="card-body">GEM ships with built-in coding agent terminals, an isolated browser with hidden-DOM taint X-Ray, a 10-type PyCairo graph gallery, executive wordcharts, presentation decks, vector diagramming, loopback voice comms, and Core-47 diagnostics.</p>
+              <span class="eyebrow eyebrow-pink">36 Native Instruments &middot; One Shared Lab</span>
+              <h2 class="section-title">Not a toy chat window: a shared lab for AI &amp; you</h2>
+              <p class="card-body">GEM pairs built-in coding agent terminals with an isolated browser, hidden-DOM taint X-Ray, a 10-type PyCairo graph gallery, executive wordcharts, presentation decks, vector diagramming, and Lume loopback voice.</p>
               <ul class="check-list">
                 <li><span class="check-dot"></span><span><strong>12 live local models</strong> packed onto 16 GB RAM with 0 disk swap and 85.8% shared KV memory.</span></li>
-                <li><span class="check-dot pink"></span><span><strong>Loopback Voice &amp; Video Comms</strong> with 0.9588 Audio VPIN, 1.0000 dead-mic veto, and O(1) barge-in.</span></li>
-                <li><span class="check-dot ok"></span><span><strong>Offline Ed25519 licenses</strong> and signed .gempack models activated with zero cloud lock-in.</span></li>
+                <li><span class="check-dot pink"></span><span><strong>Lume Voice &amp; Video Comms</strong> with 120+ voices, 0.9588 Audio VPIN, 1.0000 dead-mic veto, and O(1) barge-in.</span></li>
+                <li><span class="check-dot ok"></span><span><strong>Offline Ed25519 licenses</strong> and optional air-gapped GEM-47 isolation with zero cloud lock-in.</span></li>
               </ul>
               <div class="flex-row mt-18">
                 <button type="button" class="btn btn-primary btn-sm" data-jump-tab="studio" data-jump-section="studio-capabilities">Open Full 24-Part Studio</button>
-                <a class="btn btn-secondary btn-sm" href="https://buy.nuclide-research.com/" target="_blank" rel="noopener noreferrer">Offline Licensing</a>
+                <a class="btn btn-secondary btn-sm" href="https://buy.nuclide-research.com/" target="_blank" rel="noopener noreferrer">Get GEM</a>
               </div>
             </div>
           </div>
@@ -757,6 +854,62 @@
                   <img src="../assets/screenshots/gem-os-launcher.webp" alt="GEM OS 24-Instrument Spatial Launcher grid over one SHA-384 data bus" width="640" height="400" data-zoomable="true" data-zoom-title="GEM OS · 24-Instrument Spatial Launcher">
                 </div>
                 <div class="appl-mini-cap"><span>OS Launcher</span><span class="eyebrow-blue">24 Apps</span></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Band 1B: GEM Core-47 Under-64 KB Compact Footprint Proof (Moved Exclusively to GEM-47 Tab) -->
+      <section class="section-band" id="core47-footprint-proof">
+        <div class="rail">
+          <div class="scale-card" aria-label="Native GEM Graph Gallery proof comparing GEM Core-47 against Commodore 64 RAM and typical AI stacks">
+            <div class="scale-head">
+              <div class="scale-title-wrap">
+                <div class="flex-row">
+                  <h2 class="scale-title">GEM Core-47 Compact Kernel Proof</h2>
+                  <span class="pill-badge blue">C47 (47.8 KB) &lt; C64 (64.0 KB)</span>
+                  <span class="pill-badge pink">16.2 KB Spare RAM</span>
+                </div>
+                <p class="scale-sub" id="scale-subtitle">Blue shows static kernel size (35.7 KB ARM64 / 47.8 KB x86); Pink shows the 28.3 KB and 16.2 KB left over inside a Commodore 64's 64 KB RAM for a C64 program.</p>
+              </div>
+              <div class="seg-control" role="group" aria-label="Native GEM chart view selector">
+                <button type="button" class="seg-btn" data-hero-chart="zoom" aria-pressed="true">Under 64 KB (C47 &lt; C64)</button>
+                <button type="button" class="seg-btn" data-hero-chart="log" aria-pressed="false">Log10 Scale (83,682x)</button>
+                <button type="button" class="seg-btn" data-hero-chart="brief" aria-pressed="false">GEM WordChart Brief</button>
+              </div>
+            </div>
+
+            <figure class="gem-artifact-frame gem-figure">
+              <div class="gem-artifact-bar">
+                <span class="chrome-dots"><span class="chrome-dot blue"></span><span class="chrome-dot black"></span><span class="chrome-dot pink"></span></span>
+                <span id="hero-gem-chart-bar">MADE IN GEM &middot; GEM Graph Gallery (PyCairo) &middot; Core-47 Under-64 KB Spare Headroom</span>
+              </div>
+              <img id="hero-gem-chart-img" class="gem-artifact-img" src="../assets/screenshots/gem-chart-core47-zoom.webp" alt="GEM Graph Gallery horizontal bar chart showing Core-47 ARM64 (35.7 KB) and Core-47 x86 (47.8 KB) fitting inside Commodore 64 64 KB RAM with 28.3 KB and 16.2 KB spare" width="1160" height="520" data-zoomable="true" data-zoom-title="MADE IN GEM · GEM Graph Gallery · Core-47 Under-64 KB Spare Headroom">
+              <figcaption class="gem-figcaption"><span>GEM Core-47 (35.7 KB ARM64 / 47.8 KB x86) vs. 64 KB Commodore 64 RAM with 28.3 KB and 16.2 KB spare.</span><span>Rendered inside GEM</span></figcaption>
+            </figure>
+
+            <div class="scale-callout-row">
+              <div class="scale-pill blue">
+                <div class="scale-pill-top">
+                  <span class="scale-pill-val">35.7 KB</span>
+                  <span class="scale-pill-tag">Core-47 ARM64</span>
+                </div>
+                <p class="scale-pill-desc">Leaves 28.3 KB spare inside 64 KB. Runs 12/12 self-tests in 4.6 ms on physical Pixel 7 Tensor G2 with zero root.</p>
+              </div>
+              <div class="scale-pill silver">
+                <div class="scale-pill-top">
+                  <span class="scale-pill-val">47.8 KB</span>
+                  <span class="scale-pill-tag">Core-47 x86 (C47)</span>
+                </div>
+                <p class="scale-pill-desc">Leaves 16.2 KB spare inside 64 KB. Boots BIOS, ISO, or ELF with 0 B heap, 12/12 BIST, and 0.38 us runtime checks.</p>
+              </div>
+              <div class="scale-pill pink">
+                <div class="scale-pill-top">
+                  <span class="scale-pill-val">64.0 KB</span>
+                  <span class="scale-pill-tag">C64 Reference</span>
+                </div>
+                <p class="scale-pill-desc">Classic Commodore 64 RAM ceiling: 83,682x smaller than typical 4,000 MB AI stacks while protecting 2027-grade models.</p>
               </div>
             </div>
           </div>
@@ -1200,10 +1353,10 @@
             </article>
             <article class="cap-card" data-cap-group="runtime">
               <div class="cap-shot">
-                <img src="../assets/screenshots/gem-model-rack.webp" alt="GEM 12-Model Zero-Swap Local Rack managing Ollama checkpoints on 16 GB RAM" width="640" height="400" data-zoomable="true" data-zoom-title="Runtime · Local Silicon · 12-Model Zero-Swap Local Rack">
+                <img src="../assets/screenshots/gem-model-rack.webp" alt="GEM 12-Model Zero-Swap Local Rack managing Ollama checkpoints on 16 GB RAM" width="640" height="400" data-zoomable="true" data-zoom-title="Runtime · Local Models · 12-Model Zero-Swap Local Rack">
               </div>
               <div class="cap-body">
-                <span class="pill-badge">Runtime · Local Silicon</span>
+                <span class="pill-badge">Runtime · Local Models</span>
                 <h3 class="card-title">12-Model Zero-Swap Local Rack</h3>
                 <p class="card-body">Packs 12 live local checkpoints onto 16 GB RAM using fixed 512 MiB slots and 85.8% shared KV.</p>
               </div>

@@ -86,8 +86,8 @@ PAGES = [
         "home",
         "index.html",
         "home",
-        "Nuclide Research ||| · GEM-47 Air-Gapped AI Appliances & GEM Core-47",
-        "Adapt, Advance, Surpass. Air-gapped AI appliances with a 47 KB hardware-isolated safety kernel: GEM Core-47 (C47) fits inside a Commodore 64's 64 KB RAM with 16.2 KB spare for a C64 program, securing modern AI on x86 and ARM64 silicon.",
+        "Nuclide Research ||| · GEM: A Research Facility for AI and Human",
+        "Adapt, Advance, Surpass. GEM is a shared lab for AI and you: a research facility for AI and human that promotes your AI assistant to Collaborator, Partner, Colleague, and Research Scientist across 36 native apps, GEM Browser, Lume voice, and 12 local models.",
     ),
     (
         "research",
@@ -4393,7 +4393,7 @@ def build_route_jsonld(slug: str, title: str, desc: str, today: str) -> dict:
 SOCIAL_CARDS = {
     "home": (
         "og-image-1200x630.png",
-        "Nuclide Research ||| Adapt, Advance, Surpass: GEM-47 air-gapped AI appliances with GEM Core-47 (C47 < C64) fitting inside Commodore 64 64 KB RAM with 16.2 KB spare on x86 and ARM64 silicon",
+        "Nuclide Research ||| GEM: A Research Facility for AI and Human, promoting your AI Assistant to Collaborator, Partner, Colleague, and Research Scientist across Inspect, Operate, and Secure instruments",
     ),
     "research": (
         "og-research-1200x630.png",
@@ -4414,7 +4414,7 @@ def render_repo_page(slug: str, path: str, active_nav: str, title: str, desc: st
     up = ctx.up
     canon = f"{CANON_WWW}/{'' if slug == 'home' else slug + '/'}"
     og_file, og_alt = SOCIAL_CARDS.get(slug, SOCIAL_CARDS["home"])
-    og_img_url = f"{CANON_WWW}/{og_file}?v=20261228a"
+    og_img_url = f"{CANON_WWW}/{og_file}?v=20261229a"
     jsonld_str = safe_jsonld(build_route_jsonld(slug, title, desc, today))
     initial_tab, gem47_body = render_gem47_body(slug, up, ENTRIES, COUNTEREXAMPLES, MODELS)
 
@@ -4484,9 +4484,9 @@ def _build_llms_txt(today: str) -> str:
         for eid, title, date_str, _grp, metric, _rel_path in ENTRIES
     ]
     lines = [
-        "# Nuclide Research ||| GEM-47 - Adapt, Advance, Surpass",
+        "# Nuclide Research ||| · GEM: A Research Facility for AI and Human",
         "",
-        "> Air-gapped AI appliances with a 47 KB hardware-isolated safety kernel. GEM Core-47 (C47) fits inside a Commodore 64's 64 KB RAM with 16.2 KB spare for a C64 program, securing modern AI on x86 and ARM64 silicon. Backed by Operational Metacognition Research (v2.23.0, 47 published papers) by Nicholas Michael Kloster. Advisory computational research and developer tooling only.",
+        "> A shared lab for AI & you. GEM promotes your AI Assistant to AI Research Collaborator, AI Research Partner, AI Research Colleague, and AI Research Scientist across 36 native workstation apps, GEM Browser, Lume voice, 12 zero-swap local models, and optional GEM Core-47 air-gapped isolation. Backed by Operational Metacognition Research (v2.23.0, 47 published papers) by Nicholas Michael Kloster. Advisory computational research and developer tooling only.",
         "",
         f"- Last Updated: {today}",
         f"- Canonical Portal: {CANON_WWW}/",
@@ -4497,8 +4497,8 @@ def _build_llms_txt(today: str) -> str:
         f"- Contact: {CONTACT_NICHOLAS}",
         f"- Constitutional Invariants: {CONSTITUTIONAL}",
         "",
-        "## Portal Routes (Rule of 3: 3 Product Routes x 3 Subpage Categories)",
-        f"- [GEM]({CANON_WWW}/): Air-gapped AI appliances with a 47 KB hardware-isolated safety kernel (smaller than a Commodore 64's RAM) running directly on modern x86 and ARM64 silicon across ICS/SCADA (Purdue L3.5 DMZ, zero PLC write authority), Medical Equipment biomedical engineering (non-clinical read-only advisory mode, zero cloud PHI egress, zero patient-device actuation), Enterprise DevSecOps, and Federal Band 14 / DDIL (AT&T FirstNet SIM, CISA GETS/WPS, InfraGard, CISA Cyber Hygiene, ITDRC, FEMA).",
+        "## Portal Routes (Rule of 3: 3 Product Routes x 3 Subpage Categories) - Adapt, Advance, Surpass",
+        f"- [GEM]({CANON_WWW}/): GEM: A Research Facility for AI and Human (a shared lab for AI & you) promoting your AI assistant to Collaborator, Partner, Colleague, and Research Scientist across Inspect, Operate, and Secure instruments, 36 native apps, GEM Browser, Lume voice, 12 local models, and optional GEM-47 air-gapped isolation.",
         f"- [Benchmarks]({CANON_WWW}/research): 3 interactive categories (Overview, Benchmarks, Ledger) with 0 external GitHub off-ramps: 47-paper Publications Library & Audio Overviews hub, featured manuscripts (conformal-llm-routing & bicameral-llm-os), 3-step technical primer, interactive benchmark observatory with reading key (Entries 023-038), 25-model real-world Field Guide (incl. US Federal NOAA, NASA SMD, ESA Sentinel-2, and 16/16 TI EdgeAI), 62-model searchable registry, 38 pre-registered entries (001-038), 41 counterexamples (F1-F41), 76 SymPy proofs, Frontal-Lobe Hugging Face Hub releases, zoe-mode v2.7.0, 20 experiments, 19 JSONL benchmarks.",
         f"- [Features]({CANON_WWW}/gem): 3 interactive categories (Workspace, Security, Install): 47 KB hardware-isolated x86 and ARM64 safety kernel (12/12 hardware self-test, 4.6 ms on Google Pixel 7 ARM64, 0 B heap), Native Linux GTK3, macOS Universal Swift, and Windows C# WPF workbench (v2.8.1 / v2.8.0 Pro: 0.38 us runtime gate, 12 zero-swap local models, loopback GEM Comms v2 voice/video cockpit, GEM Tracking 8-band RF waterfall + 2D anomaly matrix A_tau(phi) + 10 post-shock bounceback recovery metrics + bounded shadow-mode policy loop, offline Ed25519 .lic licensing, ICS/SCADA & Band 14 operational alignment table, 60-second quickstart + 2.17 MB HF LoRA, 78 CLI subcommands, 425/425 tests, 63,766 ev/s SQLite WAL, 24 native GEM visuals). Independent software; not endorsed by or affiliated with AT&T, FirstNet, CISA, ITDRC, or FEMA.",
         "",

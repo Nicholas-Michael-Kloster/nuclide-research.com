@@ -8,7 +8,7 @@ All three static entrypoints (`/`, `/gem/`, `/research/`) render the unified 5-t
 
 | Route | Default Active Tab | Highlights |
 | :--- | :--- | :--- |
-| `/` | **Home** | **`Adapt · Advance · Surpass`**, `GEM-47` flagship headline, interactive 3-way native GEM PyCairo silicon proof (`Core-47 47.8 KB x86 / 35.7 KB ARM64 < 64 KB Commodore 64 RAM` with `16.2 KB / 28.3 KB` spare), 4-product suite overview, ICS/Bio-OT/Band 14 mission bounds, and live 36-App Spatial Library spotlight. |
+| `/` | **Home** | **`GEM: A Research Facility for AI and Human`**, promoting your AI Assistant to Collaborator, Partner, Colleague, and Research Scientist, interactive live GEM Research Facility (`Inspect · Operate · Secure`) and 50/50 Antigravity + Lume split switcher, 4 shared research rooms, 24-instrument visual atlas, and 36-App Spatial Library spotlight. |
 | `/gem/` | **GEM Studio** | All 16 native GEM capabilities filtered across 4 engineering suites (`Diagnostics`, `Runtime & Comms`, `Charts & Publishing`, `Security & Proxy`), interactive Loopback Voice AI `S0-S3` dead-mic veto simulator (`1.0000 AUROC`), and 4-OS quickstart commands. |
 | `/research/` | **Research** | 62-model cross-domain PyCairo chart (`NOAA`, `NASA SMD`, `ESA Sentinel-2`, `TI EdgeAI`, Voice ASR, PTQ cliffs), searchable benchmark study table, expandable static archive of all **62 tested models**, **38 sealed studies (001-038)**, and **41 logged counterexamples (F1-F41)** with `0` external GitHub redirects. |
 

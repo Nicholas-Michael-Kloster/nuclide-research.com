@@ -102,11 +102,15 @@ def main() -> int:
 
             # Interactive tests
             page.locator('.nav-tabs [data-tab="home"]').click()
+            page.locator('[data-facility-view="split"]').click()
+            page.wait_for_timeout(120)
+            report["interactive"]["facility_split_src"] = page.locator("#hero-facility-img").get_attribute("src")
+
+            page.locator('.nav-tabs [data-tab="appliances"]').click()
+            page.wait_for_timeout(120)
             page.locator('[data-hero-chart="log"]').click()
             page.wait_for_timeout(120)
             report["interactive"]["hero_log_src"] = page.locator("#hero-gem-chart-img").get_attribute("src")
-
-            page.locator('.nav-tabs [data-tab="appliances"]').click()
             page.locator('[data-domain="medical"]').click()
             page.wait_for_timeout(100)
             report["interactive"]["medical_title"] = page.locator("#dom-title").inner_text()
@@ -166,6 +170,7 @@ def main() -> int:
         and len(report["broken_images"]) == 0
         and all(v == 0 for v in report["overflow_px"].values())
         and all(r["active_panel"] == r["expected_tab"] and r["h1_count"] == 1 for r in report["routes"].values())
+        and str(report["interactive"].get("facility_split_src", "")).endswith("gem-facility-ai-human-split.webp")
         and str(report["interactive"].get("hero_log_src", "")).endswith("gem-chart-core47-log.webp")
         and report["interactive"].get("studio_default_visible") == 24
         and report["interactive"].get("studio_create_visible") == 6
