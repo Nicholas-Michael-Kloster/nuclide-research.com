@@ -2,7 +2,7 @@
 
 > Air-gapped AI appliances with a 47 KB hardware-isolated safety kernel. GEM Core-47 (C47) fits inside a Commodore 64's 64 KB RAM with 16.2 KB spare for a C64 program, securing modern AI on x86 and ARM64 silicon. Backed by Operational Metacognition Research (v2.23.0, 47 published papers) by Nicholas Michael Kloster. Advisory computational research and developer tooling only.
 
-- Last Updated: 2026-12-28
+- Last Updated: 2026-12-29
 - Canonical Portal: https://www.nuclide-research.com/
 - Publications Library (47 Technical Papers & Audio Overviews): https://papers.nuclide-research.com/
 - GEM Pro Commercial Licensing & Air-Gapped Bundles: https://buy.nuclide-research.com
