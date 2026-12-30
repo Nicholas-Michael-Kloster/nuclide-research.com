@@ -278,7 +278,7 @@ test("Zero legacy content bleed, zero lineage leaks in public HTML/JS/CSS, zero 
   }
 });
 
-test("GEM-47 Adapt Advance Surpass architecture, 62 models, 38 entries, F1-F41 ledger, 0 GitHub links on Research, and MonoLisa/Rule-of-3 tokens", () => {
+test("GEM-47 Adapt Advance Surpass architecture, 62 models, 39 entries, F1-F42 ledger, 0 GitHub links on Research, and MonoLisa/Rule-of-3 tokens", () => {
   const dataJs = fs.readFileSync(path.join(REPO_ROOT, "assets/nuclide-data.js"), "utf8");
   const buildPy = fs.readFileSync(path.join(REPO_ROOT, "tools/build_research_site.py"), "utf8");
   const homeHtml = fs.readFileSync(path.join(REPO_ROOT, "index.html"), "utf8");
@@ -293,8 +293,8 @@ test("GEM-47 Adapt Advance Surpass architecture, 62 models, 38 entries, F1-F41 l
   const pyEntries = [...buildPy.slice(buildPy.indexOf("ENTRIES = ["), buildPy.indexOf("COUNTEREXAMPLES = [")).matchAll(/^\s*\("(\d{3})",/gm)].map((m) => m[1]);
   const pyCes = [...buildPy.slice(buildPy.indexOf("COUNTEREXAMPLES = ["), buildPy.indexOf("MODELS = [")).matchAll(/^\s*\("(F\d+)",/gm)].map((m) => m[1]);
   const pyModels = [...buildPy.slice(buildPy.indexOf("MODELS = ["), buildPy.indexOf("FIELD_GUIDE_DOMAINS")).matchAll(/^\s*\("([^"]+)",\s*"/gm)].map((m) => m[1]);
-  assert.equal(jsEntries.length, 38, "expected 38 entries");
-  assert.equal(jsCes.length, 41, "expected 41 counterexamples");
+  assert.equal(jsEntries.length, 39, "expected 39 entries");
+  assert.equal(jsCes.length, 42, "expected 42 counterexamples");
   assert.equal(jsModels.length, 62, "expected 62 models");
   assert.deepEqual(jsEntries, pyEntries, "ENTRIES parity mismatch");
   assert.deepEqual(jsCes, pyCes, "COUNTEREXAMPLES parity mismatch");
@@ -302,8 +302,8 @@ test("GEM-47 Adapt Advance Surpass architecture, 62 models, 38 entries, F1-F41 l
 
   // Complete static research archive present in HTML
   assert.equal((researchHtml.match(/data-model-id="/g) || []).length, 62, "research/index.html expected 62 model cards");
-  assert.equal((researchHtml.match(/data-entry-id="/g) || []).length, 38, "research/index.html expected 38 entry rows");
-  assert.equal((researchHtml.match(/data-ce-id="/g) || []).length, 41, "research/index.html expected 41 counterexample cards");
+  assert.equal((researchHtml.match(/data-entry-id="/g) || []).length, 39, "research/index.html expected 39 entry rows");
+  assert.equal((researchHtml.match(/data-ce-id="/g) || []).length, 42, "research/index.html expected 42 counterexample cards");
 
   // Stealth / Proprietary IP lock: zero private GitHub repo URLs or non-existent public package installs in public HTML/JS
   for (const [label, content] of [
