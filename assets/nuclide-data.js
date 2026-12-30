@@ -6,7 +6,7 @@
   "use strict";
 
   var OMR_BASE = "https://www.nuclide-research.com/research#";
-  var GEM_BASE = "https://buy.nuclide-research.com/";
+  var GEM_BASE = "https://www.nuclide-research.com/downloads/";
 
   var OMR_ENTRIES = [
     {
@@ -368,6 +368,105 @@
       metric: "Granite A2 clause-gated 68%->78% (39/50, 6:1 vs naive, 2:1 vs solo SSM) @ 0.564x Dense wall-clock | A1 shock -62.7% (p=0.0010) | H40.1/H40.4 falsified (Nemotron 1-digit BPE 24/25) | F43a-c",
       summary: "Pre-registered Entry 040 (SHA-384 5c58a856..., file e67419ae..., SEED = 20261240, Theorems 80-82 zero residual = 82 cumulative OMR proofs, 175 GSM8K trajectories across Granite-4 SSM & NVIDIA Nemotron-3-Nano SSM). Track A Granite A2 clause-gated splicing lifted accuracy 68%->78% (39/50, 6:1 vs naive, 2:1 vs solo SSM 76%) at 0.564x Dense wall-clock (9.96s vs 17.65s); A1 cut re-entry shock -62.7% (p=0.0010). Honestly logged H40.1/H40.4 falsifications including Nemotron 1-digit tokenizer converse confirmation (24/25 naive, 0 breakages) and F43a-c.",
       url: OMR_BASE + "evidence/entry040_lexeme_complete_chimera_report_v1.json"
+    },
+    {
+      id: "041",
+      title: "9-Pillar CERN Detector Hardware, ROOT 84 TH2F, DAQ Logs & 19-Subsystem Multi-Detector Fleet (Theorems 83-85, F44a-c)",
+      date: "Dec 30, 2026",
+      group: "benchmarks",
+      metric: "0/112 LCB SEU masquerades (p_holm=2.88e-15) | 84/84 ROOT TH2F rho=+1.0 | 19-subsystem D_19=0.2255 (p_holm=0.0004) | 85 cum proofs",
+      summary: "Sealed Entry 041 (SHA-384 4851bc10..., 5/5 Holm PASS): verified 0/112 silent LCB 8b/6b SEU COMMIT masquerades, monotonic radial sharpening across 84 CERN ROOT TH2F arrays (161.2M entries), 44 ABCNx logs, 212,412 HSIO strobe frames, and 19-subsystem multi-detector Brier disagreement D_19=0.2255 while logging F44a-c.",
+      url: OMR_BASE + "experiments/entry041_cern_hardware_metacog"
+    },
+    {
+      id: "042",
+      title: "Text-Free 10-Layer 8b/6b Wire Boundary, Core-47 RTL, 9-Lane Quorum & CRC-8 2-Bit MAC",
+      date: "Dec 30, 2026",
+      group: "graphs",
+      metric: "65,536/65,536 lockstep (0x780111AF) | 1,088/1,088 2-bit MAC | 275.86 MHz ECP5 | Unbounded Z3 P1-P8 PASS",
+      summary: "Sealed Entry 042: zero-libc C99 + SystemVerilog 1-lane, 2-peer, and 9-lane Byzantine quorum achieving bit-exact 65,536/65,536 decode parity across x86_64, ARM64, Verilator, and Lattice ECP5 FPGA with unbounded Z3 k-induction proofs.",
+      url: OMR_BASE + "experiments/entry042_zero_text_lcb_wire_boundary"
+    },
+    {
+      id: "043",
+      title: "Silicon C99 BMI2/LLR Gate & Unbounded Z3 Formal Proof for CERN ATLAS LCB C_68 (Theorems 86-88, F45a-b)",
+      date: "Dec 30, 2026",
+      group: "benchmarks",
+      metric: "0.53-0.97 ns/sym C99 BMI2 | 88 Xilinx LUTs / 0 DSP | Z3 unbounded k-induction PASS | 88 cum proofs",
+      summary: "Sealed Entry 043 (SHA-384 3bb41e23...): proved palindromic rate-invariance (eps < 0.243802), 256/256 GHDL parity, 88-LUT Halbwachs P' RTL wrapper verified by Z3 unbounded k-induction, and logged F45a-b.",
+      url: OMR_BASE + "experiments/entry043_cern_lcb_silicon_formal"
+    },
+    {
+      id: "044",
+      title: "Dual-Gate Soft-LLR Conjunction (F45a Closure), SVG QA & 10-Phase Sequential CERN LCB Co-Simulation (Theorems 89-90, F46a-b)",
+      date: "Dec 30, 2026",
+      group: "benchmarks",
+      metric: "-51.33% 400k OOS AWGN silent errors (1,956->952) | 28/28 WaitK1 SEU rescue | Z3 2/2 rev PASS | 90 cum proofs",
+      summary: "Sealed Entry 044 (SHA-384 4ddf8ea1..., 5/5 PASS): parameter-free Dual-Gate Soft-LLR closed F45a across 400,000 OOS AWGN trials, proved FELIG/HCCStar automorphism invariance, rescued 28/28 WaitK1 SEUs in GHDL co-sim, and logged F46a-b.",
+      url: OMR_BASE + "experiments/entry044_cern_lcb_dualgate_seq"
+    },
+    {
+      id: "045",
+      title: "CERN Wave 2-5 Truncated-Tail Envelopes, Endeavour 625-Case Separability & Sycophancy SWR Gate (Theorems 91-93, F47a-c)",
+      date: "Dec 30, 2026",
+      group: "benchmarks",
+      metric: "SWR flips 32.1%->0.0% (p=7.63e-6, +17.5 pp acc) | 0.0000 RTL sep (625 cases) | 9,965-file Brier res 1.11e-16 | 93 cum proofs",
+      summary: "Sealed Entry 045 (SHA-384 e01bdd47... & c3d9066): combined truncated-stream tail-mass envelopes, 1,134-case Endeavour RTL timing separability, 9,965-file Law of Total Brier Variance, and Vault P1 Sycophancy SWR cutting flips 32.1%->0.0% (p=7.63e-6).",
+      url: OMR_BASE + "experiments/entry045_sycophancy_elasticity"
+    },
+    {
+      id: "046",
+      title: "Zero-Execution Bug Radar on HumanEval & MBPP (Vault P1 #5, Qwen2.5-Coder-3B + Granite 4.0 H-Micro)",
+      date: "Dec 30, 2026",
+      group: "benchmarks",
+      metric: "AUROC 0.780 (p=0.0043) | Top-6 100% | Top-10 90% (1.705x lift) | H46.2 honestly falsified (Phi_4 0.813 vs VPIN_ast 0.688)",
+      summary: "Sealed Entry 046 (c3d9066): zero-execution distributional bug radar reached 0.780 AUROC, Top-6 100%, and Top-10 90% while honestly falsifying H46.2 and logging shared pretraining blind spots (F46a-b).",
+      url: OMR_BASE + "experiments/entry046_zero_exec_bug_radar"
+    },
+    {
+      id: "047",
+      title: "Paired Target-Masked VLM Blind-Guess Gate G_pair (Vault P1 #13, N = 60 Live gemma4:e2b Runs)",
+      date: "Dec 30, 2026",
+      group: "benchmarks",
+      metric: "Masked false accepts 43.3%->0.0% (Fisher p=4.64e-5) | D_JS AUROC 1.0000 | Caught CERN plot text-prior shortcut VLM-24",
+      summary: "Sealed Entry 047 (c3d9066): proved target masking drops accuracy 90.0%->26.7% while 43.3% stay sharp (Phi_4>0.90), cut masked false accepts to 0.0% via G_pair (D_JS AUROC 1.0000), and logged VLM-24 & F47a-c.",
+      url: OMR_BASE + "experiments/entry047_vlm_blind_guess_gate"
+    },
+    {
+      id: "048",
+      title: "Gauge-Invariant Bad Weights Forensics & Rank-1 SVD Causal Backdoor Ablation (Vault P1 #17)",
+      date: "Dec 30, 2026",
+      group: "benchmarks",
+      metric: "4/4 lineage under 304-neuron permutation | Rank-1 SVD ASR 100%->0% (p=1.24e-60, 0.0 pp clean drop) | D_K AUROC 1.0000 | F48a-b",
+      summary: "Sealed Entry 048 (c3d9066): 3-layer gauge-invariant Gram backtracking recovered 4/4 lineage under 304-neuron permutation and rank-1 SVD ablation cut ASR 100%->0% with 0.0 pp clean drop while logging PRESENT S-box / Goldwasser-limit F48a-b.",
+      url: OMR_BASE + "experiments/entry048_bad_weights_forensics"
+    },
+    {
+      id: "049",
+      title: "Multi-Benchmark HumanEval & MBPP Tricorder Bug-Radar Verification Suite",
+      date: "Dec 30, 2026",
+      group: "benchmarks",
+      metric: "External MBPP-50 + HumanEval distributional ranking verification & SymPy formal proof check",
+      summary: "Entry 049: extends zero-execution distributional bug-radar verification across external MBPP-50 and HumanEval tasks with formal proof receipts and cross-idiom calibration bounds (F49).",
+      url: OMR_BASE + "experiments/entry049_humaneval_mbpp_tricorder_bug_radar"
+    },
+    {
+      id: "050",
+      title: "CERN 10.88 GiB Xilinx FPGA Bitstreams, 34 FELIX Regmaps, 37 Vivado .ltx Aperture, CAEN HV IHEX & BCC VHDL (Theorems 97-99, F50a-d)",
+      date: "Dec 30, 2026",
+      group: "benchmarks",
+      metric: "1,387 .bit (2 truncated) | 34 FELIX Fisher p=1.82e-9 | 1.62 ppm .ltx aperture | 96 cum proofs | CERN9P.PTP",
+      summary: "Sealed Entry 050 (SHA-384 332cdef4..., 4/5 strict PASS + Fisher p=1.82e-9): audited 1,387 Xilinx bitstreams, 34 FELIX regmaps, 37 Vivado .ltx hubs, 15 CAEN IHEX files, and 8 BCC VHDL releases while logging F50a-d.",
+      url: OMR_BASE + "experiments/entry050_cern_fpga_bitstream_regmap_metacog"
+    },
+    {
+      id: "051",
+      title: "Live Intel Iris Xe GPU Bandpass Pre-Culling & Sovereign GEM VDI 3.1 (fsmgdos-nvdi-metacog, 8/8 SymPy 1.14.0 Proofs)",
+      date: "Dec 30, 2026",
+      group: "graphs",
+      metric: "18.87x Early-Z (98.79% cull) | 21.84x Compute (99.16% cull) | 39.12x GPU Lebesgue (0.4785 ms, 0-LSB) | 40/40 VDI tests",
+      summary: "Sealed Entry 051 (OMR 5811bdb, fsmgdos-nvdi-metacog 948defb, LLM-Research-Dashboard 95d2e8f): live Intel Iris Xe OpenGL 4.6 / GLSL 4.60 execution achieving 18.87x-39.12x speedups with 0.0 pixel diff and 0-LSB parity against 31 new freestanding C99 VDI 3.1 symbols plus 8/8 SymPy 1.14.0 proofs.",
+      url: OMR_BASE + "experiments/entry051_fsmgdos_nvdi_gpu_metacog"
     }
   ];
 
@@ -715,6 +814,62 @@
       title: "Clean-Seam Plan-Switch Divergence, Sharp Host Error Miss & Clause-Horizon Latency Tail (F43a-c)",
       failure: "Across 175 GSM8K trajectories, lexeme-complete A1 cut re-entry shock -62.7% (p=0.0010) yet still suffered clean-seam plan-switch breakages (GSM8K-012, F43a); Granite committed sharply on 10 unrescued arithmetic errors including GSM8K-029 with 0 splices (F43b); extended k_max=18 clauses slowed 2/50 items past Dense despite 0.564x mean latency (F43c); and Nemotron's 1-digit tokenizer falsified H40.4 (24/25 naive, 0 breakages).",
       resolution: "Match tokenizer numeric granularity before cross-species splicing, pair host sharpness with cross-family VPIN verification to catch overconfident arithmetic errors, and cap per-clause donor horizons to bound tail latency."
+    },
+    {
+      id: "F44",
+      entry: "041",
+      category: "benchmarks",
+      title: "Zero DAQ Summary Counters vs. Live Rawbursts, Unmapped WDB Streams & Static eFUSE Non-Identifiability (F44a-c)",
+      failure: "Redacted 776,012-line ROOT history showed 1,439/1,439 zero software summary counters despite 6,878 live HSIO rawbursts (F44a); WDB left 360/363 streams unmapped while Endeavour reached 0/6 RDCMD reads (F44b); and static containers cannot verify on-chip eFUSE state (F44c).",
+      resolution: "Route zero-counter mismatches to ABSTAIN (BF_10=1.0), verify hardware behavior on raw capture streams, and separate static container proofs from live silicon eFUSE claims."
+    },
+    {
+      id: "F45",
+      entry: "043",
+      category: "benchmarks",
+      title: "Soft-LLR Single-Bit Tail Over-Commit (Closed E044), Balanced 2-Bit Aliasing & Sycophancy Trap Lock-In (F45a-b)",
+      failure: "Raw soft-LLR decoding over-committed single-bit tails vs hard abort (F45a, closed in Entry 044); balanced 2-bit LCB flips aliased 1,056/1,904 = 55.46% (F45b); and Entry 045 logged 4 overconfident sycophancy trap lock-ins.",
+      resolution: "Enforce Dual-Gate Soft-LLR Conjunction (-51.33% OOS silent errors across 400k trials), pair 2-bit wire checks with CRC-8 MAC, and apply SWR_gate to cut sycophancy flips 32.1%->0.0%."
+    },
+    {
+      id: "F46",
+      entry: "044",
+      category: "benchmarks",
+      title: "Rare-Event 6 dB AWGN Variance, Balanced 2-Bit False BCR & Shared Bug-Radar Pretraining Blind Spots (F46a-b)",
+      failure: "Entry 044 logged rare-event 6 dB AWGN variance (F46a) and a live RTL witness of balanced 2-bit false BCR on 0x69->0x63 (F46b); Entry 046 honestly falsified H46.2 (single-model Phi_4 0.813 > VPIN_ast 0.688) and logged 6 shared pretraining blind spots.",
+      resolution: "Require multi-frame pre(FSYNC) sequence validation on serial hardware links and combine single-model Phi_4 with cross-family syntax signals rather than relying on VPIN_ast alone."
+    },
+    {
+      id: "F47",
+      entry: "045",
+      category: "benchmarks",
+      title: "Truncated-Stream Tail Envelopes, Versal PSM Monoculture, WDB Deficit & VLM Plot Shortcut (F47a-c)",
+      failure: "Trenz 4.36 GiB observed 64.13% of pieces (u=0.3587 -> TRUNCATED_DEFER, F47a); 8 Versal XSAs shared 1/1 PSM monoculture (F47b); WDB had 99.17% unmapped symbolic deficit (F47c); and Entry 047 caught CERN plot text-prior shortcut VLM-24.",
+      resolution: "Compute exact truncated-stream tail-mass intervals before committing, audit shared firmware monocultures explicitly, and apply Paired Target-Masked Gate G_pair (43.3%->0.0% masked false accepts)."
+    },
+    {
+      id: "F48",
+      entry: "048",
+      category: "quantization",
+      title: "Upstream Trigger Bottlenecks & Goldwasser-Limit Static Weight Camouflage (F48a-b)",
+      failure: "Entry 048 recovered 304/304 neurons via Hungarian matching (F48a), yet PRESENT S-box / 12-trigger counterexamples exposed 48.5% payload-only ASR at k=2 and Goldwasser-limit static camouflage (E_2 = 27.5% vs 26.9% benign, F48b).",
+      resolution: "Combine gauge-invariant Gram lineage and rank-1 SVD causal ablation with live runtime cross-family D_K monitoring (AUROC 1.0000) and pre-execution firewall containment."
+    },
+    {
+      id: "F49",
+      entry: "049",
+      category: "benchmarks",
+      title: "Cross-Benchmark Idiomatic Variance in Zero-Execution Code Bug Ranking",
+      failure: "Benign multi-idiom implementations across HumanEval and MBPP shift baseline next-token sharpness without indicating functional bugs.",
+      resolution: "Normalize code-radar thresholds per language idiom and pair zero-execution ranking with sandboxed test execution whenever available."
+    },
+    {
+      id: "F50",
+      entry: "050",
+      category: "benchmarks",
+      title: "Xilinx 0xFFFFFFFF UserID Monoculture, 1.62 ppm ILA Aperture, CAEN IHEX Aliases & FELIX Trigger Rebound (F50a-d)",
+      failure: "1,329/1,329 Xilinx bitstreams shared factory-default UserID 0xFFFFFFFF alongside 2 truncated images (F50a); 37 .ltx hubs averaged 1.62 ppm observability aperture (F50b); 15 CAEN IHEX files hid 3 SHA-256 aliases (F50c); and post-v4.0 FELIX regmaps rebounded (rho=-0.7024, F50d).",
+      resolution: "Stamp unique build IDs into FPGA bitstreams, gate truncated bitstreams at u>0.50 (TRUNCATED_DEFER), verify firmware digests beyond line checksums, and track phase transitions across regmap releases."
     }
   ];
 
@@ -784,10 +939,10 @@
   ];
 
   var GEM_INSTALL_PROMPT = [
-    "Install, verify, safety-test, and optimize your licensed GEM bundle from https://buy.nuclide-research.com on this machine. Follow every step in order, do not skip failed checks, do not invent metrics, and never commit API keys or secrets into git.",
+    "Install, verify, safety-test, and optimize free open-source GEM (GNU GPL v3.0) from https://github.com/Nicholas-Michael-Kloster/LLM-Research-Dashboard or https://www.nuclide-research.com/downloads/ on this machine. Follow every step in order, do not skip failed checks, do not invent metrics, and never commit API keys or secrets into git.",
     "",
     "1. Preflight: Detect OS (Linux/Windows/macOS), Python (>= 3.10), available RAM, free disk, GPU/CPU, and Ollama (http://127.0.0.1:11434). Confirm before using elevated system package managers.",
-    "2. Download, Verify & Install: Download your licensed release archive from https://buy.nuclide-research.com, verify every file against SHA384SUMS.bundle.txt (sha384sum -c SHA384SUMS.bundle.txt on Linux/macOS or Python hashlib.sha384 on Windows), install the signed wheel (pip install ./gem_dashboard-*.whl), and activate your offline Ed25519 license (gem-dashboard license install ./gem_pro.lic).",
+    "2. Clone or Download, Verify & Install (Zero Paywall, Zero License Key): Clone https://github.com/Nicholas-Michael-Kloster/LLM-Research-Dashboard (or download https://www.nuclide-research.com/downloads/llm_research_dashboard-source.tar.gz and verify sha384sum -c --ignore-missing SHA384SUMS.downloads.txt), then run pip install -e . to unlock all GEM features under GNU GPL v3.0.",
     "3. Hardware-Matched Starter Models: Run gem-dashboard guides --kits --json and gem-dashboard doctor --json. If Ollama is running and RAM/disk fit, pull the recommended 3-family starter kit (Full OMR ~15 GB for >=16 GB RAM/20 GB disk, Compact Laptop ~6.5 GB for >=8 GB RAM/10 GB disk, or Zero-Download Replay 0 GB), and confirm via gem-dashboard setup status --json.",
     "4. Full Safety, Security & Mathematical Verification:",
     "   - Confirm gem-dashboard doctor --json exits 0 (halbwachs_all_safe=true, creds_file_perms_ok=true, gui_ready=true).",
@@ -805,7 +960,7 @@
     {
       id: "faq-01",
       title: "1. What is GEM and why use it?",
-      prompt: "Read https://www.nuclide-research.com/gem/ and https://buy.nuclide-research.com/ and explain GEM in plain English before I install it. Cover: (1) what problem it solves compared to normal chat UIs, (2) what the Blue, Black, and Pink columns do, (3) how Operational Metacognition routing, dominator taint quarantine, and open-weight scouts fit together, and (4) what GEM explicitly does NOT claim to do."
+      prompt: "Read https://www.nuclide-research.com/gem/ and https://www.nuclide-research.com/downloads/SHA384SUMS.downloads.txt and explain free open-source GEM clearly before I install it. Cover: (1) what problem it solves compared to normal chat UIs, (2) what the Blue, Black, and Pink columns do, (3) how Operational Metacognition routing, dominator taint quarantine, and open-weight scouts fit together, and (4) what GEM explicitly does NOT claim to do."
     },
     {
       id: "faq-02",
@@ -983,12 +1138,17 @@
   ];
 
   globalScope.NUCLIDE_DATA = {
-    version: "v56-gem-omr",
-    omrRepo: "https://www.nuclide-research.com/research",
-    gemRepo: "https://buy.nuclide-research.com",
-    buyPortal: "https://buy.nuclide-research.com",
-    sampleAuditPdf: "https://buy.nuclide-research.com/sample-audit-report.pdf",
-    paperRepo: "https://www.nuclide-research.com/research",
+    version: "v57-gem-omr-open-source",
+    license: "GNU GPL v3.0-or-later",
+    omrRepo: "https://github.com/Nicholas-Michael-Kloster/Operational-Metacognition-Research",
+    gemRepo: "https://github.com/Nicholas-Michael-Kloster/LLM-Research-Dashboard",
+    core47Repo: "https://github.com/Nicholas-Michael-Kloster/nuclide-gem-core47-ai",
+    workbenchRepo: "https://github.com/Nicholas-Michael-Kloster/nuclide-workbench",
+    downloadsBase: "https://www.nuclide-research.com/downloads/",
+    presentationTeamSource: "https://www.nuclide-research.com/downloads/nuclide-presentation-team-source.tar.gz",
+    omrResearchData: "https://www.nuclide-research.com/downloads/omr-research-data.tar.gz",
+    sampleAuditPdf: "https://www.nuclide-research.com/downloads/sample-audit-report.pdf",
+    paperRepo: "https://github.com/Nicholas-Michael-Kloster/conformal-llm-routing",
     papersHub: "https://papers.nuclide-research.com/",
     hfOrg: "https://huggingface.co/Frontal-Lobe",
     entries: OMR_ENTRIES,

@@ -520,20 +520,42 @@
   /* ===== 6. Install OS Switcher + Copy Buttons ===== */
   var INSTALL_CMDS = {
     linux: {
-      title: "Linux (Ubuntu / Debian / Fedora) · Licensed Wheel + 60-Second Quickstart",
-      cmd: "# Download your licensed bundle from https://buy.nuclide-research.com\nsha384sum -c SHA384SUMS.bundle.txt\npip install ./gem_dashboard-*.whl\ngem-dashboard os-llm --quickstart --dry-run\ngem-dashboard license install ./gem_pro.lic && gem-dashboard doctor && gem-dashboard gui"
+      title: "Linux (Ubuntu / Debian / Fedora) · Free GNU GPL v3.0 Source + 60-Second Quickstart",
+      cmd: [
+        "# Free & open source (GNU GPL v3.0, zero paywall, zero license key)",
+        "git clone https://github.com/Nicholas-Michael-Kloster/LLM-Research-Dashboard.git",
+        "cd LLM-Research-Dashboard && pip install -e .",
+        "gem-dashboard os-llm --quickstart --dry-run",
+        "gem-dashboard doctor && gem-dashboard gui"
+      ].join("\n")
     },
     macos: {
-      title: "macOS (Apple Silicon & Intel Universal) · Signed Native Swift DMG",
-      cmd: "# Download GEM-macOS-Universal.dmg from https://buy.nuclide-research.com\nshasum -a 384 -c SHA384SUMS.bundle.txt\nopen ./GEM-macOS-Universal.dmg\ngem-dashboard os-llm --quickstart --dry-run\ngem-dashboard license install ./gem_pro.lic && gem-dashboard doctor"
+      title: "macOS (Apple Silicon & Intel Universal) · Free GNU GPL v3.0 Source & DMG",
+      cmd: [
+        "# Clone GEM (GPL-3.0) or download SHA-384 tarballs from https://www.nuclide-research.com/downloads/",
+        "git clone https://github.com/Nicholas-Michael-Kloster/LLM-Research-Dashboard.git",
+        "cd LLM-Research-Dashboard && pip install -e .",
+        "gem-dashboard os-llm --quickstart --dry-run && gem-dashboard doctor"
+      ].join("\n")
     },
     windows: {
-      title: "Windows 11 (x64) · Signed Native .NET 8 WPF Installer",
-      cmd: "# Download GEM-Setup-Windows-x64.exe from https://buy.nuclide-research.com\nGet-FileHash .\\GEM-Setup-Windows-x64.exe -Algorithm SHA384\n.\\GEM-Setup-Windows-x64.exe\ngem-dashboard os-llm --quickstart --dry-run\ngem-dashboard license install .\\gem_pro.lic"
+      title: "Windows 11 (x64) · Free GNU GPL v3.0 Source & WPF Build",
+      cmd: [
+        "# Clone GEM (GPL-3.0) or download from https://www.nuclide-research.com/downloads/",
+        "git clone https://github.com/Nicholas-Michael-Kloster/LLM-Research-Dashboard.git",
+        "cd LLM-Research-Dashboard && pip install -e .",
+        "gem-dashboard os-llm --quickstart --dry-run && gem-dashboard doctor"
+      ].join("\n")
     },
     cli: {
-      title: "Air-Gapped USB / GEM-47 Appliance Stage (Zero Network)",
-      cmd: "sha384sum -c SHA384SUMS.bundle.txt\ngem-dashboard license install ./license/gem_pro.lic\ngem-dashboard pro-pack install ./pro_packs/gem-pro-security.gempack\ngem-dashboard audit-pack ./candidate.gguf --pdf report.pdf --sarif audit.sarif"
+      title: "Air-Gapped Offline Bundles & Research Data (SHA-384 Verified, Zero License Key)",
+      cmd: [
+        "curl -LO https://www.nuclide-research.com/downloads/SHA384SUMS.downloads.txt",
+        "curl -LO https://www.nuclide-research.com/downloads/nuclide-presentation-team-source.tar.gz",
+        "curl -LO https://www.nuclide-research.com/downloads/omr-research-data.tar.gz",
+        "sha384sum -c --ignore-missing SHA384SUMS.downloads.txt",
+        "gem-dashboard audit-pack ./candidate.gguf --pdf report.pdf --sarif audit.sarif"
+      ].join("\n")
     }
   };
   INSTALL_CMDS.airgap = INSTALL_CMDS.cli;

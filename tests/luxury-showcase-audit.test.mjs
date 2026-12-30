@@ -98,8 +98,15 @@ const EXPECTED_GEM_SHOTS = [
 const ALLOWED_PUBLIC_REPOS = [
   "Operational-Metacognition-Research",
   "LLM-Research-Dashboard",
+  "nuclide-gem-core47-ai",
+  "nuclide-workbench",
+  "nuclide-gem-pro",
+  "Zoe",
   "conformal-llm-routing",
   "bicameral-llm-os",
+  "fsmgdos-nvdi-metacog",
+  "lcb-superlevel-gating",
+  "cern-operational-metacognition",
   "nuclide-research.com"
 ];
 
@@ -296,8 +303,8 @@ test("GEM-47 Adapt Advance Surpass architecture, 62 models, 40 entries, F1-F43c 
   const pyEntries = [...buildPy.slice(buildPy.indexOf("ENTRIES = ["), buildPy.indexOf("COUNTEREXAMPLES = [")).matchAll(/^\s*\("(\d{3})",/gm)].map((m) => m[1]);
   const pyCes = [...buildPy.slice(buildPy.indexOf("COUNTEREXAMPLES = ["), buildPy.indexOf("MODELS = [")).matchAll(/^\s*\("(F\d+)",/gm)].map((m) => m[1]);
   const pyModels = [...buildPy.slice(buildPy.indexOf("MODELS = ["), buildPy.indexOf("FIELD_GUIDE_DOMAINS")).matchAll(/^\s*\("([^"]+)",\s*"/gm)].map((m) => m[1]);
-  assert.equal(jsEntries.length, 40, "expected 40 entries");
-  assert.equal(jsCes.length, 43, "expected 43 counterexamples");
+  assert.equal(jsEntries.length, 51, "expected 51 entries");
+  assert.equal(jsCes.length, 50, "expected 50 counterexamples");
   assert.equal(jsModels.length, 62, "expected 62 models");
   assert.deepEqual(jsEntries, pyEntries, "ENTRIES parity mismatch");
   assert.deepEqual(jsCes, pyCes, "COUNTEREXAMPLES parity mismatch");
@@ -305,10 +312,10 @@ test("GEM-47 Adapt Advance Surpass architecture, 62 models, 40 entries, F1-F43c 
 
   // Complete static research archive present in HTML
   assert.equal((researchHtml.match(/data-model-id="/g) || []).length, 62, "research/index.html expected 62 model cards");
-  assert.equal((researchHtml.match(/data-entry-id="/g) || []).length, 40, "research/index.html expected 40 entry rows");
-  assert.equal((researchHtml.match(/data-ce-id="/g) || []).length, 43, "research/index.html expected 43 counterexample cards");
+  assert.equal((researchHtml.match(/data-entry-id="/g) || []).length, 51, "research/index.html expected 51 entry rows");
+  assert.equal((researchHtml.match(/data-ce-id="/g) || []).length, 50, "research/index.html expected 50 counterexample cards");
 
-  // Stealth / Proprietary IP lock: zero private GitHub repo URLs or non-existent public package installs in public HTML/JS
+  // Open-source & zero-paywall enforcement: ZERO buy.nuclide-research.com references anywhere
   for (const [label, content] of [
     ["index.html", homeHtml],
     ["gem/index.html", gemHtml],
@@ -316,15 +323,15 @@ test("GEM-47 Adapt Advance Surpass architecture, 62 models, 40 entries, F1-F43c 
     ["assets/nuclide-data.js", dataJs],
     ["assets/nuclide-app.js", fs.readFileSync(path.join(REPO_ROOT, "assets/nuclide-app.js"), "utf8")]
   ]) {
-    assert.equal(/github\.com\/Nicholas-Michael-Kloster/i.test(content), false, `${label} must not expose private GitHub repo URLs`);
+    assert.equal(/buy\.nuclide-research\.com/i.test(content), false, `${label} must not contain retired buy.nuclide-research.com paywall URL`);
     assert.equal(/pip install --upgrade gem-dashboard|brew install --cask nuclide-research|winget install NuclideResearch/i.test(content), false, `${label} must not emit 404 public package-manager install commands`);
   }
 
-  // Zero clickable GitHub links anywhere on /research/ (and / and /gem/)
-  for (const [label, htmlStr] of [["index.html", homeHtml], ["gem/index.html", gemHtml], ["research/index.html", researchHtml]]) {
-    const ghAnchors = htmlStr.match(/<a\b[^>]*href=["'][^"']*github\.com[^"']*["'][^>]*>/gi) || [];
-    assert.equal(ghAnchors.length, 0, `${label} must contain ZERO clickable GitHub links`);
-  }
+  // Zero clickable GitHub links strictly on /research/ (retaining web_director_check invariant), while / and /gem/ expose public GitHub repos
+  const researchGhAnchors = researchHtml.match(/<a\b[^>]*href=["'][^"']*github\.com[^"']*["'][^>]*>/gi) || [];
+  assert.equal(researchGhAnchors.length, 0, "research/index.html must contain ZERO clickable GitHub links");
+  assert.ok(homeHtml.includes("https://github.com/Nicholas-Michael-Kloster/LLM-Research-Dashboard"), "index.html missing public GEM GitHub link");
+  assert.ok(homeHtml.includes("https://github.com/Nicholas-Michael-Kloster/nuclide-gem-core47-ai"), "index.html missing public Core-47 AI GitHub link");
 
   // MonoLisa CSS stack without bundled MonoLisa woff2 binaries + Rule-of-3 tokens
   assert.ok(/--font-mono:\s*"MonoLisa"/i.test(cssStr), "luxury.css --font-mono must prepend MonoLisa");
@@ -362,9 +369,14 @@ test("GEM-47 Adapt Advance Surpass architecture, 62 models, 40 entries, F1-F43c 
     "assets/screenshots/gem-three-column.webp",
     "assets/screenshots/gem-tracking-2d-matrix.webp",
     "https://papers.nuclide-research.com/",
-    "https://buy.nuclide-research.com/"
+    "https://www.nuclide-research.com/downloads/nuclide-presentation-team-source.tar.gz",
+    "https://www.nuclide-research.com/downloads/omr-research-data.tar.gz",
+    "https://www.nuclide-research.com/downloads/nuclide-gem-core47-ai-source.tar.gz",
+    "https://www.nuclide-research.com/downloads/SHA384SUMS.downloads.txt",
+    "https://huggingface.co/datasets/Frontal-Lobe/operational-metacognition-evals",
+    "https://huggingface.co/datasets/Frontal-Lobe/nuclide-research-staff"
   ]) {
-    assert.ok(homeHtml.includes(tok), `index.html missing required GEM-47 token: ${tok}`);
+    assert.ok(homeHtml.includes(tok), `index.html missing required open-source token: ${tok}`);
   }
 
   const llmsTxt = fs.readFileSync(path.join(REPO_ROOT, "llms.txt"), "utf8");

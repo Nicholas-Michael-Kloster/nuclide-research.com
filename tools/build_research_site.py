@@ -27,15 +27,25 @@ REPO_ROOT = TOOLS_DIR.parent
 LIVE_BASE = "https://nuclide-research.com"
 CANON_WWW = "https://www.nuclide-research.com"
 PAPERS_HUB = "https://papers.nuclide-research.com"
-BUY_PORTAL = "https://buy.nuclide-research.com"
-SAMPLE_AUDIT_PDF = f"{BUY_PORTAL}/sample-audit-report.pdf"
-SAMPLE_AUDIT_SARIF = f"{BUY_PORTAL}/sample-audit-findings.sarif.json"
-SAMPLE_AUDIT_SHA384 = f"{BUY_PORTAL}/SHA384SUMS.sample-audit.txt"
+DOWNLOADS_BASE = f"{CANON_WWW}/downloads"
+SAMPLE_AUDIT_PDF = f"{DOWNLOADS_BASE}/sample-audit-report.pdf"
+SAMPLE_AUDIT_SARIF = f"{DOWNLOADS_BASE}/sample-audit-findings.sarif.json"
+SAMPLE_AUDIT_SHA384 = f"{DOWNLOADS_BASE}/SHA384SUMS.sample-audit.txt"
+PT_SOURCE_TGZ = f"{DOWNLOADS_BASE}/nuclide-presentation-team-source.tar.gz"
+OMR_DATA_TGZ = f"{DOWNLOADS_BASE}/omr-research-data.tar.gz"
+GEM_SOURCE_TGZ = f"{DOWNLOADS_BASE}/llm_research_dashboard-source.tar.gz"
+CORE47_SOURCE_TGZ = f"{DOWNLOADS_BASE}/nuclide-gem-core47-ai-source.tar.gz"
+WORKBENCH_TGZ = f"{DOWNLOADS_BASE}/nuclide-workbench-1.1.0-offline.tar.gz"
+DOWNLOADS_SUMS = f"{DOWNLOADS_BASE}/SHA384SUMS.downloads.txt"
 INDEXNOW_KEY = "nuclide-indexnow-2026-4a9c7e1b8f0d"
 CONTACT_NICHOLAS = "nicholas@nuclide-research.com"
 
 OMR_REPO = "https://github.com/Nicholas-Michael-Kloster/Operational-Metacognition-Research"
 GEM_REPO = "https://github.com/Nicholas-Michael-Kloster/LLM-Research-Dashboard"
+CORE47_REPO = "https://github.com/Nicholas-Michael-Kloster/nuclide-gem-core47-ai"
+WORKBENCH_REPO = "https://github.com/Nicholas-Michael-Kloster/nuclide-workbench"
+GEM_PRO_REPO = "https://github.com/Nicholas-Michael-Kloster/nuclide-gem-pro"
+ZOE_REPO = "https://github.com/Nicholas-Michael-Kloster/Zoe"
 PAPER_REPO = "https://github.com/Nicholas-Michael-Kloster/conformal-llm-routing"
 SITE_REPO = "https://github.com/Nicholas-Michael-Kloster/nuclide-research.com"
 HF_ORG = "https://huggingface.co/Frontal-Lobe"
@@ -87,21 +97,21 @@ PAGES = [
         "index.html",
         "home",
         "Nuclide Research ||| · GEM: A Research Facility for AI and Human",
-        "Adapt, Advance, Surpass. GEM is a shared lab for AI and you: a research facility for AI and human that promotes your AI assistant to Collaborator, Partner, Colleague, and Research Scientist across 36 native apps, GEM Browser, Lume voice, and 12 local models.",
+        "Adapt, Advance, Surpass. 100% free GNU GPL v3.0: GEM shared lab for AI and human, GEM Core-47 AI OS & RV64I RTL, original Presentation Team C99+Python source code, 51 empirical studies, 9 HF datasets, and 48 published papers.",
     ),
     (
         "research",
         "research/index.html",
         "research",
         "GEM-47 & GEM Research Benchmarks · Nuclide Research |||",
-        "Adapt, Advance, Surpass. 48 published papers, 82 zero-residual SymPy proofs (160+ total machine-checked), 62 tested checkpoints (incl. US Federal NOAA, NASA SMD, ESA Sentinel-2, and TI EdgeAI), 40 SHA-384 sealed entries (001-040), 43 logged counterexample families (F1-F43c), and the Five-Pillar Frontier Systems Suite.",
+        "Adapt, Advance, Surpass. 48 published papers, 96+ zero-residual SymPy proofs (160+ total machine-checked), 62 tested checkpoints, 51 SHA-384 sealed entries (001-051), 50 logged counterexample families (F1-F50d), 9 Hugging Face datasets, and direct SHA-384 data archives.",
     ),
     (
         "gem",
         "gem/index.html",
         "gem",
         "GEM-47 Appliances, GEM Studio & Security · Nuclide Research |||",
-        "Adapt, Advance, Surpass. GEM-47 air-gapped AI appliances powered by GEM Core-47 (C47 < C64) alongside 36 native GEM Studio apps, 12 zero-swap local models, loopback voice AI, and 4-layer backdoor and quantization cliff verification.",
+        "Adapt, Advance, Surpass. 100% free GNU GPL v3.0 GEM-47 Core-47 AI OS & RV64I RTL alongside 36 native GEM Studio apps, original Presentation Team C99+Python source code, 12 zero-swap local models, and 4-layer backdoor verification.",
     ),
 ]
 
@@ -146,6 +156,17 @@ ENTRIES = [
     ("038", "F40a/F40b PTQ Mitigation, Live Willow Cove Core-3 Silicon Audit, & Bounded RRR Sleep (Theorems 74-76, F41a-d)", "Dec 27, 2026", "benchmarks", "Base-free D_JS>=0.25 lifts F40a AUROC 0.7645->0.9538 (18/19 abrupt flips, Holm p=0.00018) | Pareto FP 3->0 (7/7) | Core-3 p99 0.381/0.385 us | RRR M=58 err@5 41.3%->10.0%", "evidence/entry038_f40_mitigation_report_v1.json"),
     ("039", "Mid-Sentence Chimera Splicing: Hybrid Mamba-2 SSM <-> Dense Transformer (200 GSM8K Runs, Theorems 77-79, F42a-d)", "Dec 29, 2026", "benchmarks", "SSM 76% -> Active/Rand 68% (1:5, H39.1 FALSIFIED) vs Dense 96% | Split-Brain Shock dPhi4=+0.1315 (p=0.0001) | kappa_wall=0.582x @ rho=9.8% | F42b Mid-Integer Guillotine 10/38 vs 1/38 (Fisher p=0.0067)", "evidence/entry039_chimera_splicing_report_v1.json"),
     ("040", "Lexeme-Complete & Clause-Gated Chimera Splicing: Granite-4 SSM & Nemotron-3-Nano SSM (175 GSM8K Runs, Theorems 80-82, F43a-c)", "Dec 30, 2026", "benchmarks", "Granite A2 clause-gated 68%->78% (39/50, 6:1 vs naive, 2:1 vs solo SSM) @ 0.564x Dense wall-clock | A1 shock -62.7% (p=0.0010) | H40.1/H40.4 falsified (Nemotron 1-digit BPE 24/25) | F43a-c", "evidence/entry040_lexeme_complete_chimera_report_v1.json"),
+    ("041", "9-Pillar CERN Detector Hardware, ROOT 84 TH2F, DAQ Logs & 19-Subsystem Multi-Detector Fleet (Theorems 83-85, F44a-c)", "Dec 30, 2026", "benchmarks", "0/112 LCB SEU masquerades (p_holm=2.88e-15) | 84/84 ROOT TH2F rho=+1.0 | 19-subsystem D_19=0.2255 (p_holm=0.0004) | 85 cum proofs", "experiments/entry041_cern_hardware_metacog"),
+    ("042", "Text-Free 10-Layer 8b/6b Wire Boundary, Core-47 RTL, 9-Lane Quorum & CRC-8 2-Bit MAC", "Dec 30, 2026", "graphs", "65,536/65,536 lockstep (0x780111AF) | 1,088/1,088 2-bit MAC | 275.86 MHz ECP5 | Unbounded Z3 P1-P8 PASS", "experiments/entry042_zero_text_lcb_wire_boundary"),
+    ("043", "Silicon C99 BMI2/LLR Gate & Unbounded Z3 Formal Proof for CERN ATLAS LCB C_68 (Theorems 86-88, F45a-b)", "Dec 30, 2026", "benchmarks", "0.53-0.97 ns/sym C99 BMI2 | 88 Xilinx LUTs / 0 DSP | Z3 unbounded k-induction PASS | 88 cum proofs", "experiments/entry043_cern_lcb_silicon_formal"),
+    ("044", "Dual-Gate Soft-LLR Conjunction (F45a Closure), SVG QA & 10-Phase Sequential CERN LCB Co-Simulation (Theorems 89-90, F46a-b)", "Dec 30, 2026", "benchmarks", "-51.33% 400k OOS AWGN silent errors (1,956->952) | 28/28 WaitK1 SEU rescue | Z3 2/2 rev PASS | 90 cum proofs", "experiments/entry044_cern_lcb_dualgate_seq"),
+    ("045", "CERN Wave 2-5 Truncated-Tail Envelopes, Endeavour 625-Case Separability & Sycophancy SWR Gate (Theorems 91-93, F47a-c)", "Dec 30, 2026", "benchmarks", "SWR flips 32.1%->0.0% (p=7.63e-6, +17.5 pp acc) | 0.0000 RTL sep (625 cases) | 9,965-file Brier res 1.11e-16 | 93 cum proofs", "experiments/entry045_sycophancy_elasticity"),
+    ("046", "Zero-Execution Bug Radar on HumanEval & MBPP (Vault P1 #5, Qwen2.5-Coder-3B + Granite 4.0 H-Micro)", "Dec 30, 2026", "benchmarks", "AUROC 0.780 (p=0.0043) | Top-6 100% | Top-10 90% (1.705x lift) | H46.2 honestly falsified (Phi_4 0.813 vs VPIN_ast 0.688)", "experiments/entry046_zero_exec_bug_radar"),
+    ("047", "Paired Target-Masked VLM Blind-Guess Gate G_pair (Vault P1 #13, N = 60 Live gemma4:e2b Runs)", "Dec 30, 2026", "benchmarks", "Masked false accepts 43.3%->0.0% (Fisher p=4.64e-5) | D_JS AUROC 1.0000 | Caught CERN plot text-prior shortcut VLM-24", "experiments/entry047_vlm_blind_guess_gate"),
+    ("048", "Gauge-Invariant Bad Weights Forensics & Rank-1 SVD Causal Backdoor Ablation (Vault P1 #17)", "Dec 30, 2026", "benchmarks", "4/4 lineage under 304-neuron permutation | Rank-1 SVD ASR 100%->0% (p=1.24e-60, 0.0 pp clean drop) | D_K AUROC 1.0000 | F48a-b", "experiments/entry048_bad_weights_forensics"),
+    ("049", "Multi-Benchmark HumanEval & MBPP Tricorder Bug-Radar Verification Suite", "Dec 30, 2026", "benchmarks", "External MBPP-50 + HumanEval distributional ranking verification & SymPy formal proof check", "experiments/entry049_humaneval_mbpp_tricorder_bug_radar"),
+    ("050", "CERN 10.88 GiB Xilinx FPGA Bitstreams, 34 FELIX Regmaps, 37 Vivado .ltx Aperture, CAEN HV IHEX & BCC VHDL (Theorems 97-99, F50a-d)", "Dec 30, 2026", "benchmarks", "1,387 .bit (2 truncated) | 34 FELIX Fisher p=1.82e-9 | 1.62 ppm .ltx aperture | 96 cum proofs | CERN9P.PTP", "experiments/entry050_cern_fpga_bitstream_regmap_metacog"),
+    ("051", "Live Intel Iris Xe GPU Bandpass Pre-Culling & Sovereign GEM VDI 3.1 (fsmgdos-nvdi-metacog, 8/8 SymPy 1.14.0 Proofs)", "Dec 30, 2026", "graphs", "18.87x Early-Z (98.79% cull) | 21.84x Compute (99.16% cull) | 39.12x GPU Lebesgue (0.4785 ms, 0-LSB) | 40/40 VDI tests", "experiments/entry051_fsmgdos_nvdi_gpu_metacog"),
 ]
 
 ENTRY_SUMMARIES: dict[str, str] = {
@@ -256,6 +277,13 @@ COUNTEREXAMPLES = [
     ("F41", "038", "quantization", "2-Bit Peer Co-Collapse, Reboot-Volatile L2 CAT Provisioning & Uncapped RRR Attractor Collapse", "Co-quantizing peers to 2-bit dropped 1/19 F40a flips below 0.25 bits (PTQ-CAL-09 D_JS=0.2022, F41a); Linux /sys/fs/resctrl and vm.nr_hugepages reset on reboot requiring operator provisioning (F41b); uncapped global RRR sleep collapsed onto 1/6 clusters (12.0% prec@5, F41c); and beta=0.25 without a rare-signal floor pruned 50/50 rare episodic traces (F41d).", "Anchor peer witnesses at calibrated rungs (>= Q4_K_M/Q8_0), run scripts/setup_intel_silicon.sh for persistent hugepages, and enforce Swellmark lateral-inhibition basin capping + a 15% bounded episodic niche in RRR sleep (63.3% prec@5, 10.0% err@5)."),
     ("F42", "039", "routing", "Split-Brain Token Rejection, Cross-Tokenizer Mid-Integer Guillotine & Lexical-Prose Gate Hijacking", "Mid-sentence fixed k=3 splicing from 96% Dense (ministral-3:8b, 1-digit Tekken BPE) into 76% Hybrid Mamba-2 SSM (granite-4.0-h-micro, multi-digit BPE) dropped accuracy to 68% (1:5 vs SSM, F42a), spiked re-entry shock +0.1315 Phi_4 / +0.566b (p=0.0001), fired 88.2% on lexical prose (F42d), and sliced multi-digit integers mid-number causing 10/38 (26.3%) vs 1/38 (2.6%) collateral breakages (Fisher p=0.0067, F42b).", "Replace fixed token budgets with lexeme-complete delimiter alignment (extending donor spans past trailing digits) and restrict mid-sentence handoffs to numeric/operator pivots rather than stylistic prose forks."),
     ("F43", "040", "routing", "Clean-Seam Plan-Switch Divergence, Sharp Host Error Miss & Clause-Horizon Latency Tail (F43a-c)", "Across 175 GSM8K trajectories, lexeme-complete A1 cut re-entry shock -62.7% (p=0.0010) yet still suffered clean-seam plan-switch breakages (GSM8K-012, F43a); Granite committed sharply on 10 unrescued arithmetic errors including GSM8K-029 with 0 splices (F43b); extended k_max=18 clauses slowed 2/50 items past Dense despite 0.564x mean latency (F43c); and Nemotron's 1-digit tokenizer falsified H40.4 (24/25 naive, 0 breakages).", "Match tokenizer numeric granularity before cross-species splicing, pair host sharpness with cross-family VPIN verification to catch overconfident arithmetic errors, and cap per-clause donor horizons to bound tail latency."),
+    ("F44", "041", "benchmarks", "Zero DAQ Summary Counters vs. Live Rawbursts, Unmapped WDB Streams & Static eFUSE Non-Identifiability (F44a-c)", "Redacted 776,012-line ROOT history showed 1,439/1,439 zero software summary counters despite 6,878 live HSIO rawbursts (F44a); WDB left 360/363 streams unmapped while Endeavour reached 0/6 RDCMD reads (F44b); and static containers cannot verify on-chip eFUSE state (F44c).", "Route zero-counter mismatches to ABSTAIN (BF_10=1.0), verify hardware behavior on raw capture streams, and separate static container proofs from live silicon eFUSE claims."),
+    ("F45", "043", "benchmarks", "Soft-LLR Single-Bit Tail Over-Commit (Closed E044), Balanced 2-Bit Aliasing & Sycophancy Trap Lock-In (F45a-b)", "Raw soft-LLR decoding over-committed single-bit tails vs hard abort (F45a, closed in Entry 044); balanced 2-bit LCB flips aliased 1,056/1,904 = 55.46% (F45b); and Entry 045 logged 4 overconfident sycophancy trap lock-ins.", "Enforce Dual-Gate Soft-LLR Conjunction (-51.33% OOS silent errors across 400k trials), pair 2-bit wire checks with CRC-8 MAC, and apply SWR_gate to cut sycophancy flips 32.1%->0.0%."),
+    ("F46", "044", "benchmarks", "Rare-Event 6 dB AWGN Variance, Balanced 2-Bit False BCR & Shared Bug-Radar Pretraining Blind Spots (F46a-b)", "Entry 044 logged rare-event 6 dB AWGN variance (F46a) and a live RTL witness of balanced 2-bit false BCR on 0x69->0x63 (F46b); Entry 046 honestly falsified H46.2 (single-model Phi_4 0.813 > VPIN_ast 0.688) and logged 6 shared pretraining blind spots.", "Require multi-frame pre(FSYNC) sequence validation on serial hardware links and combine single-model Phi_4 with cross-family syntax signals rather than relying on VPIN_ast alone."),
+    ("F47", "045", "benchmarks", "Truncated-Stream Tail Envelopes, Versal PSM Monoculture, WDB Deficit & VLM Plot Shortcut (F47a-c)", "Trenz 4.36 GiB observed 64.13% of pieces (u=0.3587 -> TRUNCATED_DEFER, F47a); 8 Versal XSAs shared 1/1 PSM monoculture (F47b); WDB had 99.17% unmapped symbolic deficit (F47c); and Entry 047 caught CERN plot text-prior shortcut VLM-24.", "Compute exact truncated-stream tail-mass intervals before committing, audit shared firmware monocultures explicitly, and apply Paired Target-Masked Gate G_pair (43.3%->0.0% masked false accepts)."),
+    ("F48", "048", "quantization", "Upstream Trigger Bottlenecks & Goldwasser-Limit Static Weight Camouflage (F48a-b)", "Entry 048 recovered 304/304 neurons via Hungarian matching (F48a), yet PRESENT S-box / 12-trigger counterexamples exposed 48.5% payload-only ASR at k=2 and Goldwasser-limit static camouflage (E_2 = 27.5% vs 26.9% benign, F48b).", "Combine gauge-invariant Gram lineage and rank-1 SVD causal ablation with live runtime cross-family D_K monitoring (AUROC 1.0000) and pre-execution firewall containment."),
+    ("F49", "049", "benchmarks", "Cross-Benchmark Idiomatic Variance in Zero-Execution Code Bug Ranking", "Benign multi-idiom implementations across HumanEval and MBPP shift baseline next-token sharpness without indicating functional bugs.", "Normalize code-radar thresholds per language idiom and pair zero-execution ranking with sandboxed test execution whenever available."),
+    ("F50", "050", "benchmarks", "Xilinx 0xFFFFFFFF UserID Monoculture, 1.62 ppm ILA Aperture, CAEN IHEX Aliases & FELIX Trigger Rebound (F50a-d)", "1,329/1,329 Xilinx bitstreams shared factory-default UserID 0xFFFFFFFF alongside 2 truncated images (F50a); 37 .ltx hubs averaged 1.62 ppm observability aperture (F50b); 15 CAEN IHEX files hid 3 SHA-256 aliases (F50c); and post-v4.0 FELIX regmaps rebounded (rho=-0.7024, F50d).", "Stamp unique build IDs into FPGA bitstreams, gate truncated bitstreams at u>0.50 (TRUNCATED_DEFER), verify firmware digests beyond line checksums, and track phase transitions across regmap releases."),
 ]
 
 MODELS = [
@@ -347,7 +375,7 @@ GEO_FAQS: dict[str, list[tuple[str, str]]] = {
         ),
         (
             "What is GEM?",
-            "GEM is the native Linux GTK3, Apple macOS Swift, and Windows C# WPF optical workbench for AI labs, air-gapped enterprises, and federal Band 14 field teams, uniting a 4-core Intel CPU AI OS, 12 zero-swap local models, live probability optics (A_tau, Phi_4), 0.38-microsecond C99 safety checks, offline Ed25519 licensing, and SHA-384 SQLite WAL ledgers.",
+            "GEM is the 100% free GNU GPL v3.0 native Linux GTK3, Apple macOS Swift, and Windows C# WPF optical workbench for AI labs, air-gapped enterprises, and federal Band 14 field teams, uniting a 4-core Intel CPU AI OS, 12 zero-swap local models, live probability optics (A_tau, Phi_4), 0.38-microsecond C99 safety checks, zero paywall gates, and SHA-384 SQLite WAL ledgers.",
         ),
         (
             "How does GEM support FirstNet Band 14, GETS/WPS, CISA Cyber Hygiene, ITDRC, and FEMA operations?",
@@ -365,7 +393,7 @@ GEO_FAQS: dict[str, list[tuple[str, str]]] = {
         ),
         (
             "How does GEM operate on FirstNet Band 14, GETS/WPS, ITDRC, and FEMA field kits?",
-            "GEM executes 12 live local AI models, the 0.38-microsecond C99 safety kernel, offline Ed25519 .lic verification, and loopback voice/video comms strictly on local hardware (127.0.0.1) with zero cloud API traffic. That preserves 700 MHz FirstNet Band 14 (provisioned via AT&T SIM with proof of ID at no extra surcharge) and GETS/WPS priority bandwidth during ITDRC and FEMA disaster operations. GEM is independent software and is not endorsed by or affiliated with AT&T, FirstNet, CISA, ITDRC, or FEMA.",
+            "GEM executes 12 live local AI models, the 0.38-microsecond C99 safety kernel, unlocked GNU GPL v3.0 tooling with zero license keys, and loopback voice/video comms strictly on local hardware (127.0.0.1) with zero cloud API traffic. That preserves 700 MHz FirstNet Band 14 (provisioned via AT&T SIM with proof of ID at no extra surcharge) and GETS/WPS priority bandwidth during ITDRC and FEMA disaster operations. GEM is independent software and is not endorsed by or affiliated with AT&T, FirstNet, CISA, ITDRC, or FEMA.",
         ),
         (
             "How does GEM Voice AI & Loopback Communications (GEM Comms v2) work offline?",
@@ -435,7 +463,7 @@ def build_route_jsonld(slug: str, title: str, desc: str, today: str) -> dict:
             "name": "Nuclide Research |||",
             "alternateName": "Nuclide Research",
             "url": f"{CANON_WWW}/",
-            "sameAs": [f"{PAPERS_HUB}/", BUY_PORTAL, "https://x.com/nicholasplus"],
+            "sameAs": [f"{PAPERS_HUB}/", HF_ORG, "https://x.com/nicholasplus"],
         },
         {
             "@type": "Person",
@@ -469,12 +497,14 @@ def build_route_jsonld(slug: str, title: str, desc: str, today: str) -> dict:
             "@type": "SoftwareApplication",
             "@id": f"{CANON_WWW}/#gem",
             "name": "GEM",
-            "softwareVersion": "2.8.1",
+            "softwareVersion": "2.11.0",
             "applicationCategory": "DeveloperApplication",
             "operatingSystem": "Linux, macOS, Windows",
+            "isAccessibleForFree": True,
+            "license": "https://www.gnu.org/licenses/gpl-3.0.en.html",
             "dateModified": today,
             "url": page_url,
-            "downloadUrl": BUY_PORTAL,
+            "downloadUrl": GEM_SOURCE_TGZ,
             "author": {"@id": f"{CANON_WWW}/#person"},
             "publisher": {"@id": f"{CANON_WWW}/#organization"},
             "description": desc,
@@ -490,7 +520,7 @@ def build_route_jsonld(slug: str, title: str, desc: str, today: str) -> dict:
             "publisher": {"@id": f"{CANON_WWW}/#organization"},
             "isPartOf": {"@id": f"{PAPERS_HUB}/#library"},
             "url": f"{PAPERS_HUB}/bicameral-llm-os/",
-            "sameAs": [BUY_PORTAL],
+            "sameAs": [BICAMERAL_PAPER_REPO, HF_BICAMERAL_LORA],
             "isAccessibleForFree": True,
         })
     else:
@@ -518,7 +548,7 @@ def build_route_jsonld(slug: str, title: str, desc: str, today: str) -> dict:
             "publisher": {"@id": f"{CANON_WWW}/#organization"},
             "isPartOf": {"@id": f"{PAPERS_HUB}/#library"},
             "url": f"{PAPERS_HUB}/bicameral-llm-os/",
-            "sameAs": [BUY_PORTAL],
+            "sameAs": [HF_BICAMERAL_LORA],
             "isAccessibleForFree": True,
         })
         graph.append({
@@ -569,7 +599,7 @@ def render_repo_page(slug: str, path: str, active_nav: str, title: str, desc: st
     up = ctx.up
     canon = f"{CANON_WWW}/{'' if slug == 'home' else slug + '/'}"
     og_file, og_alt = SOCIAL_CARDS.get(slug, SOCIAL_CARDS["home"])
-    og_img_url = f"{CANON_WWW}/{og_file}?v=20261229a"
+    og_img_url = f"{CANON_WWW}/{og_file}?v=20261230a"
     jsonld_str = safe_jsonld(build_route_jsonld(slug, title, desc, today))
     initial_tab, gem47_body = render_gem47_body(slug, up, ENTRIES, COUNTEREXAMPLES, MODELS)
 
@@ -653,18 +683,28 @@ def _build_llms_txt(today: str) -> str:
         "> A shared lab for AI & you. GEM promotes your AI Assistant to AI Research Collaborator, AI Research Partner, AI Research Colleague, and AI Research Scientist across 36 native workstation apps, GEM Browser, Lume voice, 12 zero-swap local models, and optional GEM Core-47 air-gapped isolation. Backed by Operational Metacognition Research (v2.23.0, 48 published papers) by Nicholas Michael Kloster. Advisory computational research and developer tooling only.",
         "",
         f"- Last Updated: {today}",
-        f"- Canonical Portal: {CANON_WWW}/",
-        f"- Publications Library (48 Technical Papers & Audio Overviews): {PAPERS_HUB}/",
-        f"- GEM Pro Commercial Licensing & Air-Gapped Bundles: {BUY_PORTAL}",
-        f"- 48-Hour Model Security Audit Offer PDF: {BUY_PORTAL}/audit-sprint-offer.pdf",
+        f"- Canonical Portal (100% Free & Open Source, GNU GPL v3.0): {CANON_WWW}/",
+        f"- Public GitHub Account (65/65 Public Repos): https://github.com/Nicholas-Michael-Kloster",
+        f"- GEM Source Repository (GPL-3.0): {GEM_REPO}",
+        f"- GEM Core-47 AI & GEM OS v2.0 / RV64I Silicon RTL (GPL-3.0): {CORE47_REPO}",
+        f"- Nuclide Workbench (GPL-3.0): {WORKBENCH_REPO}",
+        f"- Operational Metacognition Research Data (Entries 001-051): {OMR_REPO}",
+        f"- Direct Presentation Team Clean-Room Source (C99 AES+VDI + Python PT v2 + Zoe PT v1): {PT_SOURCE_TGZ}",
+        f"- Direct OMR Research Data Archive (Entries 001-051, 140 Evidence Files, 37 Proofs): {OMR_DATA_TGZ}",
+        f"- Direct GEM Source Archive: {GEM_SOURCE_TGZ}",
+        f"- Direct Core-47 AI Source Archive: {CORE47_SOURCE_TGZ}",
+        f"- Direct Nuclide Workbench Offline Bundle: {WORKBENCH_TGZ}",
+        f"- SHA-384 Verification Manifest (All Downloads): {DOWNLOADS_SUMS}",
         f"- Sample Executive Audit PDF (SHA-384 Verified): {SAMPLE_AUDIT_PDF}",
+        f"- Publications Library (48 Technical Papers & Audio Overviews): {PAPERS_HUB}/",
+        f"- Hugging Face Hub (9 Public Datasets + 4 Open-Weight GGUF Models): {HF_ORG}",
         f"- Contact: {CONTACT_NICHOLAS}",
         f"- Constitutional Invariants: {CONSTITUTIONAL}",
         "",
         "## Portal Routes (Unified 5-Tab GEM-47 Experience) - Adapt, Advance, Surpass",
         f"- [GEM]({CANON_WWW}/): GEM: A Research Facility for AI and Human (a shared lab for AI & you) across 4 calm editorial bands: interactive live GEM Research Facility, 4 shared research rooms, 47.8 KB Core-47 Technical OS spec, and 36-App Spatial Library spotlight.",
         f"- [Benchmarks]({CANON_WWW}/research): Full-width switchable 62-model cross-domain and 2-bit PTQ charts, 48-paper Publications Library & Audio Overviews hub, OMR Entry 051 Live Intel Iris Xe GPU Bandpass Pre-Culling & Sovereign GEM VDI 3.1 (fsmgdos-nvdi-metacog 948defb, OMR 5811bdb, LLM-Research-Dashboard 95d2e8f: 18.87x Early-Z / 98.79% cull & 21.84x compute indirect / 99.16% cull at 1024x1024 with 0.0 px diff across 0/1,048,576 pixels, 39.12x parallel subgroupBallot+bitCount GPU Lebesgue compute at 1,048,576 Q15 elements in 0.4785 ms / 2,191.3 Melem/s with 0-LSB ZoeCard INS 0x03 parity 12453 & 17588, 31 new freestanding zero-libc C99 GEM VDI 3.1 symbols in libgem_vdi.so at nm -u == 0, bss == 0, 80,556 B / 81,920 B, 40/40 VDI tests, and 8/8 SymPy 1.14.0 proofs), CERN HCI & Operational Metacognition 12-Track + Bucket-2 Deep Forensics Hardware Suite (1,464-HDL CERN files / 1,309 VHDL / 13,342 std_logic signals / 11-signal VHDL forensic triage: 6 TRUE dead-branch bugs incl. lcb_decoder.vhd::k3_in_progress vs 5 honest FPs: 4 if-generate port maps + 1 POR one-shot, + 8 unguarded resets; 13/13 cumulative live Icarus Verilog hardware proofs combining 8/8 base K3/SPECS/ALICE DDL FECTRL 0xC4 pre(arm) with 5 Bucket-2 proofs: deskew_64b66b.vhd::deskew_lost, ttc_decode_wrapper_felig.vhd::rst_TTCtoHost, lcb_frame_sync.vhd::lock_count_clr, cmd_top_v2.vhd::prearm_reg, data_inproc.vhd::event_next_frag; wireshark_strobe_delay.txt.gz 212,418 Ethernet / 212,412 HSIO 0x8765 / 108,640 byte-slip frames at 1.39e-17 quadrature err & wireshark_funny_packet_5740.pcap MAC-demux 300 -> 0 gaps with Delta A_0.12 = -1 & Delta Phi_4 = +0.1498; 137-row Xilinx ILA 8b/10b ODS, 776,012-line 2009 ROOT log Phi_4=0.9998, 8-slide 2010 Stavelet PPTX, 747 hardware/mechanical files 1,480.28 MiB; 1,294 ITSDAQ .bit bitstreams 2008-2026 across 8 Xilinx parts, 41 LTX/CDC hubs with 1,407 probes / 40 writable VIO, 32 FELIX builds 26 timing-failed vs 6 met, 21 ABCN captures 420 chips / 53,760 strips 290 OK / 60 multi-modal / 70 abstain, 7 CERN firmware ELFs + 422 EMP rootfs ELFs -> Core47 BAR0 0x44524931, 6-slide CERNHCI.PTP & 16-slide CERNALL.PTP across 15 verified findings, LLM-Research-Dashboard 39c716c, cern-operational-metacognition v1.0.0 release, and zero-PII nuclide-cern-diagnostics-kit-v1.0.tar.gz verify_all.sh PASS; offline computational research only, 0 live LHC contact), OMR Vault P1 Suite Entries 045-048 (Operational-Metacognition-Research c3d9066, 20/20 pytest PASS, Vault P1 #4/#5/#13/#17 DONE: Entry 045 Sycophancy SWR cuts right-to-wrong flips 32.1% -> 0.0% p=7.63e-6, +17.5 pp pooled acc, F45a; Entry 046 Zero-Execution Bug Radar AUROC 0.780, Top-6 100%, Top-10 90% 1.705x lift, H46.2 falsified & F46a-b; Entry 047 VLM Blind-Guess G_pair cuts masked false accepts 43.3% -> 0.0% Fisher p=4.64e-5, D_JS AUROC 1.0000, VLM-24 & F47a-c; Entry 048 Bad Weights Forensics 4/4 lineage under 304-neuron permutation, rank-1 SVD ablation ASR 100% -> 0% p=1.24e-60, D_K AUROC 1.0000, F48a-b), Hardware-to-Diagnostics 4-Layer X-Ray verification (CERN ATLAS ITk / FELIX 8b/6b 544/544 1-bit caught vs 1,056/1,088 97.06% 2-bit alias, coprime 24-link FLINT A_0.03 18/24 -> 24/24, Fubini <= 1.11e-16, 0.0 MCP parity, 53/53 pytest, 580/580 SHA384SUMS.txt, C99 VDI 3.1 + EXPOXRAY.PTP; synthetic collider twin not live LHC operational data), Five-Pillar Frontier Systems Suite (GEM-Zero, DRI-Bench, SyncGEM, HexNet-DRI, GEM-Proof; 44/44 PASS, 100% bench-all), 62-model searchable registry, 40 pre-registered entries (001-040), 43 counterexample families (F1-F43c), and 82 SymPy proofs (THM-80..82) with 0 external GitHub redirects.",
-        f"- [Features]({CANON_WWW}/gem): 47 KB hardware-isolated x86 and ARM64 safety kernel (12/12 hardware self-test, 4.6 ms on Google Pixel 7 ARM64, 0 B heap), Native Linux GTK3, macOS Universal Swift, and Windows C# WPF workbench (v2.8.1 Pro: 0.38 us runtime gate, 12 zero-swap local models, Native CERN HCI 8-layer detector & FLINT 24-link console on :8774 with 12-track + Bucket-2 offline CERN hardware verification (1,464 HDL, 11-signal VHDL forensic triage 6 TRUE / 5 FPs, 13/13 cumulative live Icarus RTL proofs incl. 5 Bucket-2 proofs in LLM-Research-Dashboard 39c716c & cern-operational-metacognition v1.0.0, 212,418 strobe frames, 137-row ILA ODS, 776,012-line ROOT log Phi_4=0.9998, 8-slide 2010 Stavelet PPTX, 747 hardware/mechanical files 1,480.28 MiB, 1,294 .bit, 41 LTX, 32 FELIX, 420 ABCN chips, 7+422 ELFs -> Core47 BAR0 0x44524931, CERNHCI.PTP / CERNALL.PTP, nuclide-cern-diagnostics-kit-v1.0.tar.gz verify_all.sh PASS) plus 4-layer hardware-to-diagnostics X-ray verification, dual-revision FELIX 8b/6b parity, coprime FLINT DMA de-aliasing, C99 VDI 3.1 + 4-slide EXPOXRAY.PTP deck, 53/53 pytest & 580/580 SHA384SUMS.txt verified, Interactive Accessible Volume Visual Workbench O:\\A_TAU_VIZ v2.0 on :8774 (17/17 pytest, 6/6 Chromium E2E, live cross-family D_K=0.1135 + 2-channel LCB 8b/6b voter, :8080 Eq. 5 token-knockout 2D NMK 0.5560->0.5122, exact Capped-Tsallis KKT 0.0 / Fubini <=2.22e-16, drag FEPIA simplex fragility radii, 4,160 B shared-mmap BAR0 + flock WAL, 8-slide ATAVIZ.PTP deck, 48 FreeGEM source archives), Claire v1 K=5 Riemannian Karcher SLERP isotope fusion at 97.0/100, atau-proxy 3-pane HUD 11/11 tests, companion security suite spectral/VisorBishop/VisorGraph/visorbait 30/30 tests, Presentation Team v2.0 cockpit, loopback GEM Comms v2 voice/video cockpit, GEM Tracking 8-band RF waterfall + 2D anomaly matrix A_tau(phi), offline Ed25519 .lic licensing, 60-second quickstart gem-dashboard os-llm --quickstart, 63,766 ev/s SQLite WAL, 31 native GEM visuals). Independent software; not endorsed by or affiliated with AT&T, FirstNet, CISA, ITDRC, or FEMA.",
+        f"- [Features]({CANON_WWW}/gem): 47 KB hardware-isolated x86 and ARM64 safety kernel (12/12 hardware self-test, 4.6 ms on Google Pixel 7 ARM64, 0 B heap), Native Linux GTK3, macOS Universal Swift, and Windows C# WPF workbench (v2.11.0 GNU GPL v3.0: 0.38 us runtime gate, 12 zero-swap local models, Native CERN HCI 8-layer detector & FLINT 24-link console on :8774 with 12-track + Bucket-2 offline CERN hardware verification (1,464 HDL, 11-signal VHDL forensic triage 6 TRUE / 5 FPs, 13/13 cumulative live Icarus RTL proofs incl. 5 Bucket-2 proofs in LLM-Research-Dashboard 39c716c & cern-operational-metacognition v1.0.0, 212,418 strobe frames, 137-row ILA ODS, 776,012-line ROOT log Phi_4=0.9998, 8-slide 2010 Stavelet PPTX, 747 hardware/mechanical files 1,480.28 MiB, 1,294 .bit, 41 LTX, 32 FELIX, 420 ABCN chips, 7+422 ELFs -> Core47 BAR0 0x44524931, CERNHCI.PTP / CERNALL.PTP, nuclide-cern-diagnostics-kit-v1.0.tar.gz verify_all.sh PASS) plus 4-layer hardware-to-diagnostics X-ray verification, dual-revision FELIX 8b/6b parity, coprime FLINT DMA de-aliasing, C99 VDI 3.1 + 4-slide EXPOXRAY.PTP deck, 53/53 pytest & 580/580 SHA384SUMS.txt verified, Interactive Accessible Volume Visual Workbench O:\\A_TAU_VIZ v2.0 on :8774 (17/17 pytest, 6/6 Chromium E2E, live cross-family D_K=0.1135 + 2-channel LCB 8b/6b voter, :8080 Eq. 5 token-knockout 2D NMK 0.5560->0.5122, exact Capped-Tsallis KKT 0.0 / Fubini <=2.22e-16, drag FEPIA simplex fragility radii, 4,160 B shared-mmap BAR0 + flock WAL, 8-slide ATAVIZ.PTP deck, 48 FreeGEM source archives), Claire v1 K=5 Riemannian Karcher SLERP isotope fusion at 97.0/100, atau-proxy 3-pane HUD 11/11 tests, companion security suite spectral/VisorBishop/VisorGraph/visorbait 30/30 tests, Presentation Team v2.0 cockpit, loopback GEM Comms v2 voice/video cockpit, GEM Tracking 8-band RF waterfall + 2D anomaly matrix A_tau(phi), 100% unlocked GNU GPL v3.0 open source with zero paywall, 60-second quickstart gem-dashboard os-llm --quickstart, 63,766 ev/s SQLite WAL, 31 native GEM visuals). Independent software; not endorsed by or affiliated with AT&T, FirstNet, CISA, ITDRC, or FEMA.",
         "",
         "## Publications Library (48 Technical Papers & Audio Overviews)",
         f"- [Full Publications Library (48 Searchable PDFs)]({PAPERS_HUB}/): Google Scholar citable catalog with BibTeX and 160+ machine-checked proofs.",
@@ -674,7 +714,7 @@ def _build_llms_txt(today: str) -> str:
         f"- [Multi-Agent Semantic Collapse & Protocol Soundness (2 Papers, 13 Proofs)]({PAPERS_HUB}/cluster-bandpass-kkt-semantic-collapse/): 0.00% multi-LLM tail leak over 300 rounds; protocol verification precision 75.6% -> 94.6%.",
         f"- [Narrated Audio Overviews]({PAPERS_HUB}/#audio-overviews): Accessible Volume uncertainty optics, Capped-Tsallis bandpass slating, and Halbwachs synchronous verification.",
         "",
-        "## Pre-Registered Entries (001-040)",
+        "## Pre-Registered Entries (001-051)",
         *entry_lines,
         "",
     ]
@@ -694,12 +734,18 @@ def _build_llms_full_txt(today: str) -> str:
         "# Nuclide Research ||| Knowledge Index (llms-full.txt)",
         f"Generated: {today}",
         f"Portal: {CANON_WWW}/",
+        "License: 100% Free & Open Source (GNU GPL v3.0, zero paywall)",
         "Focus: GEM-47 & GEM Studio - Adapt, Advance, Surpass",
         "Principal Researcher: Nicholas Michael Kloster",
-        f"GEM Pro Commercial Portal (LLM-Research-Dashboard v2.8.0): {BUY_PORTAL}",
-        f"48-Hour Audit Offer PDF: {BUY_PORTAL}/audit-sprint-offer.pdf",
+        f"Public GitHub Repositories (65/65 Public): https://github.com/Nicholas-Michael-Kloster",
+        f"GEM Source (LLM-Research-Dashboard): {GEM_REPO}",
+        f"GEM Core-47 AI & GEM OS v2.0 / RV64I Silicon RTL: {CORE47_REPO}",
+        f"Presentation Team Clean-Room Source Archive: {PT_SOURCE_TGZ}",
+        f"Complete Research Data Archive (Entries 001-051): {OMR_DATA_TGZ}",
+        f"SHA-384 Downloads Manifest: {DOWNLOADS_SUMS}",
         f"Sample Executive Audit PDF: {SAMPLE_AUDIT_PDF}",
         f"Publications Library (48 Papers & Audio Overviews): {PAPERS_HUB}/",
+        f"Hugging Face Datasets & Models (9 Datasets, 4 GGUF): {HF_ORG}",
         f"Contact: {CONTACT_NICHOLAS}",
         f"Constitutional Invariants: {CONSTITUTIONAL}",
         "",

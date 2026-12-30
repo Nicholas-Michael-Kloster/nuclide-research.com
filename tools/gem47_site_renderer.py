@@ -23,7 +23,95 @@ import re
 from typing import Sequence
 
 PAPER_COUNT = 48
-SYMPY_PROOF_COUNT = 82
+SYMPY_PROOF_COUNT = 96
+
+DL_BASE = "https://www.nuclide-research.com/downloads"
+GH_ORG = "https://github.com/Nicholas-Michael-Kloster"
+HF_ORG = "https://huggingface.co/Frontal-Lobe"
+
+HF_PUBLIC_DATASETS: tuple[tuple[str, str, str, str], ...] = (
+    (
+        "operational-metacognition-evals",
+        "42 files · MIT",
+        "Per-item evaluation traces, output probability simplices (p1, A_tau, Phi_4), and sealed receipts across Entries 023-029.",
+        f"{HF_ORG}/operational-metacognition-evals".replace("/Frontal-Lobe/", "/datasets/Frontal-Lobe/"),
+    ),
+    (
+        "nuclide-metacognition-benchmarks-and-steering",
+        "39 files · Apache-2.0",
+        "Hard math/code/logic (300), executable Python (60), external ARC/GSM8K/HumanEval/MMLU suites, and cross-family steering data.",
+        "https://huggingface.co/datasets/Frontal-Lobe/nuclide-metacognition-benchmarks-and-steering",
+    ),
+    (
+        "nuclide-edge-ai-and-scientific-tomography",
+        "12 files · Apache-2.0",
+        "11,450 cross-modal & federal science rows spanning ESA Sentinel-2, NOAA Coral ViT, NASA SMD, ProtBERT, Voice ASR, and TI EdgeAI ONNX.",
+        "https://huggingface.co/datasets/Frontal-Lobe/nuclide-edge-ai-and-scientific-tomography",
+    ),
+    (
+        "nuclide-mid-thought-preemption-and-lora-evals",
+        "11 files · Apache-2.0",
+        "Entry 030 mid-thought preemption trajectories (280 runs) and Entry 031 5-arm causal layer-band LoRA ablation results (750 runs).",
+        "https://huggingface.co/datasets/Frontal-Lobe/nuclide-mid-thought-preemption-and-lora-evals",
+    ),
+    (
+        "nuclide-open-weight-safety-and-garak-evals",
+        "10 files · Apache-2.0",
+        "Entry 032 NVIDIA garak v0.18.0 red-team probes across 6 models / 5 vendors and Entry 036 behavioral safety attestation runs (450 runs).",
+        "https://huggingface.co/datasets/Frontal-Lobe/nuclide-open-weight-safety-and-garak-evals",
+    ),
+    (
+        "nuclide-ptq-quantization-safety-cliff",
+        "9 files · Apache-2.0",
+        "Entry 037-038 1,080-run post-training quantization cliff dataset (16-bit to 2-bit across Dense GQA, Mamba-2 SSM, and Edge PLE).",
+        "https://huggingface.co/datasets/Frontal-Lobe/nuclide-ptq-quantization-safety-cliff",
+    ),
+    (
+        "nuclide-overrefusal-cure-188",
+        "4 files · Apache-2.0",
+        "188 calibrated prompt pairs and 24 MCQ replay anchors used to cure false refusal in TinyLlama 1.1B (61/100 -> 0/100).",
+        "https://huggingface.co/datasets/Frontal-Lobe/nuclide-overrefusal-cure-188",
+    ),
+    (
+        "nuclide-open-weight-hiring-and-isotope-fusion-dataset",
+        "8 files · Apache-2.0",
+        "16 pre-registered tasks, 32 matched Q4_K_M evaluations, 8 Karcher SLERP merge cosine records, and SHA-384 receipts for Paper #48.",
+        "https://huggingface.co/datasets/Frontal-Lobe/nuclide-open-weight-hiring-and-isotope-fusion-dataset",
+    ),
+    (
+        "nuclide-research-staff",
+        "5 files · Apache-2.0",
+        "29-role non-proprietary local staff evaluation prompts, calibration rubrics, and audit logs across 7 model lineages.",
+        "https://huggingface.co/datasets/Frontal-Lobe/nuclide-research-staff",
+    ),
+)
+
+HF_PUBLIC_MODELS: tuple[tuple[str, str, str, str], ...] = (
+    (
+        "gem-tinyllama-1.1b-overrefusal-cure-gguf",
+        "GGUF · F16 LoRA",
+        "Calibrated TinyLlama 1.1B checkpoint eliminating false refusals (61/100 -> 0/100) with 24 MCQ replay anchors.",
+        f"{HF_ORG}/gem-tinyllama-1.1b-overrefusal-cure-gguf",
+    ),
+    (
+        "nuclide-lauren-v2-qwen35-4b-gguf",
+        "GGUF · Vision + Text",
+        "Isotope-Fused Qwen3.5 4B checkpoint with vision projector and SHA-384 merge verification receipt.",
+        f"{HF_ORG}/nuclide-lauren-v2-qwen35-4b-gguf",
+    ),
+    (
+        "millet-stats-nadia-okafor-llama32-3b-cgem",
+        "GGUF · Q4_K_M & Q8_0",
+        "Statistical audit Llama-3.2 3B checkpoint (4/4 held-out at 100.0) with SHA-384 manifest.",
+        f"{HF_ORG}/millet-stats-nadia-okafor-llama32-3b-cgem",
+    ),
+    (
+        "millet-philmath-beatrice-lindholm-gemma2-2b-cgem",
+        "GGUF · Q4_K_M & Q8_0",
+        "Mathematical proof Gemma-2 2B checkpoint (Phi_4 0.6224 -> 0.6684) with SHA-384 manifest.",
+        f"{HF_ORG}/millet-philmath-beatrice-lindholm-gemma2-2b-cgem",
+    ),
+)
 
 
 def _esc(s: str) -> str:
@@ -513,7 +601,7 @@ def _render_header() -> str:
         '        <button type="button" class="nav-tab" role="tab" id="tab-research" data-tab="research" aria-controls="panel-research" aria-selected="false">Research</button>\n'
         '      </nav>\n\n'
         '      <div class="header-actions">\n'
-        '        <a class="btn btn-primary btn-sm" href="https://buy.nuclide-research.com/" target="_blank" rel="noopener noreferrer">License &amp; Store</a>\n'
+        '        <button type="button" class="btn btn-primary btn-sm" data-jump-tab="studio" data-jump-section="studio-install">Free Source &amp; Data</button>\n'
         '      </div>\n'
         '    </div>\n\n'
         '    <nav class="mobile-nav-bar" role="tablist" aria-label="Mobile site sections">\n'
@@ -900,11 +988,11 @@ def _render_home_tab(up: str, h_tag: str, counts: dict[str, str | int]) -> str:
               <ul class="check-list">
                 <li><span class="check-dot"></span><span><strong>12 live local models</strong> on 16 GB RAM with 0 swap and 85.8% shared KV.</span></li>
                 <li><span class="check-dot pink"></span><span><strong>Lume Voice &amp; Video Comms</strong> with 0.9588 Audio VPIN and 1.0000 dead-mic veto.</span></li>
-                <li><span class="check-dot ok"></span><span><strong>Offline Ed25519 licenses</strong> and optional air-gapped GEM-47 isolation.</span></li>
+                <li><span class="check-dot ok"></span><span><strong>100% Free &amp; Open-Source (GNU GPL v3.0):</strong> Zero paywall, zero license keys, full C99 &amp; Python source.</span></li>
               </ul>
               <div class="flex-row mt-18">
-                <button type="button" class="btn btn-primary btn-sm" data-jump-tab="studio" data-jump-section="studio-capabilities">Browse All 24 Instruments</button>
-                <a class="btn btn-secondary btn-sm" href="https://buy.nuclide-research.com/" target="_blank" rel="noopener noreferrer">Get GEM</a>
+                <button type="button" class="btn btn-primary btn-sm" data-jump-tab="studio" data-jump-section="studio-capabilities">Browse All 27 Instruments</button>
+                <button type="button" class="btn btn-secondary btn-sm" data-jump-tab="studio" data-jump-section="studio-install">Get Free Source &amp; Data</button>
               </div>
             </div>
           </div>
@@ -942,7 +1030,7 @@ def _render_appliances_tab(up: str, h_tag: str) -> str:
               </div>
             </div>
             <div class="flex-row mt-12">
-              <a class="btn btn-primary" href="https://buy.nuclide-research.com/" target="_blank" rel="noopener noreferrer">Get GEM-47</a>
+              <a class="btn btn-primary" href="{DL_BASE}/nuclide-gem-core47-ai-source.tar.gz">Download Core-47 OS (GPL-3.0)</a>
               <button type="button" class="btn btn-secondary" data-jump-tab="appliances" data-jump-section="datasheet-drawer">Hardware Specs</button>
             </div>
           </div>
@@ -1091,7 +1179,7 @@ def _render_appliances_tab(up: str, h_tag: str) -> str:
               <span class="eyebrow eyebrow-pink">Inside GEM · Click Any View to Expand</span>
               <h2 class="section-title">Every part of the workstation.</h2>
             </div>
-            <a class="btn btn-primary btn-sm" href="https://buy.nuclide-research.com/" target="_blank" rel="noopener noreferrer">License GEM-47 -&gt;</a>
+            <a class="btn btn-primary btn-sm" href="{DL_BASE}/nuclide-gem-core47-ai-source.tar.gz">Download Core-47 Source -&gt;</a>
           </div>
 
           <div class="appl-bento">
@@ -1293,7 +1381,7 @@ def _render_appliances_tab(up: str, h_tag: str) -> str:
               <div class="appl-spec-row"><span class="appl-spec-k">Command Gate</span><span class="appl-spec-v">0.38 us (p99 0.385 us)</span></div>
               <div class="appl-spec-row"><span class="appl-spec-k">Local Models</span><span class="appl-spec-v">12 live · 0 swap</span></div>
               <div class="appl-spec-row"><span class="appl-spec-k">Suite Parity</span><span class="appl-spec-v">421/421 · 0 drift</span></div>
-              <a class="btn btn-primary mt-12" href="https://buy.nuclide-research.com/" target="_blank" rel="noopener noreferrer">Request GEM-47 Evaluation -&gt;</a>
+              <a class="btn btn-primary mt-12" href="{DL_BASE}/nuclide-gem-core47-ai-source.tar.gz">Download Core-47 OS &amp; RTL (GPL-3.0) -&gt;</a>
             </div>
           </div>
 
@@ -1360,20 +1448,40 @@ def _render_studio_atlas_band(up: str) -> str:
     )
 
 
-def _render_studio_tab(up: str, h_tag: str) -> str:
+def _render_studio_tab(up: str, h_tag: str, allow_github_anchors: bool = True) -> str:
     atlas_band = _render_studio_atlas_band(up)
+    pt_gh_link = (
+        f'<a class="text-link" href="{GH_ORG}/LLM-Research-Dashboard" target="_blank" rel="noopener noreferrer">Browse GEM + PT on GitHub -&gt;</a>'
+        if allow_github_anchors
+        else f'<a class="text-link" href="{DL_BASE}/SHA384SUMS.downloads.txt">SHA-384 Checksums -&gt;</a>'
+    )
+    core_gh_link = (
+        f'<a class="text-link" href="{GH_ORG}/nuclide-gem-core47-ai" target="_blank" rel="noopener noreferrer">Core-47 OS &amp; RTL Repo -&gt;</a>'
+        if allow_github_anchors
+        else f'<a class="text-link" href="{DL_BASE}/nuclide-gem-core47-ai-source.tar.gz">Core-47 OS Source (.tar.gz) -&gt;</a>'
+    )
+    wb_gh_link = (
+        f'<a class="text-link" href="{GH_ORG}/nuclide-workbench" target="_blank" rel="noopener noreferrer">Workbench Repo -&gt;</a>'
+        if allow_github_anchors
+        else f'<a class="text-link" href="{DL_BASE}/nuclide-workbench-1.1.0-offline.tar.gz">Workbench Bundle (.tar.gz) -&gt;</a>'
+    )
+    omr_gh_link = (
+        f'<a class="text-link pink" href="{GH_ORG}/Operational-Metacognition-Research" target="_blank" rel="noopener noreferrer">OMR Data Repo -&gt;</a>'
+        if allow_github_anchors
+        else f'<a class="text-link pink" href="{HF_ORG}" target="_blank" rel="noopener noreferrer">All 9 HF Datasets -&gt;</a>'
+    )
     return f"""    <!-- TAB 3: GEM STUDIO (5 Bands) -->
     <div id="panel-studio" class="tab-panel" data-panel="studio" role="tabpanel" aria-labelledby="tab-studio" hidden>
       <!-- Band 1: Studio Sub-Hero -->
       <section class="sub-hero">
         <div class="rail sub-hero-grid">
           <div>
-            <span class="eyebrow">GEM Studio &amp; Loopback Voice AI · 100% Live Native Captures</span>
+            <span class="eyebrow">GEM Studio &amp; Loopback Voice AI · 100% Free GNU GPL v3.0</span>
             <{h_tag} class="sub-hero-title">36 native apps and 12 zero-swap models on one workstation</{h_tag}>
-            <p class="sub-hero-lead">Shared coding agents, isolated browser taint X-Ray, 10-type PyCairo charts, Presentation Team v2.0 agent cockpit, loopback voice comms, and live backdoor vetting.</p>
+            <p class="sub-hero-lead">Shared coding agents, isolated browser taint X-Ray, 10-type PyCairo charts, Presentation Team v2.0 C99+Python source code, loopback voice comms, and live backdoor vetting.</p>
             <div class="flex-row mt-24">
-              <button type="button" class="btn btn-primary" data-jump-tab="studio" data-jump-section="studio-install">Install in 60 Seconds</button>
-              <a class="btn btn-secondary" href="https://buy.nuclide-research.com/" target="_blank" rel="noopener noreferrer">Offline .lic &amp; .gempack Store</a>
+              <button type="button" class="btn btn-primary" data-jump-tab="studio" data-jump-section="studio-install">Free Source &amp; Data</button>
+              <a class="btn btn-secondary" href="{DL_BASE}/nuclide-presentation-team-source.tar.gz">Presentation Team Source (.tar.gz)</a>
             </div>
           </div>
 
@@ -1514,33 +1622,33 @@ def _render_studio_tab(up: str, h_tag: str) -> str:
         </div>
       </section>
 
-      <!-- Band 5: 4-OS 60-Second Quickstart & Starter Kits -->
+      <!-- Band 5: 4-OS 60-Second Quickstart, Original Presentation Team Source & All Research Data -->
       <section class="section-band" id="studio-install" data-reveal="true">
         <div class="rail">
           <div class="section-head-row">
             <div class="section-head">
-              <span class="eyebrow eyebrow-ok">60-Second Local Quickstart</span>
-              <h2 class="section-title">Install natively on your workstation or air-gapped node</h2>
+              <span class="eyebrow eyebrow-ok">100% Free &amp; Open-Source · GNU GPL v3.0 · Zero Paywall</span>
+              <h2 class="section-title">Clone every repository or download SHA-384 verified source &amp; data</h2>
             </div>
             <div class="seg-control" role="tablist" aria-label="Operating system installer tabs">
               <button type="button" class="seg-btn" role="tab" data-os-tab="linux" aria-selected="true">Linux</button>
               <button type="button" class="seg-btn" role="tab" data-os-tab="macos" aria-selected="false">macOS</button>
               <button type="button" class="seg-btn" role="tab" data-os-tab="windows" aria-selected="false">Windows</button>
-              <button type="button" class="seg-btn" role="tab" data-os-tab="cli" aria-selected="false">Air-Gapped CLI</button>
+              <button type="button" class="seg-btn" role="tab" data-os-tab="cli" aria-selected="false">Air-Gapped Data</button>
             </div>
           </div>
 
           <div class="golden-split">
             <div class="code-panel">
               <div class="code-bar">
-                <span class="code-label" id="install-cmd-label">Linux (Ubuntu / Debian / Fedora) · Licensed Wheel + 60-Second Quickstart</span>
+                <span class="code-label" id="install-cmd-label">Linux (Ubuntu / Debian / Fedora) · Free GNU GPL v3.0 Source + 60-Second Quickstart</span>
                 <button type="button" class="copy-btn" data-copy-target="install-cmd-pre">Copy Commands</button>
               </div>
-              <pre class="code-pre" id="install-cmd-pre"># Download your licensed bundle from https://buy.nuclide-research.com
-sha384sum -c SHA384SUMS.bundle.txt
-pip install ./gem_dashboard-*.whl
+              <pre class="code-pre" id="install-cmd-pre"># Free &amp; open source (GNU GPL v3.0, zero paywall, zero license key)
+git clone https://github.com/Nicholas-Michael-Kloster/LLM-Research-Dashboard.git
+cd LLM-Research-Dashboard &amp;&amp; pip install -e .
 gem-dashboard os-llm --quickstart --dry-run
-gem-dashboard license install ./gem_pro.lic &amp;&amp; gem-dashboard doctor &amp;&amp; gem-dashboard gui</pre>
+gem-dashboard doctor &amp;&amp; gem-dashboard gui</pre>
             </div>
 
             <figure class="gem-artifact-frame gem-figure">
@@ -1553,22 +1661,35 @@ gem-dashboard license install ./gem_pro.lic &amp;&amp; gem-dashboard doctor &amp
             </figure>
           </div>
 
-          <div class="grid-3 mt-24">
-            <article class="card">
-              <span class="pill-badge blue">Offline Ed25519 .lic</span>
-              <h3 class="card-title">Zero Phone-Home Licensing</h3>
-              <p class="card-body">Verify Pro and Enterprise licenses cryptographically offline with Ed25519 keys and zero cloud activation.</p>
+          <div class="grid-3 mt-24" id="open-source-downloads">
+            <article class="card accent-blue">
+              <span class="pill-badge blue">Presentation Team · 61 Clean-Room Source Files</span>
+              <h3 class="card-title">Original Presentation Team Source</h3>
+              <p class="card-body">22 freestanding C99 AES+VDI 3.1 files, 28 Python PT v2.0 &amp; .PTP compiler modules, 11 original Zoe PT v1 files, decks, and 617-item Formula Ledger.</p>
+              <div class="flex-row mt-12">
+                <a class="btn btn-primary btn-sm" href="{DL_BASE}/nuclide-presentation-team-source.tar.gz">Download PT Source (926 KB)</a>
+                {pt_gh_link}
+              </div>
             </article>
-            <article class="card">
-              <span class="pill-badge pink">Signed .gempack Models</span>
-              <h3 class="card-title">Pre-Vetted Weight Bundles</h3>
-              <p class="card-body">Deploy curated local checkpoints sealed with SHA-384 manifests and pre-verified against 2-bit cliffs.</p>
+            <article class="card accent-black">
+              <span class="pill-badge ok">GEM · Core-47 AI OS · Workbench · GPL-3.0</span>
+              <h3 class="card-title">Full Software, OS &amp; RTL Source</h3>
+              <p class="card-body">All formerly gated GEM features, GEM Core-47 AI OS &amp; RV64I Silicon RTL, Nuclide Workbench, and signed .gempack LoRA packs unlocked with zero .lic key.</p>
+              <div class="flex-row mt-12">
+                <a class="btn btn-secondary btn-sm" href="{DL_BASE}/llm_research_dashboard-source.tar.gz">GEM Source (5.9 MB)</a>
+                {core_gh_link}
+                {wb_gh_link}
+              </div>
             </article>
-            <article class="card">
-              <span class="pill-badge ok">Direct Storefront</span>
-              <h3 class="card-title">Commercial Procurement</h3>
-              <p class="card-body">Acquire GEM-47 evaluations, Pro seats, offline .gempack bundles, and 2-day audits on buy.nuclide-research.com.</p>
-              <a class="text-link" href="https://buy.nuclide-research.com/" target="_blank" rel="noopener noreferrer">Open buy.nuclide-research.com -&gt;</a>
+            <article class="card accent-pink">
+              <span class="pill-badge pink">Entries 001-051 · 140 Evidence Files · 9 HF Datasets</span>
+              <h3 class="card-title">Complete Research Data Archive</h3>
+              <p class="card-body">140 sealed JSON/JSONL evidence files, 21 benchmark suites, 37 SymPy proof scripts, reproduce_results.py, Sample Audit PDF/SARIF, and SHA-384 receipts.</p>
+              <div class="flex-row mt-12">
+                <a class="btn btn-pink btn-sm" href="{DL_BASE}/omr-research-data.tar.gz">Download All Data (5.3 MB)</a>
+                <a class="text-link" href="{DL_BASE}/SHA384SUMS.downloads.txt">SHA-384</a>
+                {omr_gh_link}
+              </div>
             </article>
           </div>
         </div>
@@ -1587,7 +1708,8 @@ def _render_security_tab(up: str, h_tag: str) -> str:
             <{h_tag} class="sub-hero-title">Catch unknown backdoors and silent 2-bit cliffs before deployment</{h_tag}>
             <p class="sub-hero-lead">Scan GGUF and pickle files at 0 tokens, detect unknown secret-passphrase backdoors live at 1.0000 AUROC, catch 94.7% of quantization cliffs base-free, and ship SHA-384 PDF + SARIF 2.1.0 audits.</p>
             <div class="flex-row mt-24">
-              <a class="btn btn-pink" href="https://buy.nuclide-research.com/" target="_blank" rel="noopener noreferrer">Commission 2-Day Audit Sprint</a>
+              <a class="btn btn-pink" href="{DL_BASE}/sample-audit-report.pdf" target="_blank" rel="noopener noreferrer">Download Sample Audit PDF</a>
+              <a class="btn btn-secondary" href="{DL_BASE}/sample-audit-findings.sarif.json" target="_blank" rel="noopener noreferrer">SARIF 2.1.0 JSON</a>
               <button type="button" class="btn btn-secondary" data-jump-tab="security" data-jump-section="sec-explorer">Switch Native GEM Graphs</button>
             </div>
           </div>
@@ -1868,7 +1990,7 @@ def _render_research_archive_drawers(
 
     sha_summary = (
         '<p class="reg-compact-desc mt-12">'
-        f"Model Research Registry &amp; SHA-384 Verified Index (Entries 001-{last_entry}, F1-{last_ce}c; extending Entries 001-039 F1-F42): "
+        f"Model Research Registry &amp; SHA-384 Verified Index (Entries 001-{last_entry}, F1-{last_ce}d; extending Entries 001-040 F1-F43c and F1-F42): "
         "Entry 023-024 VPIN 0.9688 AUROC &amp; Mamba-2 SSM 123/200; "
         "Entry 025 Track A Audio VPIN 0.9588 AUROC (1.0000 dead-mic) &amp; Track B Non-Clinical Vision VPIN 0.7809 AUROC "
         "(medgemma2 91.5% vs PubMedCLIP 9.0% blank noise, SHA-384 2a6dd962); "
@@ -1979,14 +2101,42 @@ def _render_research_archive_drawers(
             "</tr>"
         )
 
+    hf_dataset_cards = []
+    for ds_name, ds_meta, ds_desc, ds_url in HF_PUBLIC_DATASETS:
+        hf_dataset_cards.append(
+            '<div class="reg-compact-card">'
+            f'<div class="reg-compact-head"><span class="reg-compact-title">{_esc(ds_name)}</span>'
+            f'<span class="reg-compact-meta">{_esc(ds_meta)}</span></div>'
+            f'<p class="reg-compact-desc">{_esc(ds_desc)} '
+            f'<a class="text-link" href="{_esc(ds_url)}" target="_blank" rel="noopener noreferrer">Open Dataset -&gt;</a></p>'
+            "</div>"
+        )
+
+    hf_model_cards = []
+    for m_name, m_meta, m_desc, m_url in HF_PUBLIC_MODELS:
+        hf_model_cards.append(
+            '<div class="reg-compact-card">'
+            f'<div class="reg-compact-head"><span class="reg-compact-title">{_esc(m_name)}</span>'
+            f'<span class="reg-compact-meta">{_esc(m_meta)}</span></div>'
+            f'<p class="reg-compact-desc">{_esc(m_desc)} '
+            f'<a class="text-link pink" href="{_esc(m_url)}" target="_blank" rel="noopener noreferrer">Download Model -&gt;</a></p>'
+            "</div>"
+        )
+
     return (
-        '      <!-- Band 4: Complete Sealed Evidence Archive & Five-Pillar Frontier Suite -->\n'
+        '      <!-- Band 4: Complete Sealed Evidence Archive & Direct Open-Source Data Hub -->\n'
         '      <section class="section-band" id="model-registry" data-reveal="true">\n'
         '        <div class="rail">\n'
         '          <div class="section-head">\n'
-        '            <span class="eyebrow eyebrow-blue">Complete Sealed Evidence Archive (0 External Redirects)</span>\n'
-        f'            <h2 class="section-title">Inspect all {n_models} tested models, {n_entries} sealed studies, and {n_ces} failure limits</h2>\n'
-        '            <p class="section-desc">Expand any verified ledger below to search all tested checkpoints, pre-registered SHA-384 receipts, logged failure limits, and our five-pillar clean-room systems suite.</p>\n'
+        '            <span class="eyebrow eyebrow-blue">Complete Sealed Evidence Archive · 100% Free GNU GPL v3.0</span>\n'
+        f'            <h2 class="section-title">Inspect &amp; download all {n_models} models, {n_entries} studies, Presentation Team source, and {n_ces} failure limits</h2>\n'
+        '            <p class="section-desc">Download SHA-384 verified source and research data archives directly below or expand any ledger to inspect all tested models, pre-registered studies, and Hugging Face datasets.</p>\n'
+        '            <div class="flex-row mt-12">\n'
+        f'              <a class="btn btn-primary btn-sm" href="{DL_BASE}/omr-research-data.tar.gz">Download OMR Research Data (5.3 MB)</a>\n'
+        f'              <a class="btn btn-secondary btn-sm" href="{DL_BASE}/nuclide-presentation-team-source.tar.gz">Presentation Team Source (926 KB)</a>\n'
+        f'              <a class="btn btn-secondary btn-sm" href="{DL_BASE}/nuclide-gem-core47-ai-source.tar.gz">Core-47 OS &amp; RTL (2.3 MB)</a>\n'
+        f'              <a class="btn btn-secondary btn-sm" href="{DL_BASE}/SHA384SUMS.downloads.txt">SHA-384 Manifest</a>\n'
+        '            </div>\n'
         '          </div>\n'
         '          <details class="reg-drawer">\n'
         f'            <summary><span>Complete Model Research Registry ({n_models} Tested Models Across 10 Domains)</span><span class="pill-badge blue" id="models-count">{n_models} of {n_models} models</span></summary>\n'
@@ -1996,6 +2146,13 @@ def _render_research_archive_drawers(
         f'                <input id="models-search" class="search-input" type="search" placeholder="Search {n_models} models (e.g. nemotron-3-nano:4b, prot_bert, YOLO26, medgemma2)...">\n'
         '              </div>\n'
         f'              <div class="reg-compact-grid">{"".join(model_cards)}</div>\n'
+        '            </div>\n'
+        '          </details>\n'
+        '          <details class="reg-drawer" id="hf-open-datasets-drawer">\n'
+        '            <summary><span>All 9 Public Hugging Face Datasets &amp; 4 GGUF Models (Frontal-Lobe Hub + Direct Source Tarballs)</span><span class="pill-badge pink">9 Datasets · 4 GGUFs</span></summary>\n'
+        '            <div class="reg-drawer-body">\n'
+        '              <p class="reg-compact-desc mt-12">Every empirical dataset, checkpoint, Presentation Team source module, and Core-47 OS file is free under GNU GPL v3.0 / Apache-2.0 / MIT. Clone directly: <code>git clone https://github.com/Nicholas-Michael-Kloster/Operational-Metacognition-Research.git</code>, <code>LLM-Research-Dashboard.git</code>, <code>nuclide-gem-core47-ai.git</code>, <code>nuclide-workbench.git</code>, or download the SHA-384 tarballs above.</p>\n'
+        f'              <div class="reg-compact-grid mt-12">{"".join(hf_dataset_cards)}{"".join(hf_model_cards)}</div>\n'
         '            </div>\n'
         '          </details>\n'
         '          <details class="reg-drawer">\n'
@@ -2407,7 +2564,7 @@ def _render_research_tab(
 
 {archive_band}
 
-      <!-- Band 5: Honest Counterexample Ledger (F1-F43c) -->
+      <!-- Band 5: Honest Counterexample Ledger (F1-F50d) -->
       <section class="section-band" data-reveal="true">
         <div class="rail">
           <div class="section-head">
@@ -2456,8 +2613,13 @@ def _render_research_tab(
     </div>"""
 
 
-def _render_footer(counts: dict[str, str | int]) -> str:
+def _render_footer(counts: dict[str, str | int], allow_github_anchors: bool = True) -> str:
     n_papers = counts["papers"]
+    gh_item = (
+        f'            <li><a href="{GH_ORG}" target="_blank" rel="noopener noreferrer">All 65 Public GitHub Repos</a></li>\n'
+        if allow_github_anchors
+        else f'            <li><a href="{DL_BASE}/nuclide-gem-core47-ai-source.tar.gz">Core-47 OS &amp; RTL (.tar.gz)</a></li>\n'
+    )
     return f"""  <!-- ===== Global Footer ===== -->
   <footer class="site-footer">
     <div class="rail">
@@ -2467,7 +2629,7 @@ def _render_footer(counts: dict[str, str | int]) -> str:
             <span>Nuclide Research</span>
             <span class="brand-bars" aria-hidden="true"><span class="bar-blue">|</span><span class="bar-black">|</span><span class="bar-pink">|</span></span>
           </div>
-          <p class="card-body mt-12">GEM-47 air-gapped AI appliances powered by GEM Core-47 (C47): small enough to fit inside a Commodore 64's 64 KB RAM with 16.2 KB left over, protecting modern AI on x86 and ARM64 silicon.</p>
+          <p class="card-body mt-12">100% free GNU GPL v3.0: GEM-47 Core-47 AI OS (47.8 KB x86 / 35.7 KB ARM64), GEM Studio, Presentation Team C99+Python source code, and complete Operational Metacognition research data.</p>
           <div class="hero-motto mt-12">
             <span class="motto-blue">Adapt</span><span class="motto-amp">&middot;</span><span class="motto-black">Advance</span><span class="motto-amp">&middot;</span><span class="motto-pink">Surpass</span>
           </div>
@@ -2493,10 +2655,11 @@ def _render_footer(counts: dict[str, str | int]) -> str:
         </div>
 
         <div>
-          <div class="footer-col-title">Procurement &amp; Company</div>
+          <div class="footer-col-title">Source &amp; Data (GPL-3.0)</div>
           <ul class="footer-links">
-            <li><a href="https://buy.nuclide-research.com/" target="_blank" rel="noopener noreferrer">License &amp; Store</a></li>
-            <li><button type="button" data-open-credits="true">Team &amp; All-Hands Credits</button></li>
+            <li><a href="{DL_BASE}/nuclide-presentation-team-source.tar.gz">Presentation Team Source</a></li>
+            <li><a href="{DL_BASE}/omr-research-data.tar.gz">OMR Research Data (001-051)</a></li>
+{gh_item}            <li><button type="button" data-open-credits="true">Team &amp; All-Hands Credits</button></li>
           </ul>
         </div>
       </div>
@@ -2574,7 +2737,7 @@ def _render_modals(counts: dict[str, str | int]) -> str:
         <div class="credit-item">
           <div class="credit-name">Nuclide CMO, GTM Scout &amp; 9-Sister Honeycomb Council</div>
           <div class="credit-role">CMO Copy Audit &amp; Constitutional Governance (Zoe, Mono, Lumen, Tosi, Gemma, Sage)</div>
-          <p class="credit-note">Verified 100/100 CMO &amp; Swellmark clean copy, buyer paths to buy.nuclide-research.com, and all 7 constitutional invariants.</p>
+          <p class="credit-note">Verified 100/100 CMO &amp; Swellmark clean copy, GNU GPL v3.0 direct source &amp; data paths, and all 7 constitutional invariants.</p>
         </div>
       </div>
     </div>
@@ -2635,16 +2798,17 @@ def render_gem47_body(
     h_sec = "h1" if initial_tab == "security" else "h2"
     h_res = "h1" if initial_tab == "research" else "h2"
 
+    allow_github_anchors = slug != "research"
     parts = [
         _render_header(),
         f'\n  <main id="main" class="page-shell page-{_esc(slug)}" data-nuclide-build="v52-editorial" data-surface="gemma-dark">\n',
         _render_home_tab(up, h_home, counts),
         _render_appliances_tab(up, h_appl),
-        _render_studio_tab(up, h_studio),
+        _render_studio_tab(up, h_studio, allow_github_anchors=allow_github_anchors),
         _render_security_tab(up, h_sec),
         _render_research_tab(up, h_res, entries, counterexamples, models, counts),
         "\n  </main>\n",
-        _render_footer(counts),
+        _render_footer(counts, allow_github_anchors=allow_github_anchors),
         _render_modals(counts),
     ]
     out = "\n".join(parts)
