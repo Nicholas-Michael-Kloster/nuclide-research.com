@@ -1,10 +1,10 @@
 {
   "contract": "nuclide-site-integrity/v1",
   "site_name": "nuclide-research.com",
-  "generated_at": "2026-12-30T04:43:05Z",
+  "generated_at": "2026-12-30T05:14:22Z",
   "hash_algorithm": "SHA-384",
   "file_count": 115,
-  "merkle_root_sha384": "6c97ccc858c9b72b061f3c7c56b5d0c85ba20453bd09c106c04c9977f67932d764527dae25c33e7f8ec4f41880d70208",
+  "merkle_root_sha384": "c95ce1356af15710438b1a89a8cf453528dcfeeb962be180744fd408b330594e11e7fb62640122e6247637b54cb5538f",
   "security_audit": {
     "external_cdn_refs": [],
     "inline_event_handlers": [],
@@ -765,10 +765,10 @@
     },
     {
       "path": "tools/build_research_site.py",
-      "size_bytes": 446509,
-      "sha256": "45d89153522921896fc2df64b5839336ddee1b8036dd9798df7edf91a9e61bba",
-      "sha384": "ececf7b509df3932a2bd9916ca9a08184492e56701af8859b30bfc5696f79e096cfad3ca91b32329fe8ba840b432b415",
-      "sri": "sha384-7Oz3tQnfOTKivZkWypoIGESS5WcBr4hZswv8Vpb3ngls+tPKkbMjKf6LqEC0MrQV"
+      "size_bytes": 447380,
+      "sha256": "c34ec25c910247a00dee3c171020ff5286935a2cfc2f94bc6a13d973a553506e",
+      "sha384": "535fcc9331bf48f6e5738708e5a6e519f96036dbd02613cee5c900d7120f701f9c9e77ab7642a4547d5e38a2dc46ba48",
+      "sri": "sha384-U1/MkzG/SPblc4cI5ablGflgNtvQJhPO5ckA1xIPcB+cnnerdkKkVH1eOKLcRrpI"
     },
     {
       "path": "tools/extract_gem_assets.py",
