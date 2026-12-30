@@ -236,7 +236,7 @@
               <div class="stage-media-lock ratio-facility">
                 <img id="hero-facility-img" class="gem-artifact-img stage-img" src="../assets/screenshots/gem-facility-home.webp" alt="GEM v2.9.2 unbranded editable canvas home showing Inspect, Operate, and Secure zones with Terminal, GEM Rome OS, Zoe Creative Intelligence, and Lume on the Quick Dock" width="1600" height="960" data-zoomable="true" data-zoom-title="GEM v2.9.2 · Editable Canvas · Inspect · Operate · Secure" loading="lazy">
               </div>
-              <figcaption class="gem-figcaption"><span id="hero-facility-caption">Figure 1 &middot; GEM v2.9.2 hardened desktop OS uniting 96 apps, signed Software Updater, 36 brand logos, and Model Safety auto-vetting.</span><span>Click to zoom</span></figcaption>
+              <figcaption class="gem-figcaption"><span id="hero-facility-caption">Figure 1 &middot; GEM v2.9.2 hardened desktop OS uniting 96 apps, Create Models (Fusion + F16 LoRA), 11-tool MCP, 4-pillar CAC security, and signed Software Updater.</span><span>Click to zoom</span></figcaption>
             </figure>
 
             <div class="scale-callout-row">
@@ -280,10 +280,10 @@
               <div>
                 <span class="pill-badge blue">GEM v2.9.2 &middot; Linux &middot; macOS &middot; Windows</span>
                 <h3 class="card-title mt-12">GEM Desktop &amp; CLI</h3>
-                <p class="card-body mt-12">96 apps, Ubuntu-style Software Updater with rollback, 36 brand logos, Hugging Face and GitHub vaults, auto Model Safety vetting, SHA-384 App Center, Create Models, and Lab Partners.</p>
+                <p class="card-body mt-12">96 apps, Create Models (Isotope Fusion + Mixed-F16 LoRA), Lab Partners, 11-tool MCP server, Qt6 parity, 4-pillar CAC/Air-Gap security, 41-topic Help, and signed Software Updater.</p>
               </div>
               <div class="flex-row">
-                <a class="btn btn-primary" href="https://www.nuclide-research.com/downloads/llm_research_dashboard-source.tar.gz">Download GEM v2.9.2 (7.9 MB)</a>
+                <a class="btn btn-primary" href="https://www.nuclide-research.com/downloads/llm_research_dashboard-source.tar.gz">Download GEM v2.9.2 (8.9 MB)</a>
                 <a class="text-link" href="https://www.nuclide-research.com/downloads/SHA384SUMS.downloads.txt">SHA-384 -&gt;</a>
               </div>
             </article>
@@ -436,7 +436,7 @@ gem-dashboard gui</pre>
             <article class="card accent-black">
               <span class="pill-badge">16 GB Laptop &middot; Zero Swap</span>
               <h3 class="card-title">12 Local Models &amp; Lab Partners</h3>
-              <p class="card-body">Fuse custom models via 5-stage Isotope Fusion in under 250 MB RAM, pair cross-family Lab Partners, and run 12 models with zero swap.</p>
+              <p class="card-body">Fuse models or run Mixed-F16 LoRA (0.9998 retention), pair cross-family self-play Lab Partners, connect 11 MCP tools, and run 12 local models with zero swap.</p>
               <div class="card-foot">
                 <span class="mono">85.8% Shared KV</span>
                 <button type="button" class="text-link" data-jump-tab="studio">Model Rack -&gt;</button>
@@ -625,9 +625,19 @@ gem-dashboard gui</pre>
                       <td class="mono-cell">41/41 spaces &middot; 617 math items &middot; 30/30 pytest</td>
                     </tr>
                     <tr>
+                      <td class="mono-cell">Create Models, MCP &amp; K_band</td>
+                      <td>Unified Models -&gt; Create Models studio combining 5-stage Isotope Fusion (fail-closed disk guard, alternate weights pools, portable llama-quantize discovery, Stage 3 task editor, normalized weight sliders summing to 100%, .cgem.json recipe export/import, sanitized dry-run HF publish), Mixed-F16 LoRA Studio (live Counterexample F14 cosine retention 0.066 -&gt; 0.9998, SHA-384 60ce371e), pure-Python JSON-RPC 2.0 stdio GEM MCP server with 11 advisory tools (gem-dashboard mcp serve), cross-platform Qt6 parity (PySide6/PyQt6 on Linux, macOS, and Windows), Capped-Tsallis K_band bandpass sampler (POST /v1/bandpass/sample: 0.8400 mean K_band vs 0.5225 top-p and 0.5531 min-p, 0.00% tail leak, cliche p1 capped at 0.25, ABSTAIN_AND_WIDEN guard), and zero-label cross-family gamma_ID=0 self-play with external AST/rubric verification.</td>
+                      <td class="mono-cell">11 MCP tools &middot; F14 0.9998 &middot; K_band 0.8400</td>
+                    </tr>
+                    <tr>
+                      <td class="mono-cell">4-Pillar CAC &amp; Air-Gap Suite</td>
+                      <td>Offline local workstation defense suite (70/70 pytest, Ablation FORGE 0 findings / 0 sinks, 0 known vulnerabilities on cryptography 51.0.1, 151 GPL Digital Research icons): .nuclide.seal v1 AES-256-GCM + PBKDF2-HMAC-SHA-384 (600,000 iter) + CAC Slot 9D RSA-OAEP vault with RAM zeroization, 1-click Air-Gap loopback firewall + opaque lock shield, offline DoD/CERN CRL manager + 20s clipboard auto-wipe + 0700/0600 FS enforcer, and live 12-control NIST SP 800-53 / DISA ASD STIG / CISA SSDF self-audit + CycloneDX 1.5 SBOM (local advisory utility only: dod_endorsed=False, authority_to_operate=False, fips_140_cmvp_certified=False).</td>
+                      <td class="mono-cell">12 controls &middot; 70/70 pytest &middot; 0 vulns</td>
+                    </tr>
+                    <tr>
                       <td class="mono-cell">GEM Desktop Guide (Help)</td>
-                      <td>Native Ubuntu Desktop Guide style local documentation viewer (com.nuclide.gem.help, gem-help CLI, and GEM OS Shell Page 2 app) with 2x2 quick-start cards, 5x2 category hub, collapsible Two-Panel Guide Tree, sub-millisecond embedded SQLite FTS5 weighted BM25 search with zero-results recovery, live GEM_APP_CATALOG &amp; starter-kit sync, F1 context routing across all 43 GEM apps, Cairo circular blue ? icon across 5 icon packs, and 0-token link/hygiene corpus audit (gem-help --audit).</td>
-                      <td class="mono-cell">34/34 pytest &middot; 0.8 ms FTS5 &middot; 0 broken links</td>
+                      <td>Native Ubuntu Desktop Guide style local documentation viewer (com.nuclide.gem.help, gem-help CLI, and GEM OS Shell Page 2 app) covering 41 local FTS5 topics across 10 categories (including Military, CAC &amp; Runtime Safety and Models, Fusion &amp; MCP), responsive narrow-pane layout with 1-click sidebar toggle, horizontally scrollable ASCII diagrams, sub-millisecond SQLite FTS5 BM25 search, live GEM_APP_CATALOG sync, F1 context routing across 101 mapped apps, and 0-token link/hygiene audit (gem-help --audit).</td>
+                      <td class="mono-cell">41 topics &middot; 101 F1 apps &middot; 0 broken links</td>
                     </tr>
                   </tbody>
                 </table>
@@ -1562,7 +1572,7 @@ gem-dashboard doctor &amp;&amp; gem-dashboard gui</pre>
               <h3 class="card-title">Full Software, OS &amp; RTL Source</h3>
               <p class="card-body">All formerly gated GEM features, GEM Core-47 AI OS &amp; RV64I Silicon RTL, Nuclide Workbench, and signed .gempack LoRA packs unlocked with zero license key.</p>
               <div class="flex-row mt-12">
-                <a class="btn btn-secondary btn-sm" href="https://www.nuclide-research.com/downloads/llm_research_dashboard-source.tar.gz">GEM v2.9.2 (7.9 MB)</a>
+                <a class="btn btn-secondary btn-sm" href="https://www.nuclide-research.com/downloads/llm_research_dashboard-source.tar.gz">GEM v2.9.2 (8.9 MB)</a>
                 <a class="text-link" href="https://www.nuclide-research.com/downloads/nuclide-gem-core47-ai-source.tar.gz">Core-47 OS Source (.tar.gz) -&gt;</a>
                 <a class="text-link" href="https://www.nuclide-research.com/downloads/nuclide-workbench-1.1.0-offline.tar.gz">Workbench Bundle (.tar.gz) -&gt;</a>
               </div>
@@ -1578,6 +1588,80 @@ gem-dashboard doctor &amp;&amp; gem-dashboard gui</pre>
               </div>
             </article>
           </div>
+
+          <details class="drawer mt-24" id="studio-create-mcp">
+            <summary>
+              <span>Create Models (Isotope Fusion + Mixed-F16 LoRA), 11-Tool MCP Server, Qt6 Parity, K_band Bandpass Sampler &amp; 41-Topic Help</span>
+              <span class="pill-badge blue">6 Verified Capabilities &middot; Cross-Platform</span>
+            </summary>
+            <div class="drawer-body">
+              <p class="reg-compact-desc">
+                GEM unites local model creation, cross-platform Qt6 desktop parity, native JSON-RPC 2.0 MCP tooling, Capped-Tsallis bandpass sampling, cross-family self-play, and a 41-topic offline Desktop Guide directly inside one GNU GPL v3.0 workstation.
+              </p>
+
+              <div class="table-wrap mt-12">
+                <table class="data-table" aria-label="GEM Create Models, MCP server, Qt6 parity, bandpass sampler, and Help capabilities">
+                  <thead>
+                    <tr>
+                      <th>Capability</th>
+                      <th>Engineering Mechanism</th>
+                      <th>Verified Proof</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    <tr>
+                      <td><strong>1. Disk Guard &amp; Portable Quantizer</strong></td>
+                      <td>Fail-closed disk budget check before streaming merge, alternate multi-volume weights storage pools (gem-dashboard fuse set-pool), and portable llama-quantize lookup across Linux, macOS, and Windows.</td>
+                      <td class="mono-cell">gem-dashboard fuse env</td>
+                    </tr>
+                    <tr>
+                      <td><strong>2. Mixed-F16 LoRA Studio</strong></td>
+                      <td>2-way engine switcher inside Models -&gt; Create Models pairing Q4_0+F16 / Q8_0+F16 GGUF patching with live Counterexample F14 verification and standalone F16 kernel fallback.</td>
+                      <td class="mono-cell">cos 0.066 -&gt; 0.9998 (F14)</td>
+                    </tr>
+                    <tr>
+                      <td><strong>3. Native 11-Tool GEM MCP Server</strong></td>
+                      <td>Pure-Python JSON-RPC 2.0 stdio server (auto-detecting newline and Content-Length framing with recursive secret redaction) exposing 11 read/advisory GEM tools to Claude Code, Codex, and Antigravity.</td>
+                      <td class="mono-cell">11 stdio MCP tools</td>
+                    </tr>
+                    <tr>
+                      <td><strong>4. Stage 3 Sliders, .cgem.json &amp; HF Publish</strong></td>
+                      <td>Custom Audition/Held-Out task editor, live normalized weight sliders (SUM 100.0%), sanitized .cgem.json recipe import/export, and fail-closed dry-run Hugging Face card publisher.</td>
+                      <td class="mono-cell">31/31 tests PASS</td>
+                    </tr>
+                    <tr>
+                      <td><strong>5. Cross-Platform Qt6 Parity</strong></td>
+                      <td>Native PySide6/PyQt6 Models switcher (Catalog | Create Models | Lab Partners) and Security tab (Layer-1 Vet, F14 proof, fuse env, 1-click MCP JSON config) for macOS, Windows, and Linux.</td>
+                      <td class="mono-cell">29/29 headless Qt6 PASS</td>
+                    </tr>
+                    <tr>
+                      <td><strong>6. K_band Bandpass Sampler &amp; Self-Play</strong></td>
+                      <td>Live Capped-Tsallis bandpass decoding (POST /v1/bandpass/sample on :8790) capping cliche p1 at 0.25 with ABSTAIN_AND_WIDEN on flat noise, plus zero-label cross-family gamma_ID=0 self-play verified by external AST and rubric gates.</td>
+                      <td class="mono-cell">K_band 0.8400 &middot; 0.00% leak</td>
+                    </tr>
+                    <tr>
+                      <td><strong>7. GEM Desktop Guide (Help)</strong></td>
+                      <td>Responsive narrow-pane local guide with 1-click sidebar toggle, horizontally scrollable ASCII diagrams, sub-millisecond SQLite FTS5 search, 101 F1-mapped apps, and dedicated Military/CAC and Fusion chapters.</td>
+                      <td class="mono-cell">41 topics &middot; 0 broken links</td>
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
+
+              <div class="code-panel mt-12">
+                <div class="code-bar">
+                  <span class="code-label">Reproducible Local CLI &middot; Create Models, MCP Server, K_band Sampler &amp; Help Audit</span>
+                  <button type="button" class="copy-btn" data-copy-target="studio-gaps-cli">Copy CLI</button>
+                </div>
+                <pre class="code-pre" id="studio-gaps-cli">gem-dashboard fuse env --json
+gem-dashboard lora f14-proof --json
+gem-dashboard mcp print-config
+gem-dashboard bandpass bench --json
+gem-dashboard partners self-play --help
+gem-help --audit</pre>
+              </div>
+            </div>
+          </details>
         </div>
       </section>
     </div>
@@ -1589,7 +1673,7 @@ gem-dashboard doctor &amp;&amp; gem-dashboard gui</pre>
           <div>
             <span class="eyebrow eyebrow-pink">Supply-Chain Security &amp; Quantization Audits</span>
             <h2 class="sub-hero-title">Catch unknown backdoors and silent 2-bit cliffs before deployment</h2>
-            <p class="sub-hero-lead">Scan GGUF and pickle files at 0 tokens, detect unknown secret-passphrase backdoors live at 1.0000 AUROC, catch 94.7% of quantization cliffs base-free, and ship SHA-384 PDF + SARIF 2.1.0 audits.</p>
+            <p class="sub-hero-lead">Scan GGUF weights at 0 tokens, catch unknown backdoors at 1.0000 AUROC and 94.7% of 2-bit cliffs, and harden local workstations with 4-pillar CAC/PIV, Air-Gap, and 12-control NIST 800-53 / DISA STIG audits.</p>
             <div class="flex-row mt-24">
               <a class="btn btn-pink" href="https://www.nuclide-research.com/downloads/sample-audit-report.pdf" target="_blank" rel="noopener noreferrer">Download Sample Audit PDF</a>
               <a class="btn btn-secondary" href="https://www.nuclide-research.com/downloads/sample-audit-findings.sarif.json" target="_blank" rel="noopener noreferrer">SARIF 2.1.0 JSON</a>
@@ -2060,7 +2144,7 @@ gem-dashboard security airgap on</pre>
               <div class="card-media art-plate"><img src="../assets/art/story-freeform-constellation.webp" alt="Cross-family constellation graph illustrating Karcher SLERP isotope fusion" width="640" height="400" data-zoomable="true" data-zoom-title="Physical Proof · Cross-Family Karcher SLERP Isotope Fusion" loading="lazy"></div>
               <span class="pill-badge">Zero-Gradient SLERP · Claire v1 + 8 Brains</span>
               <h3 class="card-title">Cross-Family Isotope Fusion (&lt;250 MB)</h3>
-              <p class="card-body">Streaming Karcher SLERP fuses 9 local brains with 0 NaNs; now built into GEM's Models tab as a 5-stage Create Models &amp; Lab Partners wizard.</p>
+              <p class="card-body">Streaming Karcher SLERP fuses 9 local brains with 0 NaNs; built into GEM's Models tab with Mixed-F16 LoRA (0.9998), .cgem.json recipes, K_band sampling (0.8400), and cross-family self-play.</p>
             </article>
 
             <article class="card card-interactive accent-pink">
@@ -2630,7 +2714,7 @@ gem-dashboard security airgap on</pre>
               <h3 class="card-title">Modern Nuclide GEM &amp; Core-47 OS</h3>
               <p class="card-body">36 native apps, C99 VDI 3.1 + AES window manager, Balma &amp; Fitler geometry modules, FSMGDOS/NVDI GPU shaders, and 47.8 KB Core-47 kernel.</p>
               <div class="flex-row mt-12">
-                <a class="btn btn-secondary btn-sm" href="https://www.nuclide-research.com/downloads/llm_research_dashboard-source.tar.gz">Modern GEM v2.9.2 (7.9 MB)</a>
+                <a class="btn btn-secondary btn-sm" href="https://www.nuclide-research.com/downloads/llm_research_dashboard-source.tar.gz">Modern GEM v2.9.2 (8.9 MB)</a>
                 <a class="text-link" href="https://www.nuclide-research.com/downloads/nuclide-gem-core47-ai-source.tar.gz">Core-47 (2.3 MB) -&gt;</a>
               </div>
             </article>
