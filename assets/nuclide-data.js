@@ -359,6 +359,15 @@
       metric: "SSM 76% -> Active/Rand 68% (1:5, H39.1 FALSIFIED) vs Dense 96% | Split-Brain Shock dPhi4=+0.1315 (p=0.0001) | kappa_wall=0.582x @ rho=9.8% | F42b Mid-Integer Guillotine 10/38 vs 1/38 (Fisher p=0.0067)",
       summary: "Pre-registered Entry 039 (SHA-384 4aa116b6..., SEED = 20261239, Theorems 77-79 zero residual = 79 cumulative OMR proofs, Check 17/17). Across 200 multi-sentence GSM8K trajectories, fixed k=3 cross-species splicing cut wall-clock 41.8% vs Dense (kappa_wall=0.582x) yet dropped SSM accuracy 76%->68% (1:5, tying Random 6:6), proving Split-Brain Continuation Shock (+0.1315 Phi_4, p=0.0001), 88.2% lexical-prose hijacking (F42d), and the F42b Mid-Integer Guillotine (10/38 vs 1/38 broken, Fisher p=0.0067).",
       url: OMR_BASE + "evidence/entry039_chimera_splicing_report_v1.json"
+    },
+    {
+      id: "040",
+      title: "Lexeme-Complete & Clause-Gated Chimera Splicing: Granite-4 SSM & Nemotron-3-Nano SSM (175 GSM8K Runs, Theorems 80-82, F43a-c)",
+      date: "Dec 30, 2026",
+      group: "benchmarks",
+      metric: "Granite A2 clause-gated 68%->78% (39/50, 6:1 vs naive, 2:1 vs solo SSM) @ 0.564x Dense wall-clock | A1 shock -62.7% (p=0.0010) | H40.1/H40.4 falsified (Nemotron 1-digit BPE 24/25) | F43a-c",
+      summary: "Pre-registered Entry 040 (SHA-384 5c58a856..., file e67419ae..., SEED = 20261240, Theorems 80-82 zero residual = 82 cumulative OMR proofs, 175 GSM8K trajectories across Granite-4 SSM & NVIDIA Nemotron-3-Nano SSM). Track A Granite A2 clause-gated splicing lifted accuracy 68%->78% (39/50, 6:1 vs naive, 2:1 vs solo SSM 76%) at 0.564x Dense wall-clock (9.96s vs 17.65s); A1 cut re-entry shock -62.7% (p=0.0010). Honestly logged H40.1/H40.4 falsifications including Nemotron 1-digit tokenizer converse confirmation (24/25 naive, 0 breakages) and F43a-c.",
+      url: OMR_BASE + "evidence/entry040_lexeme_complete_chimera_report_v1.json"
     }
   ];
 
@@ -698,6 +707,14 @@
       title: "Split-Brain Token Rejection, Cross-Tokenizer Mid-Integer Guillotine & Lexical-Prose Gate Hijacking",
       failure: "Mid-sentence fixed k=3 splicing from 96% Dense (ministral-3:8b, 1-digit Tekken BPE) into 76% Hybrid Mamba-2 SSM (granite-4.0-h-micro, multi-digit BPE) dropped accuracy to 68% (1:5 vs SSM, F42a), spiked re-entry shock +0.1315 Phi_4 / +0.566b (p=0.0001), fired 88.2% on lexical prose (F42d), and sliced multi-digit integers mid-number causing 10/38 (26.3%) vs 1/38 (2.6%) collateral breakages (Fisher p=0.0067, F42b).",
       resolution: "Replace fixed token budgets with lexeme-complete delimiter alignment (extending donor spans past trailing digits) and restrict mid-sentence handoffs to numeric/operator pivots rather than stylistic prose forks."
+    },
+    {
+      id: "F43",
+      entry: "040",
+      category: "routing",
+      title: "Clean-Seam Plan-Switch Divergence, Sharp Host Error Miss & Clause-Horizon Latency Tail (F43a-c)",
+      failure: "Across 175 GSM8K trajectories, lexeme-complete A1 cut re-entry shock -62.7% (p=0.0010) yet still suffered clean-seam plan-switch breakages (GSM8K-012, F43a); Granite committed sharply on 10 unrescued arithmetic errors including GSM8K-029 with 0 splices (F43b); extended k_max=18 clauses slowed 2/50 items past Dense despite 0.564x mean latency (F43c); and Nemotron's 1-digit tokenizer falsified H40.4 (24/25 naive, 0 breakages).",
+      resolution: "Match tokenizer numeric granularity before cross-species splicing, pair host sharpness with cross-family VPIN verification to catch overconfident arithmetic errors, and cap per-clause donor horizons to bound tail latency."
     }
   ];
 

@@ -23,7 +23,7 @@ import re
 from typing import Sequence
 
 PAPER_COUNT = 48
-SYMPY_PROOF_COUNT = 79
+SYMPY_PROOF_COUNT = 82
 
 
 def _esc(s: str) -> str:
@@ -630,6 +630,11 @@ def _render_home_tab(up: str, h_tag: str, counts: dict[str, str | int]) -> str:
                       <td class="mono-cell">C99 GEM VDI 3.1 Engine</td>
                       <td>Zero-libc freestanding vdi(vdipb) core (10 GDPs, VDI 5 Beziers, bitmap fonts, FB/Mono/.GEM/SVG drivers) + GTK3 Studio.</td>
                       <td class="mono-cell">78.8 KB .text &middot; 0 libc syms &middot; 4/4 bit-exact replay</td>
+                    </tr>
+                    <tr>
+                      <td class="mono-cell">Native CERN HCI (:8774)</td>
+                      <td>Pure-GTK3/PyCairo 8-layer detector &amp; FLINT 24-link operator console (4 data modes: Live GEM Traces, Entry 040 Chimera, read-only ATLAS ITk ABCNx*/.pcap, physics-corrected Larmor HELIOS twin with 0 unconverted neutral-photon tracker hits, .PTS export).</td>
+                      <td class="mono-cell">79/79 tests &middot; CI green &middot; 0 photon tracker hits</td>
                     </tr>
                   </tbody>
                 </table>
@@ -1560,6 +1565,53 @@ def _render_security_tab(up: str, h_tag: str) -> str:
 }}</pre>
             </div>
           </div>
+
+          <details class="drawer mt-24" id="sec-companion-suite">
+            <summary>
+              <span>Companion Security Suite &amp; Operational Metacognition Proxy HUD (atau-proxy &middot; spectral &middot; VisorBishop &middot; VisorGraph &middot; visorbait)</span>
+              <span class="pill-badge ok">41/41 Tests &middot; CI Green</span>
+            </summary>
+            <div class="drawer-body">
+              <div class="table-wrap">
+                <table class="data-table" aria-label="Companion proxy HUD and security suite verified specifications">
+                  <thead>
+                    <tr>
+                      <th>Tool</th>
+                      <th>Role &amp; Architecture</th>
+                      <th>Verified Status</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    <tr>
+                      <td class="mono-cell">atau-proxy</td>
+                      <td>Zero-CDN 3-pane AMOLED Operational Metacognition proxy HUD (/hud) with top-K exact tail-mass bounds, Compare diff, and Probe replay.</td>
+                      <td class="mono-cell">11/11 tests &middot; CI green</td>
+                    </tr>
+                    <tr>
+                      <td class="mono-cell">spectral</td>
+                      <td>Deterministic offline Rust AI/LLM scanner across source trees, .env files, logs, and git history using 206 bundled YAML signatures.</td>
+                      <td class="mono-cell">206 YAML sigs &middot; 33 files</td>
+                    </tr>
+                    <tr>
+                      <td class="mono-cell">VisorBishop</td>
+                      <td>Read-only Go fingerprinter for AI observability and ML lifecycle platforms (20 probers, 5-state auth contract, 27-port IP-direct shadow sweep).</td>
+                      <td class="mono-cell">20 probers &middot; 27-port sweep</td>
+                    </tr>
+                    <tr>
+                      <td class="mono-cell">VisorGraph</td>
+                      <td>Bounded fixed-point Go cert-pivot and topology recon engine with atomic node deduplication, hard probe budgets, and JSONL streaming.</td>
+                      <td class="mono-cell">Fixed-point &middot; JSONL stream</td>
+                    </tr>
+                    <tr>
+                      <td class="mono-cell">visorbait</td>
+                      <td>Deterministic Go honeypot fleet classifier with embedded fleets.json signatures filtering bait payloads before finding ledgers.</td>
+                      <td class="mono-cell">30/30 suite tests PASS</td>
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
+            </div>
+          </details>
         </div>
       </section>
     </div>"""
@@ -1580,7 +1632,7 @@ def _render_research_archive_drawers(
 
     sha_summary = (
         '<p class="reg-compact-desc mt-12">'
-        f"Model Research Registry &amp; SHA-384 Verified Index (Entries 001-{last_entry}, F1-{last_ce}): "
+        f"Model Research Registry &amp; SHA-384 Verified Index (Entries 001-{last_entry}, F1-{last_ce}c; extending Entries 001-039 F1-F42): "
         "Entry 023-024 VPIN 0.9688 AUROC &amp; Mamba-2 SSM 123/200; "
         "Entry 025 Track A Audio VPIN 0.9588 AUROC (1.0000 dead-mic) &amp; Track B Non-Clinical Vision VPIN 0.7809 AUROC "
         "(medgemma2 91.5% vs PubMedCLIP 9.0% blank noise, SHA-384 2a6dd962); "
@@ -1592,7 +1644,8 @@ def _render_research_archive_drawers(
         "Entry 034 Gemini 4 Quartet (11acdec9), Entry 035 Canonical VPIN (9709e53f), "
         "Entry 036 HF Safety Attestation (4ae493c7), Entry 037 PTQ Cliffs (cd9719cf), "
         "Entry 038 F40 Mitigation &amp; Bounded Memory (99fe7b54), "
-        "Entry 039 Mid-Sentence Chimera Splicing (4aa116b6)."
+        "Entry 039 Mid-Sentence Chimera Splicing (4aa116b6), "
+        "Entry 040 Lexeme-Complete &amp; Clause-Gated Chimera Splicing (5c58a856 / e67419ae; 82 SymPy proofs, F43a-c)."
         "</p>"
     )
 
@@ -1808,9 +1861,9 @@ def _render_research_tab(
 
             <article class="card card-interactive accent-black">
               <div class="card-media art-plate"><img src="{up}assets/art/story-freeform-constellation.webp" alt="Cross-family constellation graph illustrating Karcher SLERP isotope fusion" {_wh("story-freeform-constellation.webp")} data-zoomable="true" data-zoom-title="Physical Proof · Cross-Family Karcher SLERP Isotope Fusion"></div>
-              <span class="pill-badge">Zero-Gradient SLERP · 4 Families</span>
+              <span class="pill-badge">Zero-Gradient SLERP · Claire v1 + 8 Brains</span>
               <h3 class="card-title">Cross-Family Isotope Fusion (&lt;250 MB)</h3>
-              <p class="card-body">Streaming Karcher SLERP fuses 8 local brains with 0 NaNs, lifting essayist to 12/12, lauren +30.7, and muse +29.0.</p>
+              <p class="card-body">Streaming Karcher SLERP fuses Claire v1 (K=5, 426 tensors, cos=0.99996, 2.52 GiB Q4_K_M+BF16, 97.0/100, Phi_4=0.8206) plus 8 local brains with 0 NaNs.</p>
             </article>
 
             <article class="card card-interactive accent-pink">
@@ -1873,7 +1926,7 @@ def _render_research_tab(
             <input id="research-search" class="search-input" type="search" placeholder="Search NOAA, TI, GEM-Zero, SLERP, LoRA...">
           </div>
 
-          <p class="card-tagline" id="research-count">Showing 13 of 13 verified benchmark studies &amp; model families</p>
+          <p class="card-tagline" id="research-count">Showing 15 of 15 verified benchmark studies &amp; model families</p>
 
           <div class="table-wrap mt-12">
             <table class="data-table">
@@ -1886,11 +1939,23 @@ def _render_research_tab(
                 </tr>
               </thead>
               <tbody>
+                <tr data-res-row="true" data-res-cat="science fusion">
+                  <td><strong>Lexeme-Complete &amp; Clause-Gated Chimera Splicing (Entry 040)</strong></td>
+                  <td><span class="pill-badge blue">SSM + Dense</span></td>
+                  <td class="table-num">Granite A2 68%-&gt;78% (39/50, 6:1) · 0.564x wall · -62.7% shock</td>
+                  <td>175 GSM8K runs · 82 proofs · H40.1/H40.4 &amp; Nemotron 24/25 logged</td>
+                </tr>
                 <tr data-res-row="true" data-res-cat="security science">
                   <td><strong>Five-Pillar Frontier Systems Suite (GEM-Zero · DRI-Bench · SyncGEM · HexNet-DRI · GEM-Proof)</strong></td>
                   <td><span class="pill-badge ok">5-Pillar Suite</span></td>
                   <td class="table-num">44/44 PASS · 100% bench-all · 0.0% ASR · 357/357 RE</td>
                   <td>10.19x token cut · 3.40 ms EVB tick · D_K=0.4185 · +1 NDC tamper caught</td>
+                </tr>
+                <tr data-res-row="true" data-res-cat="security science">
+                  <td><strong>Native CERN HCI (:8774), atau-proxy HUD &amp; Security Suite</strong></td>
+                  <td><span class="pill-badge pink">Systems &amp; Sec</span></td>
+                  <td class="table-num">79/79 CERN HCI · 11/11 atau-proxy · 30/30 security suite</td>
+                  <td>8-layer FLINT 24-link · 0 photon hits · spectral/VisorBishop/VisorGraph/visorbait</td>
                 </tr>
                 <tr data-res-row="true" data-res-cat="ptq">
                   <td><strong>PTQ Cliff Mitigation &amp; Pareto Gate</strong></td>
@@ -1947,10 +2012,10 @@ def _render_research_tab(
                   <td>4 CPU LoRA runs (0.5B-1.5B) · CMO n=10: 20%-&gt;80% (p=0.0703)</td>
                 </tr>
                 <tr data-res-row="true" data-res-cat="fusion">
-                  <td><strong>Cross-Family Isotope Fusion (Karcher SLERP)</strong></td>
-                  <td><span class="pill-badge pink">4 Vendor Families</span></td>
-                  <td class="table-num">0 NaN / 0 Inf · RMS 1.0001-1.0253</td>
-                  <td>8 local brains (Qwen3.5, Gemma 3, Gemma 2, Llama 3.2) · stats 4/4</td>
+                  <td><strong>Cross-Family Isotope Fusion (Claire v1 + Karcher SLERP)</strong></td>
+                  <td><span class="pill-badge pink">K=5 · 4 Families</span></td>
+                  <td class="table-num">Claire v1 97.0/100 (5/6, cos=0.99996, Phi_4=0.8206) · 0 NaN</td>
+                  <td>Claire K=5 (426 tensors, 2.52 GiB Q4_K_M+BF16) + 8 local brains</td>
                 </tr>
                 <tr data-res-row="true" data-res-cat="ptq fusion">
                   <td><strong>GBNF Grammar + LoRA Overconfidence Control</strong></td>
@@ -1972,11 +2037,11 @@ def _render_research_tab(
 
 {archive_band}
 
-      <!-- Band 5: Honest Counterexample Ledger (F1-F42) -->
+      <!-- Band 5: Honest Counterexample Ledger (F1-F43c) -->
       <section class="section-band" data-reveal="true">
         <div class="rail">
           <div class="section-head">
-            <span class="eyebrow eyebrow-pink">Willing to Lose · Honest Failure Ledger (F1-{last_ce})</span>
+            <span class="eyebrow eyebrow-pink">Willing to Lose · Honest Failure Ledger (F1-{last_ce}c)</span>
             <h2 class="section-title">We publish what breaks alongside what works</h2>
             <p class="section-desc">Every study pre-registers negative controls and logs counterexamples openly rather than hiding edge-case limits.</p>
           </div>
@@ -1993,9 +2058,9 @@ def _render_research_tab(
               <p class="card-body">Logged 0/4 Holm on single-band sharpness ablation (Entry 031) and documented CPU re-prefill latency trade-offs on mid-thought preemption openly.</p>
             </article>
             <article class="card">
-              <span class="pill-badge warn">F40-F42 · PTQ &amp; Splicing Traps</span>
-              <h3 class="card-title">2-Bit Cliffs &amp; Split-Brain Shock</h3>
-              <p class="card-body">Cut 2-bit collapsed-refuser false passes 3 to 0 via Pareto gating, and falsified naive mid-sentence SSM/Dense splicing (Entry 039, F42a-d).</p>
+              <span class="pill-badge warn">F40-F43 · PTQ &amp; Chimera Limits</span>
+              <h3 class="card-title">2-Bit Cliffs &amp; Splicing Limits</h3>
+              <p class="card-body">Pareto gating cut 2-bit false passes 3 to 0; clause-gated splicing hit 78% at 0.564x Dense time while logging H40.1/H40.4 falsifications and F43a-c.</p>
             </article>
           </div>
 
@@ -2190,8 +2255,8 @@ def render_gem47_body(
         "models": len(models),
         "entries": len(entries),
         "ces": len(counterexamples),
-        "last_entry": entries[-1][0] if entries else "039",
-        "last_ce": counterexamples[-1][0] if counterexamples else "F42",
+        "last_entry": entries[-1][0] if entries else "040",
+        "last_ce": counterexamples[-1][0] if counterexamples else "F43",
     }
 
     h_home = "h1" if initial_tab == "home" else "h2"
