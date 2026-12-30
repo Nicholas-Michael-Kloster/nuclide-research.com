@@ -1,10 +1,10 @@
 {
   "contract": "nuclide-site-integrity/v1",
   "site_name": "nuclide-research.com",
-  "generated_at": "2026-12-30T19:51:01Z",
+  "generated_at": "2026-12-30T19:55:22Z",
   "hash_algorithm": "SHA-384",
   "file_count": 120,
-  "merkle_root_sha384": "8c2b094f3e5aeb4593f53bf60daf1c9cd968cc8335e47425239d89792a80e1546970e3f6e13187e2d9a1aaa436d2c537",
+  "merkle_root_sha384": "002ee8e33cfffff1ab37704b1a91284b70243ec9185bd3a463a2bd50904a142d731b8bb60aca529d548c6882d9905b12",
   "security_audit": {
     "external_cdn_refs": [],
     "inline_event_handlers": [],
@@ -639,10 +639,10 @@
     },
     {
       "path": "llms-full.txt",
-      "size_bytes": 87064,
-      "sha256": "04af6ff94edc1ac4d28bf617c2fde22effb9a10dab74d764b48fe9ac27095ae2",
-      "sha384": "ab5eb3925fde4f87e20b2e74d08fe0293c80ec784cbff99774c16c6bc3a3366159df7f664d5538cf9b9546b9f2bd75ed",
-      "sri": "sha384-q16zkl/eT4fiCy500I/gKTyA7HhMv/mXdMFsa8OjNmFZ339mTVU4z5uVRrnyvXXt"
+      "size_bytes": 88236,
+      "sha256": "15fcf3a910688ab9310ca2677191997d0071a42f30bc054b058678aa2ba647ea",
+      "sha384": "abd7d994665e04bce326eff58bc8cc231f8ab7389a3996bc7c8a299115eef8f6a4812c96b128e9678c8e285c81a20987",
+      "sri": "sha384-q9fZlGZeBLzjJu/1i8jMIx+KtziaOZa8fIopkRXu+PakgSyWsSjpZ4yOKFyBogmH"
     },
     {
       "path": "llms.txt",
@@ -800,10 +800,10 @@
     },
     {
       "path": "tools/build_research_site.py",
-      "size_bytes": 161493,
-      "sha256": "ffcd81a78fbae84b38b321cf7570b4be7629564d915019e5cfc747eba083afbb",
-      "sha384": "7ba2e39ce579ec1753650fb435d82133c78adc0f928eb842215aa361b110a0ed5707ebceae75ea4c59717e756a40f7ef",
-      "sri": "sha384-e6LjnOV57BdTZQ+0NdghM8eK3A+SjrhCIVqjYbEQoO1XB+vOrnXqTFlxfnVqQPfv"
+      "size_bytes": 162677,
+      "sha256": "008e1635d19047ae301dccd022baeead3abf47aa0098b92095a545225d28f9ec",
+      "sha384": "129f06fc68b45ea3dde8d40c70fe207b98c309e3cfe04275fa105266987f185be8b14220a79056f3eb72974f8b59d00f",
+      "sri": "sha384-Ep8G/Gi0XqPd6NQMcP4ge5jDCePP4EJ1+hBSZph/GFvosUIgp5BW8+tyl0+LWdAP"
     },
     {
       "path": "tools/build_rome_os_web.py",
