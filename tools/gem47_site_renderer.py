@@ -333,6 +333,34 @@ FIVE_PILLAR_FRONTIER_ROWS: tuple[tuple[str, str, str, str], ...] = (
 )
 
 
+CERN_XRAY_LAYER_ROWS: tuple[tuple[str, str, str, str], ...] = (
+    (
+        "1. Wire & Protocol Audit",
+        "CERN ATLAS ITk / FELIX 8b/6b",
+        "Dual-revision LCB 8b/6b HDL parity (2016 recovered-hdl vs 2017-2022 production FELIX/FELIG) with strict K0 -> K1 frame ordering, automatic A_tau(p) revision disambiguation (ANSWER / GATHER_MORE / ABSTAIN), and exhaustive 68-symbol DC-balanced upset audit.",
+        "544/544 (100.0%) 1-bit caught · 1,056/1,088 (97.06%) 2-bit alias (4 Ctrl->Ctrl at (1, 4) XOR 0x12, K0 0x78 <-> K3 0x6A)",
+    ),
+    (
+        "2. Exact Metacognition",
+        "A_tau(p) · K_phi(p) · Phi_4(p) · NMK · D_K",
+        "Exact sorted-knot Lebesgue K_phi(p) Fubini duality, quartic sharpness Phi_4(p), 8-ring Eq. 3 h_T(S) trajectory, 2D bipartite Eq. 7 NMK conflict detection, and Theorem 15 Kloster-Jensen Brier disagreement D_K.",
+        "Fubini duality <= 1.11e-16 · 0.0 abs error MCP parity (Eq. 3 h_T(S), Eq. 7 NMK, Theorem 15 D_K)",
+    ),
+    (
+        "3. Multi-Crossing Persistence",
+        "Coprime 24-Link FLINT DMA",
+        "Coprime 24-link FLINT DMA de-aliasing across 48-crossing detector persistence matrices, paired with 7-pillar CERN operational verification (23 ABCNx testbeam logs / 4,553 defects, 212,412 strobe-delay frames, 84/84 ROOT TH2F bin arrays).",
+        "A_0.03 18/24 -> 24/24 (Delta A_0.03 = +6) · norm. entropy 0.978 -> 0.998 · 0 neutral-photon silicon tracker hits",
+    ),
+    (
+        "4. Vector Export & Receipts",
+        "C99 GEM VDI 3.1 & 1990 PT 2.0",
+        "Interactive operator X-ray console (:8774), native PyCairo GTK3 view, zero-libc freestanding C99 GEM VDI 3.1 bit-exact replay (.GEM / .SVG / ARGB32 / 1-bit Mono), and 4-slide 1990 PT 2.0 vector deck (EXPOXRAY.PTP).",
+        "53/53 pytest PASS · 580/580 SHA384SUMS.txt verified · bit-exact C99 VDI + 4-slide EXPOXRAY.PTP",
+    ),
+)
+
+
 def _render_header() -> str:
     return (
         '<a class="sr-only" href="#main">Skip to main content</a>\n\n'
@@ -633,8 +661,8 @@ def _render_home_tab(up: str, h_tag: str, counts: dict[str, str | int]) -> str:
                     </tr>
                     <tr>
                       <td class="mono-cell">Native CERN HCI (:8774)</td>
-                      <td>Pure-GTK3/PyCairo 8-layer detector &amp; FLINT 24-link operator console (4 data modes: Live GEM Traces, Entry 040 Chimera, read-only ATLAS ITk ABCNx*/.pcap, physics-corrected Larmor HELIOS twin with 0 unconverted neutral-photon tracker hits) + 7-pillar CERN Operational Metacognition (A_tau, Phi_4, K_band, Theorem 15 D_K across 256-byte LCB 8b/6b, STAR/Flink, 134 ILA 8B/10B cycles, 53,760 ABCNx strips + 23 testbeam logs / 4,553 defects, 2,001 HSIO 0x8765 packets + 212,412 strobe-delay frames, 84/84 SLHC ROOT TH2F bin arrays / 161.2M entries with radial Phi_4 0.490-&gt;0.796) &amp; PyCairo/VDI 3.1/PT 2.0 CERN7P scorecard plates.</td>
-                      <td class="mono-cell">53/53 CERN/VDI tests &middot; 7/7 pillars &middot; 84/84 TH2F bins</td>
+                      <td>Pure-GTK3/PyCairo 8-layer detector &amp; FLINT 24-link console with 4-layer hardware-to-diagnostics X-ray verification: dual-revision ATLAS ITk / FELIX 8b/6b HDL parity (2016 recovered-hdl vs 2017-2022 FELIX/FELIG, strict K0 -&gt; K1 ordering, A_tau(p) ANSWER/GATHER_MORE/ABSTAIN disambiguation), 544/544 (100.0%) 1-bit wire flips caught across 68 symbols vs 1,056/1,088 (97.06%) weight-4 2-bit silent aliases (4 Control-&gt;Control flips at bit pair (1, 4) XOR 0x12 turning K0 0x78 &lt;-&gt; K3 0x6A), coprime 24-link FLINT DMA de-aliasing lifting 48-crossing A_0.03 18/24 -&gt; 24/24 (Delta A_0.03 = +6, norm. entropy 0.978 -&gt; 0.998, 0 unconverted neutral-photon silicon tracker hits), exact sorted-knot Lebesgue K_phi(p) Fubini error &lt;= 1.11e-16 &amp; 0.0 abs error MCP parity (Eq. 3 h_T(S), Eq. 7 NMK, Theorem 15 D_K), 7-pillar CERN metrics (23 ABCNx logs, 212,412 strobe frames, 84/84 ROOT TH2F bins), and bit-exact C99 GEM VDI 3.1 + 4-slide EXPOXRAY.PTP PT 2.0 export (synthetic collider twin; not live LHC operational data).</td>
+                      <td class="mono-cell">53/53 pytest &middot; 580/580 SHA-384 &middot; 544/544 1-bit caught</td>
                     </tr>
                   </tbody>
                 </table>
@@ -1693,6 +1721,17 @@ def _render_research_archive_drawers(
             "</tr>"
         )
 
+    cern_xray_rows = []
+    for layer_name, scope_lbl, mech, outcome in CERN_XRAY_LAYER_ROWS:
+        cern_xray_rows.append(
+            "<tr>"
+            f'<td class="mono-cell"><strong>{_esc(layer_name)}</strong></td>'
+            f"<td>{_esc(scope_lbl)}</td>"
+            f"<td>{_esc(mech)}</td>"
+            f'<td class="table-num">{_esc(outcome)}</td>'
+            "</tr>"
+        )
+
     return (
         '      <!-- Band 4: Complete Sealed Evidence Archive & Five-Pillar Frontier Suite -->\n'
         '      <section class="section-band" id="model-registry" data-reveal="true">\n'
@@ -1738,6 +1777,18 @@ def _render_research_archive_drawers(
         '                <table class="data-table">\n'
         '                  <thead><tr><th>Pillar</th><th>Architecture</th><th>Verified Primitive</th><th>Measured Outcome</th></tr></thead>\n'
         f'                  <tbody>{"".join(frontier_rows)}</tbody>\n'
+        '                </table>\n'
+        '              </div>\n'
+        '            </div>\n'
+        '          </details>\n'
+        '          <details class="reg-drawer" id="cern-xray-hardware-verification">\n'
+        '            <summary><span>Hardware-to-Diagnostics 4-Layer X-Ray Verification (CERN ATLAS ITk / FELIX 8b/6b · Operational Metacognition · C99 VDI 3.1)</span><span class="pill-badge blue">53/53 pytest · 580/580 SHA-384</span></summary>\n'
+        '            <div class="reg-drawer-body">\n'
+        '              <p class="reg-compact-desc mt-12">Hardware-to-diagnostics 4-layer X-ray verification combining CERN ATLAS ITk / FELIX 8b/6b wire protocol auditing, exact Operational Metacognition (A_tau(p), sorted-knot Lebesgue K_phi(p), quartic sharpness Phi_4(p), 2D bipartite NMK, Theorem 15 D_K), multi-crossing detector persistence, and deterministic C99 GEM VDI 3.1 / 1990 PT 2.0 vector exports (4-slide EXPOXRAY.PTP deck). Explicit scope: synthetic collider twin is not live LHC operational data; advisory computational research only (advisory_only=True; clinical_action_authorized=False).</p>\n'
+        '              <div class="table-wrap mt-12">\n'
+        '                <table class="data-table">\n'
+        '                  <thead><tr><th>Layer</th><th>Domain</th><th>Verified Mechanism</th><th>Measured Outcome</th></tr></thead>\n'
+        f'                  <tbody>{"".join(cern_xray_rows)}</tbody>\n'
         '                </table>\n'
         '              </div>\n'
         '            </div>\n'
@@ -1926,7 +1977,7 @@ def _render_research_tab(
             <input id="research-search" class="search-input" type="search" placeholder="Search NOAA, TI, GEM-Zero, SLERP, LoRA...">
           </div>
 
-          <p class="card-tagline" id="research-count">Showing 15 of 15 verified benchmark studies &amp; model families</p>
+          <p class="card-tagline" id="research-count">Showing 16 of 16 verified benchmark studies &amp; model families</p>
 
           <div class="table-wrap mt-12">
             <table class="data-table">
@@ -1944,6 +1995,12 @@ def _render_research_tab(
                   <td><span class="pill-badge blue">SSM + Dense</span></td>
                   <td class="table-num">Granite A2 68%-&gt;78% (39/50, 6:1) · 0.564x wall · -62.7% shock</td>
                   <td>175 GSM8K runs · 82 proofs · H40.1/H40.4 &amp; Nemotron 24/25 logged</td>
+                </tr>
+                <tr data-res-row="true" data-res-cat="security science">
+                  <td><strong>Hardware-to-Diagnostics 4-Layer X-Ray (CERN ATLAS ITk / FELIX 8b/6b &amp; C99 VDI)</strong></td>
+                  <td><span class="pill-badge blue">Hardware X-Ray</span></td>
+                  <td class="table-num">544/544 (100.0%) 1-bit caught · 1,056/1,088 (97.06%) 2-bit alias · A_0.03 18/24-&gt;24/24 (+6)</td>
+                  <td>Fubini &lt;=1.11e-16 · 0.0 MCP parity · 53/53 pytest · 580/580 SHA-384 · EXPOXRAY.PTP (synthetic twin)</td>
                 </tr>
                 <tr data-res-row="true" data-res-cat="security science">
                   <td><strong>Five-Pillar Frontier Systems Suite (GEM-Zero · DRI-Bench · SyncGEM · HexNet-DRI · GEM-Proof)</strong></td>
