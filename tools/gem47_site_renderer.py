@@ -639,7 +639,7 @@ def _render_home_tab(up: str, h_tag: str, counts: dict[str, str | int], *, allow
     all_repos_link = (
         f'<a class="text-link" href="{GH_ORG}" target="_blank" rel="noopener noreferrer">65 Public Repos -&gt;</a>'
         if allow_github_anchors
-        else f'<a class="text-link" href="{HF_ORG}" target="_blank" rel="noopener noreferrer">HF Hub -&gt;</a>'
+        else f'<a class="text-link" href="{DL_BASE}/">All Downloads Index -&gt;</a>'
     )
     return f"""    <!-- TAB 1: HOME (5 Editorial Bands: Hero + Front-Page Free Downloads + Rooms + OS + Spotlight) -->
     <div id="panel-home" class="tab-panel is-active" data-panel="home" role="tabpanel" aria-labelledby="tab-home">
@@ -702,28 +702,43 @@ def _render_home_tab(up: str, h_tag: str, counts: dict[str, str | int], *, allow
         </div>
       </section>
 
-      <!-- Band 2: Front-Page Free Download Hub (Everything in One Place, GNU GPL v3.0) -->
+      <!-- Band 2: Front-Page Free Download Hub (Flagship GEM + Rule-of-3 Everything-Else Shelf) -->
       <section class="section-band" id="home-downloads" data-reveal="true">
         <div class="rail">
           <div class="section-head">
             <span class="eyebrow eyebrow-ok">100% Free &amp; Open Source &middot; GNU GPL v3.0 &middot; Zero Paywall</span>
-            <h2 class="section-title">Download GEM, Presentation Team, Core-47 OS, and all research data</h2>
-            <p class="section-desc">Every workstation app, clean-room C99+Python source archive, bare-metal OS kernel, prebuilt release, and pre-registered dataset is free with SHA-384 verification.</p>
+            <h2 class="section-title">Download GEM and everything in one place</h2>
+            <p class="section-desc">100% free under GNU GPL v3.0 with SHA-384 checksums. Install GEM first, or pull Presentation Team source, Core-47 OS, and all research data below.</p>
           </div>
 
-          <div class="grid-3">
-            <article class="card accent-blue">
-              <span class="pill-badge blue">Linux &middot; macOS &middot; Windows</span>
-              <h3 class="card-title">GEM Desktop &amp; CLI</h3>
-              <p class="card-body">36 native workstation apps, 12 zero-swap local models, GEM Browser, Lume voice, and 4-layer security with zero license key.</p>
-              <div class="flex-row mt-12">
-                <a class="btn btn-primary btn-sm" href="{DL_BASE}/llm_research_dashboard-source.tar.gz">Download GEM (5.9 MB)</a>
+          <div class="dl-flagship-grid">
+            <article class="card dl-flagship-card accent-blue">
+              <div>
+                <span class="pill-badge blue">Flagship &middot; Linux &middot; macOS &middot; Windows</span>
+                <h3 class="card-title mt-12">GEM Desktop &amp; CLI</h3>
+                <p class="card-body mt-12">36 native workstation apps, 12 zero-swap local models, GEM Browser, Lume voice, and 4-layer backdoor vetting with zero license key.</p>
+              </div>
+              <div class="flex-row">
+                <a class="btn btn-primary" href="{DL_BASE}/llm_research_dashboard-source.tar.gz">Download GEM (5.9 MB)</a>
                 {gem_rel_link}
               </div>
             </article>
 
+            <div class="code-panel">
+              <div class="code-bar">
+                <span class="code-label">Install GEM From Source &middot; GNU GPL v3.0 &middot; Zero License Key</span>
+                <button type="button" class="copy-btn" data-copy-target="home-quickstart-pre">Copy</button>
+              </div>
+              <pre class="code-pre code-compact" id="home-quickstart-pre">git clone https://github.com/Nicholas-Michael-Kloster/LLM-Research-Dashboard.git
+cd LLM-Research-Dashboard
+pip install -e .
+gem-dashboard gui</pre>
+            </div>
+          </div>
+
+          <div class="grid-3 mt-24">
             <article class="card accent-blue">
-              <span class="pill-badge blue">61 Clean-Room Source Files</span>
+              <span class="pill-badge blue">61 Clean-Room C99 + Python Files</span>
               <h3 class="card-title">Original Presentation Team Source</h3>
               <p class="card-body">22 freestanding C99 AES+VDI 3.1 files, 28 Python PT v2.0 &amp; .PTP compiler modules, 11 Zoe PT v1 files, decks, and 617 formulas.</p>
               <div class="flex-row mt-12">
@@ -734,53 +749,36 @@ def _render_home_tab(up: str, h_tag: str, counts: dict[str, str | int], *, allow
 
             <article class="card accent-black">
               <span class="pill-badge ok">x86 &middot; ARM64 &middot; FPGA &middot; WASM</span>
-              <h3 class="card-title">GEM Core-47 AI OS &amp; RV64I RTL</h3>
-              <p class="card-body">47.8 KB zero-heap C99 kernel, 11 SystemVerilog RTL files, ECP5 bitstreams, bootable UEFI/BIOS images, and Android ARM64 APK.</p>
+              <h3 class="card-title">Core-47 OS, RTL &amp; Workbench</h3>
+              <p class="card-body">47.8 KB zero-heap C99 kernel, 11 SystemVerilog RTL files, UEFI/BIOS images, Android ARM64 APK, and unlocked Nuclide Workbench.</p>
               <div class="flex-row mt-12">
                 <a class="btn btn-secondary btn-sm" href="{DL_BASE}/nuclide-gem-core47-ai-source.tar.gz">Core-47 Source (2.3 MB)</a>
+                <a class="text-link" href="{DL_BASE}/nuclide-workbench-1.1.0-offline.tar.gz">Workbench (3.1 MB) -&gt;</a>
                 {core_rel_link}
               </div>
             </article>
 
             <article class="card accent-pink">
-              <span class="pill-badge pink">Entries 001-051 &middot; 37 Proofs</span>
-              <h3 class="card-title">All Research Data Archive</h3>
-              <p class="card-body">Every pre-registered study (001-051), 140 sealed JSON/JSONL files, 21 benchmark suites, SymPy proofs, and reproduce_results.py.</p>
+              <span class="pill-badge pink">Entries 001-051 &middot; 9 HF Datasets</span>
+              <h3 class="card-title">All Research Data &amp; Papers</h3>
+              <p class="card-body">140 sealed JSON/JSONL evidence files, 21 benchmark suites, 37 SymPy proofs, reproduce_results.py, 9 Hugging Face datasets, and {n_papers} papers.</p>
               <div class="flex-row mt-12">
                 <a class="btn btn-pink btn-sm" href="{DL_BASE}/omr-research-data.tar.gz">Download All Data (5.3 MB)</a>
-                {omr_repo_link}
-              </div>
-            </article>
-
-            <article class="card accent-black">
-              <span class="pill-badge">Offline Bundle &middot; PDF &middot; SARIF</span>
-              <h3 class="card-title">Nuclide Workbench &amp; Sample Audits</h3>
-              <p class="card-body">Unlocked Nuclide Workbench offline package plus SHA-384 verified Executive Audit PDF and SARIF 2.1.0 security outputs.</p>
-              <div class="flex-row mt-12">
-                <a class="btn btn-secondary btn-sm" href="{DL_BASE}/nuclide-workbench-1.1.0-offline.tar.gz">Workbench (3.1 MB)</a>
-                <a class="text-link" href="{DL_BASE}/sample-audit-report.pdf">Audit PDF -&gt;</a>
-                <a class="text-link" href="{DL_BASE}/sample-audit-findings.sarif.json">SARIF -&gt;</a>
-              </div>
-            </article>
-
-            <article class="card accent-pink">
-              <span class="pill-badge pink">48 Papers &middot; 9 HF Datasets</span>
-              <h3 class="card-title">Papers, Models &amp; SHA-384 Proofs</h3>
-              <p class="card-body">Read {n_papers} papers with 3 audio overviews, pull 9 Hugging Face datasets and 4 GGUF checkpoints, or verify every SHA-384 checksum.</p>
-              <div class="flex-row mt-12">
-                <a class="btn btn-secondary btn-sm" href="{DL_BASE}/SHA384SUMS.downloads.txt">SHA-384 Manifest</a>
                 <a class="text-link" href="https://papers.nuclide-research.com/" target="_blank" rel="noopener noreferrer">{n_papers} Papers -&gt;</a>
-                {all_repos_link}
+                {omr_repo_link}
               </div>
             </article>
           </div>
 
-          <div class="code-panel mt-24">
-            <div class="code-bar">
-              <span class="code-label">Quick Install From Source (Linux / macOS / Windows · GNU GPL v3.0 · Zero License Key)</span>
-              <button type="button" class="copy-btn" data-copy-target="home-quickstart-pre">Copy</button>
+          <div class="dl-utility-bar" aria-label="Additional SHA-384 verified downloads and repositories">
+            <span class="dl-utility-label">Also included (SHA-384 verified)</span>
+            <div class="flex-row">
+              <a class="text-link" href="{DL_BASE}/SHA384SUMS.downloads.txt">SHA-384 Checksums -&gt;</a>
+              <a class="text-link" href="{DL_BASE}/sample-audit-report.pdf">Sample Audit PDF -&gt;</a>
+              <a class="text-link" href="{DL_BASE}/sample-audit-findings.sarif.json">SARIF 2.1.0 -&gt;</a>
+              <a class="text-link" href="https://huggingface.co/Frontal-Lobe" target="_blank" rel="noopener noreferrer">HF Hub -&gt;</a>
+              {all_repos_link}
             </div>
-            <pre class="code-pre" id="home-quickstart-pre">git clone https://github.com/Nicholas-Michael-Kloster/LLM-Research-Dashboard.git &amp;&amp; cd LLM-Research-Dashboard &amp;&amp; pip install -e . &amp;&amp; gem-dashboard gui</pre>
           </div>
         </div>
       </section>

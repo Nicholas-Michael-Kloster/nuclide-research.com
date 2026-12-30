@@ -1296,6 +1296,64 @@ html.js-motion [data-reveal].is-revealed {
   white-space: pre;
 }
 
+.code-pre.code-compact {
+  font-size: 0.78rem;
+  line-height: 1.7;
+  padding: 20px 22px;
+}
+
+/* Front-Page Flagship Download Hub */
+.dl-flagship-grid {
+  display: grid;
+  grid-template-columns: 1fr 1.18fr;
+  gap: var(--space-grid);
+  align-items: stretch;
+}
+
+.dl-flagship-card {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 16px;
+}
+
+.dl-flagship-grid .code-panel {
+  display: flex;
+  flex-direction: column;
+}
+
+.dl-flagship-grid .code-pre {
+  flex: 1 1 auto;
+  display: flex;
+  align-items: center;
+}
+
+.dl-utility-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px 24px;
+  margin-top: 24px;
+  padding: 8px 20px;
+  border-radius: var(--radius-md);
+  border: 1px solid var(--border);
+  background: var(--surface);
+}
+
+.dl-utility-label {
+  font-family: var(--font-mono);
+  font-size: 0.78rem;
+  color: var(--ink-muted);
+  letter-spacing: 0.02em;
+}
+
+@media (max-width: 960px) {
+  .dl-flagship-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
 /* Voice Simulator */
 .voice-sim {
   background: var(--surface);
