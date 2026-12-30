@@ -1,10 +1,10 @@
 {
   "contract": "nuclide-site-integrity/v1",
   "site_name": "nuclide-research.com",
-  "generated_at": "2026-12-30T19:39:33Z",
+  "generated_at": "2026-12-30T19:51:01Z",
   "hash_algorithm": "SHA-384",
   "file_count": 120,
-  "merkle_root_sha384": "7eb32833df5dde17fd9cc007a0e7d78b7e5118fafe52a4a4a1fada94c07bb6cecd1dbae57431e66a4337a6a3f96f21d5",
+  "merkle_root_sha384": "8c2b094f3e5aeb4593f53bf60daf1c9cd968cc8335e47425239d89792a80e1546970e3f6e13187e2d9a1aaa436d2c537",
   "security_audit": {
     "external_cdn_refs": [],
     "inline_event_handlers": [],
@@ -807,10 +807,10 @@
     },
     {
       "path": "tools/build_rome_os_web.py",
-      "size_bytes": 42677,
-      "sha256": "164411540dee51c375f210a6c6b816373dd5f584bfb7806b7c7b8b17178296ef",
-      "sha384": "fe9590cd738d8758359e978773bc7cc743941d81426add863a537a48320e56336a20f344e82c0f43d7dc4508f13f94d0",
-      "sri": "sha384-/pWQzXONh1g1npeHc7x8x0OUHYFCat2GOlN6SDIOVjNqIPNE6CwPQ9fcRQjxP5TQ"
+      "size_bytes": 23071,
+      "sha256": "f5eb2efd0984aefb401907418b501021ecdd44f8125bdd2d281cfa02a6b05bf5",
+      "sha384": "f0afd8a25bdb4c1cb91f62d77239eea91028063448f18f87d946820fbc6d1ee346a195cf1183e7e2da3102ae8e65403e",
+      "sri": "sha384-8K/YolvbTBy5H2LXcjnuqRAoBjRI8Y+H2UaCD7xtHuNGoZXPEYPn4toxAq6OZUA+"
     },
     {
       "path": "tools/extract_gem_assets.py",
@@ -849,10 +849,10 @@
     },
     {
       "path": "workers/ai_visibility_edge.js",
-      "size_bytes": 45171,
-      "sha256": "dd7cb9b3e34dd11c68e87bce466fb0a77c2f57af69bacd227068b09deb74ca40",
-      "sha384": "8cad0e4aba88ff1fbf1b3e6d3971f9ea76e7f58ee52aa9002c446b401edc8fa4b409108ce61812402d8ed750514863f8",
-      "sri": "sha384-jK0OSrqI/x+/Gz5tOXH56nbn9Y7lKqkALERrQB7cj6S0CRCM5hgSQC2O11BRSGP4"
+      "size_bytes": 45448,
+      "sha256": "4df8a6836ce9dccb5eddaca4ba1a7646af73f5b1f1a8ae81dea129150b3b4d12",
+      "sha384": "ad7978231760b17857ff2af67a72b99635267d565a4f8c9339189cf6a70fe71fd229101c1202966cfd67ba2dc2a05677",
+      "sri": "sha384-rXl4IxdgsXhX/yr2enK5ljUmfVZaT4yTORic9qcP5x/SKRAcEgKWbP1nui3CoFZ3"
     },
     {
       "path": "workers/wrangler.toml",
