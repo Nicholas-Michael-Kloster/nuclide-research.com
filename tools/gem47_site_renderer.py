@@ -61,6 +61,9 @@ IMAGE_DIMS: dict[str, tuple[int, int]] = {
     "gem-three-column.webp": (1240, 782),
     "gem-tracking-2d-matrix.webp": (960, 484),
     "gem-web-engine.webp": (1240, 782),
+    "gem-weights-3d-manifold.webp": (1600, 960),
+    "gem-weights-layer-lens.webp": (1240, 782),
+    "gem-weights-session-trace.webp": (1240, 782),
     "gem-wordchart-core47-brief.webp": (1280, 720),
     "gem-wordchart-studio.webp": (1240, 782),
     "story-ti-ridges.webp": (640, 400),
@@ -130,6 +133,33 @@ GEM_INSTRUMENTS_ATLAS: tuple[tuple[str, str, str, str, str, str, str], ...] = (
         "0-Token Explain Anything",
         "Click any gate, signal, or metric inside GEM to read grounded diagnostics at zero cloud cost.",
         "GEM 0-Token Explain Anything contextual inspector overlay",
+    ),
+    (
+        "diagnostics",
+        "pink",
+        "Diagnostics · 3D Weights",
+        "gem-weights-3d-manifold.webp",
+        "Live 3D Weight Manifold",
+        "Watch all 24 local transformer layers, attention arcs, and the A_tau plane fire live.",
+        "GEM Live 3D Transformer Weight Manifold showing 24 layers, attention arcs, 24x24 weight matrix, and A_tau attractor plane",
+    ),
+    (
+        "diagnostics",
+        "blue",
+        "Diagnostics · Logit Lens",
+        "gem-weights-layer-lens.webp",
+        "24-Layer Weight & Logit Lens",
+        "Inspect real attention, MLP, and output-head matrices as early noise sharpens into the final token.",
+        "GEM 24-Layer Weight Matrix Anatomy comparing q_proj, gate_proj, and lm_head matrices with Logit-Lens sharpness curve",
+    ),
+    (
+        "diagnostics",
+        "ok",
+        "Diagnostics · Honesty Lock",
+        "gem-weights-session-trace.webp",
+        "5-Type Session Trace & gamma_ID",
+        "Separates model think time from tool runtime with zero hidden reasoning leaked (cloud gamma_ID=0).",
+        "GEM 5-Type Session Execution Trace showing think vs tool runtime split, cache reuse, compaction cliffs, and gamma_ID boundary",
     ),
     # --- Suite 2: OS, Browser & Comms (6) ---
     (
@@ -523,6 +553,7 @@ def _render_home_tab(up: str, h_tag: str, counts: dict[str, str | int]) -> str:
               <div class="seg-control" role="group" aria-label="GEM Research Facility view selector">
                 <button type="button" class="seg-btn" data-facility-view="home" aria-pressed="true">Facility Home</button>
                 <button type="button" class="seg-btn" data-facility-view="split" aria-pressed="false">50/50 AI + Human + Lume</button>
+                <button type="button" class="seg-btn" data-facility-view="weights" aria-pressed="false">Live 3D Weights</button>
               </div>
             </div>
 
@@ -1304,21 +1335,21 @@ def _render_studio_atlas_band(up: str) -> str:
         )
 
     return (
-        '      <!-- Band 2: 24-Instrument Studio Gallery (Defaults to Diagnostics 6, All 24 Opt-In) -->\n'
+        '      <!-- Band 2: 27-Instrument Studio Gallery (Defaults to Diagnostics 9, All 27 Opt-In) -->\n'
         '      <section class="section-band" id="studio-capabilities" data-reveal="true">\n'
         '        <div class="rail">\n'
         '          <div class="section-head-row">\n'
         '            <div class="section-head">\n'
-        '              <span class="eyebrow eyebrow-blue">24 Native GEM Instruments · 4 Suites</span>\n'
+        '              <span class="eyebrow eyebrow-blue">27 Native GEM Instruments · 4 Suites</span>\n'
         '              <h2 class="section-title">Explore every instrument inside GEM</h2>\n'
-        '              <p class="section-desc">Switch engineering suites below or expand all 24 live captures. Click any visual to zoom full-screen.</p>\n'
+        '              <p class="section-desc">Switch engineering suites below or expand all 27 live captures. Click any visual to zoom full-screen.</p>\n'
         '            </div>\n'
         '            <div class="seg-control" role="tablist" aria-label="GEM instrument suite filter">\n'
-        '              <button type="button" class="seg-btn" role="tab" data-cap-pillar="diagnostics" aria-selected="true">Diagnostics (6)</button>\n'
+        '              <button type="button" class="seg-btn" role="tab" data-cap-pillar="diagnostics" aria-selected="true">Diagnostics (9)</button>\n'
         '              <button type="button" class="seg-btn" role="tab" data-cap-pillar="runtime" aria-selected="false">OS &amp; Comms (6)</button>\n'
         '              <button type="button" class="seg-btn" role="tab" data-cap-pillar="create" aria-selected="false">Publishing (6)</button>\n'
         '              <button type="button" class="seg-btn" role="tab" data-cap-pillar="security" aria-selected="false">Security &amp; RF (6)</button>\n'
-        '              <button type="button" class="seg-btn" role="tab" data-cap-pillar="all" aria-selected="false">All 24 Parts</button>\n'
+        '              <button type="button" class="seg-btn" role="tab" data-cap-pillar="all" aria-selected="false">All 27 Parts</button>\n'
         '            </div>\n'
         '          </div>\n'
         '          <div class="atlas-grid">\n'

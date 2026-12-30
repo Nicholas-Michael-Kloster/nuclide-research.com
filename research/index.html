@@ -228,6 +228,7 @@
               <div class="seg-control" role="group" aria-label="GEM Research Facility view selector">
                 <button type="button" class="seg-btn" data-facility-view="home" aria-pressed="true">Facility Home</button>
                 <button type="button" class="seg-btn" data-facility-view="split" aria-pressed="false">50/50 AI + Human + Lume</button>
+                <button type="button" class="seg-btn" data-facility-view="weights" aria-pressed="false">Live 3D Weights</button>
               </div>
             </div>
 
@@ -1019,21 +1020,21 @@
         </div>
       </section>
 
-      <!-- Band 2: 24-Instrument Studio Gallery (Defaults to Diagnostics 6, All 24 Opt-In) -->
+      <!-- Band 2: 27-Instrument Studio Gallery (Defaults to Diagnostics 9, All 27 Opt-In) -->
       <section class="section-band" id="studio-capabilities" data-reveal="true">
         <div class="rail">
           <div class="section-head-row">
             <div class="section-head">
-              <span class="eyebrow eyebrow-blue">24 Native GEM Instruments · 4 Suites</span>
+              <span class="eyebrow eyebrow-blue">27 Native GEM Instruments · 4 Suites</span>
               <h2 class="section-title">Explore every instrument inside GEM</h2>
-              <p class="section-desc">Switch engineering suites below or expand all 24 live captures. Click any visual to zoom full-screen.</p>
+              <p class="section-desc">Switch engineering suites below or expand all 27 live captures. Click any visual to zoom full-screen.</p>
             </div>
             <div class="seg-control" role="tablist" aria-label="GEM instrument suite filter">
-              <button type="button" class="seg-btn" role="tab" data-cap-pillar="diagnostics" aria-selected="true">Diagnostics (6)</button>
+              <button type="button" class="seg-btn" role="tab" data-cap-pillar="diagnostics" aria-selected="true">Diagnostics (9)</button>
               <button type="button" class="seg-btn" role="tab" data-cap-pillar="runtime" aria-selected="false">OS &amp; Comms (6)</button>
               <button type="button" class="seg-btn" role="tab" data-cap-pillar="create" aria-selected="false">Publishing (6)</button>
               <button type="button" class="seg-btn" role="tab" data-cap-pillar="security" aria-selected="false">Security &amp; RF (6)</button>
-              <button type="button" class="seg-btn" role="tab" data-cap-pillar="all" aria-selected="false">All 24 Parts</button>
+              <button type="button" class="seg-btn" role="tab" data-cap-pillar="all" aria-selected="false">All 27 Parts</button>
             </div>
           </div>
           <div class="atlas-grid">
@@ -1095,6 +1096,36 @@
                 <span class="pill-badge ok">Diagnostics · 0 Tokens</span>
                 <h3 class="card-title">0-Token Explain Anything</h3>
                 <p class="card-body">Click any gate, signal, or metric inside GEM to read grounded diagnostics at zero cloud cost.</p>
+              </div>
+            </article>
+            <article class="cap-card" data-cap-group="diagnostics">
+              <div class="cap-shot">
+                <img src="../assets/screenshots/gem-weights-3d-manifold.webp" alt="GEM Live 3D Transformer Weight Manifold showing 24 layers, attention arcs, 24x24 weight matrix, and A_tau attractor plane" width="1600" height="960" data-zoomable="true" data-zoom-title="Diagnostics · 3D Weights · Live 3D Weight Manifold" loading="lazy">
+              </div>
+              <div class="cap-body">
+                <span class="pill-badge pink">Diagnostics · 3D Weights</span>
+                <h3 class="card-title">Live 3D Weight Manifold</h3>
+                <p class="card-body">Watch all 24 local transformer layers, attention arcs, and the A_tau plane fire live.</p>
+              </div>
+            </article>
+            <article class="cap-card" data-cap-group="diagnostics">
+              <div class="cap-shot">
+                <img src="../assets/screenshots/gem-weights-layer-lens.webp" alt="GEM 24-Layer Weight Matrix Anatomy comparing q_proj, gate_proj, and lm_head matrices with Logit-Lens sharpness curve" width="1240" height="782" data-zoomable="true" data-zoom-title="Diagnostics · Logit Lens · 24-Layer Weight &amp; Logit Lens" loading="lazy">
+              </div>
+              <div class="cap-body">
+                <span class="pill-badge blue">Diagnostics · Logit Lens</span>
+                <h3 class="card-title">24-Layer Weight &amp; Logit Lens</h3>
+                <p class="card-body">Inspect real attention, MLP, and output-head matrices as early noise sharpens into the final token.</p>
+              </div>
+            </article>
+            <article class="cap-card" data-cap-group="diagnostics">
+              <div class="cap-shot">
+                <img src="../assets/screenshots/gem-weights-session-trace.webp" alt="GEM 5-Type Session Execution Trace showing think vs tool runtime split, cache reuse, compaction cliffs, and gamma_ID boundary" width="1240" height="782" data-zoomable="true" data-zoom-title="Diagnostics · Honesty Lock · 5-Type Session Trace &amp; gamma_ID" loading="lazy">
+              </div>
+              <div class="cap-body">
+                <span class="pill-badge ok">Diagnostics · Honesty Lock</span>
+                <h3 class="card-title">5-Type Session Trace &amp; gamma_ID</h3>
+                <p class="card-body">Separates model think time from tool runtime with zero hidden reasoning leaked (cloud gamma_ID=0).</p>
               </div>
             </article>
             <article class="cap-card is-hidden" data-cap-group="runtime">

@@ -202,6 +202,13 @@
       bar: "Nuclide Research ||| · 50/50 AI + Human + Lume Voice",
       sub: "Your AI agent and Lume voice bar work on the left while you share the exact same Inspect, Operate, and Secure tools on the right.",
       caption: "Figure 1 · Live 50/50 Human + AI view pairing Antigravity CLI and Lume voice readout beside GEM."
+    },
+    weights: {
+      file: "gem-weights-3d-manifold.webp",
+      alt: "Live 3D Transformer Weight Manifold inside GEM showing 24 local layers, attention arcs, 24x24 q_proj parameter matrix with raw floats, and A_tau attractor plane",
+      bar: "Nuclide Research ||| · Live 3D Weight Manifold (gamma_ID = 1)",
+      sub: "Watch real local Qwen2.5-0.5B weights, 24-layer Logit-Lens crystallization, and the A_tau plane slice next-token options live.",
+      caption: "Figure 1 · Live 3D Weight Manifold inspecting local PyTorch parameters (gamma_ID = 1) beside real 24x24 q_proj floats."
     }
   };
 

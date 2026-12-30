@@ -139,10 +139,13 @@ def main() -> int:
             page.wait_for_timeout(120)
             report["interactive"]["back_restored_tab"] = page.locator(".tab-panel.is-active").get_attribute("data-panel")
 
-            # Facility 50/50 switcher
+            # Facility 50/50 & Live 3D Weights switcher
             page.locator('[data-facility-view="split"]').click()
             page.wait_for_timeout(220)
             report["interactive"]["facility_split_src"] = page.locator("#hero-facility-img").get_attribute("src")
+            page.locator('[data-facility-view="weights"]').click()
+            page.wait_for_timeout(220)
+            report["interactive"]["facility_weights_src"] = page.locator("#hero-facility-img").get_attribute("src")
 
             # Core-47 chart switcher + 0 px CLS check
             page.locator('.nav-tabs [data-tab="appliances"]').click()
@@ -239,9 +242,10 @@ def main() -> int:
         and report["ux"].get("chart_switch_delta_px", 999) <= 1.0
         and report["interactive"].get("back_restored_tab") == "home"
         and str(report["interactive"].get("facility_split_src", "")).endswith("gem-facility-ai-human-split.webp")
+        and str(report["interactive"].get("facility_weights_src", "")).endswith("gem-weights-3d-manifold.webp")
         and str(report["interactive"].get("hero_log_src", "")).endswith("gem-chart-core47-log.webp")
-        and report["interactive"].get("studio_default_visible") == 6
-        and report["interactive"].get("studio_all_visible") == 24
+        and report["interactive"].get("studio_default_visible") == 9
+        and report["interactive"].get("studio_all_visible") == 27
         and report["interactive"].get("studio_create_visible") == 6
         and "DEAD-MIC" in str(report["interactive"].get("voice_deadmic", ""))
         and str(report["interactive"].get("sec_ptq_src", "")).endswith("gem-chart-ptq-cliffs.webp")
