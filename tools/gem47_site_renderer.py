@@ -672,9 +672,9 @@ def _render_home_tab(up: str, h_tag: str, counts: dict[str, str | int], *, allow
 
             <figure class="gem-artifact-frame gem-figure">
               <div class="stage-media-lock ratio-facility">
-                <img id="hero-facility-img" class="gem-artifact-img stage-img" src="{up}assets/screenshots/gem-facility-home.webp" alt="GEM Research Facility home screen showing Nuclide Research ||| masthead, Inspect, Operate, and Secure quick-launch zones, and bottom instrument dock" {_wh("gem-facility-home.webp")} data-zoomable="true" data-zoom-title="Nuclide Research ||| · GEM Research Facility · Inspect · Operate · Secure">
+                <img id="hero-facility-img" class="gem-artifact-img stage-img" src="{up}assets/screenshots/gem-facility-home.webp" alt="GEM v2.8.3 unbranded editable canvas home showing Inspect, Operate, and Secure zones with Terminal, GEM Rome OS, Zoe, and Lume on the Quick Dock" {_wh("gem-facility-home.webp")} data-zoomable="true" data-zoom-title="GEM v2.8.3 · Editable Canvas · Inspect · Operate · Secure">
               </div>
-              <figcaption class="gem-figcaption"><span id="hero-facility-caption">Figure 1 &middot; GEM Research Facility home screen uniting Inspect, Operate, and Secure over one SHA-384 bus.</span><span>Click to zoom</span></figcaption>
+              <figcaption class="gem-figcaption"><span id="hero-facility-caption">Figure 1 &middot; GEM v2.8.3 editable canvas uniting Inspect, Operate, and Secure with Terminal, Rome OS, Zoe, and Lume on one SHA-384 bus.</span><span>Click to zoom</span></figcaption>
             </figure>
 
             <div class="scale-callout-row">
@@ -716,12 +716,12 @@ def _render_home_tab(up: str, h_tag: str, counts: dict[str, str | int], *, allow
           <div class="dl-flagship-grid">
             <article class="card dl-flagship-card accent-blue">
               <div>
-                <span class="pill-badge blue">Flagship &middot; Linux &middot; macOS &middot; Windows</span>
+                <span class="pill-badge blue">GEM v2.8.3 &middot; Linux &middot; macOS &middot; Windows</span>
                 <h3 class="card-title mt-12">GEM Desktop &amp; CLI</h3>
-                <p class="card-body mt-12">36 native workstation apps, 12 zero-swap local models, GEM Browser, Lume voice, and 4-layer backdoor vetting with zero license key.</p>
+                <p class="card-body mt-12">Editable drag-and-drop canvas, Terminal, Zoe, Lume, GEM Rome OS, Artline &amp; DR Suite (24 icons), 12 local models, and 4-layer backdoor vetting.</p>
               </div>
               <div class="flex-row">
-                <a class="btn btn-primary" href="{DL_BASE}/llm_research_dashboard-source.tar.gz">Download GEM (5.9 MB)</a>
+                <a class="btn btn-primary" href="{DL_BASE}/llm_research_dashboard-source.tar.gz">Download GEM v2.8.3 (6.4 MB)</a>
                 {gem_rel_link}
               </div>
             </article>
@@ -744,7 +744,7 @@ gem-dashboard gui</pre>
               <h3 class="card-title">Original Presentation Team Source</h3>
               <p class="card-body">22 freestanding C99 AES+VDI 3.1 files, 28 Python PT v2.0 &amp; .PTP compiler modules, 11 Zoe PT v1 files, decks, and 617 formulas.</p>
               <div class="flex-row mt-12">
-                <a class="btn btn-primary btn-sm" href="{DL_BASE}/nuclide-presentation-team-source.tar.gz">Download PT Source (926 KB)</a>
+                <a class="btn btn-primary btn-sm" href="{DL_BASE}/nuclide-presentation-team-source.tar.gz">Download PT Source (927 KB)</a>
                 {pt_repo_link}
               </div>
             </article>
@@ -1607,7 +1607,7 @@ def _render_studio_tab(up: str, h_tag: str, allow_github_anchors: bool = True) -
             </div>
             <div class="kpi-tile ok">
               <div class="kpi-num">63,766.4</div>
-              <div class="kpi-lbl">WAL ev/s · GEM v2.7.0 / v2.8.1</div>
+              <div class="kpi-lbl">WAL ev/s · GEM v2.7.0 / v2.8.3</div>
             </div>
           </div>
         </div>
@@ -1774,7 +1774,7 @@ gem-dashboard doctor &amp;&amp; gem-dashboard gui</pre>
               <h3 class="card-title">Original Presentation Team Source</h3>
               <p class="card-body">22 freestanding C99 AES+VDI 3.1 files, 28 Python PT v2.0 &amp; .PTP compiler modules, 11 original Zoe PT v1 files, decks, and 617-item Formula Ledger.</p>
               <div class="flex-row mt-12">
-                <a class="btn btn-primary btn-sm" href="{DL_BASE}/nuclide-presentation-team-source.tar.gz">Download PT Source (926 KB)</a>
+                <a class="btn btn-primary btn-sm" href="{DL_BASE}/nuclide-presentation-team-source.tar.gz">Download PT Source (927 KB)</a>
                 {pt_gh_link}
               </div>
             </article>
@@ -1783,7 +1783,7 @@ gem-dashboard doctor &amp;&amp; gem-dashboard gui</pre>
               <h3 class="card-title">Full Software, OS &amp; RTL Source</h3>
               <p class="card-body">All formerly gated GEM features, GEM Core-47 AI OS &amp; RV64I Silicon RTL, Nuclide Workbench, and signed .gempack LoRA packs unlocked with zero license key.</p>
               <div class="flex-row mt-12">
-                <a class="btn btn-secondary btn-sm" href="{DL_BASE}/llm_research_dashboard-source.tar.gz">GEM Source (5.9 MB)</a>
+                <a class="btn btn-secondary btn-sm" href="{DL_BASE}/llm_research_dashboard-source.tar.gz">GEM v2.8.3 (6.4 MB)</a>
                 {core_gh_link}
                 {wb_gh_link}
               </div>
@@ -3029,7 +3029,7 @@ def _render_heritage_tab(up: str, h_tag: str, *, allow_github_anchors: bool = Tr
               <h3 class="card-title">Modern Nuclide GEM &amp; Core-47 OS</h3>
               <p class="card-body">36 native apps, C99 VDI 3.1 + AES window manager, Balma &amp; Fitler geometry modules, FSMGDOS/NVDI GPU shaders, and 47.8 KB Core-47 kernel.</p>
               <div class="flex-row mt-12">
-                <a class="btn btn-secondary btn-sm" href="{DL_BASE}/llm_research_dashboard-source.tar.gz">Modern GEM (5.9 MB)</a>
+                <a class="btn btn-secondary btn-sm" href="{DL_BASE}/llm_research_dashboard-source.tar.gz">Modern GEM v2.8.3 (6.4 MB)</a>
                 <a class="text-link" href="{DL_BASE}/nuclide-gem-core47-ai-source.tar.gz">Core-47 (2.3 MB) -&gt;</a>
               </div>
             </article>
