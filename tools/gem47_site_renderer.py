@@ -705,6 +705,11 @@ def _render_home_tab(up: str, h_tag: str, counts: dict[str, str | int]) -> str:
                       <td class="mono-cell">53/53 pytest &middot; 580/580 SHA-384 &middot; 544/544 1-bit caught</td>
                     </tr>
                     <tr>
+                      <td class="mono-cell">9-Pillar CERN Metacog</td>
+                      <td>Entry 041 (Theorems 83-85, 0 symbolic residual, 5/5 PASS, SHA-384 4851bc10): 0/112 silent LCB 8b/6b SEU masquerades (p_holm = 2.88e-15), 84/84 pure-stdlib CERN ROOT TH2F bin arrays (161.2M entries) proving strictly monotonic radial sharpening L0(0.4896) -&gt; L5(0.7964) (Spearman rho = +1.0, p = 0.0014, D_6 = 0.0249), 44/44 STFC RAL ABCNx logs + 212,412-frame strobe sweep, Pillar 8 stlog880 + redacted 776,012-line root_termhist (1,439/1,439 zero summary counters vs 6,878 rawbursts -&gt; ABSTAIN, F44a), and Pillar 9 19-subsystem multi-detector fleet (ALICE, FELIX, CAEN, EMP, Endeavour, GEP, ISOLDE, ITSDAQ, SPECS, TIM, Versal VPK180, WDB) at D_19 = 0.2255 (p_holm = 0.0004, F44b-c; offline computational research only).</td>
+                      <td class="mono-cell">9/9 Pillars &middot; D_19 = 0.2255 &middot; 85 cum proofs</td>
+                    </tr>
+                    <tr>
                       <td class="mono-cell">Zero-Text 8b/6b Wire Gate</td>
                       <td>Freestanding 0-libc C99 + Core-47 RTL 1-lane, 2-peer &amp; 9-lane quorum, Z3/Yosys unbounded proof, live dual-LLM wire feed, eBPF lease, BFSK acoustic modem, tool breaker, native VDI oscilloscope + SHA-384 Merkle ledger, and 3-domain sensor bus (Entry 042).</td>
                       <td class="mono-cell">65,536/65,536 0x780111AF &middot; 275.86 MHz ECP5 &middot; Pixel 7 ARM64</td>
@@ -1728,7 +1733,8 @@ def _render_research_archive_drawers(
         "Entry 036 HF Safety Attestation (4ae493c7), Entry 037 PTQ Cliffs (cd9719cf), "
         "Entry 038 F40 Mitigation &amp; Bounded Memory (99fe7b54), "
         "Entry 039 Mid-Sentence Chimera Splicing (4aa116b6), "
-        "Entry 040 Lexeme-Complete &amp; Clause-Gated Chimera Splicing (5c58a856 / e67419ae; 82 SymPy proofs, F43a-c)."
+        "Entry 040 Lexeme-Complete &amp; Clause-Gated Chimera Splicing (5c58a856 / e67419ae; 82 SymPy proofs, F43a-c); "
+        "Entry 041 9-Pillar CERN Hardware, ROOT 84 TH2F, DAQ Logs &amp; 19-Subsystem Multi-Detector Fleet (4851bc10; Theorems 83-85, 85 cum proofs, D_19 = 0.2255, F44a-c)."
         "</p>"
     )
 
