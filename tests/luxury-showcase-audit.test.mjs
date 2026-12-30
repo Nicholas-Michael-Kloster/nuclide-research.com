@@ -223,8 +223,7 @@ test("Zero legacy content bleed, zero lineage leaks in public HTML/JS/CSS, zero 
     ["cdos", /\bcdos\b/i],
     ["drnet", /\bdrnet\b/i],
     ["Pillar 16", /\bPillar\s+16\b/i],
-    ["Draughts", /\bDraughts\b/i],
-    ["Rome OS", /\bRome\s+OS\b/i]
+    ["Draughts", /\bDraughts\b/i]
   ];
 
   const hygieneForbidden = [

@@ -20,6 +20,14 @@ export const PAPERS_HUB_ORIGIN = "https://papers.nuclide-research.com";
 export const WWW_ORIGIN = "https://www.nuclide-research.com";
 export const SOCIAL_CARD_VERSION = "20261230a";
 export const DOWNLOADS_PREFIX = "/downloads/";
+export const ROME_OS_ASSETS = Object.freeze({
+  "/rome-os": { asset: "/rome-os/index.html", contentType: "text/html; charset=utf-8" },
+  "/rome-os/": { asset: "/rome-os/index.html", contentType: "text/html; charset=utf-8" },
+  "/rome-os/index.html": { asset: "/rome-os/index.html", contentType: "text/html; charset=utf-8" },
+  "/rome-os/rome_os.css": { asset: "/rome-os/rome_os.css", contentType: "text/css; charset=utf-8" },
+  "/rome-os/rome_os.js": { asset: "/rome-os/rome_os.js", contentType: "application/javascript; charset=utf-8" },
+  "/rome-os/core47_c64.wasm": { asset: "/rome-os/core47_c64.wasm", contentType: "application/wasm" }
+});
 export const SAFE_DOWNLOAD_FILENAME_RE =
   /^[a-z0-9][a-z0-9._-]{0,96}\.(tar\.gz|whl|deb|dmg|exe|pdf|json|txt|gempack|npz|sha384)$/i;
 export const DOWNLOAD_MIME_TYPES = Object.freeze({
@@ -668,6 +676,11 @@ export function resolveEdgeRoute(pathname, userAgent, env = {}) {
   const norm = normalizePathname(pathname);
   const mirrorBase = (env.STATIC_MIRROR_ORIGIN || DEFAULT_STATIC_MIRROR).replace(/\/+$/, "");
 
+  if (Object.prototype.hasOwnProperty.call(ROME_OS_ASSETS, norm)) {
+    const spec = ROME_OS_ASSETS[norm];
+    return { kind: "rome-os-web", path: spec.asset, contentType: spec.contentType };
+  }
+
   if (norm === "/downloads" || norm === DOWNLOADS_PREFIX) {
     return { kind: "open-source-downloads-index", path: "/downloads/" };
   }
@@ -864,6 +877,28 @@ export default {
     const url = new URL(request.url);
     const ua = request.headers.get("User-Agent") || "";
     const route = resolveEdgeRoute(url.pathname, ua, env);
+
+    if (route.kind === "rome-os-web") {
+      const romeResp = await fetchFromWorkerAssets(env, route.path);
+      if (romeResp && romeResp.ok) {
+        const respHeaders = withSecurityHeaders(
+          {
+            "Content-Type": route.contentType,
+            "Access-Control-Allow-Origin": "*",
+            "Cross-Origin-Resource-Policy": "cross-origin"
+          },
+          "rome-os-web",
+          600
+        );
+        const cl = romeResp.headers.get("Content-Length");
+        if (cl) respHeaders.set("Content-Length", cl);
+        return new Response(request.method === "HEAD" ? null : romeResp.body, {
+          status: 200,
+          headers: respHeaders
+        });
+      }
+      return new Response("Not Found", { status: 404 });
+    }
 
     if (route.kind === "open-source-downloads-index") {
       const html = buildDownloadsIndexHtml();

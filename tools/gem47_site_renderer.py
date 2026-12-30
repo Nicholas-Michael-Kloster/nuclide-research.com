@@ -653,7 +653,7 @@ def _render_home_tab(up: str, h_tag: str, counts: dict[str, str | int], *, allow
             <p class="hero-sub">A shared lab for AI &amp; you. GEM promotes your AI Assistant to work beside you across 36 native apps, 12 local models, and one SHA-384 bus.</p>
             <div class="hero-ctas">
               <button type="button" class="btn btn-primary" data-jump-tab="home" data-jump-section="home-downloads">Download Everything Free</button>
-              <button type="button" class="btn btn-secondary" data-set-facility-view="split" data-scroll-facility="true">See AI + Human Side-by-Side</button>
+              <a class="btn btn-secondary" href="https://www.nuclide-research.com/rome-os/">Launch Rome OS + PT 2.0 (Live)</a>
             </div>
           </div>
 
@@ -2837,8 +2837,9 @@ def _render_heritage_tab(up: str, h_tag: str, *, allow_github_anchors: bool = Tr
               <{h_tag} class="sub-hero-title">Honoring Gary Kildall and the Original GEM</{h_tag}>
               <p class="sub-hero-lead">Built in respect for Gary Arlen Kildall and Dorothy Gene McEwen Kildall, co-founders of Digital Research, whose Graphics Environment Manager defined portable, programmer-composed graphical systems.</p>
               <div class="flex-row mt-24">
-                <a class="btn btn-primary" href="{DL_BASE}/original-gem-gpl-source.tar.gz">Download Original GEM GPL (4.5 MB)</a>
-                <a class="btn btn-secondary" href="{DL_BASE}/nuclide-presentation-team-source.tar.gz">Presentation Team Source (926 KB)</a>
+                <a class="btn btn-primary" href="https://www.nuclide-research.com/rome-os/">Launch Rome OS + PT 2.0 (Live)</a>
+                <a class="btn btn-secondary" href="{DL_BASE}/original-gem-gpl-source.tar.gz">Original GEM GPL (4.5 MB)</a>
+                <a class="btn btn-secondary" href="{DL_BASE}/nuclide-presentation-team-source.tar.gz">PT Source (926 KB)</a>
               </div>
             </div>
 
@@ -2985,7 +2986,8 @@ def _render_heritage_tab(up: str, h_tag: str, *, allow_github_anchors: bool = Tr
                 <li><span class="check-dot ok"></span><span><strong>SHA-384 Verified:</strong> Direct download ready for offline extraction and inspection.</span></li>
               </ul>
               <div class="flex-row mt-18">
-                <a class="btn btn-primary btn-sm" href="{DL_BASE}/nuclide-presentation-team-source.tar.gz">Download PT Source (926 KB)</a>
+                <a class="btn btn-primary btn-sm" href="https://www.nuclide-research.com/rome-os/">Open Presentation Team in Rome OS</a>
+                <a class="btn btn-secondary btn-sm" href="{DL_BASE}/nuclide-presentation-team-source.tar.gz">Download PT Source (926 KB)</a>
                 {pt_gh_link}
               </div>
             </div>
@@ -3090,6 +3092,7 @@ def _render_footer(counts: dict[str, str | int], allow_github_anchors: bool = Tr
             <li><button type="button" data-jump-tab="studio">GEM Studio &amp; Voice</button></li>
             <li><button type="button" data-jump-tab="security">GEM Vet &amp; PTQ Audit</button></li>
             <li><button type="button" data-jump-tab="heritage">Original GEM &amp; Library</button></li>
+            <li><a href="https://www.nuclide-research.com/rome-os/">Launch Rome OS (Live WASM)</a></li>
           </ul>
         </div>
 
