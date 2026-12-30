@@ -1354,6 +1354,189 @@ html.js-motion [data-reveal].is-revealed {
   }
 }
 
+/* Original GEM · Gary Kildall Tribute & Reference Library */
+.kildall-plaque {
+  margin-top: 28px;
+  padding: 24px 28px;
+  border-radius: var(--radius-lg);
+  border: 1px solid var(--border-strong);
+  border-left: 3px solid var(--gem-blue);
+  background: linear-gradient(135deg, rgba(29, 78, 216, 0.08), rgba(20, 22, 29, 0.96) 46%, rgba(236, 72, 153, 0.06));
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 24px;
+}
+
+.kildall-person {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.kildall-name {
+  font-size: 1.05rem;
+  font-weight: 600;
+  color: var(--ink);
+  letter-spacing: -0.015em;
+}
+
+.kildall-dates {
+  font-family: var(--font-mono);
+  font-size: 0.76rem;
+  color: var(--gem-blue-ink);
+}
+
+.kildall-dates.pink {
+  color: var(--gem-pink-ink);
+}
+
+.kildall-bio {
+  font-size: 0.9rem;
+  line-height: 1.58;
+  color: var(--ink-sec);
+}
+
+.book-featured-grid {
+  display: grid;
+  grid-template-columns: 1.15fr 1fr;
+  gap: var(--space-grid);
+  align-items: stretch;
+}
+
+.book-spotlight-card {
+  border-left: 4px solid var(--gem-blue);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 16px;
+}
+
+.book-author-line {
+  font-family: var(--font-mono);
+  font-size: 0.84rem;
+  color: var(--gem-blue-ink);
+  margin-top: 4px;
+}
+
+.book-runner-stack {
+  display: grid;
+  gap: 14px;
+}
+
+.book-runner-card {
+  padding: 16px 18px;
+  border-radius: var(--radius-md);
+  border: 1px solid var(--border);
+  background: var(--surface);
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.book-runner-head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.book-runner-title {
+  font-size: 0.96rem;
+  font-weight: 600;
+  color: var(--ink);
+}
+
+.lib-controls {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  margin-bottom: 20px;
+}
+
+.lib-search-wrap {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex: 1 1 280px;
+  max-width: 440px;
+}
+
+.lib-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 18px;
+}
+
+.lib-card {
+  padding: 18px 20px;
+  border-radius: var(--radius-md);
+  border: 1px solid var(--border);
+  background: var(--surface);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 10px;
+  transition: border-color 180ms var(--ease-std), transform 200ms var(--ease-quint);
+}
+
+.lib-card:hover {
+  border-color: var(--border-hover);
+  transform: translateY(-2px);
+}
+
+.lib-card.is-hidden {
+  display: none;
+}
+
+.lib-card-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.lib-callnum {
+  font-family: var(--font-mono);
+  font-size: 0.74rem;
+  color: var(--ink-muted);
+}
+
+.lib-title {
+  font-size: 0.98rem;
+  font-weight: 600;
+  color: var(--ink);
+  line-height: 1.3;
+}
+
+.lib-meta {
+  font-family: var(--font-mono);
+  font-size: 0.76rem;
+  color: var(--ink-muted);
+}
+
+.lib-desc {
+  font-size: 0.86rem;
+  line-height: 1.5;
+  color: var(--ink-sec);
+}
+
+.lib-note {
+  margin-top: 18px;
+  font-size: 0.82rem;
+  color: var(--ink-muted);
+  line-height: 1.55;
+}
+
+@media (max-width: 960px) {
+  .kildall-plaque,
+  .book-featured-grid,
+  .lib-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
 /* Voice Simulator */
 .voice-sim {
   background: var(--surface);

@@ -50,7 +50,8 @@ const EXPECTED_TABS = [
   "GEM-47",
   "GEM Studio",
   "Security",
-  "Research"
+  "Research",
+  "Original GEM"
 ];
 
 const REQUIRED_CONSTITUTIONAL =
@@ -211,20 +212,12 @@ test("Zero legacy content bleed, zero lineage leaks in public HTML/JS/CSS, zero 
   ];
 
   const publicLineageForbidden = [
-    ["CP/M", /\bCP\/M\b/i],
-    ["MP/M", /\bMP\/M\b/i],
     ["FlexOS", /\bFlexOS\b/i],
     ["FlexNet", /\bFlexNet\b/i],
-    ["DR-DOS", /\bDR-DOS\b/i],
-    ["GSX", /\bGSX\b/i],
     ["XIOS", /\bXIOS\b/i],
-    ["Concurrent DOS", /\bConcurrent\s+DOS\b/i],
-    ["Digital Research", /\bDigital\s+Research\b/i],
-    ["Kildall", /\bKildall\b/i],
     ["SYSTAT", /\bSYSTAT\b/],
     ["SYSDAT", /\bSYSDAT\b/],
     ["CB-80", /\bCB-?80\b/i],
-    ["8086", /\b8086\b/],
     ["ccpm", /\bccpm\b/i],
     ["genccpm", /\bgenccpm\b/i],
     ["cdos", /\bcdos\b/i],
@@ -370,9 +363,15 @@ test("GEM-47 Adapt Advance Surpass architecture, 62 models, 40 entries, F1-F43c 
     "assets/screenshots/gem-tracking-2d-matrix.webp",
     "https://papers.nuclide-research.com/",
     "https://www.nuclide-research.com/downloads/nuclide-presentation-team-source.tar.gz",
+    "https://www.nuclide-research.com/downloads/original-gem-gpl-source.tar.gz",
     "https://www.nuclide-research.com/downloads/omr-research-data.tar.gz",
     "https://www.nuclide-research.com/downloads/nuclide-gem-core47-ai-source.tar.gz",
     "https://www.nuclide-research.com/downloads/SHA384SUMS.downloads.txt",
+    "Gary Arlen Kildall",
+    "Dorothy Gene McEwen Kildall",
+    "Philip Balma",
+    "William Fitler",
+    "Programmer's Guide to GEM",
     "https://huggingface.co/datasets/Frontal-Lobe/operational-metacognition-evals",
     "https://huggingface.co/datasets/Frontal-Lobe/nuclide-research-staff"
   ]) {
@@ -393,7 +392,7 @@ test("All 3 HTML pages enforce Obsidian Dark strict CSP, 5-tab navigation, socia
     ["free tag", /\(free\)/i],
     ["open prefix fluff", /\bopen\s+(?:tools|papers|research|software|downloads|hardware)\b/i],
     ["screenshots label", /\bscreenshots\b/i],
-    ["pretentious jargon", /\b(?:compendium|corpora?|treatise|inventory|telemetry|artifacts?)\b/i],
+    ["pretentious jargon", /(?<!Atari\s)\bcompendium\b|\b(?:corpora?|treatise|inventory|telemetry|artifacts?)\b/i],
     ["retired motto", /\bOpen\s+Security\b/i],
     ["retired lockup", /Giving\s+You\s+Frontier\s+Insight/i],
     ["writes onto silicon scare phrasing", /writes\s+(?:AI\s+)?onto\s+your\s+silicon/i],

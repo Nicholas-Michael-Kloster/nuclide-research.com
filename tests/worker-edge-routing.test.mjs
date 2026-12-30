@@ -370,6 +370,7 @@ test("First-party /downloads/* edge route serves GNU GPL v3.0 tarballs, audit PD
   const idxHtml = await idxResp.text();
   assert.ok(idxHtml.includes("llm_research_dashboard-source.tar.gz"));
   assert.ok(idxHtml.includes("nuclide-presentation-team-source.tar.gz"));
+  assert.ok(idxHtml.includes("original-gem-gpl-source.tar.gz"));
   assert.ok(idxHtml.includes("omr-research-data.tar.gz"));
 
   // Legacy PAYWALL_FRONTDOOR_MODE env var has zero effect now that paywall is permanently retired

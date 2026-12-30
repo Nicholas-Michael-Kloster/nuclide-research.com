@@ -4,7 +4,7 @@
 (function () {
   "use strict";
 
-  var VALID_TABS = ["home", "appliances", "studio", "security", "research"];
+  var VALID_TABS = ["home", "appliances", "studio", "security", "research", "heritage"];
   var MEDIA_CACHE_VER = "20261230a";
   var REDUCED_MOTION = false;
   try {
@@ -80,6 +80,7 @@
     if (key === "gem" || key === "workspace" || key === "install" || key === "bicameral") return "studio";
     if (key === "vet" || key === "ptq" || key === "sec-gem-security") return "security";
     if (key === "benchmarks" || key === "ledger" || key === "papers" || key === "overview") return "research";
+    if (key === "original-gem" || key === "original" || key === "kildall" || key === "library" || key === "freegem" || key === "heritage") return "heritage";
     return VALID_TABS.indexOf(key) !== -1 ? key : "";
   }
 
@@ -760,6 +761,47 @@
     return { open: open, close: close };
   }
 
+  /* ===== 9B. Original GEM Reference Library Search & Shelf Filter ===== */
+  function wireHeritageLibrary() {
+    var shelfBtns = document.querySelectorAll("[data-lib-shelf]");
+    var searchEl = document.getElementById("library-search");
+    var countEl = document.getElementById("library-count");
+    var cards = document.querySelectorAll("[data-lib-book]");
+    if (!cards.length) return;
+    var activeShelf = "all";
+
+    function applyLibFilter() {
+      var q = searchEl ? String(searchEl.value || "").trim().toLowerCase() : "";
+      var visible = 0;
+      for (var i = 0; i < cards.length; i++) {
+        var shelf = cards[i].getAttribute("data-lib-shelf-cat") || "";
+        var hay = (cards[i].getAttribute("data-lib-hay") || cards[i].textContent || "").toLowerCase();
+        var matchShelf = activeShelf === "all" || shelf === activeShelf;
+        var matchText = !q || hay.indexOf(q) !== -1;
+        var show = matchShelf && matchText;
+        cards[i].classList.toggle("is-hidden", !show);
+        if (show) visible++;
+      }
+      if (countEl) {
+        countEl.textContent = visible + " of " + cards.length + " volumes";
+      }
+    }
+
+    for (var b = 0; b < shelfBtns.length; b++) {
+      shelfBtns[b].addEventListener("click", function (ev) {
+        activeShelf = ev.currentTarget.getAttribute("data-lib-shelf") || "all";
+        for (var j = 0; j < shelfBtns.length; j++) {
+          shelfBtns[j].setAttribute("aria-pressed", shelfBtns[j].getAttribute("data-lib-shelf") === activeShelf ? "true" : "false");
+        }
+        applyLibFilter();
+      });
+    }
+    if (searchEl) {
+      searchEl.addEventListener("input", applyLibFilter);
+    }
+    applyLibFilter();
+  }
+
   /* ===== 10. Keyboard-Accessible Click-to-Zoom Lightbox ===== */
   function wireLightbox() {
     var lb = document.getElementById("gem-lightbox");
@@ -863,6 +905,7 @@
     wireCopyButtons();
     wireSecurityExplorer();
     wireResearchFilters();
+    wireHeritageLibrary();
     wireLightbox();
     wireCreditsModal();
     wireScrollReveal();

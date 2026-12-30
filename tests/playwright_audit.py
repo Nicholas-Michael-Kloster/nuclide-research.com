@@ -112,7 +112,7 @@ def main() -> int:
             page.wait_for_timeout(200)
             report["ux"]["desktop_small_targets"] = page.evaluate(SMALL_TARGET_JS)
 
-            for tab in ("home", "appliances", "studio", "security", "research"):
+            for tab in ("home", "appliances", "studio", "security", "research", "heritage"):
                 page.locator(f'.nav-tabs [data-tab="{tab}"]').click()
                 page.wait_for_timeout(160)
                 report["overflow_px"][f"desktop_tab:{tab}"] = page.evaluate(
@@ -201,6 +201,13 @@ def main() -> int:
             page.wait_for_timeout(100)
             report["interactive"]["models_search_count"] = page.locator("#models-count").inner_text()
 
+            # Original GEM Tribute & 42-volume Library filter check
+            page.locator('.nav-tabs [data-tab="heritage"]').click()
+            page.wait_for_timeout(140)
+            page.locator("#library-search").fill("Balma")
+            page.wait_for_timeout(100)
+            report["interactive"]["library_search_count"] = page.locator("#library-count").inner_text()
+
             page.locator("[data-open-credits]").first.click()
             page.wait_for_timeout(240)
             report["interactive"]["credits_open"] = page.locator("#credits-modal.is-open").is_visible()
@@ -216,7 +223,7 @@ def main() -> int:
             mpage.wait_for_timeout(200)
             report["ux"]["mobile_brand_visible"] = mpage.locator("header .brand-mark").is_visible()
             report["ux"]["mobile_small_targets"] = mpage.evaluate(SMALL_TARGET_JS)
-            for tab in ("home", "appliances", "studio", "security", "research"):
+            for tab in ("home", "appliances", "studio", "security", "research", "heritage"):
                 mpage.locator(f'.mobile-nav-bar [data-tab="{tab}"]').click()
                 mpage.wait_for_timeout(120)
                 report["overflow_px"][f"mobile_tab:{tab}"] = mpage.evaluate(
@@ -254,6 +261,7 @@ def main() -> int:
         and report["interactive"].get("lightbox_scroll_lock") is True
         and report["interactive"].get("credits_open") is True
         and str(report["interactive"].get("models_search_count", "")).startswith("1 of 62")
+        and str(report["interactive"].get("library_search_count", "")).startswith("1 of 42")
     )
     report["passed"] = passed
     print(json.dumps(report, indent=2))

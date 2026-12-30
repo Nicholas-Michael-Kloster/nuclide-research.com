@@ -599,6 +599,7 @@ def _render_header() -> str:
         '        <button type="button" class="nav-tab" role="tab" id="tab-studio" data-tab="studio" aria-controls="panel-studio" aria-selected="false">GEM Studio</button>\n'
         '        <button type="button" class="nav-tab" role="tab" id="tab-security" data-tab="security" aria-controls="panel-security" aria-selected="false">Security</button>\n'
         '        <button type="button" class="nav-tab" role="tab" id="tab-research" data-tab="research" aria-controls="panel-research" aria-selected="false">Research</button>\n'
+        '        <button type="button" class="nav-tab" role="tab" id="tab-heritage" data-tab="heritage" aria-controls="panel-heritage" aria-selected="false">Original GEM</button>\n'
         '      </nav>\n\n'
         '      <div class="header-actions" aria-hidden="true"></div>\n'
         '    </div>\n\n'
@@ -608,6 +609,7 @@ def _render_header() -> str:
         '      <button type="button" class="nav-tab" role="tab" data-tab="studio" aria-controls="panel-studio" aria-selected="false">Studio</button>\n'
         '      <button type="button" class="nav-tab" role="tab" data-tab="security" aria-controls="panel-security" aria-selected="false">Security</button>\n'
         '      <button type="button" class="nav-tab" role="tab" data-tab="research" aria-controls="panel-research" aria-selected="false">Research</button>\n'
+        '      <button type="button" class="nav-tab" role="tab" data-tab="heritage" aria-controls="panel-heritage" aria-selected="false">Original GEM</button>\n'
         '    </nav>\n'
         '  </header>'
     )
@@ -773,6 +775,7 @@ gem-dashboard gui</pre>
           <div class="dl-utility-bar" aria-label="Additional SHA-384 verified downloads and repositories">
             <span class="dl-utility-label">Also included (SHA-384 verified)</span>
             <div class="flex-row">
+              <a class="text-link" href="{DL_BASE}/original-gem-gpl-source.tar.gz">Original GEM GPL (4.5 MB) -&gt;</a>
               <a class="text-link" href="{DL_BASE}/SHA384SUMS.downloads.txt">SHA-384 Checksums -&gt;</a>
               <a class="text-link" href="{DL_BASE}/sample-audit-report.pdf">Sample Audit PDF -&gt;</a>
               <a class="text-link" href="{DL_BASE}/sample-audit-findings.sarif.json">SARIF 2.1.0 -&gt;</a>
@@ -2717,6 +2720,346 @@ def _render_research_tab(
     </div>"""
 
 
+GEM_LIBRARY_BOOKS: tuple[tuple[str, str, str, str, str, str, str, str], ...] = (
+    # (call_num, shelf_cat, shelf_label, badge_cls, title, author_year, summary, ref_url)
+    ("#01", "foundations", "Foundations", "blue", "Programmer's Guide to GEM", "Philip Balma & William Fitler · Sybex (1986) · ISBN 0-89588-297-3", "The essential architectural manual for GEM's Virtual Device Interface (VDI), Application Environment Services (AES), resource trees, and event-driven C windowing.", "https://openlibrary.org/search?q=Programmers+Guide+to+GEM+Balma+Fitler"),
+    ("#02", "foundations", "Foundations", "blue", "The GEM Operating System Handbook", "Dave Prochnow · TAB Books (1987)", "Complete developer handbook covering GEM desktop workflows, AES/VDI programming patterns, and multi-application resource design.", "https://archive.org/search?query=The+GEM+Operating+System+Handbook+Prochnow"),
+    ("#03", "foundations", "Foundations", "blue", "Professional GEM", "Tim Oren · ANTIC Series (1985-1986)", "Classic 17-part engineering series on AES event loops, raster blits, custom dialogs, redraw rectangle lists, and VDI tuning.", "https://archive.org/search?query=Professional+GEM+Tim+Oren"),
+    ("#04", "foundations", "Foundations", "blue", "A Concise Introduction to GEM", "R. A. Penfold · Babani BP230 (1988)", "Focused introduction to GEM graphical windows, drop-down menus, icon manipulation, and desktop programming concepts.", "https://archive.org/search?query=Concise+Introduction+to+GEM+Penfold"),
+    ("#05", "foundations", "Foundations", "blue", "Introduction to GEM Programming", "Digital Research (Feb 1985 & Jun 1986)", "Official onboarding volume introducing GEM's event-driven architecture, virtual workstations, and portable C bindings.", "https://bitsavers.org/pdf/digitalResearch/gem/"),
+    ("#06", "foundations", "Foundations", "blue", "Hitchhiker's Guide to GEM & TOS.HYP", "Community & FreeMiNT Hypertext Reference", "Exhaustive cross-referenced API hypertext indexing AES, VDI, GEMDOS, BIOS, and XBIOS structures and call bindings.", "https://www.seasip.info/Gem/"),
+    ("#07", "dri", "Digital Research", "ok", "GEM Programmer's Guide, Vol. 1: VDI", "Digital Research (Apr 1985)", "First-edition Virtual Device Interface specification defining normalized device coordinates, graphic primitives, and raster ops.", "https://bitsavers.org/pdf/digitalResearch/gem/"),
+    ("#08", "dri", "Digital Research", "ok", "GEM Programmer's Guide, Vol. 2: AES", "Digital Research (Apr 1985)", "First-edition Application Environment Services specification for overlapping windows, OBJECT trees, menus, and event scheduling.", "https://bitsavers.org/pdf/digitalResearch/gem/"),
+    ("#09", "dri", "Digital Research", "ok", "GEM 2.0 Vol. 1: AES Reference Guide", "Digital Research (Jun 1986)", "Expanded AES 2.0 reference documenting tiled desktop windows, shell calls, form alerts, and portable resource management.", "https://bitsavers.org/pdf/digitalResearch/gem/"),
+    ("#10", "dri", "Digital Research", "ok", "GEM 2.0 Vol. 2: VDI Reference Guide", "Digital Research (Jun 1986)", "Updated VDI 2.0 drawing primitives, polyline/polymarker attributes, metafiles, and loadable device driver contracts.", "https://bitsavers.org/pdf/digitalResearch/gem/"),
+    ("#11", "dri", "Digital Research", "ok", "GEM 2.0 Vol. 3: Resource Construction Set", "Digital Research (Jun 1986)", "Official manual for designing binary .RSC dialog trees, menu bars, icons, and bit-images visually.", "https://bitsavers.org/pdf/digitalResearch/gem/"),
+    ("#12", "dri", "Digital Research", "ok", "GEM Desktop 1.0 User's Guide", "Digital Research (1985)", "Original desktop manual introducing Gary Kildall's February 28, 1985 direct-manipulation desktop environment.", "https://bitsavers.org/pdf/digitalResearch/gem/"),
+    ("#13", "dri", "Digital Research", "ok", "GEM/3 Desktop Installation & Fontware Guide", "Digital Research (Nov 1987)", "Complete GEM/3 setup manual covering video drivers, Bitstream Fontware outline scaling, and printer installation.", "https://bitsavers.org/pdf/digitalResearch/gem/"),
+    ("#14", "dri", "Digital Research", "ok", "GEM/3.1 Programmer's Toolkit Supplement", "Digital Research (1989)", "GEM 3.1 developer supplement detailing updated C libraries, VDI extensions, and driver compatibility notes.", "https://bitsavers.org/pdf/digitalResearch/gem/"),
+    ("#15", "dri", "Digital Research", "ok", "GEM/3.1 Release Notes", "Digital Research (Oct 1989)", "Engineering release notes cataloging GEM 3.1 memory layout, display drivers, and application compatibility updates.", "https://bitsavers.org/pdf/digitalResearch/gem/"),
+    ("#16", "dri", "Digital Research", "ok", "GEM DOS 1.0 Specification (Rev. 13)", "Digital Research (May 16, 1985)", "Foundational specification for GEMDOS file handles, memory allocation, and portable process execution.", "https://bitsavers.org/pdf/digitalResearch/gem/"),
+    ("#17", "dri", "Digital Research", "ok", "Using GEM Applications With Windows", "Digital Research (Jun 1989)", "Official interoperability guide for configuring GEM applications and memory managers alongside Microsoft Windows.", "https://bitsavers.org/pdf/digitalResearch/gem/"),
+    ("#18", "apps", "Apps & PT", "pink", "GEM Presentation Team 2.0 (Heritage + Clean-Room)", "Digital Research (1990) · Nuclide GPL-3.0", "Integrated slide, graph, draw, and wordchart suite; paired directly below with Nuclide's 61-file clean-room C99+Python source.", "https://www.nuclide-research.com/downloads/nuclide-presentation-team-source.tar.gz"),
+    ("#19", "apps", "Apps & PT", "pink", "GEM Draw Plus 2.0 Guide & Release Notes", "Digital Research (Sep 1986)", "Object-oriented vector drawing studio built directly over GEM VDI metafiles and structured shape trees.", "https://bitsavers.org/pdf/digitalResearch/gem/"),
+    ("#20", "apps", "Apps & PT", "pink", "GEM Graph User's Guide", "Digital Research (Aug 1987)", "Business and technical charting application rendering bar, line, pie, and map charts via VDI primitives.", "https://bitsavers.org/pdf/digitalResearch/gem/"),
+    ("#21", "apps", "Apps & PT", "pink", "GEM WordChart User's Guide", "Digital Research (Aug 1987)", "Typographic slide and overhead-chart composer uniting structured bullet layouts with outline font scaling.", "https://bitsavers.org/pdf/digitalResearch/gem/"),
+    ("#22", "apps", "Apps & PT", "pink", "GEM Desktop Publisher Rel. 2 & Font Merge", "Digital Research (Feb & Aug 1988)", "Multi-column page layout, typography frame linking, and Bitstream Font Merge utility manuals.", "https://bitsavers.org/pdf/digitalResearch/gem/"),
+    ("#23", "apps", "Apps & PT", "pink", "Artline 2.0 User Reference & Utilities", "Digital Research (Aug & Nov 1990)", "Bezier outline illustration, bitmap tracing, and vector graphics utility reference manuals.", "https://bitsavers.org/pdf/digitalResearch/gem/"),
+    ("#24", "apps", "Apps & PT", "pink", "Artline 2.0 Startup Tutorial & Supplements", "Digital Research (Nov 1990 & Jan 1991)", "Hands-on Bezier workflow tutorials and January 1991 Digital Research engineering release supplements.", "https://bitsavers.org/pdf/digitalResearch/gem/"),
+    ("#25", "gsx", "GSX 1982-84", "blue", "GSX-80 Graphics Extension Programmer's Guide", "Digital Research (Nov 1982)", "The 1982 CP/M graphics extension introducing device-independent GIOS drivers and 0..32767 NDC space.", "https://bitsavers.org/pdf/digitalResearch/gsx/"),
+    ("#26", "gsx", "GSX 1982-84", "blue", "GSX-86 Graphics Extension User's Guide", "Digital Research (Jul 1983)", "16-bit x86 workstation graphics architecture for IBM PC hardware under CP/M-86 and DOS.", "https://bitsavers.org/pdf/digitalResearch/gsx/"),
+    ("#27", "gsx", "GSX 1982-84", "blue", "GSX Graphics Extension Programmer's Guide", "Digital Research (Sep 1983 · 5000-2024)", "Unified GKS-aligned vector graphics specification that directly birthed GEM's Virtual Device Interface.", "https://bitsavers.org/pdf/digitalResearch/gsx/"),
+    ("#28", "gsx", "GSX 1982-84", "blue", "The GSX Handbook", "Digital Research (1984)", "Comprehensive workstation driver, coordinate transform, and plotter/display reference for GSX developers.", "https://bitsavers.org/pdf/digitalResearch/gsx/"),
+    ("#29", "gsx", "GSX 1982-84", "blue", "DR Draw User's Guide & Supplement", "Digital Research (Dec 1983 & Mar 1984)", "First-generation Digital Research vector drafting studio running directly over GSX drivers.", "https://bitsavers.org/pdf/digitalResearch/gsx/"),
+    ("#30", "gsx", "GSX 1982-84", "blue", "DR Graph User's Guide & PC Supplement", "Digital Research (Jun & Jul 1983)", "Early Digital Research analytical plotting engine introducing portable GSX business and scientific charts.", "https://bitsavers.org/pdf/digitalResearch/gsx/"),
+    ("#31", "gdos", "GDOS & NVDI", "ok", "A Programmer's Guide to FSMGDOS", "Atari Corp. (1991)", "Scalable outline font engine, Bezier path rasterization, and off-screen VDI bitmap rendering.", "https://archive.org/search?query=Programmers+Guide+to+FSMGDOS"),
+    ("#32", "gdos", "GDOS & NVDI", "ok", "A User's Guide to FSMGDOS", "Atari Corp. (1991)", "End-user setup manual for outline fonts, high-resolution printers, and GDOS device tables.", "https://archive.org/search?query=Users+Guide+to+FSMGDOS"),
+    ("#33", "gdos", "GDOS & NVDI", "ok", "NVDI 2.10 Reference Manual", "Behne & Behne (1992)", "Clean-room accelerated VDI replacement speeding up screen blits, font rendering, and curve output.", "https://archive.org/search?query=NVDI+Atari+manual"),
+    ("#34", "gdos", "GDOS & NVDI", "ok", "NVDI 3.00 Technical & User Manuals", "Behne & Behne (1994-1995)", "Speedo and TrueType outline scaling, extended VDI opcodes, and print pipeline architecture.", "https://archive.org/search?query=NVDI+3+manual"),
+    ("#35", "gdos", "GDOS & NVDI", "ok", "NVDI 5.00 Manual", "Behne & Behne (1998)", "Mature VDI 3.x color management, driver bindings, and vector rendering specifications.", "https://archive.org/search?query=NVDI+5+manual"),
+    ("#36", "atari", "Atari & MultiTOS", "pink", "Atari ST(E)-TT Toolkit: GEM Vols. 1 & 2 (3rd Ed.)", "Atari Corp. (Jan 1989)", "Official third-edition Atari VDI and AES programmer references for ST, STE, and TT workstations.", "https://archive.org/search?query=Atari+ST+Toolkit+GEM+Programmers+Guide"),
+    ("#37", "atari", "Atari & MultiTOS", "pink", "Atari GEMDOS Reference Manual & Specs v8", "Atari Corp. (1985-1990)", "Complete kernel call tables, executable relocation headers, and filesystem semantics for GEMDOS.", "https://archive.org/search?query=Atari+GEMDOS+Reference+Manual"),
+    ("#38", "atari", "Atari & MultiTOS", "pink", "AES 4.0 for MultiTOS", "Atari Corp. (1993)", "Preemptive multitasking AES 4.0 extensions, 3D widget flags, iconification, and drag-and-drop IPC.", "https://archive.org/search?query=AES+4.0+MultiTOS"),
+    ("#39", "atari", "Atari & MultiTOS", "pink", "The Atari Compendium", "Scott Sanders · SDS (1993)", "Exhaustive cross-layer developer manual uniting GEM VDI, AES, GEMDOS, BIOS, XBIOS, and hardware specs.", "https://archive.org/search?query=The+Atari+Compendium+Scott+Sanders"),
+    ("#40", "atari", "Atari & MultiTOS", "pink", "COMPUTE!'s ST Technical Ref. (Vols. 1-3) & C", "COMPUTE! Books (1986-1988)", "Four-volume guide spanning GEM VDI, GEM AES, TOS internals, and practical C application engineering.", "https://archive.org/search?query=COMPUTE+Atari+ST+Technical+Reference+GEM"),
+    ("#41", "atari", "Atari & MultiTOS", "pink", "Atari ST GEM Programmer's Ref. & Internals", "Abacus Software (1986-1987)", "Hands-on C and 68000 machine-code volumes documenting GEM traps, line-A graphics, and ROM routines.", "https://archive.org/search?query=Abacus+Atari+ST+GEM+Programmers+Reference"),
+    ("#42", "atari", "Atari & MultiTOS", "pink", "Modern Atari System Software & European Classics", "Multi-Author (1987-1993 · EN / DE / FR)", "International GEM references including Profibuch ST-STE-TT, Vom Anfaenger zum GEM-Profi, and Le Livre du GEM.", "https://archive.org/search?query=Modern+Atari+System+Software+Programmers+Guide"),
+)
+
+ORIGINAL_GEM_GPL_ARCHIVES: tuple[tuple[str, str, str], ...] = (
+    ("freegem-20130515", "1,008 KB", "Complete FreeGEM GPL-2.0 distribution (Caldera 1999 lineage + FreeGEM updates & COPYING)"),
+    ("ppddesk3.2.4 / 3.2.3 / 1", "889 KB", "FreeGEM Desktop source & binaries across four verified GPL-2.0 releases"),
+    ("aes30s / aes30as / aes301xm", "741 KB", "Original GEM/3 & GEM/XM Application Environment Services C/ASM source under Caldera GPL"),
+    ("aes30 / aes30a", "243 KB", "Compiled GPL-2.0 AES 3.0 builds with LICENSE.TXT & README.DOC"),
+    ("sdsdl-1.0.1.tar.gz", "384 KB", "SDL-backed VDI screen driver source under GNU GPL"),
+    ("rcs3ds / rcs3d", "223 KB", "3D Resource Construction Set (.RSC visual dialog editor) source & binaries under GPL"),
+    ("emma_s / emma", "263 KB", "FreeGEM EMMA memory & desktop utilities (source + binaries, GPL)"),
+    ("gd301xm", "179 KB", "GEM/XM GDOS graphics device operating system source under Caldera GPL"),
+    ("sysfonts / sysfont", "170 KB", "GPL system bitmap font editors and source code"),
+    ("edicon2s / edicon2", "121 KB", "GEM icon editor v2 source & executable under GNU GPL"),
+    ("fgset30 / settings", "165 KB", "FreeGEM settings panels and control utilities under GNU GPL"),
+    ("2048s / 2048 / uitest / vtest", "147 KB", "Reference GEM AES/VDI sample applications, UI test suite, and VDI test harness (GPL)"),
+    ("palettes / palette / vmcol_s / vmcolour", "106 KB", "GEM palette & ViewMAX color configurators with full GPL source"),
+    ("install / resdir / gemftool / mon_gem / vgapatch", "110 KB", "Installer, resource directory, font tool, monitor utility, and VGA driver patch (GPL)"),
+)
+
+
+def _render_heritage_tab(up: str, h_tag: str, *, allow_github_anchors: bool = True) -> str:
+    pt_gh_link = (
+        f'<a class="text-link" href="{GH_ORG}/LLM-Research-Dashboard" target="_blank" rel="noopener noreferrer">Browse PT on GitHub -&gt;</a>'
+        if allow_github_anchors
+        else f'<a class="text-link" href="{DL_BASE}/SHA384SUMS.downloads.txt">SHA-384 Checksums -&gt;</a>'
+    )
+    balma_code_link = (
+        f'<a class="text-link" href="{GH_ORG}/LLM-Research-Dashboard" target="_blank" rel="noopener noreferrer">Clean-Room C99 VDI/AES -&gt;</a>'
+        if allow_github_anchors
+        else f'<a class="text-link" href="{DL_BASE}/llm_research_dashboard-source.tar.gz">Download C99 VDI/AES -&gt;</a>'
+    )
+    modern_repo_link = (
+        f'<a class="text-link" href="{GH_ORG}" target="_blank" rel="noopener noreferrer">All 65 Public Repos -&gt;</a>'
+        if allow_github_anchors
+        else f'<a class="text-link" href="{DL_BASE}/">All Downloads Index -&gt;</a>'
+    )
+
+    book_cards: list[str] = []
+    for call_num, cat, shelf_lbl, bcls, title, author_yr, summary, url in GEM_LIBRARY_BOOKS:
+        hay = _esc(f"{call_num} {shelf_lbl} {title} {author_yr} {summary}")
+        is_direct = url.startswith(DL_BASE)
+        link_lbl = "Download Source (.tar.gz) -&gt;" if is_direct else "Public Archive Lookup -&gt;"
+        ext_attrs = "" if is_direct else ' target="_blank" rel="noopener noreferrer"'
+        book_cards.append(
+            f'<article class="lib-card" data-lib-book="true" data-lib-shelf-cat="{_esc(cat)}" data-lib-hay="{hay}">'
+            f'<div><div class="lib-card-top"><span class="lib-callnum">{_esc(call_num)}</span>'
+            f'<span class="pill-badge {_esc(bcls)}">{_esc(shelf_lbl)}</span></div>'
+            f'<h3 class="lib-title mt-12">{_esc(title)}</h3>'
+            f'<div class="lib-meta">{_esc(author_yr)}</div>'
+            f'<p class="lib-desc mt-12">{_esc(summary)}</p></div>'
+            f'<div><a class="text-link" href="{_esc(url)}"{ext_attrs}>{link_lbl}</a></div>'
+            "</article>"
+        )
+
+    gpl_rows: list[str] = []
+    for pkg_name, pkg_sz, pkg_desc in ORIGINAL_GEM_GPL_ARCHIVES:
+        gpl_rows.append(
+            f"<tr><td class=\"mono-cell\">{_esc(pkg_name)}</td>"
+            f"<td class=\"table-num\">{_esc(pkg_sz)}</td>"
+            f"<td>{_esc(pkg_desc)}</td></tr>"
+        )
+
+    return f"""    <!-- TAB 6: ORIGINAL GEM · GARY KILDALL TRIBUTE & REFERENCE LIBRARY (5 Bands) -->
+    <div id="panel-heritage" class="tab-panel" data-panel="heritage" role="tabpanel" aria-labelledby="tab-heritage" hidden>
+      <!-- Band 1: Tribute Hero for Gary Arlen Kildall & Dorothy Gene McEwen Kildall -->
+      <section class="sub-hero">
+        <div class="rail">
+          <div class="sub-hero-grid">
+            <div>
+              <span class="eyebrow eyebrow-blue">In Tribute &middot; February 28, 1985 &middot; Original GEM Lineage</span>
+              <{h_tag} class="sub-hero-title">Honoring Gary Kildall and the Original GEM</{h_tag}>
+              <p class="sub-hero-lead">Built in respect for Gary Arlen Kildall and Dorothy Gene McEwen Kildall, co-founders of Digital Research, whose Graphics Environment Manager defined portable, programmer-composed graphical systems.</p>
+              <div class="flex-row mt-24">
+                <a class="btn btn-primary" href="{DL_BASE}/original-gem-gpl-source.tar.gz">Download Original GEM GPL (4.5 MB)</a>
+                <a class="btn btn-secondary" href="{DL_BASE}/nuclide-presentation-team-source.tar.gz">Presentation Team Source (926 KB)</a>
+              </div>
+            </div>
+
+            <div class="sub-hero-kpis">
+              <div class="kpi-tile blue">
+                <div class="kpi-num">1985</div>
+                <div class="kpi-lbl">Feb 28 &middot; GEM 1.0 Debut</div>
+              </div>
+              <div class="kpi-tile ok">
+                <div class="kpi-num">GPL-2.0</div>
+                <div class="kpi-lbl">Caldera Apr 1999 Release</div>
+              </div>
+              <div class="kpi-tile">
+                <div class="kpi-num">35</div>
+                <div class="kpi-lbl">Verified FreeGEM Archives</div>
+              </div>
+              <div class="kpi-tile pink">
+                <div class="kpi-num">42</div>
+                <div class="kpi-lbl">Cataloged GEM Volumes</div>
+              </div>
+            </div>
+          </div>
+
+          <div class="kildall-plaque" aria-label="Dedication to Gary Arlen Kildall and Dorothy Gene McEwen Kildall">
+            <div class="kildall-person">
+              <span class="kildall-dates">GARY ARLEN KILDALL &middot; 1942-1994 &middot; DEVELOPER OF GEM, CP/M, PL/M &amp; DR-DOS</span>
+              <div class="kildall-name">Graphics Environment Manager (Introduced February 28, 1985)</div>
+              <p class="kildall-bio">Ahead of its time: GEM separated portable VDI graphics from AES windowing and resource trees so developers could build custom windows directly from clean primitives instead of locking users into one rigid vendor shell.</p>
+            </div>
+            <div class="kildall-person">
+              <span class="kildall-dates pink">DOROTHY GENE MCEWEN KILDALL &middot; 1943-2005 &middot; CO-FOUNDER OF DIGITAL RESEARCH</span>
+              <div class="kildall-name">Co-Founder &amp; Microcomputer Industry Pioneer</div>
+              <p class="kildall-bio">Co-founder of Digital Research, the company that brought the first microcomputer programming language, the first compiler, and the first mainstream personal computer operating system into the world.</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Band 2: Book #1 Featured Shelf: Philip Balma & William Fitler -->
+      <section class="section-band" id="gem-book-spotlight" data-reveal="true">
+        <div class="rail">
+          <div class="section-head">
+            <span class="eyebrow eyebrow-blue">GEM Reference Library &middot; Book #01 &middot; Start Here</span>
+            <h2 class="section-title">Programmer's Guide to GEM: Philip Balma &amp; William Fitler</h2>
+            <p class="section-desc">First on the shelf: the 1986 Sybex classic whose VDI, AES, and OBJECT-tree explanations remain the clearest blueprint ever written for GEM software engineering.</p>
+          </div>
+
+          <div class="book-featured-grid">
+            <article class="card book-spotlight-card accent-blue">
+              <div>
+                <span class="pill-badge blue">Book #01 &middot; Sybex (1986) &middot; ISBN 0-89588-297-3</span>
+                <h3 class="card-title mt-12">Programmer's Guide to GEM</h3>
+                <div class="book-author-line">Philip Balma &amp; William Fitler</div>
+                <p class="card-body mt-12">Walks step by step through Virtual Device Interface workstations, Application Environment Services windows, dialog resource trees, and clean event-loop architecture in C.</p>
+              </div>
+              <div class="flex-row">
+                <a class="btn btn-primary btn-sm" href="https://openlibrary.org/search?q=Programmers+Guide+to+GEM+Balma+Fitler" target="_blank" rel="noopener noreferrer">Open Library / Borrow -&gt;</a>
+                <a class="text-link" href="https://archive.org/search?query=Programmers+Guide+to+GEM+Balma+Fitler" target="_blank" rel="noopener noreferrer">Internet Archive -&gt;</a>
+                {balma_code_link}
+              </div>
+            </article>
+
+            <div class="book-runner-stack">
+              <div class="book-runner-card">
+                <div class="book-runner-head">
+                  <span class="book-runner-title">#02 &middot; The GEM Operating System Handbook</span>
+                  <span class="pill-badge">TAB &middot; 1987</span>
+                </div>
+                <div class="lib-meta">Dave Prochnow</div>
+                <p class="lib-desc">Hands-on desktop and systems guide bridging GEM user workflows with AES/VDI call patterns.</p>
+              </div>
+              <div class="book-runner-card">
+                <div class="book-runner-head">
+                  <span class="book-runner-title">#03 &middot; GEM Programmer's Guide Vols. 1 &amp; 2 (VDI &amp; AES)</span>
+                  <span class="pill-badge ok">DRI &middot; 1985-89</span>
+                </div>
+                <div class="lib-meta">Digital Research Official Reference</div>
+                <p class="lib-desc">Primary specification for normalized device coordinates, raster blits, OBJECT trees, and event queues.</p>
+              </div>
+              <div class="book-runner-card">
+                <div class="book-runner-head">
+                  <span class="book-runner-title">#04 &middot; Professional GEM</span>
+                  <span class="pill-badge pink">ANTIC &middot; 1985-86</span>
+                </div>
+                <div class="lib-meta">Tim Oren</div>
+                <p class="lib-desc">Beloved 17-part deep dive into clean redraw loops, rectangle clipping, forms, and raster tricks.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Band 3: Complete Searchable GEM Reference Library (42 Volumes, 6 Shelves) -->
+      <section class="section-band" id="gem-library-catalog" data-reveal="true">
+        <div class="rail">
+          <div class="section-head">
+            <span class="eyebrow eyebrow-pink">Curated Reading Room &middot; 42 Volumes &middot; 6 Shelves</span>
+            <h2 class="section-title">The Complete GEM &amp; GSX Reference Library</h2>
+            <p class="section-desc">Cataloged from our research drive across Digital Research manuals, GEM applications, GSX precursors, GDOS/NVDI typography, and Atari ST references, linked to public archives.</p>
+          </div>
+
+          <div class="lib-controls">
+            <div class="filter-bar" role="group" aria-label="Filter GEM book library by shelf">
+              <button type="button" class="filter-chip" data-lib-shelf="all" aria-pressed="true">All Shelves (42)</button>
+              <button type="button" class="filter-chip" data-lib-shelf="foundations" aria-pressed="false">Foundations (6)</button>
+              <button type="button" class="filter-chip" data-lib-shelf="dri" aria-pressed="false">Digital Research (11)</button>
+              <button type="button" class="filter-chip" data-lib-shelf="apps" aria-pressed="false">Apps &amp; PT (7)</button>
+              <button type="button" class="filter-chip" data-lib-shelf="gsx" aria-pressed="false">GSX 1982-84 (6)</button>
+              <button type="button" class="filter-chip" data-lib-shelf="gdos" aria-pressed="false">GDOS &amp; NVDI (5)</button>
+              <button type="button" class="filter-chip" data-lib-shelf="atari" aria-pressed="false">Atari &amp; MultiTOS (7)</button>
+            </div>
+            <div class="lib-search-wrap">
+              <label class="sr-only" for="library-search">Search all 42 GEM library volumes</label>
+              <input id="library-search" class="search-input" type="search" placeholder="Search 42 volumes (e.g. Balma, Fitler, VDI, Presentation Team, GSX)...">
+              <span class="pill-badge blue" id="library-count">42 of 42 volumes</span>
+            </div>
+          </div>
+
+          <div class="lib-grid">
+            {"".join(book_cards)}
+          </div>
+
+          <p class="lib-note"><strong>Library Preservation Note:</strong> Published third-party books remain the copyright of their respective authors and publishers. Nuclide Research provides this clean-room bibliographic catalog with direct links to Open Library, Internet Archive, Bitsavers, and FreeMiNT public documentation rather than hosting copyrighted publisher PDF scans.</p>
+        </div>
+      </section>
+
+      <!-- Band 4: Presentation Team (1990 Heritage + Modern Clean-Room GPL-3.0 Source) -->
+      <section class="section-band" id="gem-heritage-pt" data-reveal="true">
+        <div class="rail">
+          <div class="section-head">
+            <span class="eyebrow eyebrow-blue">Presentation Team &middot; Vector Slides, Charts &amp; WordCharts</span>
+            <h2 class="section-title">Presentation Team: clean-room C99+Python source and .PTP compiler</h2>
+            <p class="section-desc">Inspired by Digital Research's 1990 Presentation Team suite, our complete clean-room GPL-3.0 codebase ships with freestanding C99 AES+VDI 3.1, Python PT v2.0, and 617 formulas.</p>
+          </div>
+
+          <div class="golden-split">
+            <div class="card">
+              <span class="pill-badge blue">70 Members &middot; 926 KB &middot; GNU GPL v3.0</span>
+              <h3 class="card-title">Complete Clean-Room Presentation Team Source</h3>
+              <p class="card-body">Includes 22 freestanding C99 AES+VDI 3.1 files, 28 Python PT v2.0 &amp; .PTP compiler modules, 11 original Zoe PT v1 files, declarative decks, and 617 formulas.</p>
+              <ul class="check-list">
+                <li><span class="check-dot"></span><span><strong>Zero-libc C99 VDI 3.1 + AES:</strong> Disjoint ORECT clipping, 10 GDPs, Bezier splines, and .GEM metafile replay.</span></li>
+                <li><span class="check-dot pink"></span><span><strong>Clean-Room Bridge Included:</strong> Authored build_gemidle.py and DOSBox config (commercial 1990 DOS binaries excluded).</span></li>
+                <li><span class="check-dot ok"></span><span><strong>SHA-384 Verified:</strong> Direct download ready for offline extraction and inspection.</span></li>
+              </ul>
+              <div class="flex-row mt-18">
+                <a class="btn btn-primary btn-sm" href="{DL_BASE}/nuclide-presentation-team-source.tar.gz">Download PT Source (926 KB)</a>
+                {pt_gh_link}
+              </div>
+            </div>
+
+            <figure class="gem-artifact-frame gem-figure">
+              <div class="gem-artifact-bar">
+                <span class="chrome-dots"><span class="chrome-dot blue"></span><span class="chrome-dot black"></span><span class="chrome-dot pink"></span></span>
+                <span>PRESENTATION TEAM V2.0 &middot; Clean-Room VDI 3.1 + AES Slide Studio</span>
+              </div>
+              <img class="gem-artifact-img" src="{up}assets/screenshots/gem-presentation-suite.webp" alt="Clean-room Presentation Team v2.0 slide studio rendering dark-mode empirical vector decks" {_wh("gem-presentation-suite.webp")} data-zoomable="true" data-zoom-title="Presentation Team v2.0 · Clean-Room VDI + AES Slide Studio">
+              <figcaption class="gem-figcaption"><span>Clean-room Presentation Team v2.0 slide, chart, and wordchart workspace built on C99 VDI 3.1.</span><span>Click to zoom</span></figcaption>
+            </figure>
+          </div>
+        </div>
+      </section>
+
+      <!-- Band 5: Original GEM Open-Source Code Archive (Caldera 1999 GPL-2.0 & FreeGEM) -->
+      <section class="section-band" id="gem-heritage-source" data-reveal="true">
+        <div class="rail">
+          <div class="section-head">
+            <span class="eyebrow eyebrow-ok">Caldera April 1999 GPL-2.0 Release &middot; FreeGEM &middot; 35 Verified Archives</span>
+            <h2 class="section-title">Download the original GEM open-source code and modern Nuclide GEM</h2>
+            <p class="section-desc">In April 1999, Caldera Thin Clients released GEM/3 source under GNU GPL v2. Every archive below was verified to carry an explicit GPL license verbatim.</p>
+          </div>
+
+          <div class="grid-3">
+            <article class="card accent-blue">
+              <span class="pill-badge blue">35 Verified GPL-2.0 Archives</span>
+              <h3 class="card-title">Original GEM &amp; FreeGEM GPL Source</h3>
+              <p class="card-body">GEM/3 &amp; GEM/XM AES source, GDOS, FreeGEM Desktop, 3D RCS, SDL screen driver, fonts, palettes, and test tools with original COPYING files.</p>
+              <div class="flex-row mt-12">
+                <a class="btn btn-primary btn-sm" href="{DL_BASE}/original-gem-gpl-source.tar.gz">Download GPL Pack (4.5 MB)</a>
+                <a class="text-link" href="https://www.seasip.info/Gem/" target="_blank" rel="noopener noreferrer">Seasip FreeGEM -&gt;</a>
+              </div>
+            </article>
+
+            <article class="card accent-black">
+              <span class="pill-badge ok">Modern Clean-Room &middot; GPL-3.0</span>
+              <h3 class="card-title">Modern Nuclide GEM &amp; Core-47 OS</h3>
+              <p class="card-body">36 native apps, C99 VDI 3.1 + AES window manager, Balma &amp; Fitler geometry modules, FSMGDOS/NVDI GPU shaders, and 47.8 KB Core-47 kernel.</p>
+              <div class="flex-row mt-12">
+                <a class="btn btn-secondary btn-sm" href="{DL_BASE}/llm_research_dashboard-source.tar.gz">Modern GEM (5.9 MB)</a>
+                <a class="text-link" href="{DL_BASE}/nuclide-gem-core47-ai-source.tar.gz">Core-47 (2.3 MB) -&gt;</a>
+              </div>
+            </article>
+
+            <article class="card accent-pink">
+              <span class="pill-badge pink">Preservation &middot; Checksums</span>
+              <h3 class="card-title">Historical Archives &amp; Verification</h3>
+              <p class="card-body">Verify every Nuclide download with SHA-384 checksums or browse primary Digital Research manuals preserved on Bitsavers and Seasip.</p>
+              <div class="flex-row mt-12">
+                <a class="btn btn-pink btn-sm" href="{DL_BASE}/SHA384SUMS.downloads.txt">SHA-384 Manifest</a>
+                <a class="text-link" href="https://bitsavers.org/pdf/digitalResearch/gem/" target="_blank" rel="noopener noreferrer">Bitsavers GEM -&gt;</a>
+                {modern_repo_link}
+              </div>
+            </article>
+          </div>
+
+          <details class="reg-drawer mt-24">
+            <summary><span>Inspect All 35 Verified GPL-2.0 FreeGEM &amp; Original GEM Packages Inside original-gem-gpl-source.tar.gz</span><span class="pill-badge ok">4.5 MB &middot; GPL-2.0</span></summary>
+            <div class="reg-drawer-body">
+              <div class="table-wrap mt-12">
+                <table class="data-table">
+                  <thead><tr><th>Package Group</th><th>Size</th><th>Verified GPL-2.0 Contents</th></tr></thead>
+                  <tbody>{"".join(gpl_rows)}</tbody>
+                </table>
+              </div>
+            </div>
+          </details>
+        </div>
+      </section>
+    </div>"""
+
+
 def _render_footer(counts: dict[str, str | int], allow_github_anchors: bool = True) -> str:
     n_papers = counts["papers"]
     gh_item = (
@@ -2746,6 +3089,7 @@ def _render_footer(counts: dict[str, str | int], allow_github_anchors: bool = Tr
             <li><button type="button" data-jump-tab="appliances">GEM-47 Appliances</button></li>
             <li><button type="button" data-jump-tab="studio">GEM Studio &amp; Voice</button></li>
             <li><button type="button" data-jump-tab="security">GEM Vet &amp; PTQ Audit</button></li>
+            <li><button type="button" data-jump-tab="heritage">Original GEM &amp; Library</button></li>
           </ul>
         </div>
 
@@ -2761,6 +3105,7 @@ def _render_footer(counts: dict[str, str | int], allow_github_anchors: bool = Tr
         <div>
           <div class="footer-col-title">Source &amp; Data (GPL-3.0)</div>
           <ul class="footer-links">
+            <li><a href="{DL_BASE}/original-gem-gpl-source.tar.gz">Original GEM GPL Source</a></li>
             <li><a href="{DL_BASE}/nuclide-presentation-team-source.tar.gz">Presentation Team Source</a></li>
             <li><a href="{DL_BASE}/omr-research-data.tar.gz">OMR Research Data (001-051)</a></li>
 {gh_item}            <li><button type="button" data-open-credits="true">Team &amp; All-Hands Credits</button></li>
@@ -2901,6 +3246,7 @@ def render_gem47_body(
     h_studio = "h1" if initial_tab == "studio" else "h2"
     h_sec = "h1" if initial_tab == "security" else "h2"
     h_res = "h1" if initial_tab == "research" else "h2"
+    h_her = "h1" if initial_tab == "heritage" else "h2"
 
     allow_github_anchors = slug != "research"
     parts = [
@@ -2911,6 +3257,7 @@ def render_gem47_body(
         _render_studio_tab(up, h_studio, allow_github_anchors=allow_github_anchors),
         _render_security_tab(up, h_sec),
         _render_research_tab(up, h_res, entries, counterexamples, models, counts),
+        _render_heritage_tab(up, h_her, allow_github_anchors=allow_github_anchors),
         "\n  </main>\n",
         _render_footer(counts, allow_github_anchors=allow_github_anchors),
         _render_modals(counts),
@@ -2918,7 +3265,7 @@ def render_gem47_body(
     out = "\n".join(parts)
     out = _apply_lazy_and_lcp(out, lcp_by_tab[initial_tab])
 
-    for tab in ("home", "appliances", "studio", "security", "research"):
+    for tab in ("home", "appliances", "studio", "security", "research", "heritage"):
         is_act = tab == initial_tab
         out = re.sub(
             rf'(<div id="panel-{tab}" class="tab-panel)(?: is-active)?(" data-panel="{tab}" role="tabpanel" aria-labelledby="tab-{tab}")(?: hidden)?(>)',

@@ -26,6 +26,7 @@ import re
 import shutil
 import subprocess
 import tarfile
+import zipfile
 
 REPO_ROOT = Path(__file__).resolve().parent.parent
 DOWNLOADS_DIR = REPO_ROOT / "workers" / "edge-assets" / "downloads"
@@ -39,6 +40,7 @@ WORKBENCH_REPO = Path("/home/cowboy/research/nuclide-workbench")
 CORE47_REPO = Path("/home/cowboy/research/nuclide-gem-core47-ai")
 CHECKOUT_ASSETS_JS = Path("/home/cowboy/research/nuclide-checkout-worker/sample_audit_assets.js")
 PT_WORKSPACE = Path("/home/cowboy/presentation-team")
+FREEGEM_ARCHIVE_DIR = Path("/media/cowboy/research/FreeGEM-Seasip-Archive")
 
 FIXED_MTIME = 1767096000  # 2026-12-30T12:00:00Z
 MAX_CF_ASSET_BYTES = 24 * 1024 * 1024  # Safe margin below 25 MiB Cloudflare Worker Assets cap
@@ -309,6 +311,79 @@ def extract_sample_audit_assets(out_dir: Path) -> list[dict[str, object]]:
     return meta
 
 
+def _has_explicit_gpl_license(archive_path: Path) -> bool:
+    """Confirm the archive carries an explicit GNU GPL license notice before redistribution."""
+    if archive_path.suffix.lower() == ".zip":
+        with zipfile.ZipFile(archive_path) as zf:
+            for name in zf.namelist():
+                nl = name.lower()
+                if any(k in nl for k in ("copying", "license", "gpl", "readme")):
+                    txt = zf.read(name).decode("latin1", errors="ignore").lower()
+                    if "gnu general public license" in txt or "free software; you can redistribute" in txt:
+                        return True
+    elif archive_path.name.endswith(".tar.gz"):
+        with tarfile.open(archive_path) as tf:
+            for member in tf.getmembers():
+                if member.isfile() and any(k in member.name.lower() for k in ("copying", "license", "readme")):
+                    fh = tf.extractfile(member)
+                    if fh is not None:
+                        txt = fh.read().decode("latin1", errors="ignore").lower()
+                        if "gnu general public license" in txt or "free software; you can redistribute" in txt:
+                            return True
+    return False
+
+
+def build_original_gem_gpl_archive(out_path: Path) -> dict[str, object]:
+    """Bundle strictly verified GPL-2.0 Caldera / FreeGEM open-source archives honoring Gary Kildall."""
+    if not FREEGEM_ARCHIVE_DIR.is_dir():
+        raise FileNotFoundError(f"FreeGEM archive directory not mounted: {FREEGEM_ARCHIVE_DIR}")
+
+    prefix = "original-gem-gpl-source"
+    entries: list[tuple[str, bytes, int]] = []
+    included_names: list[str] = []
+
+    for fp in sorted(FREEGEM_ARCHIVE_DIR.iterdir()):
+        if not fp.is_file():
+            continue
+        if fp.name in ("MANIFEST.json", "SHA256SUMS.txt"):
+            entries.append((f"{prefix}/metadata/{fp.name}", fp.read_bytes(), 0o644))
+            continue
+        if _has_explicit_gpl_license(fp):
+            entries.append((f"{prefix}/archives/{fp.name}", fp.read_bytes(), 0o644))
+            included_names.append(fp.name)
+
+    if len(included_names) < 30:
+        raise RuntimeError(f"Expected >= 30 GPL-verified FreeGEM archives, found {len(included_names)}")
+
+    readme = f"""# Original GEM & FreeGEM Verified GPL Open-Source Archive
+
+In tribute to **Gary Arlen Kildall** (developer of the Graphics Environment Manager, introduced
+February 28, 1985; CP/M, PL/M, DR-DOS) and **Dorothy Gene McEwen Kildall** (co-founder of
+Digital Research).
+
+## License & Provenance
+- **Original GEM/3 & GEM/XM Sources:** Released under the **GNU General Public License (GPL v2)**
+  by Caldera Thin Clients, Inc. in April 1999.
+- **FreeGEM Maintenance & Utilities:** Maintained and published under GNU GPL by John Elliott
+  and the FreeGEM community (`https://www.seasip.info/Gem/`).
+- **Strict Inclusion Policy:** Every archive inside `archives/` ({len(included_names)} files) was
+  programmatically verified to carry an explicit GNU GPL `COPYING` / `LICENSE.TXT` / header notice
+  verbatim. Archives lacking an explicit GPL notice, third-party copyrighted books, and commercial
+  1990 floppy binaries are intentionally excluded.
+
+## Included GPL Archives ({len(included_names)} files)
+""" + "\n".join(f"- `archives/{n}`" for n in included_names) + "\n"
+    entries.append((f"{prefix}/README.md", readme.encode("utf-8"), 0o644))
+
+    size = _write_deterministic_targz(out_path, entries)
+    return {
+        "file": out_path.name,
+        "bytes": size,
+        "members": len(entries),
+        "gpl_archives": len(included_names),
+    }
+
+
 def main() -> int:
     ap = argparse.ArgumentParser(description="Build deterministic SHA-384 open-source downloads for nuclide-research.com.")
     ap.add_argument("--verify", action="store_true", help="Verify generated SHA384SUMS.downloads.txt after build")
@@ -318,6 +393,7 @@ def main() -> int:
     items: list[dict[str, object]] = []
 
     items.append(build_presentation_team_source(DOWNLOADS_DIR / "nuclide-presentation-team-source.tar.gz"))
+    items.append(build_original_gem_gpl_archive(DOWNLOADS_DIR / "original-gem-gpl-source.tar.gz"))
     items.append(build_omr_research_data(DOWNLOADS_DIR / "omr-research-data.tar.gz"))
     items.append(
         build_repo_source_archive(
