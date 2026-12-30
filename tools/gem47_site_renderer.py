@@ -633,8 +633,8 @@ def _render_home_tab(up: str, h_tag: str, counts: dict[str, str | int]) -> str:
                     </tr>
                     <tr>
                       <td class="mono-cell">Native CERN HCI (:8774)</td>
-                      <td>Pure-GTK3/PyCairo 8-layer detector &amp; FLINT 24-link operator console (4 data modes: Live GEM Traces, Entry 040 Chimera, read-only ATLAS ITk ABCNx*/.pcap, physics-corrected Larmor HELIOS twin with 0 unconverted neutral-photon tracker hits) + 7-pillar CERN Operational Metacognition (A_tau, Phi_4, K_band, Theorem 15 D_K across 256-byte LCB 8b/6b, STAR/Flink, 134 ILA 8B/10B samples, 53,760 ABCNx silicon strips, 2,001 HSIO 0x8765 packets, 103 SLHC ROOT TKeys) &amp; PyCairo/VDI 3.1/PT 2.0 waveform plates.</td>
-                      <td class="mono-cell">52/52 CERN/VDI tests &middot; 7/7 pillars &middot; 0 photon tracker hits</td>
+                      <td>Pure-GTK3/PyCairo 8-layer detector &amp; FLINT 24-link operator console (4 data modes: Live GEM Traces, Entry 040 Chimera, read-only ATLAS ITk ABCNx*/.pcap, physics-corrected Larmor HELIOS twin with 0 unconverted neutral-photon tracker hits) + 7-pillar CERN Operational Metacognition (A_tau, Phi_4, K_band, Theorem 15 D_K across 256-byte LCB 8b/6b, STAR/Flink, 134 ILA 8B/10B cycles, 53,760 ABCNx strips + 23 testbeam logs / 4,553 defects, 2,001 HSIO 0x8765 packets + 212,412 strobe-delay frames, 84/84 SLHC ROOT TH2F bin arrays / 161.2M entries with radial Phi_4 0.490-&gt;0.796) &amp; PyCairo/VDI 3.1/PT 2.0 CERN7P scorecard plates.</td>
+                      <td class="mono-cell">53/53 CERN/VDI tests &middot; 7/7 pillars &middot; 84/84 TH2F bins</td>
                     </tr>
                   </tbody>
                 </table>
