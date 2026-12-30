@@ -759,6 +759,11 @@ def _render_home_tab(up: str, h_tag: str, counts: dict[str, str | int]) -> str:
                       <td class="mono-cell">88 LUTs / 0 DSP &middot; -51.3% OOS SER &middot; 28/28 WaitK1</td>
                     </tr>
                     <tr>
+                      <td class="mono-cell">LCB Superlevel RTL Pack</td>
+                      <td>Standalone monograph &amp; hardware kit (lcb-superlevel-gating 0f3c85a, 47/47 SHA-384, 5/5 pytest): 6 zero-residual SymPy proofs (14-class 256-byte partition, tau in (1/14, 1/5), 7,616-pair grammar split, Delta_Lambda*_5 = ln(13/3), 131,072-pair pre(FSYNC) safety), bit-parallel C99 CSA+POPCNT &amp; TMR D_3 kernel, synthesizable SystemVerilog RTL (0 Verilator -Wall warnings, 262,144/262,144 Verilator-vs-C99 lockstep with 0 mismatches, 9/9 Yosys CMOS/ECP5/Xilinx targets with 0 latches, 888 Xilinx LUTs / 0 DSPs 3-pass soft-LLR gate), zero-CDN HTML5 bench, 5-slide LCBMETA.PTP wired into :8774, and 8-page paper.pdf (advisory computational research only).</td>
+                      <td class="mono-cell">262,144 RTL Lockstep &middot; 9/9 Yosys (0 Latch) &middot; 888 LUT LLR</td>
+                    </tr>
+                    <tr>
                       <td class="mono-cell">CERN Wave &amp; Timing</td>
                       <td>Entry 045 (Theorems 91-93, 0 symbolic residual, 93 cum proofs, 5/5 PASS, SHA-384 e01bdd47): exact worst-case truncated-stream tail envelope on Trenz 4.36 GiB (64.13% observed, A_0.12 in [1, 6], Phi_4 width 0.3573 -&gt; TRUNCATED_DEFER, F47a), exact 0.0000 elementary-symmetric separability across 1,134 ATLAS ITk Endeavour AMACv2 RTL timing cases (625 4D correlated cases, Spearman rho = -1.0, p = 0.0083, re-entrant A_0.12 = [1, 2, 2, 2, 1]), 9,965-file manifest reconciliation (0 unaccounted) &amp; Wave 2-5 Law of Total Brier Variance (residual 1.11e-16, 8 Versal XSA PLM/PSM monoculture gap 0.7898, 12/12 WIC open posture, F47b), and WDB 10.76M-event physical diversity A_0.12 = 4 vs 99.17% unmapped symbolic deficit (+0.5435 gap, F47c; offline computational research only).</td>
                       <td class="mono-cell">93 cum proofs &middot; 0.0000 RTL err &middot; 1.11e-16 Brier res</td>
@@ -792,6 +797,11 @@ def _render_home_tab(up: str, h_tag: str, counts: dict[str, str | int]) -> str:
                       <td class="mono-cell">Native Android ARM64 GEM</td>
                       <td>Standalone signed Android ARM64 workbench (com.nuclide.gem v2.8.0, 133 KB APK, minSdk 31 / targetSdk 36) linking unmodified freestanding C99 kernels (dri_lcb_8b6b.c, dri_ai_intuitive.c, dri_cern_primitives.c, dri_comms_v2.c) into 16 KB-aligned libgem_android_jni.so (0 B heap, 0 libc syms), with Distributional Gate Probe, CFGLUT Capped-Tsallis p* simplex &amp; Halbwachs C0-&gt;C1-&gt;C2 canvas, 16-bit LCB wire + 9-Sister quorum + CRC-8 MAC proofs, SHA-384 trace ledger, and strict 127.0.0.1 USB loopback bridge (:11434 Ollama, :8770 Zoe, :8774 Desktop Control, :8782 Star-Edge) verified live on Pixel 7 Android 17.</td>
                       <td class="mono-cell">0x66064228 / 0x780111AF &middot; 0 libc syms &middot; 5/5 tests</td>
+                    </tr>
+                    <tr>
+                      <td class="mono-cell">C99 AES + VDI 3.1 Presentation Team</td>
+                      <td>Full overlapping-window Digital Research GEM AES window manager (dri_gem_aes.c, libdri_gem_aes.so) paired with freestanding zero-libc C99 VDI 3.1 (gem_vdi.c, libgem_vdi.so) hosting Presentation Team 2.0 across both Linux GTK3 GEM (gem_aes_vdi_wm.py, 4 managed AES windows: Stage, VDI Inspector, GEMOBS.ACC, Slide Sorter) and bare-metal UEFI/KVM GEM OS (F7 PT 2.0 AES, 3 overlapping /dev/fb0 windows), with exact WF_FIRSTXYWH/WF_NEXTXYWH disjoint ORECT clipping, live 0xFFFF v400 .GEM metafile replay (30 records via vro_cpyfm), 1-bit monochrome &amp; SVG export, and C99 form_alert verification (advisory research tooling only).</td>
+                      <td class="mono-cell">ASan/UBSan 0 UB &middot; 28/28 pytest &middot; QEMU verity PASS</td>
                     </tr>
                   </tbody>
                 </table>
