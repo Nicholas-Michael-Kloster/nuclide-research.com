@@ -229,7 +229,7 @@ GEM_INSTRUMENTS_ATLAS: tuple[tuple[str, str, str, str, str, str, str], ...] = (
         "Vector · Formal Diagrams",
         "gem-live-artline-studio.webp",
         "Artline Vector & Diagram Studio",
-        "Draws crisp monochrome verification wrappers, automata, and Bezier schematics to SVG/PDF.",
+        "Draws monochrome verification wrappers, cubic Bezier .AF4/.SYF outlines, and Appendix A character sets to SVG/PDF.",
         "GEM Artline Vector Studio rendering a monochrome Halbwachs verification wrapper diagram",
     ),
     (
