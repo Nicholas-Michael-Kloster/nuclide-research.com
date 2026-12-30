@@ -376,6 +376,10 @@ test("First-party /downloads/* edge route serves GNU GPL v3.0 tarballs, audit PD
   const romeRoute = resolveEdgeRoute("/rome-os/", "Mozilla/5.0 Chrome/159.0.0.0", {});
   assert.equal(romeRoute.kind, "rome-os-web");
   assert.equal(romeRoute.path, "/rome-os/index.html");
+  assert.equal(resolveEdgeRoute("/rome-os/rome_os_web_bridge.js", "Mozilla/5.0", {}).contentType, "application/javascript; charset=utf-8");
+  assert.equal(resolveEdgeRoute("/rome-os/api_snapshots.json", "Mozilla/5.0", {}).contentType, "application/json; charset=utf-8");
+  assert.equal(resolveEdgeRoute("/rome-os/pt2_slides.json", "Mozilla/5.0", {}).contentType, "application/json; charset=utf-8");
+  assert.equal(resolveEdgeRoute("/rome-os/lcb_workbench.html", "Mozilla/5.0", {}).contentType, "text/html; charset=utf-8");
   assert.equal(resolveEdgeRoute("/rome-os/core47_c64.wasm", "Mozilla/5.0", {}).contentType, "application/wasm");
 
   // Legacy PAYWALL_FRONTDOOR_MODE env var has zero effect now that paywall is permanently retired

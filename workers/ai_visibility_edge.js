@@ -24,8 +24,10 @@ export const ROME_OS_ASSETS = Object.freeze({
   "/rome-os": { asset: "/rome-os/index.html", contentType: "text/html; charset=utf-8" },
   "/rome-os/": { asset: "/rome-os/index.html", contentType: "text/html; charset=utf-8" },
   "/rome-os/index.html": { asset: "/rome-os/index.html", contentType: "text/html; charset=utf-8" },
-  "/rome-os/rome_os.css": { asset: "/rome-os/rome_os.css", contentType: "text/css; charset=utf-8" },
-  "/rome-os/rome_os.js": { asset: "/rome-os/rome_os.js", contentType: "application/javascript; charset=utf-8" },
+  "/rome-os/rome_os_web_bridge.js": { asset: "/rome-os/rome_os_web_bridge.js", contentType: "application/javascript; charset=utf-8" },
+  "/rome-os/api_snapshots.json": { asset: "/rome-os/api_snapshots.json", contentType: "application/json; charset=utf-8" },
+  "/rome-os/pt2_slides.json": { asset: "/rome-os/pt2_slides.json", contentType: "application/json; charset=utf-8" },
+  "/rome-os/lcb_workbench.html": { asset: "/rome-os/lcb_workbench.html", contentType: "text/html; charset=utf-8" },
   "/rome-os/core47_c64.wasm": { asset: "/rome-os/core47_c64.wasm", contentType: "application/wasm" }
 });
 export const SAFE_DOWNLOAD_FILENAME_RE =
