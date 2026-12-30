@@ -633,8 +633,8 @@ def _render_home_tab(up: str, h_tag: str, counts: dict[str, str | int]) -> str:
                     </tr>
                     <tr>
                       <td class="mono-cell">Native CERN HCI (:8774)</td>
-                      <td>Pure-GTK3/PyCairo 8-layer detector &amp; FLINT 24-link operator console (4 data modes: Live GEM Traces, Entry 040 Chimera, read-only ATLAS ITk ABCNx*/.pcap, physics-corrected Larmor HELIOS twin with 0 unconverted neutral-photon tracker hits, .PTS export).</td>
-                      <td class="mono-cell">79/79 tests &middot; CI green &middot; 0 photon tracker hits</td>
+                      <td>Pure-GTK3/PyCairo 8-layer detector &amp; FLINT 24-link operator console (4 data modes: Live GEM Traces, Entry 040 Chimera, read-only ATLAS ITk ABCNx*/.pcap, physics-corrected Larmor HELIOS twin with 0 unconverted neutral-photon tracker hits) + 7-pillar CERN Operational Metacognition (A_tau, Phi_4, K_band, Theorem 15 D_K across 256-byte LCB 8b/6b, STAR/Flink, 134 ILA 8B/10B samples, 53,760 ABCNx silicon strips, 2,001 HSIO 0x8765 packets, 103 SLHC ROOT TKeys) &amp; PyCairo/VDI 3.1/PT 2.0 waveform plates.</td>
+                      <td class="mono-cell">52/52 CERN/VDI tests &middot; 7/7 pillars &middot; 0 photon tracker hits</td>
                     </tr>
                   </tbody>
                 </table>
