@@ -621,7 +621,7 @@ export function buildRootSitemapXml(lastmod = "2026-12-27") {
 
 export function buildDownloadsIndexHtml() {
   const rows = [
-    ["GEM v2.8.3 Desktop & CLI Source (725 files: Editable Canvas, Terminal, Zoe, Lume, Rome OS & DR Suite)", "llm_research_dashboard-source.tar.gz", "6.4 MB"],
+    ["GEM v2.8.4 Desktop & CLI Source (739 files: 60 Apps, Unified Zoe Creative Intelligence, Everyome & Silicon Controls)", "llm_research_dashboard-source.tar.gz", "6.5 MB"],
     ["Original Presentation Team Source (61 C99+Python files, decks, 617 formulas)", "nuclide-presentation-team-source.tar.gz", "927 KB"],
     ["Original GEM / FreeGEM Verified GPL-2.0 Source Archive (35 Caldera/FreeGEM packages)", "original-gem-gpl-source.tar.gz", "4.5 MB"],
     ["GEM Core-47 AI OS & RV64I Silicon RTL Source (118 files)", "nuclide-gem-core47-ai-source.tar.gz", "2.3 MB"],
