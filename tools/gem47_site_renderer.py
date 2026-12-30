@@ -674,7 +674,7 @@ def _render_home_tab(up: str, h_tag: str, counts: dict[str, str | int], *, allow
               <div class="stage-media-lock ratio-facility">
                 <img id="hero-facility-img" class="gem-artifact-img stage-img" src="{up}assets/screenshots/gem-facility-home.webp" alt="GEM v2.9.2 unbranded editable canvas home showing Inspect, Operate, and Secure zones with Terminal, GEM Rome OS, Zoe Creative Intelligence, and Lume on the Quick Dock" {_wh("gem-facility-home.webp")} data-zoomable="true" data-zoom-title="GEM v2.9.2 · Editable Canvas · Inspect · Operate · Secure">
               </div>
-              <figcaption class="gem-figcaption"><span id="hero-facility-caption">Figure 1 &middot; GEM v2.9.2 hardened desktop OS uniting 95 apps, 36 official brand logos, Hugging Face &amp; GitHub vaults, and Model Safety auto-vetting.</span><span>Click to zoom</span></figcaption>
+              <figcaption class="gem-figcaption"><span id="hero-facility-caption">Figure 1 &middot; GEM v2.9.2 hardened desktop OS uniting 96 apps, signed Software Updater, 36 brand logos, and Model Safety auto-vetting.</span><span>Click to zoom</span></figcaption>
             </figure>
 
             <div class="scale-callout-row">
@@ -718,7 +718,7 @@ def _render_home_tab(up: str, h_tag: str, counts: dict[str, str | int], *, allow
               <div>
                 <span class="pill-badge blue">GEM v2.9.2 &middot; Linux &middot; macOS &middot; Windows</span>
                 <h3 class="card-title mt-12">GEM Desktop &amp; CLI</h3>
-                <p class="card-body mt-12">95 apps, 36 brand logos, Hugging Face and GitHub vaults, auto Model Safety vetting, SHA-384 App Center offloading, Create Models, Lab Partners, and 22 OS settings.</p>
+                <p class="card-body mt-12">96 apps, Ubuntu-style Software Updater with rollback, 36 brand logos, Hugging Face and GitHub vaults, auto Model Safety vetting, SHA-384 App Center, Create Models, and Lab Partners.</p>
               </div>
               <div class="flex-row">
                 <a class="btn btn-primary" href="{DL_BASE}/llm_research_dashboard-source.tar.gz">Download GEM v2.9.2 (7.9 MB)</a>
