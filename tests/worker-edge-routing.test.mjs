@@ -362,6 +362,16 @@ test("First-party /downloads/* edge route serves GNU GPL v3.0 tarballs, audit PD
   assert.equal(okResp.headers.get("X-Nuclide-Edge"), "open-source-download");
   assert.equal(okResp.headers.get("Content-Disposition"), 'inline; filename="SHA384SUMS.downloads.txt"');
 
+  const idxRoute = resolveEdgeRoute("/downloads/", "Mozilla/5.0 Chrome/159.0.0.0", {});
+  assert.equal(idxRoute.kind, "open-source-downloads-index");
+  const idxResp = await worker.fetch(new Request("https://www.nuclide-research.com/downloads/"), {});
+  assert.equal(idxResp.status, 200);
+  assert.equal(idxResp.headers.get("X-Nuclide-Edge"), "open-source-downloads-index");
+  const idxHtml = await idxResp.text();
+  assert.ok(idxHtml.includes("llm_research_dashboard-source.tar.gz"));
+  assert.ok(idxHtml.includes("nuclide-presentation-team-source.tar.gz"));
+  assert.ok(idxHtml.includes("omr-research-data.tar.gz"));
+
   // Legacy PAYWALL_FRONTDOOR_MODE env var has zero effect now that paywall is permanently retired
   assert.equal(
     resolveEdgeRoute("/", "Mozilla/5.0 Chrome/159.0.0.0", { PAYWALL_FRONTDOOR_MODE: "true" }).kind,

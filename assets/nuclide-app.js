@@ -142,9 +142,11 @@
         if (jumpSection) {
           var node = document.getElementById(jumpSection);
           if (node) {
-            setTimeout(function () {
-              node.scrollIntoView({ behavior: REDUCED_MOTION ? "auto" : "smooth", block: "start" });
-            }, 40);
+            var scrollIt = function (smooth) {
+              node.scrollIntoView({ behavior: (!smooth || REDUCED_MOTION) ? "auto" : "smooth", block: "start" });
+            };
+            setTimeout(function () { scrollIt(true); }, 40);
+            setTimeout(function () { scrollIt(false); }, 260);
           }
         }
       });

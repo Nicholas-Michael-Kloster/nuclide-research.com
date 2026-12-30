@@ -600,9 +600,7 @@ def _render_header() -> str:
         '        <button type="button" class="nav-tab" role="tab" id="tab-security" data-tab="security" aria-controls="panel-security" aria-selected="false">Security</button>\n'
         '        <button type="button" class="nav-tab" role="tab" id="tab-research" data-tab="research" aria-controls="panel-research" aria-selected="false">Research</button>\n'
         '      </nav>\n\n'
-        '      <div class="header-actions">\n'
-        '        <button type="button" class="btn btn-primary btn-sm" data-jump-tab="studio" data-jump-section="studio-install">Free Source &amp; Data</button>\n'
-        '      </div>\n'
+        '      <div class="header-actions" aria-hidden="true"></div>\n'
         '    </div>\n\n'
         '    <nav class="mobile-nav-bar" role="tablist" aria-label="Mobile site sections">\n'
         '      <button type="button" class="nav-tab" role="tab" data-tab="home" aria-controls="panel-home" aria-selected="true">Home</button>\n'
@@ -615,10 +613,35 @@ def _render_header() -> str:
     )
 
 
-def _render_home_tab(up: str, h_tag: str, counts: dict[str, str | int]) -> str:
+def _render_home_tab(up: str, h_tag: str, counts: dict[str, str | int], *, allow_github_anchors: bool = True) -> str:
     n_papers = counts["papers"]
     n_models = counts["models"]
-    return f"""    <!-- TAB 1: HOME (4 Calm Editorial Bands) -->
+    gem_rel_link = (
+        f'<a class="text-link" href="{GH_ORG}/LLM-Research-Dashboard/releases" target="_blank" rel="noopener noreferrer">Linux/macOS/Win Releases -&gt;</a>'
+        if allow_github_anchors
+        else f'<a class="text-link" href="{DL_BASE}/SHA384SUMS.downloads.txt">SHA-384 -&gt;</a>'
+    )
+    pt_repo_link = (
+        f'<a class="text-link" href="{GH_ORG}/LLM-Research-Dashboard" target="_blank" rel="noopener noreferrer">Browse PT on GitHub -&gt;</a>'
+        if allow_github_anchors
+        else f'<a class="text-link" href="{DL_BASE}/SHA384SUMS.downloads.txt">SHA-384 -&gt;</a>'
+    )
+    core_rel_link = (
+        f'<a class="text-link" href="{GH_ORG}/nuclide-gem-core47-ai/releases/tag/v2.11.0-open-source" target="_blank" rel="noopener noreferrer">EFI / IMG / APK Releases -&gt;</a>'
+        if allow_github_anchors
+        else f'<a class="text-link" href="{DL_BASE}/SHA384SUMS.downloads.txt">SHA-384 -&gt;</a>'
+    )
+    omr_repo_link = (
+        f'<a class="text-link pink" href="{GH_ORG}/Operational-Metacognition-Research" target="_blank" rel="noopener noreferrer">OMR Repo -&gt;</a>'
+        if allow_github_anchors
+        else f'<a class="text-link pink" href="{HF_ORG}" target="_blank" rel="noopener noreferrer">9 HF Datasets -&gt;</a>'
+    )
+    all_repos_link = (
+        f'<a class="text-link" href="{GH_ORG}" target="_blank" rel="noopener noreferrer">65 Public Repos -&gt;</a>'
+        if allow_github_anchors
+        else f'<a class="text-link" href="{HF_ORG}" target="_blank" rel="noopener noreferrer">HF Hub -&gt;</a>'
+    )
+    return f"""    <!-- TAB 1: HOME (5 Editorial Bands: Hero + Front-Page Free Downloads + Rooms + OS + Spotlight) -->
     <div id="panel-home" class="tab-panel is-active" data-panel="home" role="tabpanel" aria-labelledby="tab-home">
       <!-- Band 1: Calm Hero + Frameless Shared Facility Stage -->
       <section class="hero-band">
@@ -627,8 +650,8 @@ def _render_home_tab(up: str, h_tag: str, counts: dict[str, str | int]) -> str:
             <{h_tag} class="hero-title">GEM: A Research Facility for AI and Human</{h_tag}>
             <p class="hero-sub">A shared lab for AI &amp; you. GEM promotes your AI Assistant to work beside you across 36 native apps, 12 local models, and one SHA-384 bus.</p>
             <div class="hero-ctas">
-              <button type="button" class="btn btn-primary" data-set-facility-view="split" data-scroll-facility="true">See AI + Human Side-by-Side</button>
-              <button type="button" class="btn btn-secondary" data-jump-tab="home" data-jump-section="home-technical-os">Technical OS Spec</button>
+              <button type="button" class="btn btn-primary" data-jump-tab="home" data-jump-section="home-downloads">Download Everything Free</button>
+              <button type="button" class="btn btn-secondary" data-set-facility-view="split" data-scroll-facility="true">See AI + Human Side-by-Side</button>
             </div>
           </div>
 
@@ -679,7 +702,90 @@ def _render_home_tab(up: str, h_tag: str, counts: dict[str, str | int]) -> str:
         </div>
       </section>
 
-      <!-- Band 2: Four Shared Research Rooms -->
+      <!-- Band 2: Front-Page Free Download Hub (Everything in One Place, GNU GPL v3.0) -->
+      <section class="section-band" id="home-downloads" data-reveal="true">
+        <div class="rail">
+          <div class="section-head">
+            <span class="eyebrow eyebrow-ok">100% Free &amp; Open Source &middot; GNU GPL v3.0 &middot; Zero Paywall</span>
+            <h2 class="section-title">Download GEM, Presentation Team, Core-47 OS, and all research data</h2>
+            <p class="section-desc">Every workstation app, clean-room C99+Python source archive, bare-metal OS kernel, prebuilt release, and pre-registered dataset is free with SHA-384 verification.</p>
+          </div>
+
+          <div class="grid-3">
+            <article class="card accent-blue">
+              <span class="pill-badge blue">Linux &middot; macOS &middot; Windows</span>
+              <h3 class="card-title">GEM Desktop &amp; CLI</h3>
+              <p class="card-body">36 native workstation apps, 12 zero-swap local models, GEM Browser, Lume voice, and 4-layer security with zero license key.</p>
+              <div class="flex-row mt-12">
+                <a class="btn btn-primary btn-sm" href="{DL_BASE}/llm_research_dashboard-source.tar.gz">Download GEM (5.9 MB)</a>
+                {gem_rel_link}
+              </div>
+            </article>
+
+            <article class="card accent-blue">
+              <span class="pill-badge blue">61 Clean-Room Source Files</span>
+              <h3 class="card-title">Original Presentation Team Source</h3>
+              <p class="card-body">22 freestanding C99 AES+VDI 3.1 files, 28 Python PT v2.0 &amp; .PTP compiler modules, 11 Zoe PT v1 files, decks, and 617 formulas.</p>
+              <div class="flex-row mt-12">
+                <a class="btn btn-primary btn-sm" href="{DL_BASE}/nuclide-presentation-team-source.tar.gz">Download PT Source (926 KB)</a>
+                {pt_repo_link}
+              </div>
+            </article>
+
+            <article class="card accent-black">
+              <span class="pill-badge ok">x86 &middot; ARM64 &middot; FPGA &middot; WASM</span>
+              <h3 class="card-title">GEM Core-47 AI OS &amp; RV64I RTL</h3>
+              <p class="card-body">47.8 KB zero-heap C99 kernel, 11 SystemVerilog RTL files, ECP5 bitstreams, bootable UEFI/BIOS images, and Android ARM64 APK.</p>
+              <div class="flex-row mt-12">
+                <a class="btn btn-secondary btn-sm" href="{DL_BASE}/nuclide-gem-core47-ai-source.tar.gz">Core-47 Source (2.3 MB)</a>
+                {core_rel_link}
+              </div>
+            </article>
+
+            <article class="card accent-pink">
+              <span class="pill-badge pink">Entries 001-051 &middot; 37 Proofs</span>
+              <h3 class="card-title">All Research Data Archive</h3>
+              <p class="card-body">Every pre-registered study (001-051), 140 sealed JSON/JSONL files, 21 benchmark suites, SymPy proofs, and reproduce_results.py.</p>
+              <div class="flex-row mt-12">
+                <a class="btn btn-pink btn-sm" href="{DL_BASE}/omr-research-data.tar.gz">Download All Data (5.3 MB)</a>
+                {omr_repo_link}
+              </div>
+            </article>
+
+            <article class="card accent-black">
+              <span class="pill-badge">Offline Bundle &middot; PDF &middot; SARIF</span>
+              <h3 class="card-title">Nuclide Workbench &amp; Sample Audits</h3>
+              <p class="card-body">Unlocked Nuclide Workbench offline package plus SHA-384 verified Executive Audit PDF and SARIF 2.1.0 security outputs.</p>
+              <div class="flex-row mt-12">
+                <a class="btn btn-secondary btn-sm" href="{DL_BASE}/nuclide-workbench-1.1.0-offline.tar.gz">Workbench (3.1 MB)</a>
+                <a class="text-link" href="{DL_BASE}/sample-audit-report.pdf">Audit PDF -&gt;</a>
+                <a class="text-link" href="{DL_BASE}/sample-audit-findings.sarif.json">SARIF -&gt;</a>
+              </div>
+            </article>
+
+            <article class="card accent-pink">
+              <span class="pill-badge pink">48 Papers &middot; 9 HF Datasets</span>
+              <h3 class="card-title">Papers, Models &amp; SHA-384 Proofs</h3>
+              <p class="card-body">Read {n_papers} papers with 3 audio overviews, pull 9 Hugging Face datasets and 4 GGUF checkpoints, or verify every SHA-384 checksum.</p>
+              <div class="flex-row mt-12">
+                <a class="btn btn-secondary btn-sm" href="{DL_BASE}/SHA384SUMS.downloads.txt">SHA-384 Manifest</a>
+                <a class="text-link" href="https://papers.nuclide-research.com/" target="_blank" rel="noopener noreferrer">{n_papers} Papers -&gt;</a>
+                {all_repos_link}
+              </div>
+            </article>
+          </div>
+
+          <div class="code-panel mt-24">
+            <div class="code-bar">
+              <span class="code-label">Quick Install From Source (Linux / macOS / Windows · GNU GPL v3.0 · Zero License Key)</span>
+              <button type="button" class="copy-btn" data-copy-target="home-quickstart-pre">Copy</button>
+            </div>
+            <pre class="code-pre" id="home-quickstart-pre">git clone https://github.com/Nicholas-Michael-Kloster/LLM-Research-Dashboard.git &amp;&amp; cd LLM-Research-Dashboard &amp;&amp; pip install -e . &amp;&amp; gem-dashboard gui</pre>
+          </div>
+        </div>
+      </section>
+
+      <!-- Band 3: Four Shared Research Rooms -->
       <section class="section-band" data-reveal="true">
         <div class="rail">
           <div class="section-head">
@@ -992,7 +1098,7 @@ def _render_home_tab(up: str, h_tag: str, counts: dict[str, str | int]) -> str:
               </ul>
               <div class="flex-row mt-18">
                 <button type="button" class="btn btn-primary btn-sm" data-jump-tab="studio" data-jump-section="studio-capabilities">Browse All 27 Instruments</button>
-                <button type="button" class="btn btn-secondary btn-sm" data-jump-tab="studio" data-jump-section="studio-install">Get Free Source &amp; Data</button>
+                <button type="button" class="btn btn-secondary btn-sm" data-jump-tab="home" data-jump-section="home-downloads">Download Everything</button>
               </div>
             </div>
           </div>
@@ -1480,7 +1586,7 @@ def _render_studio_tab(up: str, h_tag: str, allow_github_anchors: bool = True) -
             <{h_tag} class="sub-hero-title">36 native apps and 12 zero-swap models on one workstation</{h_tag}>
             <p class="sub-hero-lead">Shared coding agents, isolated browser taint X-Ray, 10-type PyCairo charts, Presentation Team v2.0 C99+Python source code, loopback voice comms, and live backdoor vetting.</p>
             <div class="flex-row mt-24">
-              <button type="button" class="btn btn-primary" data-jump-tab="studio" data-jump-section="studio-install">Free Source &amp; Data</button>
+              <button type="button" class="btn btn-primary" data-jump-tab="home" data-jump-section="home-downloads">Download GEM &amp; Everything</button>
               <a class="btn btn-secondary" href="{DL_BASE}/nuclide-presentation-team-source.tar.gz">Presentation Team Source (.tar.gz)</a>
             </div>
           </div>
@@ -1663,7 +1769,7 @@ gem-dashboard doctor &amp;&amp; gem-dashboard gui</pre>
 
           <div class="grid-3 mt-24" id="open-source-downloads">
             <article class="card accent-blue">
-              <span class="pill-badge blue">Presentation Team · 61 Clean-Room Source Files</span>
+              <span class="pill-badge blue">Presentation Team &middot; 61 Files</span>
               <h3 class="card-title">Original Presentation Team Source</h3>
               <p class="card-body">22 freestanding C99 AES+VDI 3.1 files, 28 Python PT v2.0 &amp; .PTP compiler modules, 11 original Zoe PT v1 files, decks, and 617-item Formula Ledger.</p>
               <div class="flex-row mt-12">
@@ -1672,9 +1778,9 @@ gem-dashboard doctor &amp;&amp; gem-dashboard gui</pre>
               </div>
             </article>
             <article class="card accent-black">
-              <span class="pill-badge ok">GEM · Core-47 AI OS · Workbench · GPL-3.0</span>
+              <span class="pill-badge ok">GEM &middot; Core-47 &middot; Workbench</span>
               <h3 class="card-title">Full Software, OS &amp; RTL Source</h3>
-              <p class="card-body">All formerly gated GEM features, GEM Core-47 AI OS &amp; RV64I Silicon RTL, Nuclide Workbench, and signed .gempack LoRA packs unlocked with zero .lic key.</p>
+              <p class="card-body">All formerly gated GEM features, GEM Core-47 AI OS &amp; RV64I Silicon RTL, Nuclide Workbench, and signed .gempack LoRA packs unlocked with zero license key.</p>
               <div class="flex-row mt-12">
                 <a class="btn btn-secondary btn-sm" href="{DL_BASE}/llm_research_dashboard-source.tar.gz">GEM Source (5.9 MB)</a>
                 {core_gh_link}
@@ -1682,7 +1788,7 @@ gem-dashboard doctor &amp;&amp; gem-dashboard gui</pre>
               </div>
             </article>
             <article class="card accent-pink">
-              <span class="pill-badge pink">Entries 001-051 · 140 Evidence Files · 9 HF Datasets</span>
+              <span class="pill-badge pink">Entries 001-051 &middot; 9 HF Datasets</span>
               <h3 class="card-title">Complete Research Data Archive</h3>
               <p class="card-body">140 sealed JSON/JSONL evidence files, 21 benchmark suites, 37 SymPy proof scripts, reproduce_results.py, Sample Audit PDF/SARIF, and SHA-384 receipts.</p>
               <div class="flex-row mt-12">
@@ -2802,7 +2908,7 @@ def render_gem47_body(
     parts = [
         _render_header(),
         f'\n  <main id="main" class="page-shell page-{_esc(slug)}" data-nuclide-build="v52-editorial" data-surface="gemma-dark">\n',
-        _render_home_tab(up, h_home, counts),
+        _render_home_tab(up, h_home, counts, allow_github_anchors=allow_github_anchors),
         _render_appliances_tab(up, h_appl),
         _render_studio_tab(up, h_studio, allow_github_anchors=allow_github_anchors),
         _render_security_tab(up, h_sec),

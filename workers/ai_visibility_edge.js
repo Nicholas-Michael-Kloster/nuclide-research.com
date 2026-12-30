@@ -609,9 +609,67 @@ export function buildRootSitemapXml(lastmod = "2026-12-27") {
   );
 }
 
+export function buildDownloadsIndexHtml() {
+  const rows = [
+    ["GEM Desktop & CLI Source (637 files)", "llm_research_dashboard-source.tar.gz", "5.9 MB"],
+    ["Original Presentation Team Source (61 C99+Python files, decks, 617 formulas)", "nuclide-presentation-team-source.tar.gz", "926 KB"],
+    ["GEM Core-47 AI OS & RV64I Silicon RTL Source (118 files)", "nuclide-gem-core47-ai-source.tar.gz", "2.3 MB"],
+    ["Complete OMR Research Data (Entries 001-051, 140 evidence files, 37 proofs)", "omr-research-data.tar.gz", "5.3 MB"],
+    ["Nuclide Workbench Offline Bundle (Unlocked GPL-3.0)", "nuclide-workbench-1.1.0-offline.tar.gz", "3.1 MB"],
+    ["Executive Sample Audit PDF", "sample-audit-report.pdf", "41 KB"],
+    ["Sample Audit Findings (SARIF 2.1.0)", "sample-audit-findings.sarif.json", "11 KB"],
+    ["SHA-384 Verification Manifest (All Downloads)", "SHA384SUMS.downloads.txt", "1 KB"]
+  ];
+  const items = rows
+    .map(
+      ([label, file, size]) =>
+        `<li><a href="${WWW_ORIGIN}/downloads/${file}">${label}</a> <span class="sz">${size}</span></li>`
+    )
+    .join("\n      ");
+  return `<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Nuclide Research ||| · Free Open-Source Downloads (GNU GPL v3.0)</title>
+  <style>
+    body{margin:0;padding:40px 24px;background:#0B0B0D;color:#F8F9FA;font:16px/1.6 system-ui,-apple-system,sans-serif;}
+    main{max-width:780px;margin:0 auto;}
+    h1{font-size:1.75rem;margin:0 0 8px;}
+    p{color:#9AA0A6;margin:0 0 24px;}
+    ul{list-style:none;padding:0;margin:0 0 28px;display:grid;gap:12px;}
+    li{display:flex;justify-content:space-between;align-items:center;gap:16px;padding:14px 18px;background:#14161D;border:1px solid #262A36;border-radius:12px;}
+    a{color:#60A5FA;text-decoration:none;font-weight:500;}
+    a:hover{text-decoration:underline;}
+    .sz{color:#9AA0A6;font-family:ui-monospace,monospace;font-size:.88rem;white-space:nowrap;}
+    .nav{display:flex;flex-wrap:wrap;gap:16px;margin-top:16px;}
+  </style>
+</head>
+<body>
+  <main>
+    <h1>Nuclide Research ||| · Open-Source Downloads</h1>
+    <p>100% free under GNU GPL v3.0 (zero paywall, zero license keys). Verify every file with <code>sha384sum -c SHA384SUMS.downloads.txt</code>.</p>
+    <ul>
+      ${items}
+    </ul>
+    <div class="nav">
+      <a href="${WWW_ORIGIN}/">&lt;- Back to Nuclide Research ||| Home</a>
+      <a href="https://github.com/Nicholas-Michael-Kloster">All 65 Public GitHub Repos -&gt;</a>
+      <a href="https://huggingface.co/Frontal-Lobe">9 HF Datasets &amp; 4 GGUFs -&gt;</a>
+      <a href="${PAPERS_HUB_ORIGIN}/">48 Published Papers -&gt;</a>
+    </div>
+  </main>
+</body>
+</html>\n`;
+}
+
 export function resolveEdgeRoute(pathname, userAgent, env = {}) {
   const norm = normalizePathname(pathname);
   const mirrorBase = (env.STATIC_MIRROR_ORIGIN || DEFAULT_STATIC_MIRROR).replace(/\/+$/, "");
+
+  if (norm === "/downloads" || norm === DOWNLOADS_PREFIX) {
+    return { kind: "open-source-downloads-index", path: "/downloads/" };
+  }
 
   if (norm.startsWith(DOWNLOADS_PREFIX)) {
     const filename = norm.slice(DOWNLOADS_PREFIX.length);
@@ -805,6 +863,18 @@ export default {
     const url = new URL(request.url);
     const ua = request.headers.get("User-Agent") || "";
     const route = resolveEdgeRoute(url.pathname, ua, env);
+
+    if (route.kind === "open-source-downloads-index") {
+      const html = buildDownloadsIndexHtml();
+      return new Response(request.method === "HEAD" ? null : html, {
+        status: 200,
+        headers: withSecurityHeaders(
+          { "Content-Type": "text/html; charset=utf-8" },
+          "open-source-downloads-index",
+          600
+        )
+      });
+    }
 
     if (route.kind === "open-source-download") {
       const reqHeaders = new Headers();
