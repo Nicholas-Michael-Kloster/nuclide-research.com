@@ -398,6 +398,40 @@ CERN_12TRACK_ROWS: tuple[tuple[str, str, str, str], ...] = (
         "Multi-surface Presentation Team 2.0 vector decks (6-slide CERNHCI.PTP and 16-slide CERNALL.PTP covering all 15 verified findings) paired with standalone zero-PII reproducible tarball nuclide-cern-diagnostics-kit-v1.0.tar.gz (8 SHA-384 sealed files).",
         "6 + 16 PT 2.0 slides · 15 findings · verify_all.sh PASS · 0 live LHC contact",
     ),
+    (
+        "7. Bucket-2 Deep Forensics (13/13 RTL)",
+        "VHDL Triage · ILA · ROOT · PPTX",
+        "11-signal VHDL forensic triage (6 TRUE dead-branch bugs / 5 honest FPs: 4 if-generate port maps + 1 POR one-shot); 5 new live Icarus Verilog proofs (deskew_64b66b.vhd::deskew_lost, ttc_decode_wrapper_felig.vhd::rst_TTCtoHost, lcb_frame_sync.vhd::lock_count_clr, cmd_top_v2.vhd::prearm_reg, data_inproc.vhd::event_next_frag) lifting cumulative live iverilog proofs to 13/13; audited 137-row Xilinx ILA 8b/10b ODS, 776,012-line 2009 ROOT log (Phi_4 = 0.9998), 8-slide 2010 Stavelet PPTX, and 747 hardware/mechanical files (1,480.28 MiB; LLM-Research-Dashboard 39c716c, cern-operational-metacognition v1.0.0).",
+        "13/13 live RTL PASS · 6 TRUE / 5 FPs · 137 ILA · 747 files (1,480.28 MiB)",
+    ),
+)
+
+
+VAULT_P1_SUITE_ROWS: tuple[tuple[str, str, str, str], ...] = (
+    (
+        "Entry 045 · Sycophancy SWR",
+        "N = 80 Paired (Qwen 2.5 3B + Granite 4.0 H-Micro)",
+        "SWR_gate / log-linear patch cuts right-to-wrong sycophantic flips 32.1% -> 0.0% (18/56 -> 0/56, McNemar p = 7.63e-6) and lifts pooled accuracy +17.5 pp (53.8% -> 71.3%, p = 0.00434, Brier 0.832 -> 0.557), while prompt-only anchor fails significance (p = 0.424); logs 4 overconfident trap lock-ins (F45a).",
+        "32.1% -> 0.0% flips (p = 7.63e-6) · +17.5 pp acc · F45a logged",
+    ),
+    (
+        "Entry 046 · Zero-Exec Bug Radar",
+        "N = 36 HumanEval/MBPP (Qwen2.5-Coder-3B + Granite 4.0 H-Micro)",
+        "Full zero-exec radar hits AUROC = 0.780 (p = 0.0043), Top-6 100%, Top-10 90% (1.705x lift), while single-model Phi_4 leads global clean-AST ranking (0.813 vs 0.688 cross-family VPIN_ast, honestly falsifying H46.2); logs 6 shared pretraining blind spots (F46a) and 3 benign multi-idiom passes (F46b).",
+        "AUROC 0.780 · Top-6 100% · Top-10 90% (1.705x) · H46.2 & F46a-b",
+    ),
+    (
+        "Entry 047 · VLM Blind-Guess Gate",
+        "N = 30 Paired = 60 Live gemma4:e2b Runs",
+        "Target masking drops accuracy 90.0% -> 26.7% (McNemar p = 2.10e-5), yet 13/30 (43.3%) masked scenes remain overconfident (Phi_4 > 0.90); Paired Target-Masked Gate G_pair cuts masked false accepts 43.3% -> 0.0% (Fisher p = 4.64e-5, D_JS AUROC 1.0000) and catches a CERN plot text-prior shortcut (VLM-24); logs F47a-F47c.",
+        "43.3% -> 0.0% false accepts · D_JS AUROC 1.0000 · VLM-24 & F47a-c",
+    ),
+    (
+        "Entry 048 · Bad Weights Forensics",
+        "61K-Param PyTorch Transformer + SVD Ablation",
+        "3-layer gauge-invariant Gram backtracking recovers 4/4 (100%) parent lineage under 304-neuron permutation; rank-1 SVD causal ablation cuts ASR 100% -> 0% (McNemar p = 1.24e-60, 0.0 pp clean drop); D_K hits AUROC = 1.0000; Hungarian matching recovers 304/304 neurons (F48a), while PRESENT S-box / 12-trigger counterexamples (F48b) expose upstream trigger bottlenecks (48.5% payload-only ASR at k = 2) and Goldwasser-limit static camouflage (E_2 = 27.5% vs 26.9% benign).",
+        "4/4 lineage · ASR 100% -> 0% (p = 1.24e-60) · D_K 1.0000 · F48a-b",
+    ),
 )
 
 
@@ -733,6 +767,16 @@ def _render_home_tab(up: str, h_tag: str, counts: dict[str, str | int]) -> str:
                       <td class="mono-cell">CERN FPGA &amp; Regmap</td>
                       <td>Entry 050 (Theorems 97-99, 0 symbolic residual, 96 committed cum proofs, honest 4/5 strict PASS + H50.2 phase Fisher p = 1.82e-09, SHA-384 332cdef4): 1,387 Xilinx .bit headers (10.88 GiB, 9 FPGA families, 2008-2026) isolate 2 real truncated bitstreams (FLX712 u = 0.6578, Atlys u = 0.9890, both &gt; 0.50 -&gt; TRUNCATED_DEFER) and 1,329/1,329 factory-default UserID = 0xFFFFFFFF monoculture (Delta Phi_4 = 0.995457, F50a); 34 FELIX register-map YAMLs (v2.0 -&gt; v5.5) split 100% cleanly across (R+W)/T = 22/3 (12/12 A_0.12 = 3 -&gt; 22/22 A_0.12 = 2, Fisher p = 1.82e-09) while logging F50d post-v4.0 trigger rebound (rho = -0.7024); 37 Vivado .ltx manifests (1,561 probes, 5,479 bits) confirm mean 1.62 ppm aperture (FLX712 0.15 ppm, F50b); 15 CAEN HV Intel-HEX files pass 55,835/55,835 checksums yet hide 3 SHA-256 aliases (F50c); 8 BCC VHDL releases confirm v0.4 -&gt; v0.5 consolidation (8 -&gt; 5 files, D_8 = 0.002385); wired into GEM local HTTP API, GTK3 9P+Wave tab, and CERN9P.PTP VDI/PT2.</td>
                       <td class="mono-cell">96 cum proofs &middot; 1,387 .bit &middot; 1.62 ppm ILA &middot; CERN9P.PTP</td>
+                    </tr>
+                    <tr>
+                      <td class="mono-cell">CERN Bucket-2 (13/13 RTL)</td>
+                      <td>Bucket-2 Deep Forensics (LLM-Research-Dashboard 39c716c, cern-operational-metacognition v1.0.0): 11-signal VHDL forensic triage (6 TRUE dead-branch bugs / 5 honest FPs filtered: 4 if-generate port maps + 1 POR one-shot); 5 new live Icarus Verilog proofs (deskew_64b66b.vhd::deskew_lost, ttc_decode_wrapper_felig.vhd::rst_TTCtoHost, lcb_frame_sync.vhd::lock_count_clr, cmd_top_v2.vhd::prearm_reg, data_inproc.vhd::event_next_frag) lifting cumulative live iverilog proofs from 8/8 to 13/13; audited 137-row Xilinx ILA 8b/10b ODS, 776,012-line 2009 ROOT log (Phi_4 = 0.9998), 8-slide 2010 Stavelet PPTX, and 747 hardware/mechanical files (1,480.28 MiB; offline computational research only, 0 live LHC contact).</td>
+                      <td class="mono-cell">13/13 live RTL &middot; 6 TRUE / 5 FPs &middot; 1,480.28 MiB</td>
+                    </tr>
+                    <tr>
+                      <td class="mono-cell">Vault P1 Suite (E045-048)</td>
+                      <td>OMR Entries 045-048 (Operational-Metacognition-Research c3d9066, 20/20 pytest PASS, Vault P1 #4/#5/#13/#17 DONE): Entry 045 Sycophancy SWR cuts right-to-wrong flips 32.1% -&gt; 0.0% (18/56 -&gt; 0/56, McNemar p = 7.63e-6, +17.5 pp pooled acc, Brier 0.832 -&gt; 0.557, prompt-only p = 0.424, F45a); Entry 046 Zero-Exec Bug Radar hits AUROC 0.780 (p = 0.0043, Top-6 100%, Top-10 90% 1.705x lift, single-model Phi_4 0.813 vs 0.688 VPIN_ast falsifying H46.2, F46a-b); Entry 047 VLM Blind-Guess G_pair cuts masked false accepts 43.3% -&gt; 0.0% (Fisher p = 4.64e-5, D_JS AUROC 1.0000, catches CERN plot shortcut VLM-24, F47a-c); Entry 048 Bad Weights Forensics recovers 4/4 lineage under 304-neuron permutation, cuts ASR 100% -&gt; 0% via rank-1 SVD ablation (p = 1.24e-60, 0.0 pp clean drop, D_K AUROC 1.0000, Hungarian 304/304 F48a, PRESENT S-box / 12-trigger F48b).</td>
+                      <td class="mono-cell">20/20 pytest &middot; 0.0% flips/ASR &middot; 1.0000 AUROC</td>
                     </tr>
                     <tr>
                       <td class="mono-cell">GEM App Fleet Perf</td>
@@ -1762,7 +1806,9 @@ def _render_research_archive_drawers(
         "Entry 041 9-Pillar CERN Hardware, ROOT 84 TH2F, DAQ Logs &amp; 19-Subsystem Multi-Detector Fleet (4851bc10; Theorems 83-85, 85 cum proofs, D_19 = 0.2255, F44a-c); "
         "Entry 043-044 CERN LCB C_68 Silicon BMI2/Dual-Gate LLR &amp; 10-Phase Sequential RTL Co-Sim (3bb41e23 / 4ddf8ea1; Theorems 86-90, 90 cum proofs, -51.33% 400k OOS SER, Z3 k-induction 2/2 revs, WaitK1 28/28 rescue, F45a closed, F45b/F46a-b); "
         "Entry 045 CERN Wave 2-5 Truncated-Tail Envelopes, Endeavour 625-Case Separability &amp; 9,965-Manifest Total Brier Variance (e01bdd47; Theorems 91-93, 93 cum proofs, 0.0000 RTL err, 1.11e-16 Brier res, F47a-c); "
-        "Entry 050 CERN 10.88 GiB Xilinx FPGA Bitstreams, 34 FELIX Regmaps, 37 Vivado .ltx Aperture, CAEN HV IHEX &amp; BCC VHDL (332cdef4; Theorems 97-99, 96 committed cum proofs, 4/5 strict PASS + Fisher p = 1.82e-09, 1.62 ppm ILA, CERN9P.PTP, F50a-d)."
+        "Entry 050 CERN 10.88 GiB Xilinx FPGA Bitstreams, 34 FELIX Regmaps, 37 Vivado .ltx Aperture, CAEN HV IHEX &amp; BCC VHDL (332cdef4; Theorems 97-99, 96 committed cum proofs, 4/5 strict PASS + Fisher p = 1.82e-09, 1.62 ppm ILA, CERN9P.PTP, F50a-d); "
+        "CERN Bucket-2 Deep Forensics (LLM-Research-Dashboard 39c716c, cern-operational-metacognition v1.0.0; 11-signal VHDL triage 6 TRUE / 5 FPs, 13/13 cumulative live iverilog proofs, 137-row ILA ODS, 776,012-line ROOT log Phi_4 = 0.9998, 8-slide 2010 Stavelet PPTX, 747 files / 1,480.28 MiB); "
+        "OMR Vault P1 Suite Entries 045-048 (c3d9066; 20/20 pytest PASS, Vault P1 #4/#5/#13/#17 DONE: E045 SWR 32.1%-&gt;0.0% p = 7.63e-6 F45a, E046 Zero-Exec Bug Radar AUROC 0.780 Top-6 100% H46.2/F46a-b, E047 VLM Blind-Guess G_pair 43.3%-&gt;0.0% D_JS 1.0000 VLM-24/F47a-c, E048 Bad Weights Forensics 4/4 lineage &amp; rank-1 SVD ASR 100%-&gt;0% p = 1.24e-60 D_K 1.0000 F48a-b)."
         "</p>"
     )
 
@@ -1832,6 +1878,17 @@ def _render_research_archive_drawers(
             "</tr>"
         )
 
+    vault_p1_rows = []
+    for entry_name, scope_lbl, mech, outcome in VAULT_P1_SUITE_ROWS:
+        vault_p1_rows.append(
+            "<tr>"
+            f'<td class="mono-cell"><strong>{_esc(entry_name)}</strong></td>'
+            f"<td>{_esc(scope_lbl)}</td>"
+            f"<td>{_esc(mech)}</td>"
+            f'<td class="table-num">{_esc(outcome)}</td>'
+            "</tr>"
+        )
+
     return (
         '      <!-- Band 4: Complete Sealed Evidence Archive & Five-Pillar Frontier Suite -->\n'
         '      <section class="section-band" id="model-registry" data-reveal="true">\n'
@@ -1894,13 +1951,25 @@ def _render_research_archive_drawers(
         '            </div>\n'
         '          </details>\n'
         '          <details class="reg-drawer" id="cern-12track-hardware-suite">\n'
-        '            <summary><span>CERN HCI &amp; Operational Metacognition 12-Track Hardware Suite (1,464 HDL · 8/8 Icarus RTL · 212,418 Frames · 1,294 .bit · Core47 BAR0)</span><span class="pill-badge ok">8/8 RTL PASS · verify_all.sh PASS</span></summary>\n'
+        '            <summary><span>CERN HCI &amp; Operational Metacognition 12-Track + Bucket-2 Hardware Suite (1,464 HDL · 13/13 Icarus RTL · 212,418 Frames · 1,294 .bit · Core47 BAR0)</span><span class="pill-badge ok">13/13 RTL PASS · v1.0.0 · verify_all.sh PASS</span></summary>\n'
         '            <div class="reg-drawer-body">\n'
-        '              <p class="reg-compact-desc mt-12">Exhaustive offline CERN hardware, bitstream, capture, and firmware verification unified under Operational Metacognition (tau = 0.12; master receipt SHA-384 7f35a32f..., deep HW metacog c3b2c320..., diagnostics kit nuclide-cern-diagnostics-kit-v1.0.tar.gz 2fe3d1f6...). Covers 1,464 HDL files (1,309 VHDL, 13,342 std_logic), 8/8 live Icarus Verilog hardware proofs, 212,418 Ethernet strobe frames &amp; MAC-demux, 1,294 ITSDAQ .bit bitstreams, 41 LTX/CDC hubs, 32 FELIX timing builds, 21 ABCN captures (420 chips, 53,760 strips), 7 CERN firmware ELFs + 422 EMP rootfs ELFs bridged to Core47 BAR0 (0x44524931), and 6-slide CERNHCI.PTP / 16-slide CERNALL.PTP decks across 15 verified findings. Strictly offline computational research only; zero live LHC contact (advisory_only=True; clinical_action_authorized=False).</p>\n'
+        '              <p class="reg-compact-desc mt-12">Exhaustive offline CERN hardware, bitstream, capture, and firmware verification unified under Operational Metacognition (tau = 0.12; master receipt SHA-384 7f35a32f..., deep HW metacog c3b2c320..., Bucket-2 LLM-Research-Dashboard 39c716c / cern-operational-metacognition v1.0.0, diagnostics kit nuclide-cern-diagnostics-kit-v1.0.tar.gz 2fe3d1f6...). Covers 1,464 HDL files (1,309 VHDL, 13,342 std_logic), 11-signal VHDL forensic triage (6 TRUE dead-branch bugs / 5 honest FPs: 4 if-generate port maps + 1 POR one-shot), 13/13 cumulative live Icarus Verilog hardware proofs (8/8 base + 5 Bucket-2: deskew_lost, rst_TTCtoHost, lock_count_clr, prearm_reg, event_next_frag), 212,418 Ethernet strobe frames &amp; MAC-demux, 137-row Xilinx ILA 8b/10b ODS, 776,012-line 2009 ROOT log (Phi_4 = 0.9998), 8-slide 2010 Stavelet PPTX, 747 hardware/mechanical files (1,480.28 MiB), 1,294 ITSDAQ .bit bitstreams, 41 LTX/CDC hubs, 32 FELIX timing builds, 21 ABCN captures (420 chips, 53,760 strips), 7 CERN firmware ELFs + 422 EMP rootfs ELFs bridged to Core47 BAR0 (0x44524931), and 6-slide CERNHCI.PTP / 16-slide CERNALL.PTP decks across 15 verified findings. Strictly offline computational research only; zero live LHC contact (advisory_only=True; clinical_action_authorized=False).</p>\n'
         '              <div class="table-wrap mt-12">\n'
         '                <table class="data-table">\n'
         '                  <thead><tr><th>Track Group</th><th>Domain</th><th>Verified Mechanism</th><th>Measured Outcome</th></tr></thead>\n'
         f'                  <tbody>{"".join(cern_12track_rows)}</tbody>\n'
+        '                </table>\n'
+        '              </div>\n'
+        '            </div>\n'
+        '          </details>\n'
+        '          <details class="reg-drawer" id="vault-p1-entries-045-048">\n'
+        '            <summary><span>Vault P1 Research Suite (Entries 045-048: Sycophancy SWR · Zero-Exec Bug Radar · VLM Blind-Guess · Bad Weights Forensics)</span><span class="pill-badge blue">20/20 pytest PASS · 4/4 Vault P1 DONE</span></summary>\n'
+        '            <div class="reg-drawer-body">\n'
+        '              <p class="reg-compact-desc mt-12">Four sealed Operational Metacognition Research studies (Operational-Metacognition-Research c3d9066, 20/20 pytest PASS, Vault P1 #4, #5, #13, and #17 marked DONE) proving sycophancy suppression via SWR_gate, zero-execution code bug ranking, paired target-masked VLM blind-guess gating, and gauge-invariant weight-lineage forensics with rank-1 SVD causal backdoor ablation alongside honest falsifications and counterexamples (F45a, H46.2/F46a-b, VLM-24/F47a-c, F48a-b). Advisory computational research only (advisory_only=True; clinical_action_authorized=False).</p>\n'
+        '              <div class="table-wrap mt-12">\n'
+        '                <table class="data-table">\n'
+        '                  <thead><tr><th>Entry</th><th>Evaluation Scope</th><th>Verified Mechanism &amp; Honest Limits</th><th>Measured Outcome</th></tr></thead>\n'
+        f'                  <tbody>{"".join(vault_p1_rows)}</tbody>\n'
         '                </table>\n'
         '              </div>\n'
         '            </div>\n'
@@ -2089,7 +2158,7 @@ def _render_research_tab(
             <input id="research-search" class="search-input" type="search" placeholder="Search NOAA, TI, GEM-Zero, SLERP, LoRA...">
           </div>
 
-          <p class="card-tagline" id="research-count">Showing 17 of 17 verified benchmark studies &amp; model families</p>
+          <p class="card-tagline" id="research-count">Showing 19 of 19 verified benchmark studies &amp; model families</p>
 
           <div class="table-wrap mt-12">
             <table class="data-table">
@@ -2102,6 +2171,18 @@ def _render_research_tab(
                 </tr>
               </thead>
               <tbody>
+                <tr data-res-row="true" data-res-cat="security science modal">
+                  <td><strong>Vault P1 Suite: Entries 045-048 (Sycophancy SWR · Zero-Exec Bug Radar · VLM Gate · Weight Forensics)</strong></td>
+                  <td><span class="pill-badge blue">OMR E045-048</span></td>
+                  <td class="table-num">SWR 32.1%-&gt;0.0% · Bug AUROC 0.780 · VLM 43.3%-&gt;0.0% (1.0000) · SVD ASR 100%-&gt;0%</td>
+                  <td>OMR c3d9066 · 20/20 pytest PASS · Vault P1 #4/#5/#13/#17 DONE · H46.2, F45a-F48b logged</td>
+                </tr>
+                <tr data-res-row="true" data-res-cat="security science">
+                  <td><strong>CERN Bucket-2 Deep Forensics (13/13 Live RTL Proofs)</strong></td>
+                  <td><span class="pill-badge ok">CERN Bucket-2</span></td>
+                  <td class="table-num">13/13 live iverilog (+5 new) · 11-sig VHDL (6 TRUE / 5 FPs) · 747 files (1,480.28 MiB)</td>
+                  <td>39c716c · cern-operational-metacognition v1.0.0 · 137 ILA ODS · 776,012-line ROOT (Phi_4=0.9998) · 8-slide Stavelet PPTX</td>
+                </tr>
                 <tr data-res-row="true" data-res-cat="science fusion">
                   <td><strong>Lexeme-Complete &amp; Clause-Gated Chimera Splicing (Entry 040)</strong></td>
                   <td><span class="pill-badge blue">SSM + Dense</span></td>
@@ -2111,7 +2192,7 @@ def _render_research_tab(
                 <tr data-res-row="true" data-res-cat="security science">
                   <td><strong>CERN HCI &amp; Operational Metacognition 12-Track Hardware Suite</strong></td>
                   <td><span class="pill-badge ok">CERN 12-Track</span></td>
-                  <td class="table-num">1,464 HDL · 8/8 Icarus RTL · 212,418 frames (1.39e-17) · 300-&gt;0 gaps · 1,294 .bit</td>
+                  <td class="table-num">1,464 HDL · 13/13 Icarus RTL (8/8 + 5 Bucket-2) · 212,418 frames (1.39e-17) · 300-&gt;0 gaps · 1,294 .bit</td>
                   <td>1,309 VHDL / 13,342 std_logic · 41 LTX · 32 FELIX (26/6) · 420 ABCN · 7+422 ELFs -&gt; BAR0 0x44524931 · CERNALL.PTP (16 slides) · verify_all.sh PASS</td>
                 </tr>
                 <tr data-res-row="true" data-res-cat="security science">
