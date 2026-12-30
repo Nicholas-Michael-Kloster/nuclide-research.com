@@ -734,6 +734,11 @@ def _render_home_tab(up: str, h_tag: str, counts: dict[str, str | int]) -> str:
                       <td>Lazy panel materialization and CLI loading across 36 GEM apps, offscreen MFDB Cairo surface caching, 256-entry 1-bit VDI LUT + vectorized Scan Studio, incremental WAL/SQLite delta sync across Linux GTK3/Qt6/macOS/Windows, zero-PLT SSE4.2/BMI2 C99 shared kernels (ASan/UBSan clean), and sibling GEM Lab/Ablation/Cerotto/Lume runtime tuning.</td>
                       <td class="mono-cell">822.5 ms cold start (5.85x) &middot; 3.62 MB heap (3.90x) &middot; 55.7x 1-bit VDI</td>
                     </tr>
+                    <tr>
+                      <td class="mono-cell">Accessible Volume Visual Lab</td>
+                      <td>Interactive 4-panel Distributional Geometry workbench (O:\\A_TAU_VIZ v2.0 on :8774) pairing live cross-family peer probes (Qwen2.5-0.5B vs Ollama Gemma 3 270m/1b/2b/e2b at Brier disagreement D_K = 0.1135, 2-channel LCB 8b/6b voter overlay), live :8080 7-Equation Neural Behavioral Tomography with clickable Eq. 5 token-knockout causal intervention (2D NMK 0.5560 -&gt; 0.5122), exact box-constrained Capped-Tsallis bandpass policy p*(x) (KKT residual = 0.0, Fubini error &lt;= 2.22e-16) and 6-step Diverge -&gt; Crystallize curve, drag-to-perturb FEPIA simplex fragility radii (r_TV, r_L2, decision-flip margin), 2 Hz 4,160 B shared-mmap BAR0 ring oscilloscope with fcntl.flock WAL integrity and repair, client-state PNG/PDF/SVG &amp; 8-slide ATAVIZ.PTP deck in OUTPUT.APP, and 48 authentic FreeGEM GPL source archives (offline computational research only).</td>
+                      <td class="mono-cell">17/17 pytest &middot; 6/6 E2E &middot; KKT 0.0 / D_K 0.1135</td>
+                    </tr>
                   </tbody>
                 </table>
               </div>
@@ -2115,6 +2120,12 @@ def _render_research_tab(
                   <td><span class="pill-badge pink">Systems &amp; Sec</span></td>
                   <td class="table-num">79/79 CERN HCI · 11/11 atau-proxy · 30/30 security suite</td>
                   <td>8-layer FLINT 24-link · 0 photon hits · spectral/VisorBishop/VisorGraph/visorbait</td>
+                </tr>
+                <tr data-res-row="true" data-res-cat="science security">
+                  <td><strong>Accessible Volume Visual Lab (O:\\A_TAU_VIZ v2.0)</strong></td>
+                  <td><span class="pill-badge blue">Distributional Geometry</span></td>
+                  <td class="table-num">17/17 pytest · 6/6 E2E · Fubini &lt;=2.22e-16 · KKT 0.0</td>
+                  <td>Live cross-family D_K=0.1135 (2-ch LCB voter) · :8080 Eq. 5 knockout NMK 0.5560-&gt;0.5122 · drag FEPIA simplex · 4,160 B shared-mmap BAR0 + flock WAL · 8-slide ATAVIZ.PTP · 48 FreeGEM archives</td>
                 </tr>
                 <tr data-res-row="true" data-res-cat="ptq">
                   <td><strong>PTQ Cliff Mitigation &amp; Pareto Gate</strong></td>
