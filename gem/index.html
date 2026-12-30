@@ -1897,6 +1897,109 @@ gem-dashboard doctor &amp;&amp; gem-dashboard gui</pre>
               </div>
             </div>
           </details>
+
+          <details class="drawer mt-24" id="sec-cac-defense">
+            <summary>
+              <span>Hardware CAC / PIV &amp; CERN Smartcard Security, Air-Gap Isolation &amp; 12-Control Compliance Audit (NIST SP 800-53 &middot; DISA ASD STIG &middot; CISA SSDF &middot; FIPS 201-3)</span>
+              <span class="pill-badge ok">4 Pillars &middot; 12 Controls &middot; 0 Known Vulns</span>
+            </summary>
+            <div class="drawer-body">
+              <p class="reg-compact-desc">
+                GEM ships an offline local workstation security suite built for defense, government, and CERN scientific smartcard workflows: read-only PKCS#11 hardware identity verification, opaque full-window profile lockdown, an AES-256-GCM encrypted file vault, a 1-click Air-Gap loopback firewall, offline CRL freshness tracking, and a live 12-control NIST SP 800-53 / DISA ASD STIG / CISA SSDF self-audit with CycloneDX 1.5 SBOM export. Local advisory utility only: not DoD-endorsed, not FIPS 140-3 CMVP certified, and not an Authority to Operate (ATO).
+              </p>
+
+              <div class="table-wrap mt-12">
+                <table class="data-table" aria-label="GEM 4 defense-grade workstation security pillars">
+                  <thead>
+                    <tr>
+                      <th>Security Pillar</th>
+                      <th>Controls</th>
+                      <th>Implemented Protection</th>
+                      <th>Verified Status</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    <tr>
+                      <td><strong>1. Data-at-Rest Vault &amp; RAM Wipe</strong></td>
+                      <td class="mono-cell">SC-28 &middot; SC-13 &middot; MP-6</td>
+                      <td>Misuse-proof .nuclide.seal v1 (AES-256-GCM + PBKDF2-HMAC-SHA-384 600,000 iter + canonical header AAD + O_NOFOLLOW symlink rejection + 0600 atomic writes), CAC Slot 9D RSA-OAEP-SHA-256 hybrid key wrapping, and immediate in-memory secret zeroization on lock or card pull.</td>
+                      <td><span class="pill-badge ok">VERIFIED</span></td>
+                    </tr>
+                    <tr>
+                      <td><strong>2. Air-Gap / SCIF Isolation &amp; OS Lock</strong></td>
+                      <td class="mono-cell">SC-7 &middot; AC-11 &middot; V-222577</td>
+                      <td>1-click Air-Gap Mode (live top-bar AIR-GAP LOCK badge) hard-blocking all non-loopback sockets and URLs across GEM Browser, Hugging Face, GitHub, and OCSP while keeping 127.0.0.1 / ::1 local inference open; full-window lock shield with card-removal auto-lock and opt-in host loginctl lock-session.</td>
+                      <td><span class="pill-badge ok">VERIFIED</span></td>
+                    </tr>
+                    <tr>
+                      <td><strong>3. Offline CRL Manager &amp; FS Hygiene</strong></td>
+                      <td class="mono-cell">IA-5(2) &middot; AC-3 &middot; MP-6</td>
+                      <td>Built-in Offline DoD/CERN CRL Manager with live nextUpdate expiry alerts, explicit opt-in RFC 6960 OCSP button (blocked when Air-Gap Mode is active), 20-second SHA-256-verified clipboard auto-wipe, and strict 0700 directory / 0600 file / O_NOFOLLOW permission enforcer.</td>
+                      <td><span class="pill-badge ok">VERIFIED</span></td>
+                    </tr>
+                    <tr>
+                      <td><strong>4. 12-Control Self-Audit &amp; SBOM</strong></td>
+                      <td class="mono-cell">AU-9 &middot; SI-7 &middot; CM-8 &middot; SSDF RV.1</td>
+                      <td>Live 12-control NIST SP 800-53 / DISA ASD STIG / CISA SSDF workstation audit, CycloneDX 1.5 SBOM with SHA-384 module digests, tamper-evident SHA-384 hash-chained audit ledger, Ablation PDF signature verifier, zero-argv PKCS#11 detached signing (.cac.sig.json), and cryptography 51.0.1 (0 known vulnerabilities via pip-audit).</td>
+                      <td><span class="pill-badge ok">0 VULNS</span></td>
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
+
+              <div class="table-wrap mt-12">
+                <table class="data-table" aria-label="CAC, PIV, CERN PKI, and CISA SSDF compliance boundaries">
+                  <thead>
+                    <tr>
+                      <th>Standard / Law</th>
+                      <th>Scope &amp; Safeguard</th>
+                      <th>Audit Proof</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    <tr>
+                      <td><strong>FIPS 201-3 &amp; NIST SP 800-73-5 / 800-78-5</strong></td>
+                      <td>Single-session read-only PKCS#11 inspection across slots 9A, 9C, 9D, 9E; enforces RSA &gt;= 2048 or ECDSA P-256..P-521 or Ed25519 + SHA-256/384/512; rejects CA:TRUE leaves and weak hashes.</td>
+                      <td class="mono-cell">4/4 live DoD CAC slots verified</td>
+                    </tr>
+                    <tr>
+                      <td><strong>RFC 5280, RFC 6960 &amp; CERN / IGTF Grid PKI</strong></td>
+                      <td>Two-axis OpenSSL 3.5.5 path validation separating CA chain signatures from wall-clock expiry; recognizes DoD Medium Hardware, Federal Common Policy, and CERN / IGTF OIDs; honest NOT_CHECKED_OFFLINE status when air-gapped without local CRLs.</td>
+                      <td class="mono-cell">49 local DoD CAs + custom CA/CRL dirs</td>
+                    </tr>
+                    <tr>
+                      <td><strong>PIN 3-Strike Safety &amp; 18 U.S.C. 701 / DoDI 1000.13</strong></td>
+                      <td>Pre-validates PIN format and enrolled card fingerprint before C_Login; in-memory ctypes.memset PIN zeroization; zero argv PIN exposure; zero auto-retries; zero visual CAC reproductions; EDIPI masked by default.</td>
+                      <td class="mono-cell">Ablation FORGE 0 findings / 0 sinks</td>
+                    </tr>
+                    <tr>
+                      <td><strong>NIST SP 800-218 SSDF &amp; CISA Secure by Design</strong></td>
+                      <td>70/70 automated pytest security and regression checks passing; 0 known vulnerabilities across cryptography 51.0.1, asn1crypto, cffi, and pycryptodome; Known Anomalies CAC-KA-001 through CAC-KA-005 disclosed openly in docs/CAC_PKI_COMPLIANCE.md.</td>
+                      <td class="mono-cell">70/70 pytest &middot; FORGE PASS</td>
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
+
+              <div class="code-panel mt-12">
+                <div class="code-bar">
+                  <span class="code-label">Reproducible Local CLI &middot; Smartcard Verification, 12-Control Audit &amp; CycloneDX SBOM</span>
+                  <button type="button" class="copy-btn" data-copy-target="cac-defense-cli">Copy CLI</button>
+                </div>
+                <pre class="code-pre" id="cac-defense-cli">gem-dashboard cac status --json
+gem-dashboard cac certs --json
+gem-dashboard cac verify-pdf document-signed.pdf --json
+gem-dashboard security harden-fs
+gem-dashboard security audit
+gem-dashboard security sbom --output gem_security_sbom.cdx.json
+gem-dashboard security airgap on</pre>
+              </div>
+
+              <p class="reg-compact-desc mt-12">
+                <strong>Explicit Regulatory &amp; Scope Boundaries (18 U.S.C. 1001 Honesty):</strong> <code>dod_endorsed=False</code>, <code>authority_to_operate=False</code>, <code>fips_140_cmvp_certified=False</code>, <code>read_only_smartcard_access=True</code>, <code>zero_argv_pin_exposure=True</code>, <code>no_cac_visual_reproduction=True</code>. GEM locks the desktop application and seals files at rest; pair with host LUKS/BitLocker/FileVault disk encryption and agency OS authentication for regulated environments. Known limits: offline revocation requires imported CRLs (CAC-KA-001); Poppler pdfsig -kpw argv signing is refused in favor of zero-argv PKCS#11 .cac.sig.json attestations (CAC-KA-005).
+              </p>
+            </div>
+          </details>
         </div>
       </section>
     </div>
