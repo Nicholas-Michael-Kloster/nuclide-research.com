@@ -730,6 +730,11 @@ def _render_home_tab(up: str, h_tag: str, counts: dict[str, str | int]) -> str:
                       <td class="mono-cell">93 cum proofs &middot; 0.0000 RTL err &middot; 1.11e-16 Brier res</td>
                     </tr>
                     <tr>
+                      <td class="mono-cell">CERN FPGA &amp; Regmap</td>
+                      <td>Entry 050 (Theorems 97-99, 0 symbolic residual, 96 committed cum proofs, honest 4/5 strict PASS + H50.2 phase Fisher p = 1.82e-09, SHA-384 332cdef4): 1,387 Xilinx .bit headers (10.88 GiB, 9 FPGA families, 2008-2026) isolate 2 real truncated bitstreams (FLX712 u = 0.6578, Atlys u = 0.9890, both &gt; 0.50 -&gt; TRUNCATED_DEFER) and 1,329/1,329 factory-default UserID = 0xFFFFFFFF monoculture (Delta Phi_4 = 0.995457, F50a); 34 FELIX register-map YAMLs (v2.0 -&gt; v5.5) split 100% cleanly across (R+W)/T = 22/3 (12/12 A_0.12 = 3 -&gt; 22/22 A_0.12 = 2, Fisher p = 1.82e-09) while logging F50d post-v4.0 trigger rebound (rho = -0.7024); 37 Vivado .ltx manifests (1,561 probes, 5,479 bits) confirm mean 1.62 ppm aperture (FLX712 0.15 ppm, F50b); 15 CAEN HV Intel-HEX files pass 55,835/55,835 checksums yet hide 3 SHA-256 aliases (F50c); 8 BCC VHDL releases confirm v0.4 -&gt; v0.5 consolidation (8 -&gt; 5 files, D_8 = 0.002385); wired into GEM local HTTP API, GTK3 9P+Wave tab, and CERN9P.PTP VDI/PT2.</td>
+                      <td class="mono-cell">96 cum proofs &middot; 1,387 .bit &middot; 1.62 ppm ILA &middot; CERN9P.PTP</td>
+                    </tr>
+                    <tr>
                       <td class="mono-cell">GEM App Fleet Perf</td>
                       <td>Lazy panel, Lab subpage, and PEP 562 CLI/studio materialization across 36 GEM apps, freestanding zero-heap C99 SIMD raster &amp; 1-bit VDI kernel (dri_scan_raster.c: 4,060 B .text, 0 libc syms, ASan/UBSan clean), SQLite FTS5 trigram substring index (5.7x over 5,000 rows), single-pass SHA-384 event writes, offscreen MFDB Cairo backbuffers, incremental WAL/SQLite delta sync across Linux GTK3/Qt6/macOS/Windows, zero-PLT SSE4.2/BMI2 C99 kernels, and sibling GEM Lab/Ablation/Cerotto/Lume runtime tuning.</td>
                       <td class="mono-cell">0.91 MB heap (15.5x) &middot; 14.8 ms CLI (12.4x) &middot; 5.7x FTS5 &middot; 173x 1-bit VDI &middot; 62x-616x C99 Scan</td>
@@ -1751,7 +1756,8 @@ def _render_research_archive_drawers(
         "Entry 040 Lexeme-Complete &amp; Clause-Gated Chimera Splicing (5c58a856 / e67419ae; 82 SymPy proofs, F43a-c); "
         "Entry 041 9-Pillar CERN Hardware, ROOT 84 TH2F, DAQ Logs &amp; 19-Subsystem Multi-Detector Fleet (4851bc10; Theorems 83-85, 85 cum proofs, D_19 = 0.2255, F44a-c); "
         "Entry 043-044 CERN LCB C_68 Silicon BMI2/Dual-Gate LLR &amp; 10-Phase Sequential RTL Co-Sim (3bb41e23 / 4ddf8ea1; Theorems 86-90, 90 cum proofs, -51.33% 400k OOS SER, Z3 k-induction 2/2 revs, WaitK1 28/28 rescue, F45a closed, F45b/F46a-b); "
-        "Entry 045 CERN Wave 2-5 Truncated-Tail Envelopes, Endeavour 625-Case Separability &amp; 9,965-Manifest Total Brier Variance (e01bdd47; Theorems 91-93, 93 cum proofs, 0.0000 RTL err, 1.11e-16 Brier res, F47a-c)."
+        "Entry 045 CERN Wave 2-5 Truncated-Tail Envelopes, Endeavour 625-Case Separability &amp; 9,965-Manifest Total Brier Variance (e01bdd47; Theorems 91-93, 93 cum proofs, 0.0000 RTL err, 1.11e-16 Brier res, F47a-c); "
+        "Entry 050 CERN 10.88 GiB Xilinx FPGA Bitstreams, 34 FELIX Regmaps, 37 Vivado .ltx Aperture, CAEN HV IHEX &amp; BCC VHDL (332cdef4; Theorems 97-99, 96 committed cum proofs, 4/5 strict PASS + Fisher p = 1.82e-09, 1.62 ppm ILA, CERN9P.PTP, F50a-d)."
         "</p>"
     )
 
