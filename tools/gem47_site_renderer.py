@@ -361,6 +361,46 @@ CERN_XRAY_LAYER_ROWS: tuple[tuple[str, str, str, str], ...] = (
 )
 
 
+CERN_12TRACK_ROWS: tuple[tuple[str, str, str, str], ...] = (
+    (
+        "1. 1,464-HDL Corpus Sweep",
+        "VHDL & Verilog Static Audit",
+        "Exhaustive offline sweep across 1,464 CERN HDL files (1,309 VHDL files, 13,342 std_logic signals), confirming lcb_decoder.vhd::k3_in_progress stuck-at-zero dead branch alongside 11 production stuck-at-zero signals and 8 unguarded reset surfaces.",
+        "1,464 HDL · 1,309 VHDL · 13,342 std_logic · 11 stuck-at-0 + 8 reset surfaces",
+    ),
+    (
+        "2. 8/8 Live Icarus RTL Proofs",
+        "LCB · SPECS · ALICE DDL",
+        "Executable Icarus Verilog testbenches & minimal patches proving lcb_decoder.vhd K3 delivery (1/4 -> 4/4), all 6/6 SPECS protocol fixes (IT off-by-one, CRC advisory, zero-len, 1-byte CRC, header mux X, PLX RO stall), and ALICE DDL FECTRL 0xC4 Halbwachs pre(arm) reset guard.",
+        "8/8 live RTL PASS · K3 1/4 -> 4/4 · 6/6 SPECS · ALICE 3/3 unauth blocked",
+    ),
+    (
+        "3. HSIO 0x8765 & PCAP Demux",
+        "Real Ethernet Capture Audit",
+        "Real wireshark_strobe_delay.txt.gz sweep (212,418 Ethernet frames, 212,412 HSIO 0x8765, 108,640 GMII byte-slip frames, 36 windows) plus wireshark_funny_packet_5740.pcap bidirectional MAC-demux eliminating all false interleave sequence gaps.",
+        "1.39e-17 quadrature err · 300 -> 0 gaps · Delta A_0.12 = -1 · Delta Phi_4 = +0.1498",
+    ),
+    (
+        "4. Bitstreams, LTX & FELIX",
+        "ITSDAQ · Debug Hubs · WNS",
+        "Parsed 1,294 real ITSDAQ .bit bitstreams (2008-2026 across 8 Xilinx parts), 41 LTX/CDC debug hubs (1,407 probes, 40 writable VIO), and 32 FELIX timing builds separating timing-failed vs timing-met closure (worst WNS -0.489 ns).",
+        "1,294 .bit (8 Xilinx) · 41 LTX (1,407 probes, 40 VIO) · 32 FELIX (26 failed / 6 met)",
+    ),
+    (
+        "5. ABCN Silicon & ELF Bridge",
+        "420 Chips · Core47 BAR0",
+        "21 real ABCN strip captures (420 chips, 53,760 strips) classified under A_0.12 / Phi_4 alongside 7 real CERN firmware ELFs (plm.elf, psm_fw.elf, a1676_3_02.elf) and 422 EMP rootfs ELFs bridged into Core47 BAR0 (0x44524931, 4,160 B).",
+        "290 OK / 60 multi-modal / 70 abstain · 7 + 422 ELFs -> BAR0 0x44524931",
+    ),
+    (
+        "6. PT 2.0 Decks & Offline Kit",
+        "CERNHCI.PTP · CERNALL.PTP",
+        "Multi-surface Presentation Team 2.0 vector decks (6-slide CERNHCI.PTP and 16-slide CERNALL.PTP covering all 15 verified findings) paired with standalone zero-PII reproducible tarball nuclide-cern-diagnostics-kit-v1.0.tar.gz (8 SHA-384 sealed files).",
+        "6 + 16 PT 2.0 slides · 15 findings · verify_all.sh PASS · 0 live LHC contact",
+    ),
+)
+
+
 def _render_header() -> str:
     return (
         '<a class="sr-only" href="#main">Skip to main content</a>\n\n'
@@ -668,6 +708,11 @@ def _render_home_tab(up: str, h_tag: str, counts: dict[str, str | int]) -> str:
                       <td class="mono-cell">Zero-Text 8b/6b Wire Gate</td>
                       <td>Freestanding 0-libc C99 + Core-47 RTL 1-lane, 2-peer &amp; 9-lane quorum, Z3/Yosys unbounded proof, live dual-LLM wire feed, eBPF lease, BFSK acoustic modem, tool breaker, native VDI oscilloscope + SHA-384 Merkle ledger, and 3-domain sensor bus (Entry 042).</td>
                       <td class="mono-cell">65,536/65,536 0x780111AF &middot; 275.86 MHz ECP5 &middot; Pixel 7 ARM64</td>
+                    </tr>
+                    <tr>
+                      <td class="mono-cell">CERN 12-Track HW Suite</td>
+                      <td>Exhaustive 1,464-HDL CERN corpus sweep (1,309 VHDL, 13,342 std_logic, 11 stuck-at-zero incl. lcb_decoder.vhd::k3_in_progress, 8 unguarded reset surfaces), 8/8 live Icarus Verilog proofs (K3 1/4 -&gt; 4/4, 6/6 SPECS, ALICE DDL FECTRL 0xC4 pre(arm) blocking 3/3 unauth resets), 212,418-frame strobe sweep (108,640 byte-slip, 1.39e-17 quadrature err) &amp; MAC-demux (300 -&gt; 0 gaps, Delta A_0.12 = -1, Delta Phi_4 = +0.1498), 1,294 ITSDAQ .bit bitstreams, 41 LTX hubs (1,407 probes, 40 VIO), 32 FELIX builds (26 failed / 6 met), 21 ABCN captures (420 chips, 53,760 strips: 290 OK / 60 multi-modal / 70 abstain), 7 firmware + 422 EMP rootfs ELFs -&gt; Core47 BAR0 (0x44524931), 6/16-slide PT 2.0 decks (CERNHCI.PTP / CERNALL.PTP), and zero-PII nuclide-cern-diagnostics-kit-v1.0.tar.gz (offline computational research only; 0 live LHC contact).</td>
+                      <td class="mono-cell">8/8 RTL PASS &middot; 1,464 HDL &middot; verify_all.sh PASS</td>
                     </tr>
                     <tr>
                       <td class="mono-cell">LCB C_68 BMI2 &amp; Z3 Gate</td>
@@ -1742,6 +1787,17 @@ def _render_research_archive_drawers(
             "</tr>"
         )
 
+    cern_12track_rows = []
+    for track_name, scope_lbl, mech, outcome in CERN_12TRACK_ROWS:
+        cern_12track_rows.append(
+            "<tr>"
+            f'<td class="mono-cell"><strong>{_esc(track_name)}</strong></td>'
+            f"<td>{_esc(scope_lbl)}</td>"
+            f"<td>{_esc(mech)}</td>"
+            f'<td class="table-num">{_esc(outcome)}</td>'
+            "</tr>"
+        )
+
     return (
         '      <!-- Band 4: Complete Sealed Evidence Archive & Five-Pillar Frontier Suite -->\n'
         '      <section class="section-band" id="model-registry" data-reveal="true">\n'
@@ -1799,6 +1855,18 @@ def _render_research_archive_drawers(
         '                <table class="data-table">\n'
         '                  <thead><tr><th>Layer</th><th>Domain</th><th>Verified Mechanism</th><th>Measured Outcome</th></tr></thead>\n'
         f'                  <tbody>{"".join(cern_xray_rows)}</tbody>\n'
+        '                </table>\n'
+        '              </div>\n'
+        '            </div>\n'
+        '          </details>\n'
+        '          <details class="reg-drawer" id="cern-12track-hardware-suite">\n'
+        '            <summary><span>CERN HCI &amp; Operational Metacognition 12-Track Hardware Suite (1,464 HDL · 8/8 Icarus RTL · 212,418 Frames · 1,294 .bit · Core47 BAR0)</span><span class="pill-badge ok">8/8 RTL PASS · verify_all.sh PASS</span></summary>\n'
+        '            <div class="reg-drawer-body">\n'
+        '              <p class="reg-compact-desc mt-12">Exhaustive offline CERN hardware, bitstream, capture, and firmware verification unified under Operational Metacognition (tau = 0.12; master receipt SHA-384 7f35a32f..., deep HW metacog c3b2c320..., diagnostics kit nuclide-cern-diagnostics-kit-v1.0.tar.gz 2fe3d1f6...). Covers 1,464 HDL files (1,309 VHDL, 13,342 std_logic), 8/8 live Icarus Verilog hardware proofs, 212,418 Ethernet strobe frames &amp; MAC-demux, 1,294 ITSDAQ .bit bitstreams, 41 LTX/CDC hubs, 32 FELIX timing builds, 21 ABCN captures (420 chips, 53,760 strips), 7 CERN firmware ELFs + 422 EMP rootfs ELFs bridged to Core47 BAR0 (0x44524931), and 6-slide CERNHCI.PTP / 16-slide CERNALL.PTP decks across 15 verified findings. Strictly offline computational research only; zero live LHC contact (advisory_only=True; clinical_action_authorized=False).</p>\n'
+        '              <div class="table-wrap mt-12">\n'
+        '                <table class="data-table">\n'
+        '                  <thead><tr><th>Track Group</th><th>Domain</th><th>Verified Mechanism</th><th>Measured Outcome</th></tr></thead>\n'
+        f'                  <tbody>{"".join(cern_12track_rows)}</tbody>\n'
         '                </table>\n'
         '              </div>\n'
         '            </div>\n'
@@ -1987,7 +2055,7 @@ def _render_research_tab(
             <input id="research-search" class="search-input" type="search" placeholder="Search NOAA, TI, GEM-Zero, SLERP, LoRA...">
           </div>
 
-          <p class="card-tagline" id="research-count">Showing 16 of 16 verified benchmark studies &amp; model families</p>
+          <p class="card-tagline" id="research-count">Showing 17 of 17 verified benchmark studies &amp; model families</p>
 
           <div class="table-wrap mt-12">
             <table class="data-table">
@@ -2005,6 +2073,12 @@ def _render_research_tab(
                   <td><span class="pill-badge blue">SSM + Dense</span></td>
                   <td class="table-num">Granite A2 68%-&gt;78% (39/50, 6:1) · 0.564x wall · -62.7% shock</td>
                   <td>175 GSM8K runs · 82 proofs · H40.1/H40.4 &amp; Nemotron 24/25 logged</td>
+                </tr>
+                <tr data-res-row="true" data-res-cat="security science">
+                  <td><strong>CERN HCI &amp; Operational Metacognition 12-Track Hardware Suite</strong></td>
+                  <td><span class="pill-badge ok">CERN 12-Track</span></td>
+                  <td class="table-num">1,464 HDL · 8/8 Icarus RTL · 212,418 frames (1.39e-17) · 300-&gt;0 gaps · 1,294 .bit</td>
+                  <td>1,309 VHDL / 13,342 std_logic · 41 LTX · 32 FELIX (26/6) · 420 ABCN · 7+422 ELFs -&gt; BAR0 0x44524931 · CERNALL.PTP (16 slides) · verify_all.sh PASS</td>
                 </tr>
                 <tr data-res-row="true" data-res-cat="security science">
                   <td><strong>Hardware-to-Diagnostics 4-Layer X-Ray (CERN ATLAS ITk / FELIX 8b/6b &amp; C99 VDI)</strong></td>
