@@ -435,6 +435,34 @@ VAULT_P1_SUITE_ROWS: tuple[tuple[str, str, str, str], ...] = (
 )
 
 
+ENTRY_051_GPU_VDI_ROWS: tuple[tuple[str, str, str, str], ...] = (
+    (
+        "1. Graphics Bandpass Early-Z",
+        "Intel Iris Xe (TGL GT2) · OpenGL 4.6 / GLSL 4.60",
+        "Live headless DRM/GBM + EGL 1.5 execution of bandpass edge pre-culling (A_eps - A_{1-eps}) across 64 analytic curves at 1024x1024 cuts rendered fragments from 1,050,624 to 12,712 (6.9963 ms -> 0.3707 ms, N = 30 median after 5 warmups, zero software rasterizers).",
+        "18.87x speedup · 98.79% frag cull · 0.0 px diff (0 / 1,048,576)",
+    ),
+    (
+        "2. Compute Indirect Culling",
+        "Intel Iris Xe (TGL GT2) · GLSL 4.60 Compute",
+        "Indirect edge-band compute dispatch restricts analytic Loop-Blinn and Slug curve evaluation strictly to boundary pixels (1,048,576 -> 8,856 edge pixels; 10.1989 ms -> 0.4670 ms), maintaining exact zero-pixel discrepancy across the full 1024x1024 frame.",
+        "21.84x speedup · 99.16% pixel cull · 0.0 px diff (0 / 1,048,576)",
+    ),
+    (
+        "3. Parallel GPU Threshold & Lebesgue",
+        "GL_KHR_shader_subgroup (width 32) · Q15",
+        "Subgroup-ballot + bitCount compute shader evaluates A_tau, K_band, and M_2 at 2,191.3 Melem/s (0.4785 ms vs 18.7199 ms C99 CPU at 1,048,576 Q15 elements; 2.05x at 65,536) with exact 0-LSB integer parity against freestanding C99 and ZoeCard INS 0x03 (k_band_q15 = 12453, m2_per_term_q15 = 17588).",
+        "39.12x @ 1,048,576 (0.4785 ms) · 0-LSB vs C99 & ZoeCard INS 0x03",
+    ),
+    (
+        "4. Sovereign GEM VDI 3.1 & 8/8 Proofs",
+        "libgem_vdi.so · SymPy 1.14.0 · fsmgdos-nvdi-metacog",
+        "31 new freestanding zero-libc C99 FSMGDOS/NVDI & zero-FPU metacognition kernels integrated into libgem_vdi.so (nm -u == 0, bss == 0, 80,556 B / 81,920 B .text, UBSan/ASan clean, 40/40 VDI tests) plus 8/8 SymPy 1.14.0 symbolic proofs (conic-to-cubic kappa, Loop-Blinn, Slug, Lebesgue aliasing envelope, bandpass Fubini, Q14/Q15 strict Markov) and adaptive Bezier 8 KB guard (3,620 B vs 8,196 B overflow).",
+        "31 C99 syms · 80,556 B / 81,920 B · 40/40 VDI · 8/8 SymPy proofs",
+    ),
+)
+
+
 def _render_header() -> str:
     return (
         '<a class="sr-only" href="#main">Skip to main content</a>\n\n'
@@ -730,8 +758,8 @@ def _render_home_tab(up: str, h_tag: str, counts: dict[str, str | int]) -> str:
                     </tr>
                     <tr>
                       <td class="mono-cell">C99 GEM VDI 3.1 Engine</td>
-                      <td>Zero-libc freestanding vdi(vdipb) core (10 GDPs, VDI 5 Beziers, bitmap fonts, FB/Mono/.GEM/SVG drivers) + GTK3 Studio.</td>
-                      <td class="mono-cell">78.8 KB .text &middot; 0 libc syms &middot; 4/4 bit-exact replay</td>
+                      <td>Zero-libc freestanding vdi(vdipb) core (10 GDPs, VDI 5 Beziers, bitmap fonts, FB/Mono/.GEM/SVG drivers, plus 31 new freestanding FSMGDOS/NVDI &amp; zero-FPU metacognition symbols in libgem_vdi.so with 0-LSB ZoeCard INS 0x03 &amp; live GPU shader parity) + GTK3 Studio.</td>
+                      <td class="mono-cell">80,556 B / 81,920 B &middot; nm -u == 0 &middot; bss == 0 &middot; 40/40 VDI</td>
                     </tr>
                     <tr>
                       <td class="mono-cell">Native CERN HCI (:8774)</td>
@@ -784,6 +812,11 @@ def _render_home_tab(up: str, h_tag: str, counts: dict[str, str | int]) -> str:
                       <td class="mono-cell">20/20 pytest &middot; 0.0% flips/ASR &middot; 1.0000 AUROC</td>
                     </tr>
                     <tr>
+                      <td class="mono-cell">GPU Bandpass &amp; VDI 3.1 (E051)</td>
+                      <td>OMR Entry 051 &amp; fsmgdos-nvdi-metacog (5811bdb / 948defb / LLM-Research-Dashboard 95d2e8f): Live Intel Iris Xe GPU (Mesa Intel Iris Xe TGL GT2, OpenGL 4.6 / GLSL 4.60) bandpass edge pre-culling (A_eps - A_{{1-eps}}) delivers 18.87x graphics Early-Z speedup (98.79% fragment cull) and 21.84x compute indirect speedup (99.16% pixel cull) at 1024x1024 with 0.0 pixel discrepancy (0 / 1,048,576 mismatches); parallel subgroupBallot + bitCount GPU Lebesgue compute hits 39.12x speedup at 1,048,576 Q15 elements (0.4785 ms, 2,191.3 Melem/s) at 0-LSB integer parity vs freestanding C99 and ZoeCard INS 0x03 (12453, 17588); Sovereign GEM VDI 3.1 (libgem_vdi.so) integrates 31 new freestanding zero-libc C99 symbols (nm -u == 0, bss == 0, 80,556 B / 81,920 B, 40/40 VDI tests) backed by 8/8 SymPy 1.14.0 formal proofs (advisory research software only).</td>
+                      <td class="mono-cell">18.87x / 21.84x / 39.12x GPU &middot; 0-LSB &middot; 40/40 VDI</td>
+                    </tr>
+                    <tr>
                       <td class="mono-cell">GEM App Fleet Perf</td>
                       <td>Lazy panel, Lab subpage, and PEP 562 CLI/studio materialization across 36 GEM apps, freestanding zero-heap C99 SIMD raster &amp; 1-bit VDI kernel (dri_scan_raster.c: 4,060 B .text, 0 libc syms, ASan/UBSan clean), SQLite FTS5 trigram substring index (5.7x over 5,000 rows), single-pass SHA-384 event writes, offscreen MFDB Cairo backbuffers, incremental WAL/SQLite delta sync across Linux GTK3/Qt6/macOS/Windows, zero-PLT SSE4.2/BMI2 C99 kernels, and sibling GEM Lab/Ablation/Cerotto/Lume runtime tuning.</td>
                       <td class="mono-cell">0.91 MB heap (15.5x) &middot; 14.8 ms CLI (12.4x) &middot; 5.7x FTS5 &middot; 173x 1-bit VDI &middot; 62x-616x C99 Scan</td>
@@ -800,7 +833,7 @@ def _render_home_tab(up: str, h_tag: str, counts: dict[str, str | int]) -> str:
                     </tr>
                     <tr>
                       <td class="mono-cell">C99 AES + VDI 3.1 Presentation Team</td>
-                      <td>Full overlapping-window clean-room GEM AES window manager (dri_gem_aes.c, libdri_gem_aes.so) paired with freestanding zero-libc C99 VDI 3.1 (gem_vdi.c, libgem_vdi.so) giving every GEM app, Antigravity, and the Master Formula Compendium (41/41 canonical spaces covering all 43 catalog tiles, Browser, VDI, CERN HCI, Rome OS, Antigravity AGYPT.PTP over 0o600 AF_UNIX NDJSON RPC, and Formulas FORMULAS.PTP gathering 37 canonical formulas, 130 SymPy/Z3 proofs, 26 Zoe reports, and 424 LaTeX display equations across 50 manuscripts into 11 C99 VDI slides &amp; SHA-384 JSON/MD/LaTeX) its own isolated 4-window Presentation Team VDI+AES desktop (AppAesVdiWindowManager, Ctrl+Alt+P, antigravity-aes-vdi, gem-dashboard vdi pt-formulas, Stage / VDI Inspector / GEMOBS.ACC / Slide Sorter, Halbwachs diagram &amp; compare plates, and bare-metal UEFI/KVM GEM OS F7 PT 2.0 AES), with exact WF_FIRSTXYWH/WF_NEXTXYWH disjoint ORECT clipping, live 0xFFFF v400 .GEM metafile replay via vro_cpyfm, 1-bit monochrome, SVG &amp; 1990 .PTP export, and C99 form_alert verification (advisory research tooling only).</td>
+                      <td>Full overlapping-window clean-room GEM AES window manager (dri_gem_aes.c, libdri_gem_aes.so) paired with freestanding zero-libc C99 VDI 3.1 (gem_vdi.c, libgem_vdi.so) giving every GEM app, Antigravity, and the Master Formula Reference (41/41 canonical spaces covering all 43 catalog tiles, Browser, VDI, CERN HCI, Loopback Operator OS, Antigravity AGYPT.PTP over 0o600 AF_UNIX NDJSON RPC, and Formulas FORMULAS.PTP gathering 37 canonical formulas, 130 SymPy/Z3 proofs, 26 Zoe reports, and 424 LaTeX display equations across 50 manuscripts into 11 C99 VDI slides &amp; SHA-384 JSON/MD/LaTeX) its own isolated 4-window Presentation Team VDI+AES desktop (AppAesVdiWindowManager, Ctrl+Alt+P, antigravity-aes-vdi, gem-dashboard vdi pt-formulas, Stage / VDI Inspector / GEMOBS.ACC / Slide Sorter, Halbwachs diagram &amp; compare plates, and bare-metal UEFI/KVM GEM OS F7 PT 2.0 AES), with exact WF_FIRSTXYWH/WF_NEXTXYWH disjoint ORECT clipping, live 0xFFFF v400 .GEM metafile replay via vro_cpyfm, 1-bit monochrome, SVG &amp; 1990 .PTP export, and C99 form_alert verification (advisory research tooling only).</td>
                       <td class="mono-cell">41/41 spaces &middot; 617 math items &middot; 30/30 pytest</td>
                     </tr>
                     <tr>
@@ -1904,6 +1937,17 @@ def _render_research_archive_drawers(
             "</tr>"
         )
 
+    entry_051_rows = []
+    for stage_name, hw_lbl, mech, outcome in ENTRY_051_GPU_VDI_ROWS:
+        entry_051_rows.append(
+            "<tr>"
+            f'<td class="mono-cell"><strong>{_esc(stage_name)}</strong></td>'
+            f"<td>{_esc(hw_lbl)}</td>"
+            f"<td>{_esc(mech)}</td>"
+            f'<td class="table-num">{_esc(outcome)}</td>'
+            "</tr>"
+        )
+
     return (
         '      <!-- Band 4: Complete Sealed Evidence Archive & Five-Pillar Frontier Suite -->\n'
         '      <section class="section-band" id="model-registry" data-reveal="true">\n'
@@ -1985,6 +2029,18 @@ def _render_research_archive_drawers(
         '                <table class="data-table">\n'
         '                  <thead><tr><th>Entry</th><th>Evaluation Scope</th><th>Verified Mechanism &amp; Honest Limits</th><th>Measured Outcome</th></tr></thead>\n'
         f'                  <tbody>{"".join(vault_p1_rows)}</tbody>\n'
+        '                </table>\n'
+        '              </div>\n'
+        '            </div>\n'
+        '          </details>\n'
+        '          <details class="reg-drawer" id="entry-051-gpu-bandpass-vdi">\n'
+        '            <summary><span>Live Intel Iris Xe GPU Bandpass Pre-Culling &amp; Sovereign GEM VDI 3.1 (Entry 051 · fsmgdos-nvdi-metacog)</span><span class="pill-badge ok">18.87x / 21.84x / 39.12x · 0-LSB · 8/8 Proofs</span></summary>\n'
+        '            <div class="reg-drawer-body">\n'
+        '              <p class="reg-compact-desc mt-12">Sealed Entry 051 (Operational-Metacognition-Research 5811bdb, standalone suite fsmgdos-nvdi-metacog 948defb, Sovereign GEM VDI 3.1 in LLM-Research-Dashboard 95d2e8f) running live on physical Intel Iris Xe silicon (Mesa Intel(R) Iris(R) Xe Graphics TGL GT2, OpenGL 4.6 / GLSL 4.60, GL_KHR_shader_subgroup width 32). Bandpass edge pre-culling (A_eps - A_{1-eps}) achieves 18.87x graphics Early-Z speedup (98.79% cull) and 21.84x compute indirect speedup (99.16% cull) at 1024x1024 with 0.0 pixel discrepancy (0 / 1,048,576), while parallel subgroupBallot + bitCount compute reaches 39.12x speedup at 1,048,576 Q15 elements (0.4785 ms, 2,191.3 Melem/s) with 0-LSB integer parity against freestanding C99 and ZoeCard INS 0x03 (12453, 17588). Sovereign GEM VDI 3.1 (libgem_vdi.so) integrates 31 new freestanding zero-libc C99 symbols (nm -u == 0, bss == 0, 80,556 B / 81,920 B, 40/40 VDI tests) backed by 8/8 SymPy 1.14.0 proofs. Honest scope: single integrated GPU under headless EGL 1.5; culling scales with non-edge area (13.27% edge pixels on 14x14 glyphs vs 0.84% at 1024x1024); Q14/Q15 introduces bounded &lt;= 1/scale coordinate quantization. Advisory computational research only (advisory_only=True; clinical_action_authorized=False).</p>\n'
+        '              <div class="table-wrap mt-12">\n'
+        '                <table class="data-table">\n'
+        '                  <thead><tr><th>Pipeline Stage</th><th>Hardware / Proof Surface</th><th>Verified Mechanism</th><th>Measured Outcome</th></tr></thead>\n'
+        f'                  <tbody>{"".join(entry_051_rows)}</tbody>\n'
         '                </table>\n'
         '              </div>\n'
         '            </div>\n'
@@ -2173,7 +2229,7 @@ def _render_research_tab(
             <input id="research-search" class="search-input" type="search" placeholder="Search NOAA, TI, GEM-Zero, SLERP, LoRA...">
           </div>
 
-          <p class="card-tagline" id="research-count">Showing 19 of 19 verified benchmark studies &amp; model families</p>
+          <p class="card-tagline" id="research-count">Showing 20 of 20 verified benchmark studies &amp; model families</p>
 
           <div class="table-wrap mt-12">
             <table class="data-table">
@@ -2186,6 +2242,12 @@ def _render_research_tab(
                 </tr>
               </thead>
               <tbody>
+                <tr data-res-row="true" data-res-cat="security science modal">
+                  <td><strong>Live Intel Iris Xe GPU Bandpass Pre-Culling &amp; Sovereign GEM VDI 3.1 (Entry 051)</strong></td>
+                  <td><span class="pill-badge ok">GPU + VDI 3.1</span></td>
+                  <td class="table-num">18.87x Early-Z (98.79%) · 21.84x Compute (99.16%) · 39.12x GPU Lebesgue (0.4785 ms) · 0.0 px diff</td>
+                  <td>OMR 5811bdb · fsmgdos-nvdi-metacog 948defb · 0-LSB ZoeCard INS 0x03 (12453, 17588) · 31 C99 VDI syms (80,556/81,920 B, 40/40) · 8/8 SymPy 1.14.0</td>
+                </tr>
                 <tr data-res-row="true" data-res-cat="security science modal">
                   <td><strong>Vault P1 Suite: Entries 045-048 (Sycophancy SWR · Zero-Exec Bug Radar · VLM Gate · Weight Forensics)</strong></td>
                   <td><span class="pill-badge blue">OMR E045-048</span></td>
