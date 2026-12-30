@@ -1,11 +1,15 @@
-/* Nuclide Research ||| - GEM-47 Production Interactive Runtime (v62 · Adapt · Advance · Surpass)
+/* Nuclide Research ||| - GEM-47 Production Interactive Runtime (v63 · Adapt · Advance · Surpass)
  * Zero external dependencies, zero browser storage, strict CSP safe (zero inline handlers or style mutations).
  */
 (function () {
   "use strict";
 
   var VALID_TABS = ["home", "appliances", "studio", "security", "research"];
-  var MEDIA_CACHE_VER = "20261229a";
+  var MEDIA_CACHE_VER = "20261230a";
+  var REDUCED_MOTION = false;
+  try {
+    REDUCED_MOTION = !!(window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches);
+  } catch (_e) {}
 
   /* Resolve local relative path OR first-party Cloudflare edge /media/screenshots/ base automatically */
   function getMediaBase() {
@@ -30,7 +34,46 @@
     return base + filename;
   }
 
-  /* ===== 1. Primary 5-Tab Navigation ===== */
+  /* Smooth zero-CLS stage image swap using Image.decode() + CSS opacity crossfade */
+  var swapSeq = 0;
+  function swapStageImage(img, filename, alt, zoomTitle) {
+    if (!img || !filename) return;
+    var nextSrc = mediaUrl(filename);
+    var curSrc = img.getAttribute("src") || "";
+    if (curSrc === nextSrc) {
+      if (alt !== undefined) img.setAttribute("alt", alt);
+      if (zoomTitle !== undefined) img.setAttribute("data-zoom-title", zoomTitle);
+      return;
+    }
+    var token = ++swapSeq;
+    img.setAttribute("data-swap-token", String(token));
+    if (!REDUCED_MOTION) img.classList.add("is-swapping");
+
+    function commit() {
+      if (img.getAttribute("data-swap-token") !== String(token)) return;
+      img.setAttribute("src", nextSrc);
+      if (alt !== undefined) img.setAttribute("alt", alt);
+      if (zoomTitle !== undefined) img.setAttribute("data-zoom-title", zoomTitle);
+      requestAnimationFrame(function () {
+        img.classList.remove("is-swapping");
+      });
+    }
+
+    try {
+      var loader = new Image();
+      loader.src = nextSrc;
+      if (typeof loader.decode === "function") {
+        loader.decode().then(commit).catch(commit);
+      } else {
+        loader.onload = commit;
+        loader.onerror = commit;
+      }
+    } catch (_e) {
+      commit();
+    }
+  }
+
+  /* ===== 1. Primary 5-Tab Navigation with pushState + popstate History ===== */
   function normalizeTab(raw) {
     var key = String(raw || "").replace(/^#/, "").trim().toLowerCase();
     if (key === "gem-47" || key === "gem47" || key === "core47") return "appliances";
@@ -40,8 +83,21 @@
     return VALID_TABS.indexOf(key) !== -1 ? key : "";
   }
 
-  function activateTab(tabId, scrollTop) {
+  function revealVisibleSections() {
+    var active = document.querySelector(".tab-panel.is-active");
+    if (!active) return;
+    var nodes = active.querySelectorAll("[data-reveal]:not(.is-revealed)");
+    for (var i = 0; i < nodes.length; i++) {
+      var r = nodes[i].getBoundingClientRect();
+      if (r.top < window.innerHeight * 0.96) {
+        nodes[i].classList.add("is-revealed");
+      }
+    }
+  }
+
+  function activateTab(tabId, scrollTop, pushHistory) {
     var resolved = normalizeTab(tabId) || "home";
+    var targetHash = "#" + resolved;
 
     var panels = document.querySelectorAll(".tab-panel");
     for (var i = 0; i < panels.length; i++) {
@@ -53,18 +109,25 @@
     var navBtns = document.querySelectorAll("[data-tab]");
     for (var j = 0; j < navBtns.length; j++) {
       var isSel = navBtns[j].getAttribute("data-tab") === resolved;
-      navBtns[j].setAttribute("aria-selected", isSel ? "true" : "false");
+      if (navBtns[j].classList.contains("nav-tab")) {
+        navBtns[j].setAttribute("aria-selected", isSel ? "true" : "false");
+      }
     }
 
-    if (window.history && window.history.replaceState) {
+    if (window.history) {
       try {
-        window.history.replaceState(null, "", "#" + resolved);
+        if (pushHistory && window.history.pushState && window.location.hash !== targetHash) {
+          window.history.pushState({ tab: resolved }, "", targetHash);
+        } else if (window.history.replaceState) {
+          window.history.replaceState({ tab: resolved }, "", targetHash);
+        }
       } catch (_e) {}
     }
 
     if (scrollTop !== false) {
-      window.scrollTo({ top: 0, behavior: "smooth" });
+      window.scrollTo({ top: 0, behavior: "auto" });
     }
+    requestAnimationFrame(revealVisibleSections);
   }
 
   function wireNavigation() {
@@ -75,31 +138,43 @@
         var targetTab = el.getAttribute("data-tab") || el.getAttribute("data-jump-tab");
         var jumpSection = el.getAttribute("data-jump-section");
         if (!targetTab) return;
-        activateTab(targetTab, !jumpSection);
+        activateTab(targetTab, !jumpSection, true);
         if (jumpSection) {
           var node = document.getElementById(jumpSection);
           if (node) {
             setTimeout(function () {
-              node.scrollIntoView({ behavior: "smooth", block: "start" });
+              node.scrollIntoView({ behavior: REDUCED_MOTION ? "auto" : "smooth", block: "start" });
             }, 40);
           }
         }
       });
     }
 
-    var tablist = document.querySelector(".nav-tabs");
-    if (tablist) {
-      tablist.addEventListener("keydown", function (ev) {
-        if (ev.key !== "ArrowRight" && ev.key !== "ArrowLeft") return;
-        var btns = Array.prototype.slice.call(tablist.querySelectorAll(".nav-tab"));
-        var cur = btns.indexOf(document.activeElement);
-        if (cur === -1) return;
-        ev.preventDefault();
-        var next = ev.key === "ArrowRight" ? (cur + 1) % btns.length : (cur - 1 + btns.length) % btns.length;
-        btns[next].focus();
-        activateTab(btns[next].getAttribute("data-tab"), true);
-      });
+    var tablists = document.querySelectorAll(".nav-tabs, .mobile-nav-bar");
+    for (var t = 0; t < tablists.length; t++) {
+      (function (tl) {
+        tl.addEventListener("keydown", function (ev) {
+          if (ev.key !== "ArrowRight" && ev.key !== "ArrowLeft") return;
+          var btns = Array.prototype.slice.call(tl.querySelectorAll(".nav-tab"));
+          var cur = btns.indexOf(document.activeElement);
+          if (cur === -1) return;
+          ev.preventDefault();
+          var next = ev.key === "ArrowRight" ? (cur + 1) % btns.length : (cur - 1 + btns.length) % btns.length;
+          btns[next].focus();
+          activateTab(btns[next].getAttribute("data-tab"), true, true);
+        });
+      })(tablists[t]);
     }
+
+    window.addEventListener("popstate", function (ev) {
+      var stTab = ev.state && ev.state.tab ? ev.state.tab : normalizeTab(window.location.hash);
+      activateTab(stTab || normalizeTab(document.documentElement.getAttribute("data-initial-tab")) || "home", true, false);
+    });
+
+    window.addEventListener("hashchange", function () {
+      var hTab = normalizeTab(window.location.hash);
+      if (hTab) activateTab(hTab, false, false);
+    });
 
     var initialTab = normalizeTab(document.documentElement.getAttribute("data-initial-tab")) || "home";
     var hashTab = normalizeTab(window.location.hash);
@@ -109,24 +184,24 @@
       qTab = normalizeTab(params.get("tab") || "");
     } catch (_e) {}
 
-    activateTab(hashTab || qTab || initialTab, false);
+    activateTab(hashTab || qTab || initialTab, false, false);
   }
 
-  /* ===== 2A. Front-Page GEM Research Facility Stage Switcher (Solo Facility <-> 50/50 AI + Human + Lume) ===== */
+  /* ===== 2A. Front-Page GEM Research Facility Stage Switcher ===== */
   var FACILITY_VIEWS = {
     home: {
       file: "gem-facility-home.webp",
       alt: "GEM Research Facility home screen showing Nuclide Research ||| masthead, Inspect, Operate, and Secure quick-launch zones, and bottom instrument dock",
-      bar: "Nuclide Research ||| · GEM Research Facility · Inspect · Operate · Secure",
-      sub: "One shared dark desktop where you and your AI inspect live model traces, browse with hidden-DOM taint X-Ray, run 12 local models, and speak over Lume voice.",
-      caption: "Figure 1 · GEM Research Facility home screen uniting Inspect, Operate, and Secure instruments over one SHA-384 bus."
+      bar: "Nuclide Research ||| · GEM Research Facility",
+      sub: "Inspect live traces, browse with prompt-taint X-Ray, run 12 local models, and speak over Lume voice.",
+      caption: "Figure 1 · GEM Research Facility home screen uniting Inspect, Operate, and Secure over one SHA-384 bus."
     },
     split: {
       file: "gem-facility-ai-human-split.webp",
       alt: "GEM Research Facility 50/50 shared screen with Antigravity CLI and Lume voice controls on the left beside Nuclide Research ||| Inspect, Operate, and Secure instruments on the right",
-      bar: "Nuclide Research ||| · 50/50 Shared UI · Antigravity CLI + Lume Voice + GEM Research Facility",
-      sub: "Side-by-side collaboration: your AI agent and Lume voice bar work on the left while you share the exact same Inspect, Operate, and Secure instruments on the right.",
-      caption: "Figure 1 · Live 50/50 Human + AI view pairing Antigravity CLI and Lume voice readout beside the GEM Research Facility."
+      bar: "Nuclide Research ||| · 50/50 AI + Human + Lume Voice",
+      sub: "Your AI agent and Lume voice bar work on the left while you share the exact same Inspect, Operate, and Secure tools on the right.",
+      caption: "Figure 1 · Live 50/50 Human + AI view pairing Antigravity CLI and Lume voice readout beside GEM."
     }
   };
 
@@ -142,11 +217,7 @@
     function setFacilityView(key) {
       var resolved = FACILITY_VIEWS[key] ? key : "home";
       var cfg = FACILITY_VIEWS[resolved];
-      if (img) {
-        img.setAttribute("src", mediaUrl(cfg.file));
-        img.setAttribute("alt", cfg.alt);
-        img.setAttribute("data-zoom-title", cfg.bar);
-      }
+      swapStageImage(img, cfg.file, cfg.alt, cfg.bar);
       if (bar) bar.textContent = cfg.bar;
       if (sub) sub.textContent = cfg.sub;
       if (cap) cap.textContent = cfg.caption;
@@ -167,19 +238,19 @@
         var viewKey = el.getAttribute("data-set-facility-view") || "split";
         setFacilityView(viewKey);
         if (el.getAttribute("data-scroll-facility") === "true" && stage) {
-          stage.scrollIntoView({ behavior: "smooth", block: "nearest" });
+          stage.scrollIntoView({ behavior: REDUCED_MOTION ? "auto" : "smooth", block: "nearest" });
         }
       });
     }
   }
 
-  /* ===== 2B. GEM-47 Tab Native GEM Graph Gallery Switcher (100% Rendered Inside GEM) ===== */
+  /* ===== 2B. GEM-47 Tab Native GEM Graph Gallery Switcher (Zero CLS) ===== */
   var HERO_CHARTS = {
     zoom: {
       file: "gem-chart-core47-zoom.webp",
       alt: "GEM Graph Gallery horizontal bar chart showing Core-47 ARM64 (35.7 KB) and Core-47 x86 (47.8 KB) fitting inside Commodore 64 64 KB RAM with 28.3 KB and 16.2 KB spare",
       bar: "MADE IN GEM · GEM Graph Gallery (PyCairo) · Core-47 Under-64 KB Spare Headroom",
-      sub: "Blue shows static kernel size (35.7 KB ARM64 / 47.8 KB x86); Pink shows the 28.3 KB and 16.2 KB left over inside a Commodore 64's 64 KB RAM for a C64 program."
+      sub: "Blue shows static kernel size (35.7 KB ARM64 / 47.8 KB x86); Pink shows the 28.3 KB and 16.2 KB left over inside a Commodore 64's 64 KB RAM."
     },
     log: {
       file: "gem-chart-core47-log.webp",
@@ -205,15 +276,47 @@
       btns[i].addEventListener("click", function (ev) {
         var key = ev.currentTarget.getAttribute("data-hero-chart");
         var cfg = HERO_CHARTS[key] || HERO_CHARTS.zoom;
-        if (img) {
-          img.setAttribute("src", mediaUrl(cfg.file));
-          img.setAttribute("alt", cfg.alt);
-          img.setAttribute("data-zoom-title", cfg.bar);
-        }
+        swapStageImage(img, cfg.file, cfg.alt, cfg.bar);
         if (bar) bar.textContent = cfg.bar;
         if (sub) sub.textContent = cfg.sub;
         for (var j = 0; j < btns.length; j++) {
           btns[j].setAttribute("aria-pressed", btns[j].getAttribute("data-hero-chart") === key ? "true" : "false");
+        }
+      });
+    }
+  }
+
+  /* ===== 2C. Research Tab Full-Width Anchor Chart Switcher ===== */
+  var RES_CHARTS = {
+    science: {
+      file: "gem-chart-science-tomography.webp",
+      bar: "GEM GRAPH GALLERY · 62-Model Cross-Domain Verification",
+      alt: "GEM Graph Gallery horizontal bar chart comparing verified scores across 62 models including Dead-Mic Veto 100%, Backdoor VPIN 100%, ProtBERT 99.9%, ESA and NOAA Satellite 99.9%, Audio VPIN 95.9%, PTQ Cliff AUROC 95.4%, TI EdgeAI 94.8%",
+      cap: "Figure 9 · NOAA, NASA SMD, ESA Sentinel-2, TI EdgeAI, Voice ASR, and PTQ cliffs rendered at full legible width."
+    },
+    ptq: {
+      file: "gem-chart-ptq-cliffs.webp",
+      bar: "GEM GRAPH GALLERY · 1,080-Run 2-Bit PTQ Cliff Exposure",
+      alt: "GEM Graph Gallery chart exposing broken 2-bit models scoring 100% refusal at 33.3% accuracy alongside 94.7% base-free cliff recall",
+      cap: "Figure 9b · Base-free cliff recall (94.7%, 0.9538 AUROC) cutting broken 2-bit false passes from 3 to 0."
+    }
+  };
+
+  function wireResearchChartSwitcher() {
+    var btns = document.querySelectorAll("[data-res-chart]");
+    var img = document.getElementById("res-anchor-chart-img");
+    var bar = document.getElementById("res-anchor-chart-bar");
+    var cap = document.getElementById("res-anchor-chart-cap");
+
+    for (var i = 0; i < btns.length; i++) {
+      btns[i].addEventListener("click", function (ev) {
+        var key = ev.currentTarget.getAttribute("data-res-chart");
+        var cfg = RES_CHARTS[key] || RES_CHARTS.science;
+        swapStageImage(img, cfg.file, cfg.alt, cfg.bar);
+        if (bar) bar.textContent = cfg.bar;
+        if (cap) cap.textContent = cfg.cap;
+        for (var j = 0; j < btns.length; j++) {
+          btns[j].setAttribute("aria-pressed", btns[j].getAttribute("data-res-chart") === key ? "true" : "false");
         }
       });
     }
@@ -290,11 +393,7 @@
       if (descEl) descEl.textContent = d.desc;
       if (profileEl) profileEl.textContent = d.profile;
       if (noticeEl) noticeEl.textContent = d.notice;
-      if (mediaImg && d.file) {
-        mediaImg.setAttribute("src", mediaUrl(d.file));
-        mediaImg.setAttribute("alt", d.alt || "");
-        mediaImg.setAttribute("data-zoom-title", d.bar || "");
-      }
+      if (mediaImg && d.file) swapStageImage(mediaImg, d.file, d.alt || "", d.bar || "");
       if (mediaBar && d.bar) mediaBar.textContent = d.bar;
       if (mediaCap && d.caption) mediaCap.textContent = d.caption;
       if (listEl) {
@@ -322,7 +421,7 @@
     }
   }
 
-  /* ===== 4. GEM Studio & Home Visual Atlas Suite Switchers ===== */
+  /* ===== 4. GEM Studio Suite Switcher ===== */
   function wireCapabilitiesGallery() {
     var btns = document.querySelectorAll("[data-cap-pillar]");
     var cards = document.querySelectorAll("[data-cap-group]");
@@ -340,23 +439,6 @@
     for (var i = 0; i < btns.length; i++) {
       btns[i].addEventListener("click", function (ev) {
         selectPillar(ev.currentTarget.getAttribute("data-cap-pillar"));
-      });
-    }
-
-    var atlasBtns = document.querySelectorAll("[data-atlas-filter]");
-    var atlasCards = document.querySelectorAll("[data-atlas-group]");
-    function selectAtlas(group) {
-      for (var k = 0; k < atlasCards.length; k++) {
-        var show = group === "all" || atlasCards[k].getAttribute("data-atlas-group") === group;
-        atlasCards[k].classList.toggle("is-hidden", !show);
-      }
-      for (var m = 0; m < atlasBtns.length; m++) {
-        atlasBtns[m].setAttribute("aria-selected", atlasBtns[m].getAttribute("data-atlas-filter") === group ? "true" : "false");
-      }
-    }
-    for (var a = 0; a < atlasBtns.length; a++) {
-      atlasBtns[a].addEventListener("click", function (ev) {
-        selectAtlas(ev.currentTarget.getAttribute("data-atlas-filter"));
       });
     }
   }
@@ -431,16 +513,16 @@
   /* ===== 6. Install OS Switcher + Copy Buttons ===== */
   var INSTALL_CMDS = {
     linux: {
-      title: "Linux (Ubuntu / Debian / Fedora) · Licensed Wheel + Offline Ed25519 .lic",
-      cmd: "# Download your licensed bundle from https://buy.nuclide-research.com\nsha384sum -c SHA384SUMS.bundle.txt\npip install ./gem_dashboard-*.whl\ngem-dashboard license install ./gem_pro.lic && gem-dashboard doctor && gem-dashboard gui"
+      title: "Linux (Ubuntu / Debian / Fedora) · Licensed Wheel + 60-Second Quickstart",
+      cmd: "# Download your licensed bundle from https://buy.nuclide-research.com\nsha384sum -c SHA384SUMS.bundle.txt\npip install ./gem_dashboard-*.whl\ngem-dashboard os-llm --quickstart --dry-run\ngem-dashboard license install ./gem_pro.lic && gem-dashboard doctor && gem-dashboard gui"
     },
     macos: {
       title: "macOS (Apple Silicon & Intel Universal) · Signed Native Swift DMG",
-      cmd: "# Download GEM-macOS-Universal.dmg from https://buy.nuclide-research.com\nshasum -a 384 -c SHA384SUMS.bundle.txt\nopen ./GEM-macOS-Universal.dmg\ngem-dashboard license install ./gem_pro.lic && gem-dashboard doctor"
+      cmd: "# Download GEM-macOS-Universal.dmg from https://buy.nuclide-research.com\nshasum -a 384 -c SHA384SUMS.bundle.txt\nopen ./GEM-macOS-Universal.dmg\ngem-dashboard os-llm --quickstart --dry-run\ngem-dashboard license install ./gem_pro.lic && gem-dashboard doctor"
     },
     windows: {
       title: "Windows 11 (x64) · Signed Native .NET 8 WPF Installer",
-      cmd: "# Download GEM-Setup-Windows-x64.exe from https://buy.nuclide-research.com\nGet-FileHash .\\GEM-Setup-Windows-x64.exe -Algorithm SHA384\n.\\GEM-Setup-Windows-x64.exe\ngem-dashboard license install .\\gem_pro.lic"
+      cmd: "# Download GEM-Setup-Windows-x64.exe from https://buy.nuclide-research.com\nGet-FileHash .\\GEM-Setup-Windows-x64.exe -Algorithm SHA384\n.\\GEM-Setup-Windows-x64.exe\ngem-dashboard os-llm --quickstart --dry-run\ngem-dashboard license install .\\gem_pro.lic"
     },
     cli: {
       title: "Air-Gapped USB / GEM-47 Appliance Stage (Zero Network)",
@@ -491,7 +573,7 @@
     }
   }
 
-  /* ===== 7. Security Tab: Native GEM Chart + Table Switcher ===== */
+  /* ===== 7. Security Tab: Native GEM Chart + Table Switcher (Zero CLS) ===== */
   var SEC_CHARTS = {
     vet: {
       file: "gem-chart-vet-backdoor.webp",
@@ -515,11 +597,7 @@
       btns[i].addEventListener("click", function (ev) {
         var key = ev.currentTarget.getAttribute("data-sec-view");
         var cfg = SEC_CHARTS[key] || SEC_CHARTS.vet;
-        if (secImg) {
-          secImg.setAttribute("src", mediaUrl(cfg.file));
-          secImg.setAttribute("alt", cfg.alt);
-          secImg.setAttribute("data-zoom-title", cfg.bar);
-        }
+        swapStageImage(secImg, cfg.file, cfg.alt, cfg.bar);
         if (secBar) secBar.textContent = cfg.bar;
         for (var p = 0; p < panels.length; p++) {
           var show = panels[p].getAttribute("data-sec-panel") === key;
@@ -588,7 +666,70 @@
     }
   }
 
-  /* ===== 9. Click-to-Zoom Lightbox for Every Native GEM Visual ===== */
+  /* ===== 9. Dialog Focus-Trap & Body Scroll-Lock Helpers ===== */
+  function getFocusable(root) {
+    return Array.prototype.slice.call(
+      root.querySelectorAll('button:not([disabled]), a[href], input:not([disabled]), [tabindex]:not([tabindex="-1"])')
+    ).filter(function (el) {
+      return el.offsetParent !== null;
+    });
+  }
+
+  function createDialogController(backdropEl, closeBtn) {
+    var prevFocus = null;
+
+    function onKeydown(ev) {
+      if (!backdropEl.classList.contains("is-open")) return;
+      if (ev.key === "Escape") {
+        ev.preventDefault();
+        close();
+        return;
+      }
+      if (ev.key === "Tab") {
+        var nodes = getFocusable(backdropEl);
+        if (!nodes.length) return;
+        var first = nodes[0];
+        var last = nodes[nodes.length - 1];
+        if (ev.shiftKey && document.activeElement === first) {
+          ev.preventDefault();
+          last.focus();
+        } else if (!ev.shiftKey && document.activeElement === last) {
+          ev.preventDefault();
+          first.focus();
+        }
+      }
+    }
+
+    function open() {
+      prevFocus = document.activeElement;
+      backdropEl.classList.add("is-open");
+      backdropEl.setAttribute("aria-hidden", "false");
+      document.body.classList.add("modal-open");
+      if (closeBtn) closeBtn.focus();
+    }
+
+    function close() {
+      backdropEl.classList.remove("is-open");
+      backdropEl.setAttribute("aria-hidden", "true");
+      if (!document.querySelector(".lightbox-backdrop.is-open, .modal-backdrop.is-open")) {
+        document.body.classList.remove("modal-open");
+      }
+      if (prevFocus && typeof prevFocus.focus === "function") {
+        try { prevFocus.focus(); } catch (_e) {}
+      }
+      prevFocus = null;
+    }
+
+    if (closeBtn) closeBtn.addEventListener("click", close);
+    backdropEl.addEventListener("click", function (ev) {
+      if (ev.target === backdropEl) close();
+    });
+    document.addEventListener("keydown", onKeydown);
+
+    return { open: open, close: close };
+  }
+
+  /* ===== 10. Keyboard-Accessible Click-to-Zoom Lightbox ===== */
   function wireLightbox() {
     var lb = document.getElementById("gem-lightbox");
     var lbImg = document.getElementById("lightbox-img");
@@ -596,66 +737,51 @@
     var lbClose = document.getElementById("lightbox-close");
     if (!lb || !lbImg) return;
 
-    function openLb(src, alt, title) {
-      lbImg.setAttribute("src", src);
-      lbImg.setAttribute("alt", alt || "");
-      if (lbTitle) lbTitle.textContent = title || alt || "GEM Native Visual";
-      lb.classList.add("is-open");
-      lb.setAttribute("aria-hidden", "false");
-      if (lbClose) lbClose.focus();
-    }
-    function closeLb() {
-      lb.classList.remove("is-open");
-      lb.setAttribute("aria-hidden", "true");
+    var dlg = createDialogController(lb, lbClose);
+
+    function openFromEl(el) {
+      lbImg.setAttribute("src", el.getAttribute("src") || "");
+      lbImg.setAttribute("alt", el.getAttribute("alt") || "");
+      if (lbTitle) lbTitle.textContent = el.getAttribute("data-zoom-title") || el.getAttribute("alt") || "GEM Native Visual";
+      dlg.open();
     }
 
     var imgs = document.querySelectorAll("[data-zoomable]");
     for (var i = 0; i < imgs.length; i++) {
-      imgs[i].addEventListener("click", function (ev) {
-        ev.stopPropagation();
-        var el = ev.currentTarget;
-        openLb(el.getAttribute("src"), el.getAttribute("alt"), el.getAttribute("data-zoom-title"));
-      });
+      (function (el) {
+        el.setAttribute("tabindex", "0");
+        el.setAttribute("role", "button");
+        var zlabel = el.getAttribute("data-zoom-title") || el.getAttribute("alt") || "Zoom visual";
+        el.setAttribute("aria-label", "Zoom: " + zlabel);
+        el.addEventListener("click", function (ev) {
+          ev.stopPropagation();
+          openFromEl(el);
+        });
+        el.addEventListener("keydown", function (ev) {
+          if (ev.key === "Enter" || ev.key === " ") {
+            ev.preventDefault();
+            ev.stopPropagation();
+            openFromEl(el);
+          }
+        });
+      })(imgs[i]);
     }
-    if (lbClose) lbClose.addEventListener("click", closeLb);
-    lb.addEventListener("click", function (ev) {
-      if (ev.target === lb) closeLb();
-    });
-    document.addEventListener("keydown", function (ev) {
-      if (ev.key === "Escape" && lb.classList.contains("is-open")) closeLb();
-    });
   }
 
-  /* ===== 10. Company Credits Modal ===== */
+  /* ===== 11. Company Credits Modal ===== */
   function wireCreditsModal() {
     var openBtns = document.querySelectorAll("[data-open-credits]");
     var closeBtn = document.getElementById("credits-close");
     var modal = document.getElementById("credits-modal");
     if (!modal) return;
 
-    function openModal() {
-      modal.classList.add("is-open");
-      modal.setAttribute("aria-hidden", "false");
-      if (closeBtn) closeBtn.focus();
-    }
-    function closeModal() {
-      modal.classList.remove("is-open");
-      modal.setAttribute("aria-hidden", "true");
-    }
-
+    var dlg = createDialogController(modal, closeBtn);
     for (var i = 0; i < openBtns.length; i++) {
-      openBtns[i].addEventListener("click", openModal);
+      openBtns[i].addEventListener("click", dlg.open);
     }
-    if (closeBtn) closeBtn.addEventListener("click", closeModal);
-    modal.addEventListener("click", function (ev) {
-      if (ev.target === modal) closeModal();
-    });
-    document.addEventListener("keydown", function (ev) {
-      if (ev.key === "Escape" && modal.classList.contains("is-open")) closeModal();
-    });
   }
 
-  /* ===== 11. Full-Surface Clickable Cards (Product & Mission Cards) ===== */
+  /* ===== 12. Full-Surface Clickable Cards ===== */
   function wireInteractiveCards() {
     var cards = document.querySelectorAll(".card");
     for (var i = 0; i < cards.length; i++) {
@@ -673,11 +799,32 @@
     }
   }
 
+  /* ===== 13. Progressive IntersectionObserver Scroll-Reveal (Zero Anti-Cloaking) ===== */
+  function wireScrollReveal() {
+    if (REDUCED_MOTION || typeof window.IntersectionObserver !== "function") return;
+    document.documentElement.classList.add("js-motion");
+    var targets = document.querySelectorAll("[data-reveal]");
+    var io = new IntersectionObserver(function (entries) {
+      for (var i = 0; i < entries.length; i++) {
+        if (entries[i].isIntersecting) {
+          entries[i].target.classList.add("is-revealed");
+          io.unobserve(entries[i].target);
+        }
+      }
+    }, { rootMargin: "0px 0px -6% 0px", threshold: 0.04 });
+
+    for (var j = 0; j < targets.length; j++) {
+      io.observe(targets[j]);
+    }
+    revealVisibleSections();
+  }
+
   document.addEventListener("DOMContentLoaded", function () {
     wireNavigation();
     wireInteractiveCards();
     wireFacilityViewSwitcher();
     wireHeroGraphSwitcher();
+    wireResearchChartSwitcher();
     wireDomainSwitcher();
     wireCapabilitiesGallery();
     wireVoiceSimulator();
@@ -687,5 +834,6 @@
     wireResearchFilters();
     wireLightbox();
     wireCreditsModal();
+    wireScrollReveal();
   });
 })();

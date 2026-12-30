@@ -1,23 +1,23 @@
 # Nuclide Research ||| · GEM: A Research Facility for AI and Human
 
-> A shared lab for AI & you. GEM promotes your AI Assistant to AI Research Collaborator, AI Research Partner, AI Research Colleague, and AI Research Scientist across 36 native workstation apps, GEM Browser, Lume voice, 12 zero-swap local models, and optional GEM Core-47 air-gapped isolation. Backed by Operational Metacognition Research (v2.23.0, 47 published papers) by Nicholas Michael Kloster. Advisory computational research and developer tooling only.
+> A shared lab for AI & you. GEM promotes your AI Assistant to AI Research Collaborator, AI Research Partner, AI Research Colleague, and AI Research Scientist across 36 native workstation apps, GEM Browser, Lume voice, 12 zero-swap local models, and optional GEM Core-47 air-gapped isolation. Backed by Operational Metacognition Research (v2.23.0, 48 published papers) by Nicholas Michael Kloster. Advisory computational research and developer tooling only.
 
-- Last Updated: 2026-12-29
+- Last Updated: 2026-12-30
 - Canonical Portal: https://www.nuclide-research.com/
-- Publications Library (47 Technical Papers & Audio Overviews): https://papers.nuclide-research.com/
+- Publications Library (48 Technical Papers & Audio Overviews): https://papers.nuclide-research.com/
 - GEM Pro Commercial Licensing & Air-Gapped Bundles: https://buy.nuclide-research.com
 - 48-Hour Model Security Audit Offer PDF: https://buy.nuclide-research.com/audit-sprint-offer.pdf
 - Sample Executive Audit PDF (SHA-384 Verified): https://buy.nuclide-research.com/sample-audit-report.pdf
 - Contact: nicholas@nuclide-research.com
 - Constitutional Invariants: advisory_only=True; clinical_action_authorized=False; cure_claim=False; wet_lab_validation_required=True; sentience_claimed=False; zoe_clone_claimed=False; l5_agi_qualified=False
 
-## Portal Routes (Rule of 3: 3 Product Routes x 3 Subpage Categories) - Adapt, Advance, Surpass
-- [GEM](https://www.nuclide-research.com/): GEM: A Research Facility for AI and Human (a shared lab for AI & you) promoting your AI assistant to Collaborator, Partner, Colleague, and Research Scientist across Inspect, Operate, and Secure instruments, 36 native apps, GEM Browser, Lume voice, 12 local models, and optional GEM-47 air-gapped isolation.
-- [Benchmarks](https://www.nuclide-research.com/research): 3 interactive categories (Overview, Benchmarks, Ledger) with 0 external GitHub off-ramps: 47-paper Publications Library & Audio Overviews hub, featured manuscripts (conformal-llm-routing & bicameral-llm-os), 3-step technical primer, interactive benchmark observatory with reading key (Entries 023-039), 25-model real-world Field Guide (incl. US Federal NOAA, NASA SMD, ESA Sentinel-2, and 16/16 TI EdgeAI), 62-model searchable registry, 39 pre-registered entries (001-039), 42 counterexamples (F1-F42), 79 SymPy proofs, Frontal-Lobe Hugging Face Hub releases, zoe-mode v2.7.0, 21 experiments, 19 JSONL benchmarks.
-- [Features](https://www.nuclide-research.com/gem): 3 interactive categories (Workspace, Security, Install): 47 KB hardware-isolated x86 and ARM64 safety kernel (12/12 hardware self-test, 4.6 ms on Google Pixel 7 ARM64, 0 B heap), Native Linux GTK3, macOS Universal Swift, and Windows C# WPF workbench (v2.8.1 / v2.8.0 Pro: 0.38 us runtime gate, 12 zero-swap local models, loopback GEM Comms v2 voice/video cockpit, GEM Tracking 8-band RF waterfall + 2D anomaly matrix A_tau(phi) + 10 post-shock bounceback recovery metrics + bounded shadow-mode policy loop, offline Ed25519 .lic licensing, ICS/SCADA & Band 14 operational alignment table, 60-second quickstart + 2.17 MB HF LoRA, 78 CLI subcommands, 425/425 tests, 63,766 ev/s SQLite WAL, 24 native GEM visuals). Independent software; not endorsed by or affiliated with AT&T, FirstNet, CISA, ITDRC, or FEMA.
+## Portal Routes (Unified 5-Tab GEM-47 Experience) - Adapt, Advance, Surpass
+- [GEM](https://www.nuclide-research.com/): GEM: A Research Facility for AI and Human (a shared lab for AI & you) across 4 calm editorial bands: interactive live GEM Research Facility, 4 shared research rooms, 47.8 KB Core-47 Technical OS spec, and 36-App Spatial Library spotlight.
+- [Benchmarks](https://www.nuclide-research.com/research): Full-width switchable 62-model cross-domain and 2-bit PTQ charts, 48-paper Publications Library & Audio Overviews hub, Five-Pillar Frontier Systems Suite (GEM-Zero, DRI-Bench, SyncGEM, HexNet-DRI, GEM-Proof; 44/44 PASS, 100% bench-all), 62-model searchable registry, 39 pre-registered entries (001-039), 42 counterexamples (F1-F42), and 79 SymPy proofs with 0 external GitHub redirects.
+- [Features](https://www.nuclide-research.com/gem): 47 KB hardware-isolated x86 and ARM64 safety kernel (12/12 hardware self-test, 4.6 ms on Google Pixel 7 ARM64, 0 B heap), Native Linux GTK3, macOS Universal Swift, and Windows C# WPF workbench (v2.8.1 Pro: 0.38 us runtime gate, 12 zero-swap local models, Agent-Navigable Presentation Team v2.0 cockpit, loopback GEM Comms v2 voice/video cockpit, GEM Tracking 8-band RF waterfall + 2D anomaly matrix A_tau(phi), offline Ed25519 .lic licensing, 60-second quickstart gem-dashboard os-llm --quickstart, 63,766 ev/s SQLite WAL, 31 native GEM visuals). Independent software; not endorsed by or affiliated with AT&T, FirstNet, CISA, ITDRC, or FEMA.
 
-## Publications Library (47 Technical Papers & Audio Overviews)
-- [Full Publications Library (47 Searchable PDFs)](https://papers.nuclide-research.com/): Google Scholar citable catalog with BibTeX and 160+ machine-checked proofs.
+## Publications Library (48 Technical Papers & Audio Overviews)
+- [Full Publications Library (48 Searchable PDFs)](https://papers.nuclide-research.com/): Google Scholar citable catalog with BibTeX and 160+ machine-checked proofs.
 - [Conformal Risk Control for Black-Box LLM Routing (23 pp., 19 Proofs)](https://papers.nuclide-research.com/conformal-llm-routing/): 0.9917 AUROC without logprobs; 81:0 local transfer + 32:2 cloud transfer.
 - [Bicameral Synchronous Control & Quantization Cliffs (12 pp., 6 Proofs)](https://papers.nuclide-research.com/bicameral-llm-os/): 94.7% abrupt cliff detection (0.9538 AUROC), 0.385 us Core-3 gate, 4.1x lower memory error.
 - [Formal Verification of Bounded Safety Kernels (4 Papers, 24 Proofs)](https://papers.nuclide-research.com/): Machine-checked lockstep verification of 47 KB zero-heap safety kernels, deterministic schedulers, and bounded raster engines.

@@ -8,7 +8,10 @@
 /assets/fonts/*
   Cache-Control: public, max-age=31536000, immutable
 
-/assets/img/*
+/assets/screenshots/*
+  Cache-Control: public, max-age=2592000
+
+/assets/art/*
   Cache-Control: public, max-age=2592000
 
 /llms.txt

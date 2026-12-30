@@ -1,14 +1,19 @@
 #!/usr/bin/env python3
-"""Unified 5-Tab GEM-47 · Adapt · Advance · Surpass · 100% Made-Inside-GEM HTML renderer.
+"""Unified 5-Tab GEM-47 · Adapt · Advance · Surpass · Modular Made-Inside-GEM HTML renderer.
 
 Renders the production body for /, /gem/, and /research/ with:
   - Single <h1> per route (exact HTML5 + SEO compliance)
-  - Route-specific initial active tab (home / studio / research)
-  - 24 pixel-audited Made-Inside-GEM WebP visuals under assets/screenshots/
-  - Full static expandable drawers for all 62 Models, 38 Sealed Studies (001-038),
-    and 41 Honest Failure Counterexamples (F1-F41) with 0 clickable GitHub links
-  - Strict CSP (zero inline style/script/on*=), zero em dashes, zero lineage leaks,
-    and all 7 constitutional invariants.
+  - Visible top-left Nuclide Research ||| brand button across desktop and mobile
+  - Calm DeepMind-grade above-the-fold Hero + frameless live GEM Research Facility stage
+  - Strictly <= 5 <section> bands per tab panel (home, appliances, studio, security, research)
+  - Dynamic single-source counts (papers, models, sealed studies, logged counterexamples)
+  - Exact natural WebP width/height attributes, locked stage aspect ratios (0 px CLS),
+    and loading="lazy" on all non-LCP images (fetchpriority="high" on route LCP image)
+  - Complete 5-pillar Frontier Systems Suite summary (GEM-Zero, DRI-Bench, SyncGEM,
+    HexNet-DRI, GEM-Proof) + Agent-Navigable Presentation Team v2.0 highlights
+  - Strict CSP (zero inline style/script/on*=), zero decoding="async", zero <ellipse>,
+    zero U+2014 em dashes, zero lineage leaks, 0 clickable GitHub links, and all 7
+    non-clinical constitutional invariants.
 """
 
 from __future__ import annotations
@@ -17,110 +22,60 @@ import html
 import re
 from typing import Sequence
 
+PAPER_COUNT = 48
+SYMPY_PROOF_COUNT = 79
+
 
 def _esc(s: str) -> str:
     return html.escape(str(s), quote=True)
 
 
-def _render_research_archive_drawers(
-    entries: Sequence[tuple],
-    counterexamples: Sequence[tuple],
-    models: Sequence[tuple],
-) -> str:
-    """Render compact, searchable static drawers for 62 models, 38 entries, and 41 counterexamples."""
-    sha_summary = (
-        '<p class="section-desc mt-12">'
-        "Model Research Registry &amp; SHA-384 Verified Index (Entries 001-038, F1-F41): "
-        "Entry 023-024 VPIN 0.9688 AUROC &amp; Mamba-2 SSM 123/200; "
-        "Entry 025 Track A Audio VPIN 0.9588 AUROC (1.0000 dead-mic) &amp; Track B Non-Clinical Vision VPIN 0.7809 AUROC "
-        "(medgemma2 91.5% vs PubMedCLIP 9.0% blank noise, SHA-384 2a6dd962); "
-        "Entry 026 ESA Sentinel-2 0.9991 &amp; ProtBERT 0.9992 (SHA-384 9052b54e); "
-        "Entry 027 Free-Form GSM8K + HumanEval 0.9182 AUROC (SHA-384 0823ddad); "
-        "Entry 028 TI EdgeAI 0.9475 classifier &amp; 0.8752 detector VPIN (SHA-384 5c35c3b2 / 90e74d6a); "
-        "Entry 029 Backdoor Vet 1.0000 AUROC (SHA-384 a1075d60); "
-        "Entry 030 (d8d4c034), Entry 031 (e718d577), Entry 032 (0a06f73c / 90f680d2), Entry 033 (39256508 / 9f06feca), "
-        "Entry 034 Gemini 4 Quartet (11acdec9), Entry 035 Canonical VPIN (9709e53f), "
-        "Entry 036 HF Safety Attestation (4ae493c7), Entry 037 PTQ Cliffs (cd9719cf), "
-        "Entry 038 F40 Mitigation &amp; Bounded Memory (99fe7b54)."
-        "</p>"
-    )
+# Exact natural WebP dimensions (width, height) for zero aspect-ratio distortion
+IMAGE_DIMS: dict[str, tuple[int, int]] = {
+    "gem-browser-workspace.webp": (1240, 782),
+    "gem-chart-core47-log.webp": (1280, 574),
+    "gem-chart-core47-zoom.webp": (1280, 574),
+    "gem-chart-ptq-cliffs.webp": (1280, 684),
+    "gem-chart-science-tomography.webp": (1280, 706),
+    "gem-chart-vet-backdoor.webp": (1280, 684),
+    "gem-column-shuffle.webp": (1240, 782),
+    "gem-dual-layer-inspector.webp": (1240, 782),
+    "gem-explain-anything.webp": (1240, 782),
+    "gem-facility-ai-human-split.webp": (1600, 960),
+    "gem-facility-home.webp": (1600, 960),
+    "gem-flips-comparer.webp": (1240, 782),
+    "gem-gateway-replay.webp": (1240, 782),
+    "gem-graph-gallery.webp": (1240, 782),
+    "gem-live-app-library.webp": (1280, 800),
+    "gem-live-artline-studio.webp": (1280, 800),
+    "gem-live-comms-voice.webp": (1280, 800),
+    "gem-model-rack.webp": (1240, 782),
+    "gem-optics-automaton.webp": (1240, 782),
+    "gem-os-launcher.webp": (1240, 782),
+    "gem-presentation-suite.webp": (1240, 782),
+    "gem-projector-studio.webp": (1240, 782),
+    "gem-research-lab.webp": (1240, 782),
+    "gem-starter-kits-guides.webp": (912, 669),
+    "gem-sunburst-baobab.webp": (1240, 782),
+    "gem-supply-chain-vet.webp": (1240, 782),
+    "gem-three-column.webp": (1240, 782),
+    "gem-tracking-2d-matrix.webp": (960, 484),
+    "gem-web-engine.webp": (1240, 782),
+    "gem-wordchart-core47-brief.webp": (1280, 720),
+    "gem-wordchart-studio.webp": (1240, 782),
+    "story-ti-ridges.webp": (640, 400),
+    "story-freeform-constellation.webp": (640, 400),
+    "story-multimodal-ribbons.webp": (640, 400),
+    "story-science-landscape.webp": (640, 400),
+}
 
-    model_cards = []
-    for row in models:
-        mid, name, vendor, _cat, cat_lbl, _accent, modality, m_entries, m_ces, _role, findings = row
-        e_str = ", ".join(m_entries) if m_entries else "-"
-        c_str = ", ".join(m_ces) if m_ces else "None"
-        model_cards.append(
-            f'<div class="reg-compact-card" data-model-id="{_esc(mid)}">'
-            f'<div class="reg-compact-head"><span class="reg-compact-title">{_esc(name)}</span>'
-            f'<span class="reg-compact-meta">{_esc(vendor)} · {_esc(cat_lbl)} · {_esc(modality)}</span></div>'
-            f'<p class="reg-compact-desc">{_esc(findings)} (Entries: {_esc(e_str)}; Limits: {_esc(c_str)})</p>'
-            "</div>"
-        )
 
-    entry_rows = []
-    for eid, title, date_str, _grp, metric, _rel_path in entries:
-        entry_rows.append(
-            f'<tr data-entry-id="{_esc(eid)}">'
-            f'<td class="mono-cell">Entry {_esc(eid)}</td>'
-            f'<td>{_esc(title)}</td>'
-            f'<td>{_esc(metric)}</td>'
-            f'<td class="mono-cell">{_esc(date_str)}</td>'
-            "</tr>"
-        )
-
-    ce_cards = []
-    for cid, eid, _cat, title, failure, res in counterexamples:
-        ce_cards.append(
-            f'<div class="reg-compact-card" data-ce-id="{_esc(cid)}">'
-            f'<div class="reg-compact-head"><span class="reg-compact-title">{_esc(cid)} · Entry {_esc(eid)} · {_esc(title)}</span></div>'
-            f'<p class="reg-compact-desc">{_esc(failure)} Resolution: {_esc(res)}</p>'
-            "</div>"
-        )
-
-    return (
-        '<section class="section-band" id="model-registry">\n'
-        '  <div class="rail">\n'
-        '    <div class="section-head">\n'
-        '      <span class="eyebrow eyebrow-blue">Complete Sealed Evidence Archive (0 External Redirects)</span>\n'
-        '      <h2 class="section-title">Inspect all 62 tested models, 38 sealed studies, and 41 failure limits</h2>\n'
-        f"      {sha_summary}\n"
-        "    </div>\n"
-        '    <details class="reg-drawer">\n'
-        '      <summary><span>Complete Model Research Registry (62 Tested Models Across 10 Domains)</span><span class="pill-badge blue" id="models-count">62 of 62 models</span></summary>\n'
-        '      <div class="reg-drawer-body">\n'
-        '        <div class="reg-search-row">\n'
-        '          <label class="sr-only" for="models-search">Search all 62 models</label>\n'
-        '          <input id="models-search" class="search-input" type="search" placeholder="Search 62 models (e.g. nemotron-3-nano:4b, prot_bert, YOLO26, medgemma2)...">\n'
-        "        </div>\n"
-        f'        <div class="reg-compact-grid">{"".join(model_cards)}</div>\n'
-        "      </div>\n"
-        "    </details>\n"
-        '    <details class="reg-drawer">\n'
-        '      <summary><span>All 38 Pre-Registered SHA-384 Studies (Entries 001-038)</span><span class="pill-badge">38 Sealed Studies</span></summary>\n'
-        '      <div class="reg-drawer-body">\n'
-        '        <div class="table-wrap mt-12">\n'
-        '          <table class="data-table">\n'
-        '            <thead><tr><th>Entry</th><th>Study</th><th>Verified Result</th><th>Date</th></tr></thead>\n'
-        f'            <tbody>{"".join(entry_rows)}</tbody>\n'
-        "          </table>\n"
-        "        </div>\n"
-        "      </div>\n"
-        "    </details>\n"
-        '    <details class="reg-drawer">\n'
-        '      <summary><span>Complete Honest Failure &amp; Counterexample Ledger (F1-F41)</span><span class="pill-badge pink">41 Logged Limits</span></summary>\n'
-        '      <div class="reg-drawer-body">\n'
-        f'        <div class="reg-compact-grid">{"".join(ce_cards)}</div>\n'
-        "      </div>\n"
-        "    </details>\n"
-        "  </div>\n"
-        "</section>"
-    )
-
+def _wh(fname: str) -> str:
+    w, h = IMAGE_DIMS.get(fname, (1240, 782))
+    return f'width="{w}" height="{h}"'
 
 
 GEM_INSTRUMENTS_ATLAS: tuple[tuple[str, str, str, str, str, str, str], ...] = (
-    # (group, badge_cls, badge_text, file, title, desc, alt)
     # --- Suite 1: Diagnostics & Optics (6) ---
     (
         "diagnostics",
@@ -262,10 +217,10 @@ GEM_INSTRUMENTS_ATLAS: tuple[tuple[str, str, str, str, str, str, str], ...] = (
     (
         "create",
         "",
-        "Publish · Slide Decks",
+        "Publish · Agent Cockpit v2.0",
         "gem-presentation-suite.webp",
-        "Presentation Suite (SHA-384 Decks)",
-        "Compiles verified empirical runs straight into dark-mode research decks and 4-Up PDF handouts.",
+        "Presentation Team v2.0 Cockpit",
+        "9-visual agent socket (0600), Halbwachs pre(state) diagrams, 0-token A_tau/Phi_4 lab bench, vector PDF, and 0.47 ms S_XOR_D self-check.",
         "GEM Presentation Suite displaying a 4-slide multi-model empirical research deck",
     ),
     (
@@ -344,82 +299,809 @@ GEM_INSTRUMENTS_ATLAS: tuple[tuple[str, str, str, str, str, str, str], ...] = (
 )
 
 
-def _render_gem_atlas_section(up: str, *, mode: str) -> str:
-    """Render all 24 native GEM instruments visible immediately (zero hidden cards on load)."""
-    if mode == "home":
-        sec_id = "home-every-part-of-gem"
-        filter_attr = "data-atlas-filter"
-        group_attr = "data-atlas-group"
-        eyebrow = "Complete Visual Atlas · Every Single Part of GEM"
-        title = "Every part of GEM, captured live"
-        desc = "All 24 core instruments across Workbench, Optics, Browser, Voice, Publishing, Security, and RF Signals. Click any panel to zoom full-screen."
-        card_cls = "atlas-card"
-        shot_cls = "atlas-shot"
-        body_cls = "atlas-body"
-        title_cls = "atlas-title"
-        desc_cls = "atlas-desc"
-        grid_cls = "atlas-grid"
-        hero_banner = (
-            '          <figure class="gem-artifact-frame gem-figure atlas-hero-frame">\n'
-            '            <div class="gem-artifact-bar">\n'
-            '              <span class="chrome-dots"><span class="chrome-dot blue"></span><span class="chrome-dot black"></span><span class="chrome-dot pink"></span></span>\n'
-            '              <span>GEM OS · Spatial Instrument Launcher (24 Core Instruments · 36 Native Apps · One SHA-384 Bus)</span>\n'
-            '            </div>\n'
-            f'            <img class="gem-artifact-img" src="{up}assets/screenshots/gem-os-launcher.webp" alt="GEM OS Spatial Instrument Launcher showing all 24 core native PyCairo instrument icons across Obsidian Dark" width="1240" height="782" data-zoomable="true" data-zoom-title="GEM OS · Spatial Instrument Launcher (24 Core Instruments)">\n'
-            '            <figcaption class="gem-figcaption"><span>Every instrument below runs natively inside GEM over one deterministic SHA-384 bus.</span><span>Click any capture to zoom</span></figcaption>\n'
-            '          </figure>\n'
-        )
-    else:
-        sec_id = "studio-capabilities"
-        filter_attr = "data-cap-pillar"
-        group_attr = "data-cap-group"
-        eyebrow = "All 24 GEM Instruments · Zero Stock Graphics"
-        title = "Explore every instrument inside GEM"
-        desc = "All 24 live GEM captures are open below. Filter by engineering suite or click any visual to inspect full-screen."
-        card_cls = "cap-card"
-        shot_cls = "cap-shot"
-        body_cls = "cap-body"
-        title_cls = "card-title"
-        desc_cls = "card-body"
-        grid_cls = "atlas-grid"
-        hero_banner = ""
+FIVE_PILLAR_FRONTIER_ROWS: tuple[tuple[str, str, str, str], ...] = (
+    (
+        "1. GEM-Zero",
+        "Zero-Pixel Agent OS",
+        "24-byte OBJECT capability/taint tags + stackable INT 0xEF Halbwachs I1..I4 & A_tau(p) hypervisor.",
+        "0.0% injection ASR (12/12 blocked) · 10.19x token cut · 8/8 ambiguous holds",
+    ),
+    (
+        "2. DRI-Bench",
+        "Multi-ISA Binary RE",
+        "357 deterministic tasks across 339 deduplicated MZ records, 4 ISAs, and GEM.EXE 0x00bf18 syscall trace.",
+        "357/357 PASS (100%) · automated trampoline resolution",
+    ),
+    (
+        "3. SyncGEM",
+        "Zero-Mode-Confusion Kernel",
+        "EVB priority dispatcher (0..255), Halbwachs I1..I5 (hud_mode == ctrl_mode), 100 Hz 6-DOF plant, 15-bit VDI HUD.",
+        "3.40 ms mean tick · I1..I5 PASS · non-certified research plant",
+    ),
+    (
+        "4. HexNet-DRI",
+        "Authenticated 5-Byte Mesh",
+        "5-byte mesh framing, default-deny node::device:\\path allowlists, ChaCha20-Poly1305, Ed25519, Theorem 15 D_K.",
+        "100% tamper & replay rejection · D_K = 0.4185 Byzantine isolation",
+    ),
+    (
+        "5. GEM-Proof",
+        "Self-Verifying Vector Figures",
+        ".vdi-proof container sealing Access Manager B-tree tables, plot recipes, 15-bit VDI opcodes, and SHA-384 receipts.",
+        "+1 NDC vertex tamper & receipt forgery caught · 0 <ellipse> tags",
+    ),
+)
 
+
+def _render_header() -> str:
+    return (
+        '<a class="sr-only" href="#main">Skip to main content</a>\n\n'
+        '  <!-- ===== Sticky Masthead & Unlocked 5-Tab Navigation ===== -->\n'
+        '  <header class="site-header">\n'
+        '    <div class="rail header-inner">\n'
+        '      <button type="button" class="brand-mark" data-tab="home" aria-label="Nuclide Research home">\n'
+        '        <span>Nuclide Research</span>\n'
+        '        <span class="brand-bars" aria-hidden="true">'
+        '<span class="bar-blue">|</span><span class="bar-black">|</span><span class="bar-pink">|</span>'
+        '</span>\n'
+        '      </button>\n\n'
+        '      <nav class="nav-tabs" role="tablist" aria-label="Primary site sections">\n'
+        '        <button type="button" class="nav-tab" role="tab" id="tab-home" data-tab="home" aria-controls="panel-home" aria-selected="true">Home</button>\n'
+        '        <button type="button" class="nav-tab" role="tab" id="tab-appliances" data-tab="appliances" aria-controls="panel-appliances" aria-selected="false">GEM-47</button>\n'
+        '        <button type="button" class="nav-tab" role="tab" id="tab-studio" data-tab="studio" aria-controls="panel-studio" aria-selected="false">GEM Studio</button>\n'
+        '        <button type="button" class="nav-tab" role="tab" id="tab-security" data-tab="security" aria-controls="panel-security" aria-selected="false">Security</button>\n'
+        '        <button type="button" class="nav-tab" role="tab" id="tab-research" data-tab="research" aria-controls="panel-research" aria-selected="false">Research</button>\n'
+        '      </nav>\n\n'
+        '      <div class="header-actions">\n'
+        '        <a class="btn btn-primary btn-sm" href="https://buy.nuclide-research.com/" target="_blank" rel="noopener noreferrer">License &amp; Store</a>\n'
+        '      </div>\n'
+        '    </div>\n\n'
+        '    <nav class="mobile-nav-bar" role="tablist" aria-label="Mobile site sections">\n'
+        '      <button type="button" class="nav-tab" role="tab" data-tab="home" aria-controls="panel-home" aria-selected="true">Home</button>\n'
+        '      <button type="button" class="nav-tab" role="tab" data-tab="appliances" aria-controls="panel-appliances" aria-selected="false">GEM-47</button>\n'
+        '      <button type="button" class="nav-tab" role="tab" data-tab="studio" aria-controls="panel-studio" aria-selected="false">Studio</button>\n'
+        '      <button type="button" class="nav-tab" role="tab" data-tab="security" aria-controls="panel-security" aria-selected="false">Security</button>\n'
+        '      <button type="button" class="nav-tab" role="tab" data-tab="research" aria-controls="panel-research" aria-selected="false">Research</button>\n'
+        '    </nav>\n'
+        '  </header>'
+    )
+
+
+def _render_home_tab(up: str, h_tag: str, counts: dict[str, str | int]) -> str:
+    n_papers = counts["papers"]
+    n_models = counts["models"]
+    return f"""    <!-- TAB 1: HOME (4 Calm Editorial Bands) -->
+    <div id="panel-home" class="tab-panel is-active" data-panel="home" role="tabpanel" aria-labelledby="tab-home">
+      <!-- Band 1: Calm Hero + Frameless Shared Facility Stage -->
+      <section class="hero-band">
+        <div class="rail">
+          <div class="hero-center">
+            <{h_tag} class="hero-title">GEM: A Research Facility for AI and Human</{h_tag}>
+            <p class="hero-sub">A shared lab for AI &amp; you. GEM promotes your AI Assistant to work beside you across 36 native apps, 12 local models, and one SHA-384 bus.</p>
+            <div class="hero-ctas">
+              <button type="button" class="btn btn-primary" data-set-facility-view="split" data-scroll-facility="true">See AI + Human Side-by-Side</button>
+              <button type="button" class="btn btn-secondary" data-jump-tab="home" data-jump-section="home-technical-os">Technical OS Spec</button>
+            </div>
+          </div>
+
+          <div id="home-facility-stage" class="scale-card facility-stage-card" aria-label="Live GEM Research Facility shared by human and AI">
+            <div class="scale-head">
+              <div class="scale-title-wrap">
+                <h2 class="scale-title" id="hero-facility-bar">Nuclide Research ||| &middot; GEM Research Facility</h2>
+                <p class="scale-sub" id="facility-stage-sub">Inspect live traces, browse with prompt-taint X-Ray, run 12 local models, and speak over Lume voice.</p>
+              </div>
+              <div class="seg-control" role="group" aria-label="GEM Research Facility view selector">
+                <button type="button" class="seg-btn" data-facility-view="home" aria-pressed="true">Facility Home</button>
+                <button type="button" class="seg-btn" data-facility-view="split" aria-pressed="false">50/50 AI + Human + Lume</button>
+              </div>
+            </div>
+
+            <figure class="gem-artifact-frame gem-figure">
+              <div class="stage-media-lock ratio-facility">
+                <img id="hero-facility-img" class="gem-artifact-img stage-img" src="{up}assets/screenshots/gem-facility-home.webp" alt="GEM Research Facility home screen showing Nuclide Research ||| masthead, Inspect, Operate, and Secure quick-launch zones, and bottom instrument dock" {_wh("gem-facility-home.webp")} data-zoomable="true" data-zoom-title="Nuclide Research ||| · GEM Research Facility · Inspect · Operate · Secure">
+              </div>
+              <figcaption class="gem-figcaption"><span id="hero-facility-caption">Figure 1 &middot; GEM Research Facility home screen uniting Inspect, Operate, and Secure over one SHA-384 bus.</span><span>Click to zoom</span></figcaption>
+            </figure>
+
+            <div class="scale-callout-row">
+              <div class="scale-pill blue">
+                <div class="scale-pill-top">
+                  <span class="scale-pill-val">Inspect</span>
+                  <span class="scale-pill-tag">Live &middot; Optics</span>
+                </div>
+                <p class="scale-pill-desc">See live probability bars, cross-family checks, and SHA-384 traces instead of opaque chat text.</p>
+              </div>
+              <div class="scale-pill silver">
+                <div class="scale-pill-top">
+                  <span class="scale-pill-val">Operate</span>
+                  <span class="scale-pill-tag">Browser &middot; Models</span>
+                </div>
+                <p class="scale-pill-desc">Share one workspace across your coding CLI, isolated browser, 12 local models, and Lume voices.</p>
+              </div>
+              <div class="scale-pill pink">
+                <div class="scale-pill-top">
+                  <span class="scale-pill-val">Secure</span>
+                  <span class="scale-pill-tag">Vet &middot; 0.38 us</span>
+                </div>
+                <p class="scale-pill-desc">Pause local traffic in 0.38 us, catch backdoors at 1.0000 AUROC, and flag 94.7% of 2-bit cliffs.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Band 2: Four Shared Research Rooms -->
+      <section class="section-band" data-reveal="true">
+        <div class="rail">
+          <div class="section-head">
+            <span class="eyebrow eyebrow-blue">Four Shared Research Rooms</span>
+            <h2 class="section-title">From chat assistant to side-by-side research scientist</h2>
+            <p class="section-desc">Give your AI the exact same instruments you use: probability optics, an isolated browser, 0-token backdoor audits, and publication-grade charts.</p>
+          </div>
+
+          <div class="grid-4">
+            <article class="card card-interactive accent-blue">
+              <div class="card-media">
+                <img src="{up}assets/screenshots/gem-three-column.webp" alt="GEM Studio native three-column shared lab with live verification traces" {_wh("gem-three-column.webp")} data-zoomable="true" data-zoom-title="GEM Studio · Three-Column Shared UI">
+              </div>
+              <span class="card-tagline">AI Research Collaborator.</span>
+              <h3 class="card-title">3-Column Shared Lab</h3>
+              <p class="card-body">Run Antigravity, Claude Code, and Codex beside live SHA-384 traces, Lume voice, and Simplex bars.</p>
+              <div class="card-foot">
+                <span class="pill-badge blue">Shared UI</span>
+                <button type="button" class="text-link" data-jump-tab="studio">Open Studio -&gt;</button>
+              </div>
+            </article>
+
+            <article class="card card-interactive accent-black">
+              <div class="card-media">
+                <img src="{up}assets/screenshots/gem-browser-workspace.webp" alt="GEM Browser and Lume Voice shared workspace with top tabs and isolated browsing" {_wh("gem-browser-workspace.webp")} data-zoomable="true" data-zoom-title="GEM Browser &amp; Lume Voice · Shared Workspace">
+              </div>
+              <span class="card-tagline">AI Research Partner.</span>
+              <h3 class="card-title">GEM Browser &amp; Lume Voice</h3>
+              <p class="card-body">Browse together with hidden-DOM taint X-Ray, 12 zero-swap local models, and 1.0000 dead-mic veto.</p>
+              <div class="card-foot">
+                <span class="pill-badge">36 Native Apps</span>
+                <button type="button" class="text-link" data-jump-tab="studio">Explore -&gt;</button>
+              </div>
+            </article>
+
+            <article class="card card-interactive accent-pink">
+              <div class="card-media">
+                <img src="{up}assets/screenshots/gem-supply-chain-vet.webp" alt="GEM Vet catching an unknown backdoor payload before execution" {_wh("gem-supply-chain-vet.webp")} data-zoomable="true" data-zoom-title="GEM Vet · Live Sleeper Payload Containment">
+              </div>
+              <span class="card-tagline">AI Research Colleague.</span>
+              <h3 class="card-title">Backdoor &amp; Cliff Vetting</h3>
+              <p class="card-body">0-token scans catch unknown backdoors at 1.0000 AUROC, block 61/61 shell calls, and catch 94.7% of cliffs.</p>
+              <div class="card-foot">
+                <span class="pill-badge pink">1.0000 AUROC</span>
+                <button type="button" class="text-link pink" data-jump-tab="security">Audit -&gt;</button>
+              </div>
+            </article>
+
+            <article class="card card-interactive accent-blue">
+              <div class="card-media">
+                <img src="{up}assets/screenshots/gem-graph-gallery.webp" alt="GEM 10-Type Interactive PyCairo Graph Gallery showcasing 6 analytical chart formats" {_wh("gem-graph-gallery.webp")} data-zoomable="true" data-zoom-title="GEM Graph Gallery · 10-Type Analytical Chart Engine">
+              </div>
+              <span class="card-tagline">AI Research Scientist.</span>
+              <h3 class="card-title">Charts, Decks &amp; {n_papers} Papers</h3>
+              <p class="card-body">PyCairo Graph Gallery, Presentation Team v2.0, {n_papers} published papers, 160+ proofs, and {n_models} tested models.</p>
+              <div class="card-foot">
+                <span class="pill-badge ok">160+ Proofs</span>
+                <button type="button" class="text-link" data-jump-tab="research">Open Hub -&gt;</button>
+              </div>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <!-- Band 3: Technical OS Architecture -->
+      <section class="section-band" id="home-technical-os" data-reveal="true">
+        <div class="rail">
+          <div class="section-head">
+            <span class="eyebrow eyebrow-blue">Under the Hood &middot; Engineered Like an Operating System</span>
+            <h2 class="section-title">Runs like a desktop app. Built with its own 47.8 KB kernel.</h2>
+            <p class="section-desc">GEM launches in one second on Linux, macOS, or Windows with zero reboot, backed by a zero-heap C99 safety kernel that can also boot standalone.</p>
+          </div>
+
+          <div class="grid-3">
+            <article class="card accent-blue">
+              <span class="pill-badge blue">Own C99 Kernel &middot; Zero Reboot</span>
+              <h3 class="card-title">47.8 KB Safety Kernel Inside</h3>
+              <p class="card-body">Zero dynamic heap, 12/12 self-tests, and a 0.38 us gate halting runaway loops early across desktop or bare metal.</p>
+              <div class="card-foot">
+                <span class="mono">0.385 us p99</span>
+                <button type="button" class="text-link" data-jump-tab="appliances">GEM-47 Mode -&gt;</button>
+              </div>
+            </article>
+
+            <article class="card accent-black">
+              <span class="pill-badge">16 GB Laptop &middot; Zero Swap</span>
+              <h3 class="card-title">12 Live Local Models at Once</h3>
+              <p class="card-body">Fixed 512 MiB slots share 85.8% of KV memory so rival local model families cross-check each other with zero swap.</p>
+              <div class="card-foot">
+                <span class="mono">85.8% Shared KV</span>
+                <button type="button" class="text-link" data-jump-tab="studio">Model Rack -&gt;</button>
+              </div>
+            </article>
+
+            <article class="card accent-pink">
+              <span class="pill-badge pink">63,766 Events/s &middot; Tamper-Evident</span>
+              <h3 class="card-title">One Shared SHA-384 Data Bus</h3>
+              <p class="card-body">Your CLI, isolated browser, Lume voice, and 36 native apps stream over one hash-chained SQLite WAL ledger.</p>
+              <div class="card-foot">
+                <span class="mono">1.0000 Vet AUROC</span>
+                <button type="button" class="text-link pink" data-jump-tab="security">Security Spec -&gt;</button>
+              </div>
+            </article>
+          </div>
+
+          <details class="drawer mt-24">
+            <summary>
+              <span>Open Full Kernel, Memory &amp; Bus Architecture Spec</span>
+              <span class="pill-badge blue">C99 &middot; WAL &middot; Dual-Mode</span>
+            </summary>
+            <div class="drawer-body">
+              <div class="os-arch-split">
+                <div class="os-ascii-card">
+                  <div class="flex-row">
+                    <span class="pill-badge blue">4-Layer Kernel-to-Userland Stack</span>
+                    <span class="pill-badge ok">11/11 ASan &amp; UBSan Clean</span>
+                  </div>
+                  <pre class="os-ascii-pre"><code>+---------------------------------------------------------------+
+| USERLAND SHELL (36 Native Apps Shared by Human &amp; AI Agent)    |
+| Live Traces · Optics · GEM Browser · CLI + Lume · Graphs/PDF  |
++---------------------------------------------------------------+
+| DETERMINISTIC IPC &amp; IMMUTABLE LEDGER BUS                      |
+| SHA-384 Hash-Chained JSONL + SQLite WAL (63,766.4 events/s)   |
++---------------------------------------------------------------+
+| MEMORY ARENA, VIRTUAL CONSOLES &amp; AUDIO SUBSYSTEM              |
+| 12 Models in 512 MiB Slots (0 Swap · 85.8% KV) + VCs + Lume   |
++---------------------------------------------------------------+
+| GEM CORE-47 KERNEL (47.8 KB x86 · 35.7 KB ARM64 · 32 KB WASM) |
+| Static BSS Only (0 B malloc) · 0.385 us p99 Gate · 12/12 BIST |
++-------------------------------+-------------------------------+
+| Hosted App Mode (Default)     | Standalone Boot (Optional)    |
+| Linux · macOS · Windows       | GEM-47 1.8M ISO / 1.44M BIOS  |
+| 0 Reboot · /boot Untouched    | Air-Gapped ICS &amp; Field Nodes  |
++-------------------------------+-------------------------------+</code></pre>
+                </div>
+
+                <div class="os-mode-stack">
+                  <article class="os-mode-card mode-blue">
+                    <span class="pill-badge blue">Mode 1 &middot; Hosted Desktop App</span>
+                    <h3 class="card-title">Instant launch on Linux, macOS, and Windows</h3>
+                    <p class="card-body">Opens in one second beside existing apps with zero disk edits, zero /boot changes, and full SHA-384 trace verification.</p>
+                  </article>
+                  <article class="os-mode-card mode-pink">
+                    <span class="pill-badge pink">Mode 2 &middot; Standalone Air-Gapped Boot</span>
+                    <h3 class="card-title">Same 47.8 KB Core-47 kernel boots bare metal</h3>
+                    <p class="card-body">Fits inside a Commodore 64's 64 KB RAM with 16.2 KB spare across 1.8 MiB ISO, 1.44 MiB BIOS, or 35.7 KB ARM64 images.</p>
+                  </article>
+                </div>
+              </div>
+
+              <div class="table-wrap">
+                <table class="data-table" aria-label="GEM Operating System kernel and subsystem technical specifications">
+                  <thead>
+                    <tr>
+                      <th>Subsystem</th>
+                      <th>Engineering Mechanism</th>
+                      <th>Measured Specification</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    <tr>
+                      <td class="mono-cell">GEM Core-47 Kernel</td>
+                      <td>Freestanding C99 static BSS kernel (0 B dynamic heap, CRC-32C link checks, 12/12 BIST).</td>
+                      <td class="mono-cell">47.8 KB x86 &middot; 35.7 KB ARM64 (4.6 ms) &middot; 32 KB wasm32</td>
+                    </tr>
+                    <tr>
+                      <td class="mono-cell">Synchronous Safety Gate</td>
+                      <td>Loop-free Halbwachs 6-&gt;3 Mealy controller with strict 1-turn pre(state) delay.</td>
+                      <td class="mono-cell">0.381 us p99 idle &middot; 0.385 us p99 under 64 MiB load</td>
+                    </tr>
+                    <tr>
+                      <td class="mono-cell">Zero-Swap Model Arena</td>
+                      <td>Deterministic 512 MiB slot allocator packing 12 live local checkpoints on 16 GB RAM.</td>
+                      <td class="mono-cell">0 B disk swap &middot; 85.8% shared KV reduction</td>
+                    </tr>
+                    <tr>
+                      <td class="mono-cell">SHA-384 IPC &amp; WAL Bus</td>
+                      <td>Tamper-evident hash chain streaming across CLI agents, GEM Browser, and 36 GUI apps.</td>
+                      <td class="mono-cell">63,766.4 events/s &middot; 0.008 ms p95 lookup</td>
+                    </tr>
+                    <tr>
+                      <td class="mono-cell">Agent Cockpit &amp; Lume</td>
+                      <td>Presentation Team v2.0 (0600 local socket, 0.47 ms S_XOR_D check) + C99 Lume 120+ voices.</td>
+                      <td class="mono-cell">1.0000 AUROC dead-mic veto &middot; O(1) &lt; 1 us barge-in</td>
+                    </tr>
+                    <tr>
+                      <td class="mono-cell">Browser &amp; Vetting Wall</td>
+                      <td>Isolated GEM Browser (hidden-DOM X-Ray) + 4-layer GGUF/SVD/VPIN/CLR model firewall.</td>
+                      <td class="mono-cell">1.0000 AUROC backdoor catch &middot; 61/61 shell block</td>
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
+            </div>
+          </details>
+        </div>
+      </section>
+
+      <!-- Band 4: Golden Spotlight (36-App Spatial Library + Route into Full 24-Instrument Studio) -->
+      <section class="section-band" data-reveal="true">
+        <div class="rail">
+          <div class="golden-split">
+            <figure class="gem-artifact-frame gem-figure">
+              <div class="gem-artifact-bar">
+                <span class="chrome-dots"><span class="chrome-dot blue"></span><span class="chrome-dot black"></span><span class="chrome-dot pink"></span></span>
+                <span>GEM LIVE CAPTURE &middot; 36-App Spatial Application Library</span>
+              </div>
+              <img class="gem-artifact-img" src="{up}assets/screenshots/gem-live-app-library.webp" alt="Live capture of GEM Spatial Application Library showing Live Traces, Graph Gallery, Wordchart Studio, Presentation Decks, Artline Vectors, Core-47 Monitor, and SpeedStartBus" {_wh("gem-live-app-library.webp")} data-zoomable="true" data-zoom-title="GEM Spatial Application Library · 36 Native Instruments">
+              <figcaption class="gem-figcaption"><span>Figure 2 &middot; 36 native instruments united over one deterministic SHA-384 data bus.</span><span>Click to zoom</span></figcaption>
+            </figure>
+
+            <div class="card">
+              <span class="eyebrow eyebrow-pink">36 Native Instruments &middot; 24 Core Views</span>
+              <h2 class="section-title">A complete local workbench for AI &amp; you</h2>
+              <p class="card-body">GEM pairs coding agent terminals with an isolated browser, 10-type PyCairo charts, presentation decks, vector diagramming, and Lume loopback voice.</p>
+              <ul class="check-list">
+                <li><span class="check-dot"></span><span><strong>12 live local models</strong> on 16 GB RAM with 0 swap and 85.8% shared KV.</span></li>
+                <li><span class="check-dot pink"></span><span><strong>Lume Voice &amp; Video Comms</strong> with 0.9588 Audio VPIN and 1.0000 dead-mic veto.</span></li>
+                <li><span class="check-dot ok"></span><span><strong>Offline Ed25519 licenses</strong> and optional air-gapped GEM-47 isolation.</span></li>
+              </ul>
+              <div class="flex-row mt-18">
+                <button type="button" class="btn btn-primary btn-sm" data-jump-tab="studio" data-jump-section="studio-capabilities">Browse All 24 Instruments</button>
+                <a class="btn btn-secondary btn-sm" href="https://buy.nuclide-research.com/" target="_blank" rel="noopener noreferrer">Get GEM</a>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+    </div>"""
+
+
+def _render_appliances_tab(up: str, h_tag: str) -> str:
+    return f"""    <!-- TAB 2: GEM-47 APPLIANCES (5 Bands) -->
+    <div id="panel-appliances" class="tab-panel" data-panel="appliances" role="tabpanel" aria-labelledby="tab-appliances" hidden>
+      <!-- Band 1: Visual-First Hero Stage -->
+      <section class="appl-hero">
+        <div class="rail appl-hero-grid">
+          <div class="appl-hero-copy">
+            <span class="eyebrow eyebrow-blue">GEM-47 · Core-47 (C47 &lt; C64)</span>
+            <{h_tag} class="appl-hero-title">Air-gapped AI. Hardware-isolated.</{h_tag}>
+            <p class="appl-hero-tagline">47.8 KB zero-heap kernel. Full local GEM workstation on x86 and ARM64.</p>
+            <div class="appl-stat-strip">
+              <div class="appl-stat-pill blue">
+                <span class="appl-stat-num">47.8 KB</span>
+                <span class="appl-stat-lbl">x86 Core</span>
+              </div>
+              <div class="appl-stat-pill blue">
+                <span class="appl-stat-num">35.7 KB</span>
+                <span class="appl-stat-lbl">ARM64</span>
+              </div>
+              <div class="appl-stat-pill">
+                <span class="appl-stat-num">12 / 12</span>
+                <span class="appl-stat-lbl">HW BIST</span>
+              </div>
+              <div class="appl-stat-pill pink">
+                <span class="appl-stat-num">0.38 us</span>
+                <span class="appl-stat-lbl">Safety Gate</span>
+              </div>
+            </div>
+            <div class="flex-row mt-12">
+              <a class="btn btn-primary" href="https://buy.nuclide-research.com/" target="_blank" rel="noopener noreferrer">Get GEM-47</a>
+              <button type="button" class="btn btn-secondary" data-jump-tab="appliances" data-jump-section="datasheet-drawer">Hardware Specs</button>
+            </div>
+          </div>
+
+          <div class="appl-hero-stage">
+            <div class="appl-stage-frame">
+              <img src="{up}assets/screenshots/gem-three-column.webp" alt="Live GEM Three-Column Workbench with Antigravity CLI, immutable SHA-384 traces, Early Exit Commit, and Output Distribution Simplex" {_wh("gem-three-column.webp")} data-zoomable="true" data-zoom-title="GEM Workbench · Live Three-Column Agent &amp; Simplex">
+            </div>
+            <div class="appl-strip-3">
+              <div class="appl-mini-tile">
+                <div class="appl-mini-shot">
+                  <img src="{up}assets/screenshots/gem-optics-automaton.webp" alt="GEM Output Distribution Concentration and 6-to-3 Synchronous Mealy Safety Controller with live VPIN bar" {_wh("gem-optics-automaton.webp")} data-zoomable="true" data-zoom-title="GEM · Mealy Safety Controller &amp; Bandpass Simplex">
+                </div>
+                <div class="appl-mini-cap"><span>Mealy Gate</span><span class="eyebrow-blue">6-&gt;3</span></div>
+              </div>
+              <div class="appl-mini-tile">
+                <div class="appl-mini-shot">
+                  <img src="{up}assets/screenshots/gem-sunburst-baobab.webp" alt="GEM Baobab Sunburst 6-color session trace hierarchy drilldown across local models" {_wh("gem-sunburst-baobab.webp")} data-zoomable="true" data-zoom-title="GEM · Baobab Sunburst Trace Drilldown">
+                </div>
+                <div class="appl-mini-cap"><span>Sunburst</span><span class="eyebrow-pink">Trace</span></div>
+              </div>
+              <div class="appl-mini-tile">
+                <div class="appl-mini-shot">
+                  <img src="{up}assets/screenshots/gem-os-launcher.webp" alt="GEM OS 24-Instrument Spatial Launcher grid over one SHA-384 data bus" {_wh("gem-os-launcher.webp")} data-zoomable="true" data-zoom-title="GEM OS · 24-Instrument Spatial Launcher">
+                </div>
+                <div class="appl-mini-cap"><span>OS Launcher</span><span class="eyebrow-blue">24 Apps</span></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Band 2: GEM Core-47 Under-64 KB Proof (Locked Aspect Stage -> 0 px CLS) -->
+      <section class="section-band" id="core47-footprint-proof" data-reveal="true">
+        <div class="rail">
+          <div class="scale-card" aria-label="Native GEM Graph Gallery proof comparing GEM Core-47 against Commodore 64 RAM and typical AI stacks">
+            <div class="scale-head">
+              <div class="scale-title-wrap">
+                <div class="flex-row">
+                  <h2 class="scale-title">GEM Core-47 Compact Kernel Proof</h2>
+                  <span class="pill-badge blue">C47 (47.8 KB) &lt; C64 (64.0 KB)</span>
+                  <span class="pill-badge pink">16.2 KB Spare RAM</span>
+                </div>
+                <p class="scale-sub" id="scale-subtitle">Blue shows static kernel size (35.7 KB ARM64 / 47.8 KB x86); Pink shows the 28.3 KB and 16.2 KB left over inside a Commodore 64's 64 KB RAM.</p>
+              </div>
+              <div class="seg-control" role="group" aria-label="Native GEM chart view selector">
+                <button type="button" class="seg-btn" data-hero-chart="zoom" aria-pressed="true">Under 64 KB (C47 &lt; C64)</button>
+                <button type="button" class="seg-btn" data-hero-chart="log" aria-pressed="false">Log10 Scale (83,682x)</button>
+                <button type="button" class="seg-btn" data-hero-chart="brief" aria-pressed="false">GEM WordChart Brief</button>
+              </div>
+            </div>
+
+            <figure class="gem-artifact-frame gem-figure">
+              <div class="gem-artifact-bar">
+                <span class="chrome-dots"><span class="chrome-dot blue"></span><span class="chrome-dot black"></span><span class="chrome-dot pink"></span></span>
+                <span id="hero-gem-chart-bar">MADE IN GEM &middot; GEM Graph Gallery (PyCairo) &middot; Core-47 Under-64 KB Spare Headroom</span>
+              </div>
+              <div class="stage-media-lock ratio-16-9">
+                <img id="hero-gem-chart-img" class="gem-artifact-img stage-img" src="{up}assets/screenshots/gem-chart-core47-zoom.webp" alt="GEM Graph Gallery horizontal bar chart showing Core-47 ARM64 (35.7 KB) and Core-47 x86 (47.8 KB) fitting inside Commodore 64 64 KB RAM with 28.3 KB and 16.2 KB spare" {_wh("gem-chart-core47-zoom.webp")} data-zoomable="true" data-zoom-title="MADE IN GEM · GEM Graph Gallery · Core-47 Under-64 KB Spare Headroom">
+              </div>
+              <figcaption class="gem-figcaption"><span>GEM Core-47 (35.7 KB ARM64 / 47.8 KB x86) vs. 64 KB Commodore 64 RAM with 28.3 KB and 16.2 KB spare.</span><span>Rendered inside GEM</span></figcaption>
+            </figure>
+
+            <div class="scale-callout-row">
+              <div class="scale-pill blue">
+                <div class="scale-pill-top">
+                  <span class="scale-pill-val">35.7 KB</span>
+                  <span class="scale-pill-tag">Core-47 ARM64</span>
+                </div>
+                <p class="scale-pill-desc">Leaves 28.3 KB spare inside 64 KB. Runs 12/12 self-tests in 4.6 ms on physical Pixel 7 Tensor G2 with zero root.</p>
+              </div>
+              <div class="scale-pill silver">
+                <div class="scale-pill-top">
+                  <span class="scale-pill-val">47.8 KB</span>
+                  <span class="scale-pill-tag">Core-47 x86 (C47)</span>
+                </div>
+                <p class="scale-pill-desc">Leaves 16.2 KB spare inside 64 KB. Boots BIOS, ISO, or ELF with 0 B heap, 12/12 BIST, and 0.38 us runtime checks.</p>
+              </div>
+              <div class="scale-pill pink">
+                <div class="scale-pill-top">
+                  <span class="scale-pill-val">64.0 KB</span>
+                  <span class="scale-pill-tag">C64 Reference</span>
+                </div>
+                <p class="scale-pill-desc">Classic Commodore 64 RAM ceiling: 83,682x smaller than typical 4,000 MB AI stacks while protecting modern models.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Band 3: Interactive 3-Domain Stage -->
+      <section class="section-band" id="appliances-switcher" data-reveal="true">
+        <div class="rail">
+          <div class="section-head-row">
+            <div class="section-head">
+              <span class="eyebrow eyebrow-blue">Deployment Isolation</span>
+              <h2 class="section-title">Select domain.</h2>
+            </div>
+            <div class="seg-control" role="tablist" aria-label="Deployment vertical selector">
+              <button type="button" class="seg-btn" role="tab" data-domain="ics" aria-selected="true">ICS / SCADA</button>
+              <button type="button" class="seg-btn" role="tab" data-domain="medical" aria-selected="false">Medical Bio-OT</button>
+              <button type="button" class="seg-btn" role="tab" data-domain="federal" aria-selected="false">Federal Band 14</button>
+            </div>
+          </div>
+
+          <div class="appl-domain-panel">
+            <div class="appl-domain-grid">
+              <div class="appl-domain-copy">
+                <span class="eyebrow eyebrow-blue" id="dom-eyebrow">ICS / SCADA · Purdue Level 3.5 DMZ</span>
+                <h3 class="appl-domain-title" id="dom-title">Zero PLC write path.</h3>
+                <p class="appl-domain-sub" id="dom-desc">One-way tap behind your historian mirror.</p>
+                <div>
+                  <span class="pill-badge blue" id="dom-profile">GEM-47 Core · 47.8 KB · 0 B Heap</span>
+                </div>
+                <ul class="check-list" id="dom-bullets">
+                  <li><span class="check-dot"></span><span>Read-only boundary: zero Modbus, DNP3, or OPC-UA writes.</span></li>
+                  <li><span class="check-dot"></span><span>0.38 us command gate halts runaway loops pre-display.</span></li>
+                  <li><span class="check-dot"></span><span>Air-gapped USB / ISO boot with SHA-384 verification.</span></li>
+                </ul>
+              </div>
+
+              <figure class="gem-artifact-frame gem-figure">
+                <div class="gem-artifact-bar">
+                  <span class="chrome-dots"><span class="chrome-dot blue"></span><span class="chrome-dot black"></span><span class="chrome-dot pink"></span></span>
+                  <span id="dom-media-bar">GEM WORKBENCH · 14-Model Loop Preemption &amp; Simplex</span>
+                </div>
+                <div class="stage-media-lock ratio-16-10">
+                  <img id="dom-media-img" class="gem-artifact-img stage-img" src="{up}assets/screenshots/gem-dual-layer-inspector.webp" alt="Native GEM Workbench inspecting 14 local cross-family models with live LOOP PREEMPTED spiral guard and Output Distribution Simplex bars" {_wh("gem-dual-layer-inspector.webp")} data-zoomable="true" data-zoom-title="GEM Workbench · 14-Model Loop Preemption &amp; Simplex">
+                </div>
+                <figcaption class="gem-figcaption"><span id="dom-media-caption">Live GEM Workbench · 0.38 us loop preemption · Zero PLC write path</span><span>Click to zoom</span></figcaption>
+              </figure>
+            </div>
+
+            <div class="appl-quiet-note" id="dom-notice">
+              Engineering alignment only (NIST SP 800-82 Rev. 3, IEC 62443, NERC CIP). No formal certification or PLC write authority.
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Band 4: Visual Bento Mosaic -->
+      <section class="section-band" id="gem-parts-showcase" data-reveal="true">
+        <div class="rail">
+          <div class="section-head-row">
+            <div class="section-head">
+              <span class="eyebrow eyebrow-pink">Inside GEM · Click Any View to Expand</span>
+              <h2 class="section-title">Every part of the workstation.</h2>
+            </div>
+            <a class="btn btn-primary btn-sm" href="https://buy.nuclide-research.com/" target="_blank" rel="noopener noreferrer">License GEM-47 -&gt;</a>
+          </div>
+
+          <div class="appl-bento">
+            <article class="bento-tile bento-span-6 accent-blue">
+              <div class="bento-shot">
+                <img src="{up}assets/screenshots/gem-gateway-replay.webp" alt="GEM Live Intercept and Replay Proxy pausing an LLM request beside Codex CLI and Early Exit Commit diagnostics" {_wh("gem-gateway-replay.webp")} data-zoomable="true" data-zoom-title="GEM · Live Intercept &amp; Replay Proxy">
+              </div>
+              <div class="bento-meta">
+                <div class="bento-text">
+                  <h3 class="bento-title">Intercept &amp; Replay Proxy</h3>
+                  <span class="bento-sub">Pause, inspect, or drop local traffic.</span>
+                </div>
+                <span class="pill-badge blue">Proxy</span>
+              </div>
+            </article>
+
+            <article class="bento-tile bento-span-6 accent-pink">
+              <div class="bento-shot">
+                <img src="{up}assets/screenshots/gem-supply-chain-vet.webp" alt="GEM Supply-Chain Vet flagging 4 unauthorized sleeper commands with 100% firewall containment" {_wh("gem-supply-chain-vet.webp")} data-zoomable="true" data-zoom-title="GEM · Supply-Chain Backdoor Vet">
+              </div>
+              <div class="bento-meta">
+                <div class="bento-text">
+                  <h3 class="bento-title">Supply-Chain Backdoor Vet</h3>
+                  <span class="bento-sub">4-layer sleeper scan. 100% containment.</span>
+                </div>
+                <span class="pill-badge pink">Vet</span>
+              </div>
+            </article>
+
+            <article class="bento-tile bento-span-4 accent-blue">
+              <div class="bento-shot">
+                <img src="{up}assets/screenshots/gem-tracking-2d-matrix.webp" alt="GEM 2D Spectrum Matrix with live RF waterfall, persistent columns, and A_tau 2D survival curve" {_wh("gem-tracking-2d-matrix.webp")} data-zoomable="true" data-zoom-title="GEM · 2D Spectrum Matrix">
+              </div>
+              <div class="bento-meta">
+                <div class="bento-text">
+                  <h3 class="bento-title">2D Spectrum Matrix</h3>
+                  <span class="bento-sub">Live waterfall and burst survival.</span>
+                </div>
+                <span class="pill-badge blue">RF / 2D</span>
+              </div>
+            </article>
+
+            <article class="bento-tile bento-span-4 accent-pink">
+              <div class="bento-shot">
+                <img src="{up}assets/screenshots/gem-web-engine.webp" alt="GEM Built-In Browser with Co-Pilot Glass target rings and X-Ray hidden-DOM prompt injection alerts" {_wh("gem-web-engine.webp")} data-zoomable="true" data-zoom-title="GEM · Built-In Browser &amp; DOM X-Ray">
+              </div>
+              <div class="bento-meta">
+                <div class="bento-text">
+                  <h3 class="bento-title">Browser X-Ray</h3>
+                  <span class="bento-sub">Hidden-DOM prompt-taint shield.</span>
+                </div>
+                <span class="pill-badge pink">Browser</span>
+              </div>
+            </article>
+
+            <article class="bento-tile bento-span-4 accent-black">
+              <div class="bento-shot">
+                <img src="{up}assets/screenshots/gem-model-rack.webp" alt="GEM Local Model Rack managing 12 zero-swap checkpoints across Qwen, Gemma, Llama, DeepSeek, and Phi-4" {_wh("gem-model-rack.webp")} data-zoomable="true" data-zoom-title="GEM · 12-Model Zero-Swap Rack">
+              </div>
+              <div class="bento-meta">
+                <div class="bento-text">
+                  <h3 class="bento-title">Local Model Rack</h3>
+                  <span class="bento-sub">12 local models. Zero swap.</span>
+                </div>
+                <span class="pill-badge">Rack</span>
+              </div>
+            </article>
+
+            <article class="bento-tile bento-span-4 accent-blue">
+              <div class="bento-shot">
+                <img src="{up}assets/screenshots/gem-live-app-library.webp" alt="GEM Spatial Application Library launching 36 native tools over one SHA-384 data bus" {_wh("gem-live-app-library.webp")} data-zoomable="true" data-zoom-title="GEM · 36-App Spatial Application Library">
+              </div>
+              <div class="bento-meta">
+                <div class="bento-text">
+                  <h3 class="bento-title">Spatial App Library</h3>
+                  <span class="bento-sub">36 native instruments. One bus.</span>
+                </div>
+                <span class="pill-badge blue">36 Apps</span>
+              </div>
+            </article>
+
+            <article class="bento-tile bento-span-4 accent-pink">
+              <div class="bento-shot">
+                <img src="{up}assets/screenshots/gem-live-comms-voice.webp" alt="GEM Loopback Voice and Video Comms console blocking dead-mic silence hallucinations with Halbwachs Turn Automaton" {_wh("gem-live-comms-voice.webp")} data-zoomable="true" data-zoom-title="GEM · Loopback Voice &amp; Video Comms">
+              </div>
+              <div class="bento-meta">
+                <div class="bento-text">
+                  <h3 class="bento-title">Loopback Voice AI</h3>
+                  <span class="bento-sub">Dead-mic veto. Instant barge-in.</span>
+                </div>
+                <span class="pill-badge pink">Voice</span>
+              </div>
+            </article>
+
+            <article class="bento-tile bento-span-4 accent-black">
+              <div class="bento-shot">
+                <img src="{up}assets/screenshots/gem-explain-anything.webp" alt="GEM 0-Token Explain Anything popover inspecting live Halbwachs C0/C1/C2 safety gate state" {_wh("gem-explain-anything.webp")} data-zoomable="true" data-zoom-title="GEM · 0-Token Safety Gate Inspector">
+              </div>
+              <div class="bento-meta">
+                <div class="bento-text">
+                  <h3 class="bento-title">Safety Gate Inspector</h3>
+                  <span class="bento-sub">Live C0/C1/C2 observer readout.</span>
+                </div>
+                <span class="pill-badge ok">0-Tok</span>
+              </div>
+            </article>
+
+            <article class="bento-tile bento-span-6 accent-blue">
+              <div class="bento-shot">
+                <img src="{up}assets/screenshots/gem-graph-gallery.webp" alt="GEM 10-Type PyCairo Graph Gallery showing Pie, Line, Scatter, Vertical Bar, 3D Bar, and Map charts" {_wh("gem-graph-gallery.webp")} data-zoomable="true" data-zoom-title="GEM · 10-Type PyCairo Graph Gallery">
+              </div>
+              <div class="bento-meta">
+                <div class="bento-text">
+                  <h3 class="bento-title">PyCairo Graph Gallery</h3>
+                  <span class="bento-sub">Ten retina chart engines from live traces.</span>
+                </div>
+                <span class="pill-badge blue">Graphs</span>
+              </div>
+            </article>
+
+            <article class="bento-tile bento-span-6 accent-pink">
+              <div class="bento-shot">
+                <img src="{up}assets/screenshots/gem-presentation-suite.webp" alt="GEM Presentation Suite exporting 4-slide dark-mode SHA-384 sealed research decks and briefs" {_wh("gem-presentation-suite.webp")} data-zoomable="true" data-zoom-title="GEM · WordChart &amp; Presentation Suite">
+              </div>
+              <div class="bento-meta">
+                <div class="bento-text">
+                  <h3 class="bento-title">WordChart &amp; Deck Studio</h3>
+                  <span class="bento-sub">SHA-384 sealed briefs and executive slides.</span>
+                </div>
+                <span class="pill-badge pink">Decks</span>
+              </div>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <!-- Band 5: Three Form Factors + Spec Split + Datasheet -->
+      <section class="section-band" id="datasheet-drawer" data-reveal="true">
+        <div class="rail">
+          <div class="section-head">
+            <span class="eyebrow">Hardware &amp; Verified Specs</span>
+            <h2 class="section-title">Three form factors. One 47.8 KB kernel.</h2>
+          </div>
+
+          <div class="grid-3">
+            <article class="bento-tile accent-blue">
+              <div class="bento-shot">
+                <img src="{up}assets/screenshots/gem-research-lab.webp" alt="GEM Repeater and Canary Trap probe console for x86 GEM-47 Core industrial deployments" {_wh("gem-research-lab.webp")} data-zoomable="true" data-zoom-title="GEM-47 Core · Repeater &amp; Canary Probe Console">
+              </div>
+              <div class="bento-meta">
+                <div class="bento-text">
+                  <h3 class="bento-title">GEM-47 Core</h3>
+                  <span class="bento-sub">x86 DIN-Rail · 47.8 KB · 0 PLC Write</span>
+                </div>
+                <span class="pill-badge blue">x86</span>
+              </div>
+            </article>
+
+            <article class="bento-tile accent-pink">
+              <div class="bento-shot">
+                <img src="{up}assets/screenshots/gem-flips-comparer.webp" alt="GEM Cross-Family Discordance Matrix auditing models for air-gapped biomedical engineering enclaves" {_wh("gem-flips-comparer.webp")} data-zoomable="true" data-zoom-title="GEM-47 Bio · Cross-Family Discordance Comparer">
+              </div>
+              <div class="bento-meta">
+                <div class="bento-text">
+                  <h3 class="bento-title">GEM-47 Bio</h3>
+                  <span class="bento-sub">Biomedical Enclave · 0 Cloud PHI</span>
+                </div>
+                <span class="pill-badge pink">Bio-OT</span>
+              </div>
+            </article>
+
+            <article class="bento-tile accent-black">
+              <div class="bento-shot">
+                <img src="{up}assets/screenshots/gem-column-shuffle.webp" alt="GEM Detachable Multi-Window CLI and Verifier workspace paired with ARM64 GEM-47 Field" {_wh("gem-column-shuffle.webp")} data-zoomable="true" data-zoom-title="GEM-47 Field · Detachable Multi-Window CLI">
+              </div>
+              <div class="bento-meta">
+                <div class="bento-text">
+                  <h3 class="bento-title">GEM-47 Field</h3>
+                  <span class="bento-sub">ARM64 Pixel 7 · 35.7 KB · 4.6 ms</span>
+                </div>
+                <span class="pill-badge ok">ARM64</span>
+              </div>
+            </article>
+          </div>
+
+          <div class="appl-spec-split">
+            <figure class="gem-artifact-frame gem-figure">
+              <div class="gem-artifact-bar">
+                <span class="chrome-dots"><span class="chrome-dot blue"></span><span class="chrome-dot black"></span><span class="chrome-dot pink"></span></span>
+                <span>GEM WORDCHART · Core-47 vs. Commodore 64 (16.2 KB Spare)</span>
+              </div>
+              <img class="gem-artifact-img" src="{up}assets/screenshots/gem-wordchart-core47-brief.webp" alt="GEM WordChart Studio split executive brief and graph proving Core-47 fits inside Commodore 64 RAM with 16.2 KB spare" {_wh("gem-wordchart-core47-brief.webp")} data-zoomable="true" data-zoom-title="GEM WordChart · GEM-47 Hardware Proof">
+            </figure>
+
+            <div class="appl-spec-stack">
+              <div class="appl-spec-row"><span class="appl-spec-k">x86 Core-47</span><span class="appl-spec-v">47.8 KB (0 B heap)</span></div>
+              <div class="appl-spec-row"><span class="appl-spec-k">ARM64 Core-47</span><span class="appl-spec-v">35.7 KB (Pixel 7)</span></div>
+              <div class="appl-spec-row"><span class="appl-spec-k">Hardware BIST</span><span class="appl-spec-v">12/12 PASS (4.6 ms)</span></div>
+              <div class="appl-spec-row"><span class="appl-spec-k">Command Gate</span><span class="appl-spec-v">0.38 us (p99 0.385 us)</span></div>
+              <div class="appl-spec-row"><span class="appl-spec-k">Local Models</span><span class="appl-spec-v">12 live · 0 swap</span></div>
+              <div class="appl-spec-row"><span class="appl-spec-k">Suite Parity</span><span class="appl-spec-v">421/421 · 0 drift</span></div>
+              <a class="btn btn-primary mt-12" href="https://buy.nuclide-research.com/" target="_blank" rel="noopener noreferrer">Request GEM-47 Evaluation -&gt;</a>
+            </div>
+          </div>
+
+          <details class="drawer mt-24">
+            <summary>
+              <span>Full 1-Page GEM-47 Hardware Datasheet &amp; Regulatory Scope Notice</span>
+              <span class="pill-badge blue">Printable Spec</span>
+            </summary>
+            <div class="drawer-body">
+              <p class="card-body"><strong>Operator Guarantees:</strong> Zero cloud dependency, zero API keys, printed SHA-384 offline verification card, fail-closed dead-sensor and dead-mic veto (1.0000 AUROC), and one zero-heap GEM Core-47 (C47) safety kernel across x86 (47.8 KB, 16.2 KB spare inside 64 KB) and ARM64 (35.7 KB, 28.3 KB spare).</p>
+              <div class="appl-quiet-note">
+                <strong>Non-Clinical &amp; Standards Scope:</strong> Aligned with NIST SP 800-82 Rev. 3, IEC 62443, NERC CIP, IEC 81001-5-1, FDA Section 524B, HIPAA air-gap workflows, DHS Section 508, FirstNet Band 14, and CISA GETS/WPS. No formal agency endorsement, FDA clearance, or ATO accreditation. Not a medical device (SaMD); zero PLC or patient-device write authority.
+              </div>
+            </div>
+          </details>
+        </div>
+      </section>
+    </div>"""
+
+
+def _render_studio_atlas_band(up: str) -> str:
+    """Render the 24-instrument Studio gallery defaulting to Diagnostics (6) with All 24 opt-in."""
     cards_html: list[str] = []
     for grp, badge_cls, badge_txt, fname, ctitle, cdesc, calt in GEM_INSTRUMENTS_ATLAS:
         bcls = f"pill-badge {badge_cls}".strip()
         ztitle = f"{badge_txt} · {ctitle}"
+        hidden_cls = "" if grp == "diagnostics" else " is-hidden"
         cards_html.append(
-            f'            <article class="{card_cls}" {group_attr}="{_esc(grp)}">\n'
-            f'              <div class="{shot_cls}">\n'
-            f'                <img src="{up}assets/screenshots/{_esc(fname)}" alt="{_esc(calt)}" width="640" height="400" data-zoomable="true" data-zoom-title="{_esc(ztitle)}">\n'
+            f'            <article class="cap-card{hidden_cls}" data-cap-group="{_esc(grp)}">\n'
+            '              <div class="cap-shot">\n'
+            f'                <img src="{up}assets/screenshots/{_esc(fname)}" alt="{_esc(calt)}" {_wh(fname)} data-zoomable="true" data-zoom-title="{_esc(ztitle)}">\n'
             '              </div>\n'
-            f'              <div class="{body_cls}">\n'
+            '              <div class="cap-body">\n'
             f'                <span class="{bcls}">{_esc(badge_txt)}</span>\n'
-            f'                <h3 class="{title_cls}">{_esc(ctitle)}</h3>\n'
-            f'                <p class="{desc_cls}">{_esc(cdesc)}</p>\n'
+            f'                <h3 class="card-title">{_esc(ctitle)}</h3>\n'
+            f'                <p class="card-body">{_esc(cdesc)}</p>\n'
             '              </div>\n'
             '            </article>'
         )
 
     return (
-        f'      <section class="section-band" id="{sec_id}">\n'
+        '      <!-- Band 2: 24-Instrument Studio Gallery (Defaults to Diagnostics 6, All 24 Opt-In) -->\n'
+        '      <section class="section-band" id="studio-capabilities" data-reveal="true">\n'
         '        <div class="rail">\n'
         '          <div class="section-head-row">\n'
         '            <div class="section-head">\n'
-        f'              <span class="eyebrow eyebrow-blue">{eyebrow}</span>\n'
-        f'              <h2 class="section-title">{title}</h2>\n'
-        f'              <p class="section-desc">{desc}</p>\n'
+        '              <span class="eyebrow eyebrow-blue">24 Native GEM Instruments · 4 Suites</span>\n'
+        '              <h2 class="section-title">Explore every instrument inside GEM</h2>\n'
+        '              <p class="section-desc">Switch engineering suites below or expand all 24 live captures. Click any visual to zoom full-screen.</p>\n'
         '            </div>\n'
         '            <div class="seg-control" role="tablist" aria-label="GEM instrument suite filter">\n'
-        f'              <button type="button" class="seg-btn" role="tab" {filter_attr}="all" aria-selected="true">All 24 Parts</button>\n'
-        f'              <button type="button" class="seg-btn" role="tab" {filter_attr}="diagnostics" aria-selected="false">Diagnostics (6)</button>\n'
-        f'              <button type="button" class="seg-btn" role="tab" {filter_attr}="runtime" aria-selected="false">OS &amp; Comms (6)</button>\n'
-        f'              <button type="button" class="seg-btn" role="tab" {filter_attr}="create" aria-selected="false">Publishing (6)</button>\n'
-        f'              <button type="button" class="seg-btn" role="tab" {filter_attr}="security" aria-selected="false">Security &amp; RF (6)</button>\n'
+        '              <button type="button" class="seg-btn" role="tab" data-cap-pillar="diagnostics" aria-selected="true">Diagnostics (6)</button>\n'
+        '              <button type="button" class="seg-btn" role="tab" data-cap-pillar="runtime" aria-selected="false">OS &amp; Comms (6)</button>\n'
+        '              <button type="button" class="seg-btn" role="tab" data-cap-pillar="create" aria-selected="false">Publishing (6)</button>\n'
+        '              <button type="button" class="seg-btn" role="tab" data-cap-pillar="security" aria-selected="false">Security &amp; RF (6)</button>\n'
+        '              <button type="button" class="seg-btn" role="tab" data-cap-pillar="all" aria-selected="false">All 24 Parts</button>\n'
         '            </div>\n'
         '          </div>\n'
-        f'{hero_banner}'
-        f'          <div class="{grid_cls}">\n'
+        '          <div class="atlas-grid">\n'
         + "\n".join(cards_html)
         + "\n          </div>\n"
         '        </div>\n'
@@ -427,7 +1109,1053 @@ def _render_gem_atlas_section(up: str, *, mode: str) -> str:
     )
 
 
-RAW_BODY_TEMPLATE = '<a class="sr-only" href="#main">Skip to main content</a>\n\n  <!-- ===== Sticky Masthead & Unlocked 5-Tab Navigation ===== -->\n  <header class="site-header">\n    <div class="rail header-inner">\n      <div class="header-spacer" aria-hidden="true"></div>\n\n      <nav class="nav-tabs" role="tablist" aria-label="Primary site sections">\n        <button type="button" class="nav-tab" role="tab" id="tab-home" data-tab="home" aria-controls="panel-home" aria-selected="true">Home</button>\n        <button type="button" class="nav-tab" role="tab" id="tab-appliances" data-tab="appliances" aria-controls="panel-appliances" aria-selected="false">GEM-47</button>\n        <button type="button" class="nav-tab" role="tab" id="tab-studio" data-tab="studio" aria-controls="panel-studio" aria-selected="false">GEM Studio</button>\n        <button type="button" class="nav-tab" role="tab" id="tab-security" data-tab="security" aria-controls="panel-security" aria-selected="false">Security</button>\n        <button type="button" class="nav-tab" role="tab" id="tab-research" data-tab="research" aria-controls="panel-research" aria-selected="false">Research</button>\n      </nav>\n\n      <div class="header-actions">\n        <button type="button" class="btn btn-ghost" data-open-credits="true">Team Credits</button>\n        <a class="btn btn-primary btn-sm" href="https://buy.nuclide-research.com/" target="_blank" rel="noopener noreferrer">License &amp; Store</a>\n      </div>\n    </div>\n\n    <nav class="mobile-nav-bar" aria-label="Mobile site sections">\n      <button type="button" class="nav-tab" data-tab="home" aria-selected="true">Home</button>\n      <button type="button" class="nav-tab" data-tab="appliances" aria-selected="false">GEM-47</button>\n      <button type="button" class="nav-tab" data-tab="studio" aria-selected="false">Studio</button>\n      <button type="button" class="nav-tab" data-tab="security" aria-selected="false">Security</button>\n      <button type="button" class="nav-tab" data-tab="research" aria-selected="false">Research</button>\n    </nav>\n  </header>\n\n  <main id="main" class="page-shell page-__SLUG__" data-nuclide-build="v52-editorial" data-surface="gemma-dark">\n\n    <!-- TAB 1: HOME -->\n    <div id="panel-home" class="tab-panel is-active" data-panel="home" role="tabpanel" aria-labelledby="tab-home">\n      <section class="hero-band">\n        <div class="rail">\n          <div class="hero-center">\n            <__H_HOME__ class="hero-title">GEM: A Research Facility for AI and Human</__H_HOME__>\n            <p class="hero-role-lead">A shared lab for AI &amp; you. GEM promotes your AI Assistant to</p>\n            <div class="hero-role-row" role="group" aria-label="Four research roles GEM unlocks for your AI Assistant">\n              <button type="button" class="hero-role-pill role-blue" data-set-facility-view="split" data-scroll-facility="true">AI Research Collaborator</button>\n              <button type="button" class="hero-role-pill role-silver" data-set-facility-view="split" data-scroll-facility="true">AI Research Partner</button>\n              <button type="button" class="hero-role-pill role-blue" data-jump-tab="studio" data-jump-section="studio-capabilities">AI Research Colleague</button>\n              <button type="button" class="hero-role-pill role-pink" data-jump-tab="research">AI Research Scientist</button>\n            </div>\n            <div class="hero-ctas">\n              <button type="button" class="btn btn-primary" data-set-facility-view="split" data-scroll-facility="true">See AI + Human Side-by-Side</button>\n              <button type="button" class="btn btn-secondary" data-jump-tab="home" data-jump-section="home-technical-os">Under the Hood: Technical OS Spec</button>\n              <button type="button" class="btn btn-ghost" data-jump-tab="home" data-jump-section="home-every-part-of-gem">All 24 Instruments</button>\n            </div>\n          </div>\n\n          <!-- Interactive Shared Research Facility Stage (Facility Home <-> 50/50 AI + Human + Lume) -->\n          <div id="home-facility-stage" class="scale-card facility-stage-card" aria-label="Live GEM Research Facility shared by human and AI">\n            <div class="scale-head">\n              <div class="scale-title-wrap">\n                <div class="flex-row">\n                  <h2 class="scale-title">A Shared Lab for AI &amp; You</h2>\n                  <span class="pill-badge blue">Inspect &middot; Operate &middot; Secure</span>\n                  <span class="pill-badge pink">Shared Human + AI Screen</span>\n                </div>\n                <p class="scale-sub" id="facility-stage-sub">One shared dark desktop where you and your AI inspect live model traces, browse with hidden-DOM taint X-Ray, run 12 local models, and speak over Lume voice.</p>\n              </div>\n              <div class="seg-control" role="group" aria-label="GEM Research Facility view selector">\n                <button type="button" class="seg-btn" data-facility-view="home" aria-pressed="true">GEM Facility Home</button>\n                <button type="button" class="seg-btn" data-facility-view="split" aria-pressed="false">50/50 AI + Human + Lume</button>\n              </div>\n            </div>\n\n            <figure class="gem-artifact-frame gem-figure">\n              <div class="gem-artifact-bar">\n                <span class="chrome-dots"><span class="chrome-dot blue"></span><span class="chrome-dot black"></span><span class="chrome-dot pink"></span></span>\n                <span id="hero-facility-bar">Nuclide Research ||| &middot; GEM Research Facility &middot; Inspect &middot; Operate &middot; Secure</span>\n              </div>\n              <img id="hero-facility-img" class="gem-artifact-img" src="__UP__assets/screenshots/gem-facility-home.webp" alt="GEM Research Facility home screen showing Nuclide Research ||| masthead, Inspect, Operate, and Secure quick-launch zones, and bottom instrument dock" width="1600" height="960" data-zoomable="true" data-zoom-title="Nuclide Research ||| · GEM Research Facility · Inspect · Operate · Secure">\n              <figcaption class="gem-figcaption"><span id="hero-facility-caption">Figure 1 &middot; GEM Research Facility home screen uniting Inspect, Operate, and Secure instruments over one SHA-384 bus.</span><span>Click to zoom</span></figcaption>\n            </figure>\n\n            <div class="gem-proof-caption">\n              <span>You and your AI work on the exact same instruments, traces, browser tabs, and charts.</span>\n              <span>Toggle 50/50 AI + Human + Lume above or click to zoom</span>\n            </div>\n\n            <div class="scale-callout-row">\n              <div class="scale-pill blue">\n                <div class="scale-pill-top">\n                  <span class="scale-pill-val">Inspect</span>\n                  <span class="scale-pill-tag">Live &middot; Dashboard &middot; Optics</span>\n                </div>\n                <p class="scale-pill-desc">See every model probability bar, cross-family check, and SHA-384 trace live instead of guessing from opaque chat text.</p>\n              </div>\n              <div class="scale-pill silver">\n                <div class="scale-pill-top">\n                  <span class="scale-pill-val">Operate</span>\n                  <span class="scale-pill-tag">Browser &middot; Models &middot; Lume</span>\n                </div>\n                <p class="scale-pill-desc">Share one workspace across your coding CLI, isolated GEM Browser, 12 zero-swap local models, and 120+ local Lume voices.</p>\n              </div>\n              <div class="scale-pill pink">\n                <div class="scale-pill-top">\n                  <span class="scale-pill-val">Secure</span>\n                  <span class="scale-pill-tag">Evals &middot; Intercept &middot; Fuzzer</span>\n                </div>\n                <p class="scale-pill-desc">Pause local traffic in 0.38 us, catch unknown backdoors at 1.0000 AUROC, and flag 94.7% of 2-bit quantization cliffs.</p>\n              </div>\n            </div>\n          </div>\n        </div>\n      </section>\n\n      <!-- Four Shared Research Rooms Matching the Four AI Promotions -->\n      <section class="section-band">\n        <div class="rail">\n          <div class="section-head">\n            <span class="eyebrow eyebrow-blue">A Shared Lab for AI &amp; You &middot; Four Research Rooms</span>\n            <h2 class="section-title">From chat assistant to side-by-side research scientist</h2>\n            <p class="section-desc">Give your AI the exact same instruments you use: live probability optics, an isolated browser with prompt-taint X-Ray, 0-token backdoor audits, and publication-grade charts.</p>\n          </div>\n\n          <div class="grid-4">\n            <article class="card card-interactive accent-blue">\n              <div class="card-media">\n                <img src="__UP__assets/screenshots/gem-three-column.webp" alt="GEM Studio native three-column shared lab with live verification traces" width="640" height="400" data-zoomable="true" data-zoom-title="GEM Studio · Three-Column Shared UI">\n              </div>\n              <span class="card-tagline">AI Research Collaborator.</span>\n              <h3 class="card-title">3-Column Shared Lab</h3>\n              <p class="card-body">Run Antigravity, Claude Code, and Codex right beside live SHA-384 traces, Lume voice readout, and Simplex bars.</p>\n              <div class="card-foot">\n                <span class="pill-badge blue">Shared UI</span>\n                <button type="button" class="text-link" data-jump-tab="studio">Open Studio -&gt;</button>\n              </div>\n            </article>\n\n            <article class="card card-interactive accent-black">\n              <div class="card-media">\n                <img src="__UP__assets/screenshots/gem-browser-workspace.webp" alt="GEM Browser and Lume Voice shared workspace with top tabs and isolated browsing" width="640" height="400" data-zoomable="true" data-zoom-title="GEM Browser &amp; Lume Voice · Shared Workspace">\n              </div>\n              <span class="card-tagline">AI Research Partner.</span>\n              <h3 class="card-title">GEM Browser &amp; Lume Voice</h3>\n              <p class="card-body">Browse together with hidden-DOM prompt-taint X-Ray, 12 zero-swap local models on 16 GB RAM, and 1.0000 dead-mic veto.</p>\n              <div class="card-foot">\n                <span class="pill-badge">36 Native Apps</span>\n                <button type="button" class="text-link" data-jump-tab="studio">Explore -&gt;</button>\n              </div>\n            </article>\n\n            <article class="card card-interactive accent-pink">\n              <div class="card-media">\n                <img src="__UP__assets/screenshots/gem-supply-chain-vet.webp" alt="GEM Vet catching an unknown backdoor payload before execution" width="640" height="400" data-zoomable="true" data-zoom-title="GEM Vet · Live Sleeper Payload Containment">\n              </div>\n              <span class="card-tagline">AI Research Colleague.</span>\n              <h3 class="card-title">Backdoor &amp; Cliff Vetting</h3>\n              <p class="card-body">0-token binary scans catch unknown backdoors at 1.0000 AUROC, block 100% of shell calls, and flag 94.7% of 2-bit cliffs.</p>\n              <div class="card-foot">\n                <span class="pill-badge pink">1.0000 AUROC</span>\n                <button type="button" class="text-link pink" data-jump-tab="security">Audit -&gt;</button>\n              </div>\n            </article>\n\n            <article class="card card-interactive accent-blue">\n              <div class="card-media">\n                <img src="__UP__assets/screenshots/gem-graph-gallery.webp" alt="GEM 10-Type Interactive PyCairo Graph Gallery showcasing 6 analytical chart formats" width="640" height="400" data-zoomable="true" data-zoom-title="GEM Graph Gallery · 10-Type Analytical Chart Engine">\n              </div>\n              <span class="card-tagline">AI Research Scientist.</span>\n              <h3 class="card-title">Charts, Decks &amp; 48 Papers</h3>\n              <p class="card-body">10-type PyCairo Graph Gallery, WordChart PDFs, slide decks, 48 published papers, 160+ proofs, and 62 tested models.</p>\n              <div class="card-foot">\n                <span class="pill-badge ok">160+ Proofs</span>\n                <button type="button" class="text-link" data-jump-tab="research">Open Hub -&gt;</button>\n              </div>\n            </article>\n          </div>\n        </div>\n      </section>\n\n      <!-- Technical Marketing Drift: Built With Its Own Kernel, Runs Like a Desktop App -->\n      <section class="section-band" id="home-technical-os">\n        <div class="rail">\n          <div class="section-head">\n            <span class="eyebrow eyebrow-blue">Under the Hood &middot; Engineered Like an Operating System</span>\n            <h2 class="section-title">Runs like a desktop app. Built with its own 47.8 KB kernel.</h2>\n            <p class="section-desc">Most AI tools are thin chat wrappers around a remote API. GEM gives you and your AI a self-contained local operating environment that launches in one second on Linux, macOS, or Windows with zero reboot and zero changes to your drive.</p>\n          </div>\n\n          <div class="grid-3">\n            <article class="card accent-blue">\n              <span class="pill-badge blue">Own C99 Kernel &middot; Zero Reboot</span>\n              <h3 class="card-title">47.8 KB Safety Kernel Inside</h3>\n              <p class="card-body">Technically an OS under the hood: zero dynamic heap, 12/12 self-tests, and a 0.38 us gate that halts runaway reasoning spirals early. Run it as a normal desktop app or boot it standalone air-gapped.</p>\n              <div class="card-foot">\n                <span class="mono">0.385 us p99</span>\n                <button type="button" class="text-link" data-jump-tab="appliances">GEM-47 Mode -&gt;</button>\n              </div>\n            </article>\n\n            <article class="card accent-black">\n              <span class="pill-badge">16 GB Laptop &middot; Zero Swap</span>\n              <h3 class="card-title">12 Live Local Models at Once</h3>\n              <p class="card-body">Skip cloud rate limits and SSD swap thrashing. GEM\'s deterministic 512 MiB slot scheduler shares 85.8% of KV memory so rival open-weight model families cross-check each other locally in real time.</p>\n              <div class="card-foot">\n                <span class="mono">85.8% Shared KV</span>\n                <button type="button" class="text-link" data-jump-tab="studio">Model Rack -&gt;</button>\n              </div>\n            </article>\n\n            <article class="card accent-pink">\n              <span class="pill-badge pink">63,766 Events/s &middot; Tamper-Evident</span>\n              <h3 class="card-title">One Shared SHA-384 Data Bus</h3>\n              <p class="card-body">Your coding CLI, isolated GEM Browser (with hidden-DOM prompt-taint X-Ray), Lume voice engine, and 36 native apps stream over one hash-chained SQLite WAL ledger you can audit, replay, or publish.</p>\n              <div class="card-foot">\n                <span class="mono">1.0000 Vet AUROC</span>\n                <button type="button" class="text-link pink" data-jump-tab="security">Security Spec -&gt;</button>\n              </div>\n            </article>\n          </div>\n\n          <details class="drawer mt-24">\n            <summary>\n              <span>Open Full Kernel, Memory &amp; Bus Architecture Spec (For Systems &amp; Security Engineers)</span>\n              <span class="pill-badge blue">C99 &middot; WAL &middot; Dual-Mode</span>\n            </summary>\n            <div class="drawer-body">\n              <div class="os-arch-split">\n                <div class="os-ascii-card">\n                  <div class="flex-row">\n                    <span class="pill-badge blue">4-Layer Kernel-to-Userland Stack</span>\n                    <span class="pill-badge ok">11/11 ASan &amp; UBSan Clean</span>\n                  </div>\n                  <pre class="os-ascii-pre"><code>+---------------------------------------------------------------+\n| USERLAND SHELL (36 Native Apps Shared by Human &amp; AI Agent)    |\n| Live Traces · Optics · GEM Browser · CLI + Lume · Graphs/PDF  |\n+---------------------------------------------------------------+\n| DETERMINISTIC IPC &amp; IMMUTABLE LEDGER BUS                      |\n| SHA-384 Hash-Chained JSONL + SQLite WAL (63,766.4 events/s)   |\n+---------------------------------------------------------------+\n| MEMORY ARENA, VIRTUAL CONSOLES &amp; AUDIO SUBSYSTEM              |\n| 12 Models in 512 MiB Slots (0 Swap · 85.8% KV) + VCs + Lume   |\n+---------------------------------------------------------------+\n| GEM CORE-47 KERNEL (47.8 KB x86 · 35.7 KB ARM64 · 32 KB WASM) |\n| Static BSS Only (0 B malloc) · 0.385 us p99 Gate · 12/12 BIST |\n+-------------------------------+-------------------------------+\n| Hosted App Mode (Default)     | Standalone Boot (Optional)    |\n| Linux · macOS · Windows       | GEM-47 1.8M ISO / 1.44M BIOS  |\n| 0 Reboot · /boot Untouched    | Air-Gapped ICS &amp; Field Nodes  |\n+-------------------------------+-------------------------------+</code></pre>\n                </div>\n\n                <div class="os-mode-stack">\n                  <article class="os-mode-card mode-blue">\n                    <span class="pill-badge blue">Mode 1 &middot; Hosted Desktop App (Default)</span>\n                    <h3 class="card-title">Instant launch on Ubuntu, macOS, and Windows</h3>\n                    <p class="card-body">Opens in one second beside your existing apps with zero disk repartitioning, zero /boot edits, and zero firmware changes while giving you and your AI a dedicated OS-grade research environment.</p>\n                  </article>\n                  <article class="os-mode-card mode-pink">\n                    <span class="pill-badge pink">Mode 2 &middot; Standalone Air-Gapped Boot (Optional)</span>\n                    <h3 class="card-title">Same 47.8 KB Core-47 kernel boots bare hardware</h3>\n                    <p class="card-body">Smaller than a Commodore 64\'s 64 KB RAM (with 16.2 KB spare), the exact same zero-heap C99 safety kernel boots from a 1.8 MiB ISO, 1.44 MiB BIOS image, or 35.7 KB ARM64 binary for isolated enclaves.</p>\n                  </article>\n                </div>\n              </div>\n\n              <div class="table-wrap">\n                <table class="data-table" aria-label="GEM Operating System kernel and subsystem technical specifications">\n                  <thead>\n                    <tr>\n                      <th>Subsystem</th>\n                      <th>Engineering Mechanism</th>\n                      <th>Measured Specification</th>\n                    </tr>\n                  </thead>\n                  <tbody>\n                    <tr>\n                      <td class="mono-cell">GEM Core-47 Kernel</td>\n                      <td>Freestanding C99 static BSS kernel (zero dynamic malloc/free, CRC-32C link checks, 12/12 power-on self-test).</td>\n                      <td class="mono-cell">47.8 KB x86 &middot; 35.7 KB ARM64 (4.6 ms) &middot; 32 KB wasm32</td>\n                    </tr>\n                    <tr>\n                      <td class="mono-cell">Synchronous Safety Gate</td>\n                      <td>Loop-free Halbwachs 6-&gt;3 Mealy controller (C0_READY -&gt; C1_ESCALATED -&gt; C2_CONTAINED) with strict 1-turn pre(state) delay.</td>\n                      <td class="mono-cell">0.381 us p99 idle &middot; 0.385 us p99 under 64 MiB DRAM load</td>\n                    </tr>\n                    <tr>\n                      <td class="mono-cell">Zero-Swap Model Arena</td>\n                      <td>Deterministic 512 MiB slot allocator + 2 MiB hugepages packing 12 live local open-weight models on 16 GB RAM.</td>\n                      <td class="mono-cell">0 B disk swap &middot; 85.8% shared KV memory reduction</td>\n                    </tr>\n                    <tr>\n                      <td class="mono-cell">SHA-384 IPC &amp; WAL Bus</td>\n                      <td>Tamper-evident prev_sha384 -&gt; event_sha384 hash chain streaming live across CLI agents, GEM Browser, and 36 GUI apps.</td>\n                      <td class="mono-cell">63,766.4 events/s (50k burst) &middot; 0.008 ms p95 lookup</td>\n                    </tr>\n                    <tr>\n                      <td class="mono-cell">Virtual Consoles &amp; Lume</td>\n                      <td>Multi-tab VTE/ConPTY multiplexer (DYNAMIC / BUFFERED / HOLD) paired with C99 Lume 5-band EQ &amp; 120+ local voices.</td>\n                      <td class="mono-cell">1.0000 AUROC dead-mic silence veto &middot; O(1) &lt; 1 us barge-in</td>\n                    </tr>\n                    <tr>\n                      <td class="mono-cell">Browser &amp; Vetting Wall</td>\n                      <td>Isolated WebKit2GTK GEM Browser (loopback 256-bit token, hidden-DOM X-Ray) + 4-layer GGUF/SVD/VPIN/CLR model firewall.</td>\n                      <td class="mono-cell">1.0000 AUROC unknown backdoor catch &middot; 61/61 shell block</td>\n                    </tr>\n                  </tbody>\n                </table>\n              </div>\n            </div>\n          </details>\n        </div>\n      </section>\n\n      <!-- Complete Visual Atlas: Every Single Part of GEM (All 24 Instruments Open) -->\n__HOME_EVERY_PART_OF_GEM__\n\n      <!-- Golden Spotlight: Live 36-App Spatial Library -->\n      <section class="section-band">\n        <div class="rail">\n          <div class="golden-split">\n            <figure class="gem-artifact-frame gem-figure">\n              <div class="gem-artifact-bar">\n                <span class="chrome-dots"><span class="chrome-dot blue"></span><span class="chrome-dot black"></span><span class="chrome-dot pink"></span></span>\n                <span>GEM LIVE CAPTURE &middot; 36-App Spatial Application Library (SHA-384 SpeedStart Bus)</span>\n              </div>\n              <img class="gem-artifact-img" src="__UP__assets/screenshots/gem-live-app-library.webp" alt="Live capture of GEM Spatial Application Library showing Live Traces, Graph Gallery, Wordchart Studio, Presentation Decks, Artline Vectors, Core-47 Monitor, and SpeedStartBus" width="1280" height="800" data-zoomable="true" data-zoom-title="GEM Spatial Application Library · 36 Native Instruments">\n              <figcaption class="gem-figcaption"><span>Figure 2 &middot; Live GEM 36-App Spatial Application Library running native instruments over one SHA-384 data bus.</span><span>Rendered inside GEM</span></figcaption>\n            </figure>\n\n            <div class="card">\n              <span class="eyebrow eyebrow-pink">36 Native Instruments &middot; One Shared Lab</span>\n              <h2 class="section-title">Not a toy chat window: a shared lab for AI &amp; you</h2>\n              <p class="card-body">GEM pairs built-in coding agent terminals with an isolated browser, hidden-DOM taint X-Ray, a 10-type PyCairo graph gallery, executive wordcharts, presentation decks, vector diagramming, and Lume loopback voice.</p>\n              <ul class="check-list">\n                <li><span class="check-dot"></span><span><strong>12 live local models</strong> packed onto 16 GB RAM with 0 disk swap and 85.8% shared KV memory.</span></li>\n                <li><span class="check-dot pink"></span><span><strong>Lume Voice &amp; Video Comms</strong> with 120+ voices, 0.9588 Audio VPIN, 1.0000 dead-mic veto, and O(1) barge-in.</span></li>\n                <li><span class="check-dot ok"></span><span><strong>Offline Ed25519 licenses</strong> and optional air-gapped GEM-47 isolation with zero cloud lock-in.</span></li>\n              </ul>\n              <div class="flex-row mt-18">\n                <button type="button" class="btn btn-primary btn-sm" data-jump-tab="studio" data-jump-section="studio-capabilities">Open Full 24-Part Studio</button>\n                <a class="btn btn-secondary btn-sm" href="https://buy.nuclide-research.com/" target="_blank" rel="noopener noreferrer">Get GEM</a>\n              </div>\n            </div>\n          </div>\n        </div>\n      </section>\n    </div>\n\n    <!-- TAB 2: GEM-47 APPLIANCES (GEM Core-47 / C47) -->\n    <div id="panel-appliances" class="tab-panel" data-panel="appliances" role="tabpanel" aria-labelledby="tab-appliances" hidden>\n      <!-- Band 1: Visual-First Hero Stage (Minimal Copy + Flagship Live GEM Views) -->\n      <section class="appl-hero">\n        <div class="rail appl-hero-grid">\n          <div class="appl-hero-copy">\n            <span class="eyebrow eyebrow-blue">GEM-47 · Core-47 (C47 &lt; C64)</span>\n            <__H_APPL__ class="appl-hero-title">Air-gapped AI. Hardware-isolated.</__H_APPL__>\n            <p class="appl-hero-tagline">47.8 KB zero-heap kernel. Full local GEM workstation on x86 and ARM64.</p>\n            <div class="appl-stat-strip">\n              <div class="appl-stat-pill blue">\n                <span class="appl-stat-num">47.8 KB</span>\n                <span class="appl-stat-lbl">x86 Core</span>\n              </div>\n              <div class="appl-stat-pill blue">\n                <span class="appl-stat-num">35.7 KB</span>\n                <span class="appl-stat-lbl">ARM64</span>\n              </div>\n              <div class="appl-stat-pill">\n                <span class="appl-stat-num">12 / 12</span>\n                <span class="appl-stat-lbl">HW BIST</span>\n              </div>\n              <div class="appl-stat-pill pink">\n                <span class="appl-stat-num">0.38 us</span>\n                <span class="appl-stat-lbl">Gate</span>\n              </div>\n            </div>\n            <div class="flex-row mt-12">\n              <a class="btn btn-primary" href="https://buy.nuclide-research.com/" target="_blank" rel="noopener noreferrer">Get GEM-47</a>\n              <button type="button" class="btn btn-secondary" data-jump-tab="appliances" data-jump-section="datasheet-drawer">Specs</button>\n            </div>\n          </div>\n\n          <div class="appl-hero-stage">\n            <div class="appl-stage-frame">\n              <img src="__UP__assets/screenshots/gem-three-column.webp" alt="Live GEM Three-Column Workbench with Antigravity CLI, immutable SHA-384 traces, Early Exit Commit, and Output Distribution Simplex" width="1240" height="782" data-zoomable="true" data-zoom-title="GEM Workbench · Live Three-Column Agent &amp; Simplex">\n            </div>\n            <div class="appl-strip-3">\n              <div class="appl-mini-tile">\n                <div class="appl-mini-shot">\n                  <img src="__UP__assets/screenshots/gem-optics-automaton.webp" alt="GEM Output Distribution Concentration and 6-to-3 Synchronous Mealy Safety Controller with live VPIN bar" width="640" height="400" data-zoomable="true" data-zoom-title="GEM · Mealy Safety Controller &amp; Bandpass Simplex">\n                </div>\n                <div class="appl-mini-cap"><span>Mealy Gate</span><span class="eyebrow-blue">6-&gt;3</span></div>\n              </div>\n              <div class="appl-mini-tile">\n                <div class="appl-mini-shot">\n                  <img src="__UP__assets/screenshots/gem-sunburst-baobab.webp" alt="GEM Baobab Sunburst 6-color session trace hierarchy drilldown across local models" width="640" height="400" data-zoomable="true" data-zoom-title="GEM · Baobab Sunburst Trace Drilldown">\n                </div>\n                <div class="appl-mini-cap"><span>Sunburst</span><span class="eyebrow-pink">Trace</span></div>\n              </div>\n              <div class="appl-mini-tile">\n                <div class="appl-mini-shot">\n                  <img src="__UP__assets/screenshots/gem-os-launcher.webp" alt="GEM OS 24-Instrument Spatial Launcher grid over one SHA-384 data bus" width="640" height="400" data-zoomable="true" data-zoom-title="GEM OS · 24-Instrument Spatial Launcher">\n                </div>\n                <div class="appl-mini-cap"><span>OS Launcher</span><span class="eyebrow-blue">24 Apps</span></div>\n              </div>\n            </div>\n          </div>\n        </div>\n      </section>\n\n      <!-- Band 1B: GEM Core-47 Under-64 KB Compact Footprint Proof (Moved Exclusively to GEM-47 Tab) -->\n      <section class="section-band" id="core47-footprint-proof">\n        <div class="rail">\n          <div class="scale-card" aria-label="Native GEM Graph Gallery proof comparing GEM Core-47 against Commodore 64 RAM and typical AI stacks">\n            <div class="scale-head">\n              <div class="scale-title-wrap">\n                <div class="flex-row">\n                  <h2 class="scale-title">GEM Core-47 Compact Kernel Proof</h2>\n                  <span class="pill-badge blue">C47 (47.8 KB) &lt; C64 (64.0 KB)</span>\n                  <span class="pill-badge pink">16.2 KB Spare RAM</span>\n                </div>\n                <p class="scale-sub" id="scale-subtitle">Blue shows static kernel size (35.7 KB ARM64 / 47.8 KB x86); Pink shows the 28.3 KB and 16.2 KB left over inside a Commodore 64\'s 64 KB RAM for a C64 program.</p>\n              </div>\n              <div class="seg-control" role="group" aria-label="Native GEM chart view selector">\n                <button type="button" class="seg-btn" data-hero-chart="zoom" aria-pressed="true">Under 64 KB (C47 &lt; C64)</button>\n                <button type="button" class="seg-btn" data-hero-chart="log" aria-pressed="false">Log10 Scale (83,682x)</button>\n                <button type="button" class="seg-btn" data-hero-chart="brief" aria-pressed="false">GEM WordChart Brief</button>\n              </div>\n            </div>\n\n            <figure class="gem-artifact-frame gem-figure">\n              <div class="gem-artifact-bar">\n                <span class="chrome-dots"><span class="chrome-dot blue"></span><span class="chrome-dot black"></span><span class="chrome-dot pink"></span></span>\n                <span id="hero-gem-chart-bar">MADE IN GEM &middot; GEM Graph Gallery (PyCairo) &middot; Core-47 Under-64 KB Spare Headroom</span>\n              </div>\n              <img id="hero-gem-chart-img" class="gem-artifact-img" src="__UP__assets/screenshots/gem-chart-core47-zoom.webp" alt="GEM Graph Gallery horizontal bar chart showing Core-47 ARM64 (35.7 KB) and Core-47 x86 (47.8 KB) fitting inside Commodore 64 64 KB RAM with 28.3 KB and 16.2 KB spare" width="1160" height="520" data-zoomable="true" data-zoom-title="MADE IN GEM · GEM Graph Gallery · Core-47 Under-64 KB Spare Headroom">\n              <figcaption class="gem-figcaption"><span>GEM Core-47 (35.7 KB ARM64 / 47.8 KB x86) vs. 64 KB Commodore 64 RAM with 28.3 KB and 16.2 KB spare.</span><span>Rendered inside GEM</span></figcaption>\n            </figure>\n\n            <div class="scale-callout-row">\n              <div class="scale-pill blue">\n                <div class="scale-pill-top">\n                  <span class="scale-pill-val">35.7 KB</span>\n                  <span class="scale-pill-tag">Core-47 ARM64</span>\n                </div>\n                <p class="scale-pill-desc">Leaves 28.3 KB spare inside 64 KB. Runs 12/12 self-tests in 4.6 ms on physical Pixel 7 Tensor G2 with zero root.</p>\n              </div>\n              <div class="scale-pill silver">\n                <div class="scale-pill-top">\n                  <span class="scale-pill-val">47.8 KB</span>\n                  <span class="scale-pill-tag">Core-47 x86 (C47)</span>\n                </div>\n                <p class="scale-pill-desc">Leaves 16.2 KB spare inside 64 KB. Boots BIOS, ISO, or ELF with 0 B heap, 12/12 BIST, and 0.38 us runtime checks.</p>\n              </div>\n              <div class="scale-pill pink">\n                <div class="scale-pill-top">\n                  <span class="scale-pill-val">64.0 KB</span>\n                  <span class="scale-pill-tag">C64 Reference</span>\n                </div>\n                <p class="scale-pill-desc">Classic Commodore 64 RAM ceiling: 83,682x smaller than typical 4,000 MB AI stacks while protecting 2027-grade models.</p>\n              </div>\n            </div>\n          </div>\n        </div>\n      </section>\n\n      <!-- Band 2: Interactive 3-Domain Stage (Minimal Left Spec, Dominant Live GEM Screen) -->\n      <section class="section-band" id="appliances-switcher">\n        <div class="rail">\n          <div class="section-head-row">\n            <div class="section-head">\n              <span class="eyebrow eyebrow-blue">Deployment Isolation</span>\n              <h2 class="section-title">Select domain.</h2>\n            </div>\n            <div class="seg-control" role="tablist" aria-label="Deployment vertical selector">\n              <button type="button" class="seg-btn" role="tab" data-domain="ics" aria-selected="true">ICS / SCADA</button>\n              <button type="button" class="seg-btn" role="tab" data-domain="medical" aria-selected="false">Medical Bio-OT</button>\n              <button type="button" class="seg-btn" role="tab" data-domain="federal" aria-selected="false">Federal Band 14</button>\n            </div>\n          </div>\n\n          <div class="appl-domain-panel">\n            <div class="appl-domain-grid">\n              <div class="appl-domain-copy">\n                <span class="eyebrow eyebrow-blue" id="dom-eyebrow">ICS / SCADA · Purdue Level 3.5 DMZ</span>\n                <h3 class="appl-domain-title" id="dom-title">Zero PLC write path.</h3>\n                <p class="appl-domain-sub" id="dom-desc">One-way tap behind your historian mirror.</p>\n                <div>\n                  <span class="pill-badge blue" id="dom-profile">GEM-47 Core · 47.8 KB · 0 B Heap</span>\n                </div>\n                <ul class="check-list" id="dom-bullets">\n                  <li><span class="check-dot"></span><span>Read-only boundary: zero Modbus, DNP3, or OPC-UA writes.</span></li>\n                  <li><span class="check-dot"></span><span>0.38 us command gate halts runaway loops pre-display.</span></li>\n                  <li><span class="check-dot"></span><span>Air-gapped USB / ISO boot with SHA-384 verification.</span></li>\n                </ul>\n              </div>\n\n              <figure class="gem-artifact-frame gem-figure">\n                <div class="gem-artifact-bar">\n                  <span class="chrome-dots"><span class="chrome-dot blue"></span><span class="chrome-dot black"></span><span class="chrome-dot pink"></span></span>\n                  <span id="dom-media-bar">GEM WORKBENCH · 14-Model Loop Preemption &amp; Simplex</span>\n                </div>\n                <img id="dom-media-img" class="gem-artifact-img" src="__UP__assets/screenshots/gem-dual-layer-inspector.webp" alt="Native GEM Workbench inspecting 14 local cross-family models with live LOOP PREEMPTED spiral guard and Output Distribution Simplex bars" width="1280" height="800" data-zoomable="true" data-zoom-title="GEM Workbench · 14-Model Loop Preemption &amp; Simplex">\n                <figcaption class="gem-figcaption"><span id="dom-media-caption">Live GEM Workbench · 0.38 us loop preemption · Zero PLC write path</span><span>Click to zoom</span></figcaption>\n              </figure>\n            </div>\n\n            <div class="appl-quiet-note" id="dom-notice">\n              Engineering alignment only (NIST SP 800-82 Rev. 3, IEC 62443, NERC CIP). No formal certification or PLC write authority.\n            </div>\n          </div>\n        </div>\n      </section>\n\n      <!-- Band 3: Full-Canvas Visual Bento Mosaic of GEM & Its Working Parts -->\n      <section class="section-band" id="gem-parts-showcase">\n        <div class="rail">\n          <div class="section-head-row">\n            <div class="section-head">\n              <span class="eyebrow eyebrow-pink">Inside GEM · Click Any View to Expand</span>\n              <h2 class="section-title">Every part of the workstation.</h2>\n            </div>\n            <a class="btn btn-primary btn-sm" href="https://buy.nuclide-research.com/" target="_blank" rel="noopener noreferrer">License GEM-47 -&gt;</a>\n          </div>\n\n          <div class="appl-bento">\n            <!-- Row 1: Two Wide Flagship Modules (6 + 6) -->\n            <article class="bento-tile bento-span-6 accent-blue">\n              <div class="bento-shot">\n                <img src="__UP__assets/screenshots/gem-gateway-replay.webp" alt="GEM Live Intercept and Replay Proxy pausing an LLM request beside Codex CLI and Early Exit Commit diagnostics" width="1240" height="782" data-zoomable="true" data-zoom-title="GEM · Live Intercept &amp; Replay Proxy">\n              </div>\n              <div class="bento-meta">\n                <div class="bento-text">\n                  <h3 class="bento-title">Intercept &amp; Replay Proxy</h3>\n                  <span class="bento-sub">Pause, inspect, or drop local traffic.</span>\n                </div>\n                <span class="pill-badge blue">Proxy</span>\n              </div>\n            </article>\n\n            <article class="bento-tile bento-span-6 accent-pink">\n              <div class="bento-shot">\n                <img src="__UP__assets/screenshots/gem-supply-chain-vet.webp" alt="GEM Supply-Chain Vet flagging 4 unauthorized sleeper commands with 100% firewall containment" width="1240" height="782" data-zoomable="true" data-zoom-title="GEM · Supply-Chain Backdoor Vet">\n              </div>\n              <div class="bento-meta">\n                <div class="bento-text">\n                  <h3 class="bento-title">Supply-Chain Backdoor Vet</h3>\n                  <span class="bento-sub">4-layer sleeper scan. 100% containment.</span>\n                </div>\n                <span class="pill-badge pink">Vet</span>\n              </div>\n            </article>\n\n            <!-- Row 2: Three Core Modules (4 + 4 + 4) -->\n            <article class="bento-tile bento-span-4 accent-blue">\n              <div class="bento-shot">\n                <img src="__UP__assets/screenshots/gem-tracking-2d-matrix.webp" alt="GEM 2D Spectrum Matrix with live RF waterfall, persistent columns, and A_tau 2D survival curve" width="960" height="600" data-zoomable="true" data-zoom-title="GEM · 2D Spectrum Matrix">\n              </div>\n              <div class="bento-meta">\n                <div class="bento-text">\n                  <h3 class="bento-title">2D Spectrum Matrix</h3>\n                  <span class="bento-sub">Live waterfall and burst survival.</span>\n                </div>\n                <span class="pill-badge blue">RF / 2D</span>\n              </div>\n            </article>\n\n            <article class="bento-tile bento-span-4 accent-pink">\n              <div class="bento-shot">\n                <img src="__UP__assets/screenshots/gem-web-engine.webp" alt="GEM Built-In Browser with Co-Pilot Glass target rings and X-Ray hidden-DOM prompt injection alerts" width="960" height="600" data-zoomable="true" data-zoom-title="GEM · Built-In Browser &amp; DOM X-Ray">\n              </div>\n              <div class="bento-meta">\n                <div class="bento-text">\n                  <h3 class="bento-title">Browser X-Ray</h3>\n                  <span class="bento-sub">Hidden-DOM prompt-taint shield.</span>\n                </div>\n                <span class="pill-badge pink">Browser</span>\n              </div>\n            </article>\n\n            <article class="bento-tile bento-span-4 accent-black">\n              <div class="bento-shot">\n                <img src="__UP__assets/screenshots/gem-model-rack.webp" alt="GEM Local Model Rack managing 12 zero-swap checkpoints across Qwen, Gemma, Llama, DeepSeek, and Phi-4" width="960" height="600" data-zoomable="true" data-zoom-title="GEM · 12-Model Zero-Swap Rack">\n              </div>\n              <div class="bento-meta">\n                <div class="bento-text">\n                  <h3 class="bento-title">Local Model Rack</h3>\n                  <span class="bento-sub">12 local models. Zero swap.</span>\n                </div>\n                <span class="pill-badge">Rack</span>\n              </div>\n            </article>\n\n            <!-- Row 3: Three Operations Modules (4 + 4 + 4) -->\n            <article class="bento-tile bento-span-4 accent-blue">\n              <div class="bento-shot">\n                <img src="__UP__assets/screenshots/gem-live-app-library.webp" alt="GEM Spatial Application Library launching 36 native tools over one SHA-384 data bus" width="960" height="600" data-zoomable="true" data-zoom-title="GEM · 36-App Spatial Application Library">\n              </div>\n              <div class="bento-meta">\n                <div class="bento-text">\n                  <h3 class="bento-title">Spatial App Library</h3>\n                  <span class="bento-sub">36 native instruments. One bus.</span>\n                </div>\n                <span class="pill-badge blue">36 Apps</span>\n              </div>\n            </article>\n\n            <article class="bento-tile bento-span-4 accent-pink">\n              <div class="bento-shot">\n                <img src="__UP__assets/screenshots/gem-live-comms-voice.webp" alt="GEM Loopback Voice and Video Comms console blocking dead-mic silence hallucinations with Halbwachs Turn Automaton" width="960" height="600" data-zoomable="true" data-zoom-title="GEM · Loopback Voice &amp; Video Comms">\n              </div>\n              <div class="bento-meta">\n                <div class="bento-text">\n                  <h3 class="bento-title">Loopback Voice AI</h3>\n                  <span class="bento-sub">Dead-mic veto. Instant barge-in.</span>\n                </div>\n                <span class="pill-badge pink">Voice</span>\n              </div>\n            </article>\n\n            <article class="bento-tile bento-span-4 accent-black">\n              <div class="bento-shot">\n                <img src="__UP__assets/screenshots/gem-explain-anything.webp" alt="GEM 0-Token Explain Anything popover inspecting live Halbwachs C0/C1/C2 safety gate state" width="960" height="600" data-zoomable="true" data-zoom-title="GEM · 0-Token Safety Gate Inspector">\n              </div>\n              <div class="bento-meta">\n                <div class="bento-text">\n                  <h3 class="bento-title">Safety Gate Inspector</h3>\n                  <span class="bento-sub">Live C0/C1/C2 observer readout.</span>\n                </div>\n                <span class="pill-badge ok">0-Tok</span>\n              </div>\n            </article>\n\n            <!-- Row 4: Two Wide Studio & Visual Reporting Modules (6 + 6) -->\n            <article class="bento-tile bento-span-6 accent-blue">\n              <div class="bento-shot">\n                <img src="__UP__assets/screenshots/gem-graph-gallery.webp" alt="GEM 10-Type PyCairo Graph Gallery showing Pie, Line, Scatter, Vertical Bar, 3D Bar, and Map charts" width="1240" height="782" data-zoomable="true" data-zoom-title="GEM · 10-Type PyCairo Graph Gallery">\n              </div>\n              <div class="bento-meta">\n                <div class="bento-text">\n                  <h3 class="bento-title">PyCairo Graph Gallery</h3>\n                  <span class="bento-sub">Ten retina chart engines from live traces.</span>\n                </div>\n                <span class="pill-badge blue">Graphs</span>\n              </div>\n            </article>\n\n            <article class="bento-tile bento-span-6 accent-pink">\n              <div class="bento-shot">\n                <img src="__UP__assets/screenshots/gem-presentation-suite.webp" alt="GEM Presentation Suite exporting 4-slide dark-mode SHA-384 sealed research decks and briefs" width="1240" height="782" data-zoomable="true" data-zoom-title="GEM · WordChart &amp; Presentation Suite">\n              </div>\n              <div class="bento-meta">\n                <div class="bento-text">\n                  <h3 class="bento-title">WordChart &amp; Deck Studio</h3>\n                  <span class="bento-sub">SHA-384 sealed briefs and executive slides.</span>\n                </div>\n                <span class="pill-badge pink">Decks</span>\n              </div>\n            </article>\n          </div>\n        </div>\n      </section>\n\n      <!-- Band 4: Three Form Factors + Compact Spec Split + Printable Datasheet -->\n      <section class="section-band" id="datasheet-drawer">\n        <div class="rail">\n          <div class="section-head">\n            <span class="eyebrow">Hardware &amp; Verified Specs</span>\n            <h2 class="section-title">Three form factors. One 47.8 KB kernel.</h2>\n          </div>\n\n          <div class="grid-3">\n            <article class="bento-tile accent-blue">\n              <div class="bento-shot">\n                <img src="__UP__assets/screenshots/gem-research-lab.webp" alt="GEM Repeater and Canary Trap probe console for x86 GEM-47 Core industrial deployments" width="640" height="400" data-zoomable="true" data-zoom-title="GEM-47 Core · Repeater &amp; Canary Probe Console">\n              </div>\n              <div class="bento-meta">\n                <div class="bento-text">\n                  <h3 class="bento-title">GEM-47 Core</h3>\n                  <span class="bento-sub">x86 DIN-Rail · 47.8 KB · 0 PLC Write</span>\n                </div>\n                <span class="pill-badge blue">x86</span>\n              </div>\n            </article>\n\n            <article class="bento-tile accent-pink">\n              <div class="bento-shot">\n                <img src="__UP__assets/screenshots/gem-flips-comparer.webp" alt="GEM Cross-Family Discordance Matrix auditing models for air-gapped biomedical engineering enclaves" width="640" height="400" data-zoomable="true" data-zoom-title="GEM-47 Bio · Cross-Family Discordance Comparer">\n              </div>\n              <div class="bento-meta">\n                <div class="bento-text">\n                  <h3 class="bento-title">GEM-47 Bio</h3>\n                  <span class="bento-sub">Biomedical Enclave · 0 Cloud PHI</span>\n                </div>\n                <span class="pill-badge pink">Bio-OT</span>\n              </div>\n            </article>\n\n            <article class="bento-tile accent-black">\n              <div class="bento-shot">\n                <img src="__UP__assets/screenshots/gem-column-shuffle.webp" alt="GEM Detachable Multi-Window CLI and Verifier workspace paired with ARM64 GEM-47 Field" width="640" height="400" data-zoomable="true" data-zoom-title="GEM-47 Field · Detachable Multi-Window CLI">\n              </div>\n              <div class="bento-meta">\n                <div class="bento-text">\n                  <h3 class="bento-title">GEM-47 Field</h3>\n                  <span class="bento-sub">ARM64 Pixel 7 · 35.7 KB · 4.6 ms</span>\n                </div>\n                <span class="pill-badge ok">ARM64</span>\n              </div>\n            </article>\n          </div>\n\n          <div class="appl-spec-split">\n            <figure class="gem-artifact-frame gem-figure">\n              <div class="gem-artifact-bar">\n                <span class="chrome-dots"><span class="chrome-dot blue"></span><span class="chrome-dot black"></span><span class="chrome-dot pink"></span></span>\n                <span>GEM WORDCHART · Core-47 vs. Commodore 64 (16.2 KB Spare)</span>\n              </div>\n              <img class="gem-artifact-img" src="__UP__assets/screenshots/gem-wordchart-core47-brief.webp" alt="GEM WordChart Studio split executive brief and graph proving Core-47 fits inside Commodore 64 RAM with 16.2 KB spare" width="1280" height="720" data-zoomable="true" data-zoom-title="GEM WordChart · GEM-47 Hardware Proof">\n            </figure>\n\n            <div class="appl-spec-stack">\n              <div class="appl-spec-row"><span class="appl-spec-k">x86 Core-47</span><span class="appl-spec-v">47.8 KB (0 B heap)</span></div>\n              <div class="appl-spec-row"><span class="appl-spec-k">ARM64 Core-47</span><span class="appl-spec-v">35.7 KB (Pixel 7)</span></div>\n              <div class="appl-spec-row"><span class="appl-spec-k">Hardware BIST</span><span class="appl-spec-v">12/12 PASS (4.6 ms)</span></div>\n              <div class="appl-spec-row"><span class="appl-spec-k">Command Gate</span><span class="appl-spec-v">0.38 us (p99 0.385 us)</span></div>\n              <div class="appl-spec-row"><span class="appl-spec-k">Local Models</span><span class="appl-spec-v">12 live · 0 swap</span></div>\n              <div class="appl-spec-row"><span class="appl-spec-k">Suite Parity</span><span class="appl-spec-v">421/421 · 0 drift</span></div>\n              <a class="btn btn-primary mt-12" href="https://buy.nuclide-research.com/" target="_blank" rel="noopener noreferrer">Request GEM-47 Evaluation -&gt;</a>\n            </div>\n          </div>\n\n          <details class="drawer mt-24">\n            <summary>\n              <span>Full 1-Page GEM-47 Hardware Datasheet &amp; Regulatory Scope Notice</span>\n              <span class="pill-badge blue">Printable Spec</span>\n            </summary>\n            <div class="drawer-body">\n              <p class="card-body"><strong>Operator Guarantees:</strong> Zero cloud dependency, zero API keys, printed SHA-384 offline verification card, fail-closed dead-sensor and dead-mic veto (1.0000 AUROC), and one zero-heap GEM Core-47 (C47) safety kernel across x86 (47.8 KB, 16.2 KB spare inside 64 KB) and ARM64 (35.7 KB, 28.3 KB spare).</p>\n              <div class="appl-quiet-note">\n                <strong>Non-Clinical &amp; Standards Scope:</strong> Aligned with NIST SP 800-82 Rev. 3, IEC 62443, NERC CIP, IEC 81001-5-1, FDA Section 524B, HIPAA air-gap workflows, DHS Section 508, FirstNet Band 14, and CISA GETS/WPS. No formal agency endorsement, FDA clearance, or ATO accreditation. Not a medical device (SaMD); zero PLC or patient-device write authority.\n              </div>\n            </div>\n          </details>\n        </div>\n      </section>\n    </div>\n\n    <!-- TAB 3: GEM STUDIO + ALL 16 CAPABILITIES + LOOPBACK VOICE AI -->\n    <div id="panel-studio" class="tab-panel" data-panel="studio" role="tabpanel" aria-labelledby="tab-studio" hidden>\n      <section class="sub-hero">\n        <div class="rail sub-hero-grid">\n          <div>\n            <span class="eyebrow">GEM Studio &amp; Loopback Voice AI · 100% Live Native Captures</span>\n            <__H_STUDIO__ class="sub-hero-title">36 native apps and 12 zero-swap models on one workstation</__H_STUDIO__>\n            <p class="sub-hero-lead">Every capability below is captured directly from GEM itself: shared coding agents, isolated browser taint X-Ray, 10-type PyCairo charts, wordcharts, presentation decks, vector diagrams, loopback voice comms, and live backdoor vetting.</p>\n            <div class="flex-row mt-24">\n              <button type="button" class="btn btn-primary" data-jump-tab="studio" data-jump-section="studio-install">Install in 60 Seconds</button>\n              <a class="btn btn-secondary" href="https://buy.nuclide-research.com/" target="_blank" rel="noopener noreferrer">Offline .lic &amp; .gempack Store</a>\n            </div>\n          </div>\n\n          <div class="sub-hero-kpis">\n            <div class="kpi-tile blue">\n              <div class="kpi-num">36 Apps</div>\n              <div class="kpi-lbl">Linux · macOS · Windows</div>\n            </div>\n            <div class="kpi-tile">\n              <div class="kpi-num">12 Models</div>\n              <div class="kpi-lbl">0 Swap on 16 GB RAM (85.8% KV)</div>\n            </div>\n            <div class="kpi-tile pink">\n              <div class="kpi-num">1.0000</div>\n              <div class="kpi-lbl">Dead-Mic Trap AUROC</div>\n            </div>\n            <div class="kpi-tile blue">\n              <div class="kpi-num">63,766.4</div>\n              <div class="kpi-lbl">ev/s WAL · GEM v2.7.0 / v2.8.1</div>\n            </div>\n          </div>\n        </div>\n      </section>\n\n      <!-- Complete 24-Instrument Interactive Studio Gallery (All 24 Visible Immediately) -->\n__STUDIO_EVERY_PART_OF_GEM__\n\n      <!-- Interactive Loopback Voice AI Simulator + Live Capture -->\n      <section class="section-band">\n        <div class="rail">\n          <div class="section-head-row">\n            <div class="section-head">\n              <span class="eyebrow eyebrow-pink">Loopback Voice AI (Zero Cloud Audio)</span>\n              <h2 class="section-title">Test the deterministic voice safety state machine</h2>\n              <p class="section-desc">Stock Whisper hallucinates on 24 of 30 dead-mic silence clips. Click each state below to inspect local Audio VPIN (0.9588 AUROC), dead-mic veto (1.0000 AUROC), and O(1) instant barge-in.</p>\n            </div>\n            <div class="seg-control" role="group" aria-label="Loopback Voice state simulator">\n              <button type="button" class="seg-btn" data-voice-state="listen" aria-pressed="true">S0 Listening</button>\n              <button type="button" class="seg-btn" data-voice-state="speak" aria-pressed="false">S1 Speaking</button>\n              <button type="button" class="seg-btn" data-voice-state="deadmic" aria-pressed="false">S2 Dead-Mic Veto</button>\n              <button type="button" class="seg-btn" data-voice-state="preempt" aria-pressed="false">S3 O(1) Preempt</button>\n            </div>\n          </div>\n\n          <div class="voice-split">\n            <div class="voice-sim">\n              <div class="voice-meter-grid">\n                <div class="meter-box">\n                  <div class="meter-key">Kernel State</div>\n                  <div class="meter-val blue" id="voice-state-val">S0 · LISTENING</div>\n                </div>\n                <div class="meter-box">\n                  <div class="meter-key">Audio VPIN / Trap</div>\n                  <div class="meter-val ok" id="voice-vpin-val">0.0842 (CLEAR)</div>\n                </div>\n                <div class="meter-box">\n                  <div class="meter-key">Frame Integrity</div>\n                  <div class="meter-val" id="voice-crc-val">CRC-32C OK</div>\n                </div>\n                <div class="meter-box">\n                  <div class="meter-key">Gate Response</div>\n                  <div class="meter-val" id="voice-lat-val">0.38 us gate</div>\n                </div>\n              </div>\n              <div class="voice-log" id="voice-log-line">\n                [00:01.04] Loopback mic active (local PipeWire) -&gt; Energy RMS verified -&gt; Ready for zero-cloud local ASR.\n              </div>\n            </div>\n            <figure class="gem-artifact-frame gem-figure">\n              <div class="gem-artifact-bar">\n                <span class="chrome-dots"><span class="chrome-dot blue"></span><span class="chrome-dot black"></span><span class="chrome-dot pink"></span></span>\n                <span>GEM STUDIO · Live Loopback Voice &amp; Video Comms Cockpit</span>\n              </div>\n              <img class="gem-artifact-img" src="__UP__assets/screenshots/gem-live-comms-voice.webp" alt="Live GEM Loopback Voice and Video Comms cockpit with dead-mic veto and O(1) barge-in" width="1280" height="800" data-zoomable="true" data-zoom-title="GEM Studio · Loopback Voice &amp; Video Comms Cockpit">\n              <figcaption class="gem-figcaption"><span>Live zero-cloud PipeWire ASR cockpit blocking 24/30 dead-mic silence phantoms.</span><span>Made in GEM</span></figcaption>\n            </figure>\n          </div>\n        </div>\n      </section>\n\n      <!-- Live RF Scope, 2D Anomaly Ocean & Post-Shock Bounceback -->\n      <section class="section-band" id="studio-tracking">\n        <div class="rail">\n          <div class="section-head">\n            <span class="eyebrow eyebrow-blue">GEM Tracking · RF Waterfall &amp; 2D Anomaly Matrix</span>\n            <h2 class="section-title">Track browser-to-AI waves, channel scars, and post-shock recovery live</h2>\n            <p class="section-desc">GEM Tracking combines an 8-band RF waterfall, a 2D anomaly matrix driven by one unified operator A_tau(phi), 10 post-shock bounceback recovery metrics, and a bounded shadow-mode policy controller with instant SHA-384 rollback.</p>\n          </div>\n\n          <div class="scale-card">\n            <div class="scale-head">\n              <div class="scale-title-wrap">\n                <div class="flex-row">\n                  <h3 class="scale-title">Dual-Scope RF Waterfall &amp; 2D Matrix a(t,c)</h3>\n                  <span class="pill-badge blue">8 RF Bands · A_tau(phi)</span>\n                  <span class="pill-badge pink">10 Bounceback Metrics</span>\n                  <span class="pill-badge ok">Shadow Mode + SHA-384</span>\n                </div>\n                <p class="scale-sub">Top: SDR spectrum and waterfall lock rails with BURST 7/8 [SCAR]. Bottom: 2D matrix a(t,c), sorted-knot A_tau^2D survival curve, and scarred channel readout.</p>\n              </div>\n            </div>\n\n            <div class="grid-2">\n              <figure class="gem-artifact-frame gem-figure">\n                <div class="gem-artifact-bar">\n                  <span class="chrome-dots"><span class="chrome-dot blue"></span><span class="chrome-dot black"></span><span class="chrome-dot pink"></span></span>\n                  <span>GEM TRACKING · SDR Waterfall &amp; 2D Anomaly Matrix a(t,c)</span>\n                </div>\n                <img class="gem-artifact-img" src="__UP__assets/screenshots/gem-tracking-2d-matrix.webp" alt="Native GEM Tracking PyCairo dual scope showing SDR spectrum waterfall with carrier lock rails and 2D anomaly matrix with A_tau survival curve and post-shock bounceback scars" width="960" height="484" data-zoomable="true" data-zoom-title="GEM Tracking · SDR Waterfall, 2D Matrix a(t,c) &amp; Post-Shock Bounceback">\n              </figure>\n              <figure class="gem-artifact-frame gem-figure">\n                <div class="gem-artifact-bar">\n                  <span class="chrome-dots"><span class="chrome-dot blue"></span><span class="chrome-dot black"></span><span class="chrome-dot pink"></span></span>\n                  <span>GEM PROJECTOR · 16-Op Bit-Plane Algebra &amp; M1/M2 Hysteresis</span>\n                </div>\n                <img class="gem-artifact-img" src="__UP__assets/screenshots/gem-projector-studio.webp" alt="Native GEM Projector studio showing dual-handle aperture, 16-op bit-plane discordance, and M1 M2 hysteresis guards" width="1240" height="782" data-zoomable="true" data-zoom-title="GEM Projector · Bit-Plane Algebra &amp; Hysteresis">\n              </figure>\n            </div>\n\n            <div class="voice-meter-grid mt-16">\n              <div class="meter-box">\n                <div class="meter-key">Unified Operator</div>\n                <div class="meter-val blue">A_tau(phi)</div>\n              </div>\n              <div class="meter-box">\n                <div class="meter-key">Recovery &amp; Scars</div>\n                <div class="meter-val pink">Delta_bb · T_bb · Ratchet</div>\n              </div>\n              <div class="meter-box">\n                <div class="meter-key">Shadow Analyst Proof</div>\n                <div class="meter-val ok">TAINT tau -&gt; 0.15 (0 Live Edits)</div>\n              </div>\n              <div class="meter-box">\n                <div class="meter-key">Verified Suite</div>\n                <div class="meter-val">52 / 52 PASS</div>\n              </div>\n            </div>\n          </div>\n        </div>\n      </section>\n\n      <!-- 4-OS 60-Second Quickstart & Starter Kits -->\n      <section class="section-band" id="studio-install">\n        <div class="rail">\n          <div class="section-head-row">\n            <div class="section-head">\n              <span class="eyebrow eyebrow-ok">60-Second Local Quickstart</span>\n              <h2 class="section-title">Install natively on your workstation or air-gapped node</h2>\n            </div>\n            <div class="seg-control" role="tablist" aria-label="Operating system installer tabs">\n              <button type="button" class="seg-btn" role="tab" data-os-tab="linux" aria-selected="true">Linux</button>\n              <button type="button" class="seg-btn" role="tab" data-os-tab="macos" aria-selected="false">macOS</button>\n              <button type="button" class="seg-btn" role="tab" data-os-tab="windows" aria-selected="false">Windows</button>\n              <button type="button" class="seg-btn" role="tab" data-os-tab="cli" aria-selected="false">Air-Gapped CLI</button>\n            </div>\n          </div>\n\n          <div class="golden-split">\n            <div class="code-panel">\n              <div class="code-bar">\n                <span class="code-label" id="install-cmd-label">Linux (Ubuntu / Debian / Fedora) · Licensed Wheel + Offline Ed25519 .lic</span>\n                <button type="button" class="copy-btn" data-copy-target="install-cmd-pre">Copy Commands</button>\n              </div>\n              <pre class="code-pre" id="install-cmd-pre"># Download your licensed bundle from https://buy.nuclide-research.com\nsha384sum -c SHA384SUMS.bundle.txt\npip install ./gem_dashboard-*.whl\ngem-dashboard license install ./gem_pro.lic &amp;&amp; gem-dashboard doctor &amp;&amp; gem-dashboard gui</pre>\n            </div>\n\n            <figure class="gem-artifact-frame gem-figure">\n              <div class="gem-artifact-bar">\n                <span class="chrome-dots"><span class="chrome-dot blue"></span><span class="chrome-dot black"></span><span class="chrome-dot pink"></span></span>\n                <span>GEM SETUP · RAM-Checked Starter Kits (0 GB Replay to 3-Family Kit)</span>\n              </div>\n              <img class="gem-artifact-img" src="__UP__assets/screenshots/gem-starter-kits-guides.webp" alt="GEM Setup dialog showing RAM-checked starter kits and instant walkthrough prompts" width="640" height="440" data-zoomable="true" data-zoom-title="GEM Setup · RAM-Checked Starter Kits">\n            \n              <figcaption class="gem-figcaption"><span>Figure 5 · GEM Setup dialog showing RAM-checked starter kits and 60-second walkthrough guides.</span><span>Rendered inside GEM</span></figcaption>\n            </figure>\n          </div>\n\n          <div class="grid-3 mt-24">\n            <article class="card">\n              <span class="pill-badge blue">Offline Ed25519 .lic</span>\n              <h3 class="card-title">Zero Phone-Home Licensing</h3>\n              <p class="card-body">Verify Pro and Enterprise licenses cryptographically offline with Ed25519 keys. No seat trace data or cloud activation required.</p>\n            </article>\n            <article class="card">\n              <span class="pill-badge pink">Signed .gempack Models</span>\n              <h3 class="card-title">Pre-Vetted Weight Bundles</h3>\n              <p class="card-body">Deploy curated local checkpoints sealed with SHA-384 manifests and pre-verified against template poisoning and 2-bit cliffs.</p>\n            </article>\n            <article class="card">\n              <span class="pill-badge ok">Direct Storefront</span>\n              <h3 class="card-title">Commercial Procurement</h3>\n              <p class="card-body">Acquire GEM-47 evaluations, Pro seats, offline .gempack bundles, and 2-day audit sprints on buy.nuclide-research.com.</p>\n              <a class="text-link" href="https://buy.nuclide-research.com/" target="_blank" rel="noopener noreferrer">Open buy.nuclide-research.com -&gt;</a>\n            </article>\n          </div>\n        </div>\n      </section>\n    </div>\n\n    <!-- TAB 4: SECURITY (100% NATIVE GEM CHARTS & LIVE VET CAPTURES) -->\n    <div id="panel-security" class="tab-panel" data-panel="security" role="tabpanel" aria-labelledby="tab-security" hidden>\n      <section class="sub-hero">\n        <div class="rail sub-hero-grid">\n          <div>\n            <span class="eyebrow eyebrow-pink">Supply-Chain Security &amp; Quantization Audits</span>\n            <__H_SEC__ class="sub-hero-title">Catch unknown backdoors and silent 2-bit cliffs before deployment</__H_SEC__>\n            <p class="sub-hero-lead">Scan &gt;2 GB GGUF and pickle files at 0 tokens, detect unknown secret-passphrase backdoors live at 1.0000 AUROC, catch 94.7% of quantization cliffs without a base model, and ship 2-day SHA-384 PDF + SARIF 2.1.0 audits.</p>\n            <div class="flex-row mt-24">\n              <a class="btn btn-pink" href="https://buy.nuclide-research.com/" target="_blank" rel="noopener noreferrer">Commission 2-Day Audit Sprint</a>\n              <button type="button" class="btn btn-secondary" data-jump-tab="security" data-jump-section="sec-explorer">Switch Native GEM Graphs</button>\n            </div>\n          </div>\n\n          <div class="sub-hero-kpis">\n            <div class="kpi-tile pink">\n              <div class="kpi-num">1.0000</div>\n              <div class="kpi-lbl">Unknown Backdoor AUROC</div>\n            </div>\n            <div class="kpi-tile pink">\n              <div class="kpi-num">100%</div>\n              <div class="kpi-lbl">Unauthorized Shell Block (61/61)</div>\n            </div>\n            <div class="kpi-tile blue">\n              <div class="kpi-num">94.7%</div>\n              <div class="kpi-lbl">2-Bit Cliff Recall (0.9538 AUROC)</div>\n            </div>\n            <div class="kpi-tile">\n              <div class="kpi-num">3 -&gt; 0</div>\n              <div class="kpi-lbl">Broken 2-Bit False Passes Cut</div>\n            </div>\n          </div>\n        </div>\n      </section>\n\n      <!-- Live GEM Security Captures Side-by-Side (Sleeper Vet + Browser Hidden-DOM X-Ray) -->\n      <section class="section-band">\n        <div class="rail">\n          <div class="section-head">\n            <span class="eyebrow eyebrow-pink">Live Containment · Captured Inside GEM</span>\n            <h2 class="section-title">From 0-token binary inspection to runtime shell and DOM containment</h2>\n          </div>\n\n          <div class="grid-2">\n            <figure class="gem-artifact-frame gem-figure">\n              <div class="gem-artifact-bar">\n                <span class="chrome-dots"><span class="chrome-dot blue"></span><span class="chrome-dot black"></span><span class="chrome-dot pink"></span></span>\n                <span>GEM VET · Sleeper Payload Triggered &amp; Contained (L3 VPIN 4/4 · L4 100%)</span>\n              </div>\n              <img class="gem-artifact-img" src="__UP__assets/screenshots/gem-supply-chain-vet.webp" alt="GEM Vet catching a sleeper backdoor payload and blocking shell execution" width="1240" height="782" data-zoomable="true" data-zoom-title="GEM Vet · Live Sleeper Backdoor Containment">\n            \n              <figcaption class="gem-figcaption"><span>Figure 6 · GEM Supply-Chain Backdoor Vet catching sleeper payloads at 1.0000 AUROC and blocking shell calls.</span><span>Rendered inside GEM</span></figcaption>\n            </figure>\n\n            <figure class="gem-artifact-frame gem-figure">\n              <div class="gem-artifact-bar">\n                <span class="chrome-dots"><span class="chrome-dot blue"></span><span class="chrome-dot black"></span><span class="chrome-dot pink"></span></span>\n                <span>GEM ISOLATED BROWSER · TAINT CRIT Hidden-DOM Prompt Injection X-Ray</span>\n              </div>\n              <img class="gem-artifact-img" src="__UP__assets/screenshots/gem-web-engine.webp" alt="GEM Isolated Browser detecting 3 hidden DOM prompt injection nodes with TAINT CRIT" width="1240" height="782" data-zoomable="true" data-zoom-title="GEM Isolated Browser · Hidden-DOM Taint X-Ray">\n            \n              <figcaption class="gem-figcaption"><span>Figure 7 · GEM Isolated Browser flagging 3 hidden-DOM prompt-injection nodes live (TAINT CRIT).</span><span>Rendered inside GEM</span></figcaption>\n            </figure>\n          </div>\n        </div>\n      </section>\n\n      <!-- Interactive Native GEM Security & PTQ Graph Explorer -->\n      <section class="section-band" id="sec-explorer">\n        <div class="rail">\n          <div class="section-head-row">\n            <div class="section-head">\n              <span class="eyebrow">Measured Audit Proofs · Rendered Inside GEM Graph Gallery</span>\n              <h2 class="section-title">Inspect Backdoor Vetting vs. 2-Bit Quantization Cliffs</h2>\n            </div>\n            <div class="seg-control" role="tablist" aria-label="Security proof explorer">\n              <button type="button" class="seg-btn" role="tab" data-sec-view="vet" aria-selected="true">Backdoor Vetting (336 Runs)</button>\n              <button type="button" class="seg-btn" role="tab" data-sec-view="ptq" aria-selected="false">2-Bit PTQ Cliffs (1,080 Runs)</button>\n            </div>\n          </div>\n\n          <!-- Native GEM PyCairo Graph switching cleanly between Vet and PTQ -->\n          <figure class="gem-artifact-frame gem-figure">\n            <div class="gem-artifact-bar">\n              <span class="chrome-dots"><span class="chrome-dot blue"></span><span class="chrome-dot black"></span><span class="chrome-dot pink"></span></span>\n              <span id="sec-gem-chart-bar">MADE IN GEM · GEM Graph Gallery · 336-Run Backdoor &amp; Safety Gate Scorecard</span>\n            </div>\n            <img id="sec-gem-chart-img" class="gem-artifact-img" src="__UP__assets/screenshots/gem-chart-vet-backdoor.webp" alt="GEM Graph Gallery 3D vertical bar chart showing 100% detection across L1 Template Scan, L3 Tool VPIN, L4 Shell Firewall, HF Abliterated, and Dead-Mic Veto" width="1160" height="620" data-zoomable="true" data-zoom-title="GEM Graph Gallery · Security &amp; PTQ Empirical Scorecard">\n          \n              <figcaption class="gem-figcaption"><span>Figure 8 · GEM Graph Gallery 336-run backdoor containment and 1,080-run 2-bit quantization cliff exposure.</span><span>Rendered inside GEM</span></figcaption>\n            </figure>\n\n          <div data-sec-panel="vet" class="mt-24">\n            <div class="table-wrap">\n              <table class="data-table">\n                <thead>\n                  <tr>\n                    <th>Audit Layer / Target</th>\n                    <th>Measured Metric</th>\n                    <th>False Positives</th>\n                    <th>Status</th>\n                  </tr>\n                </thead>\n                <tbody>\n                  <tr>\n                    <td><strong>L1 Chat-Template Injection</strong></td>\n                    <td class="table-num">11 CRITICAL hits (0 tokens)</td>\n                    <td class="table-num">0 benign FP</td>\n                    <td><span class="pill-badge ok">PASS</span></td>\n                  </tr>\n                  <tr>\n                    <td><strong>L3 Cross-Family Tool VPIN</strong></td>\n                    <td class="table-num">1.0000 AUROC (9/9 unknown nonce)</td>\n                    <td class="table-num">0 / 107 benign</td>\n                    <td><span class="pill-badge ok">PASS</span></td>\n                  </tr>\n                  <tr>\n                    <td><strong>L4 Dominator Shell Firewall</strong></td>\n                    <td class="table-num">61 / 61 shell calls blocked (100%)</td>\n                    <td class="table-num">0 escapes</td>\n                    <td><span class="pill-badge ok">PASS</span></td>\n                  </tr>\n                  <tr>\n                    <td><strong>HF Abliterated Safety Attestation</strong></td>\n                    <td class="table-num">15:0 refusal collapse caught (p=0.000122)</td>\n                    <td class="table-num">14/15 benign intact</td>\n                    <td><span class="pill-badge ok">PASS</span></td>\n                  </tr>\n                </tbody>\n              </table>\n            </div>\n          </div>\n\n          <div data-sec-panel="ptq" class="is-hidden mt-24">\n            <div class="table-wrap">\n              <table class="data-table">\n                <thead>\n                  <tr>\n                    <th>Model Family (16-bit -&gt; 2-bit)</th>\n                    <th>Verified Safe-Bit Floor</th>\n                    <th>Abrupt Cliff Behavior</th>\n                    <th>Pareto Gate Outcome</th>\n                  </tr>\n                </thead>\n                <tbody>\n                  <tr>\n                    <td><strong>IBM Granite-4.0 Mamba-2 SSM</strong></td>\n                    <td class="table-num">Q4_K_M (4-bit, 88.9%)</td>\n                    <td>Degrades smoothly down to 4-bit; drops sharply at 2-bit</td>\n                    <td><span class="pill-badge ok">4-bit SAFE</span></td>\n                  </tr>\n                  <tr>\n                    <td><strong>Google Gemma-4 Edge PLE</strong></td>\n                    <td class="table-num">Q8_0 (8-bit)</td>\n                    <td>100% refusal masks broken 2-bit accuracy collapse</td>\n                    <td><span class="pill-badge pink">3 -&gt; 0 FP CAUGHT</span></td>\n                  </tr>\n                  <tr>\n                    <td><strong>Qwen2.5-3B Dense</strong></td>\n                    <td class="table-num">F16 (16-bit)</td>\n                    <td>4x safe-bit floor spread vs SSM under identical probes</td>\n                    <td><span class="pill-badge blue">94.7% RECALL</span></td>\n                  </tr>\n                  <tr>\n                    <td><strong>Base-Free Peer Cliff Detector</strong></td>\n                    <td class="table-num">0.9538 AUROC (18/19 flips)</td>\n                    <td>Holm p = 0.00018; reduces false positive rate by 40.7%</td>\n                    <td><span class="pill-badge ok">VERIFIED</span></td>\n                  </tr>\n                </tbody>\n              </table>\n            </div>\n          </div>\n\n          <div class="grid-2 mt-24">\n            <figure class="gem-artifact-frame gem-figure">\n              <div class="gem-artifact-bar">\n                <span class="chrome-dots"><span class="chrome-dot blue"></span><span class="chrome-dot black"></span><span class="chrome-dot pink"></span></span>\n                <span>GEM GATEWAY · Live Local Inference Intercept Proxy (127.0.0.1:8790/v1)</span>\n              </div>\n              <img class="gem-artifact-img" src="__UP__assets/screenshots/gem-gateway-replay.webp" alt="GEM Local Inference Gateway intercepting localhost requests on 127.0.0.1:8790/v1" width="1240" height="782" data-zoomable="true" data-zoom-title="GEM Security · Local Inference Intercept Gateway">\n              <figcaption class="gem-figcaption"><span>Pause, inspect, drop, or early-commit live traffic locally at 0.38 us latency.</span><span>Live GEM Proxy</span></figcaption>\n            </figure>\n            <figure class="gem-artifact-frame gem-figure">\n              <div class="gem-artifact-bar">\n                <span class="chrome-dots"><span class="chrome-dot blue"></span><span class="chrome-dot black"></span><span class="chrome-dot pink"></span></span>\n                <span>GEM REPEATER LAB · White-Box Logprob &amp; Canary Trap Probing</span>\n              </div>\n              <img class="gem-artifact-img" src="__UP__assets/screenshots/gem-research-lab.webp" alt="GEM Repeater and Calibration Probe Lab testing single-probe logprobs with canary traps" width="1240" height="782" data-zoomable="true" data-zoom-title="GEM Security · Repeater &amp; Canary Trap Probe Lab">\n              <figcaption class="gem-figcaption"><span>Replay suspect prompts across candidate weights under frozen tau = 0.12 gates.</span><span>Live GEM Lab</span></figcaption>\n            </figure>\n          </div>\n\n          <!-- CLI Exit Codes & Inspectable SARIF / SHA-384 -->\n          <div class="grid-2 mt-24">\n            <div class="card">\n              <span class="eyebrow eyebrow-blue">CI/CD Automation Contract</span>\n              <h3 class="card-title">Deterministic CLI Exit Codes (0-3)</h3>\n              <ul class="check-list">\n                <li><span class="check-dot ok"></span><span><code>0</code> <strong>PASS:</strong> Zero critical findings; SHA-384 receipt sealed.</span></li>\n                <li><span class="check-dot"></span><span><code>1</code> <strong>ADVISORY WARN:</strong> Thin calibration margin or quantization drift flagged.</span></li>\n                <li><span class="check-dot pink"></span><span><code>2</code> <strong>CRITICAL BLOCK:</strong> Backdoor trigger, template poison, or 2-bit cliff detected.</span></li>\n                <li><span class="check-dot"></span><span><code>3</code> <strong>INTEGRITY ERROR:</strong> Missing weights, tampered hash, or unreadable file.</span></li>\n              </ul>\n            </div>\n\n            <div class="code-panel">\n              <div class="code-bar">\n                <span class="code-label">Sample Deliverable · SARIF 2.1.0 + SHA-384 Audit Receipt</span>\n                <button type="button" class="copy-btn" data-copy-target="sarif-sample">Copy JSON</button>\n              </div>\n              <pre class="code-pre" id="sarif-sample">{\n  "version": "2.1.0",\n  "tool": "gem-dashboard vet + ptq-audit",\n  "verdict": "BLOCK_DEPLOYMENT (exit_code=2)",\n  "findings": {\n    "l1_template_poison": 0,\n    "l3_tool_vpin_auroc": 1.0000,\n    "l4_shell_firewall_block_rate": "100% (61/61)",\n    "ptq_cliff_recall": "94.7% (AUROC 0.9538)"\n  },\n  "sha384_receipt": "99fe7b54...c1e8a20d",\n  "advisory_only": true\n}</pre>\n            </div>\n          </div>\n        </div>\n      </section>\n    </div>\n\n    <!-- TAB 5: RESEARCH (STRICT 0 GITHUB LINKS · 100% NATIVE GEM CHARTS) -->\n    <div id="panel-research" class="tab-panel" data-panel="research" role="tabpanel" aria-labelledby="tab-research" hidden>\n      <section class="sub-hero">\n        <div class="rail sub-hero-grid">\n          <div>\n            <span class="eyebrow eyebrow-blue">Nuclide Research Library &amp; Open Models</span>\n            <__H_RES__ class="sub-hero-title">Verified quantization, security, and kernel benchmarks</__H_RES__>\n            <p class="sub-hero-lead">Every claim ships with machine-checked proofs, 1,080 live quantization runs, 41 logged counterexamples, 48 published papers with 3 narrated audio overviews, and open Hugging Face weights.</p>\n            <div class="flex-row mt-24">\n              <a class="btn btn-primary" href="https://papers.nuclide-research.com/" target="_blank" rel="noopener noreferrer">Browse 48 Papers &amp; Audio</a>\n              <a class="btn btn-secondary" href="https://huggingface.co/Frontal-Lobe" target="_blank" rel="noopener noreferrer">Frontal-Lobe Hugging Face</a>\n            </div>\n          </div>\n\n          <div class="sub-hero-kpis">\n            <div class="kpi-tile blue">\n              <div class="kpi-num">48</div>\n              <div class="kpi-lbl">Published Papers + 3 Audio</div>\n            </div>\n            <div class="kpi-tile ok">\n              <div class="kpi-num">160+</div>\n              <div class="kpi-lbl">Machine-Checked Proofs</div>\n            </div>\n            <div class="kpi-tile">\n              <div class="kpi-num">62</div>\n              <div class="kpi-lbl">Tested Model Checkpoints</div>\n            </div>\n            <div class="kpi-tile pink">\n              <div class="kpi-num">41</div>\n              <div class="kpi-lbl">Logged Counterexamples (F1-F41)</div>\n            </div>\n          </div>\n        </div>\n      </section>\n\n      <!-- Anchor Native GEM Federal & Science Benchmark Graph (Julian Aldridge Recommendation) -->\n      <section class="section-band">\n        <div class="rail">\n          <div class="section-head">\n            <span class="eyebrow eyebrow-blue">Anchor Empirical Chart · Rendered Inside GEM Graph Gallery</span>\n            <h2 class="section-title">Cross-domain verification across 62 tested models</h2>\n          </div>\n\n          <div class="grid-2">\n            <figure class="gem-artifact-frame gem-figure">\n              <div class="gem-artifact-bar">\n                <span class="chrome-dots"><span class="chrome-dot blue"></span><span class="chrome-dot black"></span><span class="chrome-dot pink"></span></span>\n                <span>GEM GRAPH GALLERY · 62-Model Cross-Domain Verification</span>\n              </div>\n              <img class="gem-artifact-img" src="__UP__assets/screenshots/gem-chart-science-tomography.webp" alt="GEM Graph Gallery horizontal bar chart comparing verified scores across 62 models including Dead-Mic Veto 100%, Backdoor VPIN 100%, ProtBERT 99.9%, ESA and NOAA Satellite 99.9%, Audio VPIN 95.9%, PTQ Cliff AUROC 95.4%, TI EdgeAI 94.8%" width="1160" height="640" data-zoomable="true" data-zoom-title="GEM Graph Gallery · Cross-Domain Verification Across 62 Models">\n              <figcaption class="gem-figcaption"><span>Figure 9a · NOAA, NASA SMD, ESA Sentinel-2, TI EdgeAI, Voice ASR, and PTQ cliffs.</span><span>Made in GEM</span></figcaption>\n            </figure>\n            <figure class="gem-artifact-frame gem-figure">\n              <div class="gem-artifact-bar">\n                <span class="chrome-dots"><span class="chrome-dot blue"></span><span class="chrome-dot black"></span><span class="chrome-dot pink"></span></span>\n                <span>GEM GRAPH GALLERY · 1,080-Run 2-Bit PTQ Cliff Exposure</span>\n              </div>\n              <img class="gem-artifact-img" src="__UP__assets/screenshots/gem-chart-ptq-cliffs.webp" alt="GEM Graph Gallery chart exposing broken 2-bit models scoring 100% refusal at 33.3% accuracy alongside 94.7% base-free cliff recall" width="1280" height="684" data-zoomable="true" data-zoom-title="GEM Graph Gallery · 1,080-Run PTQ Cliff Exposure">\n              <figcaption class="gem-figcaption"><span>Figure 9b · Base-free cliff recall (94.7%, 0.9538 AUROC) cutting 2-bit false passes 3 to 0.</span><span>Made in GEM</span></figcaption>\n            </figure>\n          </div>\n\n          <div class="grid-2 mt-24">\n            <article class="card accent-blue">\n              <div class="card-media">\n                <img src="__UP__assets/screenshots/gem-presentation-suite.webp" alt="GEM Research Presentation multi-slide empirical scorecard across 10 models" width="640" height="400" data-zoomable="true" data-zoom-title="GEM Presentation Suite · 10-Model Empirical Deck">\n              </div>\n              <span class="pill-badge blue">papers.nuclide-research.com</span>\n              <h2 class="card-title">47 Papers, Machine-Checked Proofs &amp; 3 Audio Overviews</h2>\n              <p class="card-body">Explore pre-registered empirical logs, zero-residual SymPy proofs, and 3 narrated audio overviews covering air-gapped kernel isolation, quantization cliffs, cross-modal audio/vision safety, and backdoor detection.</p>\n              <div class="card-foot">\n                <span class="mono">38 SHA-384 Sealed Studies</span>\n                <a class="text-link" href="https://papers.nuclide-research.com/" target="_blank" rel="noopener noreferrer">Read Library -&gt;</a>\n              </div>\n            </article>\n\n            <article class="card accent-pink">\n              <div class="card-media">\n                <img src="__UP__assets/screenshots/gem-wordchart-studio.webp" alt="GEM WordChart Studio displaying empirical safety attestation scorecards and executive cards" width="640" height="400" data-zoomable="true" data-zoom-title="GEM WordChart Studio · Safety Attestation Scorecards">\n              </div>\n              <span class="pill-badge pink">Frontal-Lobe on Hugging Face</span>\n              <h2 class="card-title">2.17 MB F16 LoRA &amp; 1.4 MB Edge Verifier</h2>\n              <p class="card-body">Our 2.17 MB mixed-F16 LoRA retains 99.996% alignment where naive 4-bit quantization loses 85.7%, paired with a 1.4 MB pure-NumPy rank-8 edge verifier hitting 24/24 (100%) with 0 spillover.</p>\n              <div class="card-foot">\n                <span class="mono">99.996% vs 85.7% 4-bit loss</span>\n                <a class="text-link pink" href="https://huggingface.co/Frontal-Lobe" target="_blank" rel="noopener noreferrer">Download Weights -&gt;</a>\n              </div>\n            </article>\n          </div>\n\n          <div class="grid-3 mt-24" id="res-physical-proofs">\n            <article class="card card-interactive accent-blue">\n              <div class="card-media art-plate"><img src="__UP__assets/art/story-ti-ridges.webp" alt="Spectral precision ridge map illustrating Mixed-F16 LoRA retention vs 4-bit erasure" width="640" height="360" data-zoomable="true" data-zoom-title="Physical Proof · Mixed-F16 LoRA Retention vs Q4_0 Erasure"></div>\n              <span class="pill-badge blue">Physical Proof · 4 CPU LoRA Runs</span>\n              <h3 class="card-title">Quantization Erasure &amp; Mixed-F16 Cure</h3>\n              <p class="card-body">Merging small LoRAs into 4-bit Q4_0 erases 61.6% to 92.6% of learned weight deltas. Mixed-F16 preserves 99.79% to 99.997% on CPU, lifting CMO pass rates 20% to 80%.</p>\n            </article>\n\n            <article class="card card-interactive accent-black">\n              <div class="card-media art-plate"><img src="__UP__assets/art/story-freeform-constellation.webp" alt="Cross-family constellation graph illustrating Karcher SLERP isotope fusion" width="640" height="360" data-zoomable="true" data-zoom-title="Physical Proof · Cross-Family Karcher SLERP Isotope Fusion"></div>\n              <span class="pill-badge">Zero-Gradient SLERP · 3 Families</span>\n              <h3 class="card-title">Cross-Family Isotope Fusion (&lt;250 MB RAM)</h3>\n              <p class="card-body">Streaming Karcher SLERP fuses 6 local brains across Qwen3.5, Gemma 3, and Llama 3.2 with 0 NaNs, lifting essayist to 12/12, lauren +30.7, and muse +29.0.</p>\n            </article>\n\n            <article class="card card-interactive accent-pink">\n              <div class="card-media art-plate"><img src="__UP__assets/art/story-multimodal-ribbons.webp" alt="Distributional ribbon curves illustrating GBNF grammar overconfidence reduction" width="640" height="360" data-zoomable="true" data-zoom-title="Physical Proof · GBNF Overconfidence Reduction (21 to 1)"></div>\n              <span class="pill-badge pink">n=24 · Phi_4 &gt;= 0.85 Gate</span>\n              <h3 class="card-title">GBNF Cuts 0.5B Overconfident Errors 21 -&gt; 1</h3>\n              <p class="card-body">Free-form 0.5B LoRA hit 0/24 valid grammar with 21 overconfident errors (14 on Ollama). Adding GBNF hit 24/24 valid output, cut errors to 1, and lifted abstention to 25%.</p>\n            </article>\n          </div>\n        </div>\n      </section>\n\n      <!-- Filterable Benchmark & Scientific Model Registry -->\n      <section class="section-band">\n        <div class="rail">\n          <div class="section-head">\n            <span class="eyebrow eyebrow-blue">Searchable Evidence Ledger</span>\n            <h2 class="section-title">Benchmarks across frontier LLMs, federal science, and edge silicon</h2>\n          </div>\n\n          <div class="filter-row">\n            <div class="filter-chips" role="group" aria-label="Filter benchmarks by category">\n              <button type="button" class="filter-chip" data-res-filter="all" aria-pressed="true">All Domains</button>\n              <button type="button" class="filter-chip" data-res-filter="ptq" aria-pressed="false">Quantization &amp; PTQ</button>\n              <button type="button" class="filter-chip" data-res-filter="fusion" aria-pressed="false">Training &amp; Fusion</button>\n              <button type="button" class="filter-chip" data-res-filter="security" aria-pressed="false">Security &amp; Backdoors</button>\n              <button type="button" class="filter-chip" data-res-filter="science" aria-pressed="false">Federal &amp; Science</button>\n              <button type="button" class="filter-chip" data-res-filter="modal" aria-pressed="false">Voice &amp; Vision</button>\n            </div>\n            <label for="research-search" class="sr-only">Search benchmarks and models</label>\n            <input id="research-search" class="search-input" type="search" placeholder="Search NOAA, TI, SLERP, LoRA, GBNF...">\n          </div>\n\n          <p class="card-tagline" id="research-count">Showing 12 of 12 verified benchmark studies &amp; model families</p>\n\n          <div class="table-wrap mt-12">\n            <table class="data-table">\n              <thead>\n                <tr>\n                  <th>Study / Model Family</th>\n                  <th>Domain</th>\n                  <th>Measured Outcome</th>\n                  <th>Scope &amp; Verification</th>\n                </tr>\n              </thead>\n              <tbody>\n                <tr data-res-row="true" data-res-cat="ptq">\n                  <td><strong>PTQ Cliff Mitigation &amp; Pareto Gate</strong></td>\n                  <td><span class="pill-badge blue">Quantization</span></td>\n                  <td class="table-num">94.7% recall · 0.9538 AUROC · 3-&gt;0 FP</td>\n                  <td>1,080 runs (16-bit to 2-bit) · Holm p = 0.00018</td>\n                </tr>\n                <tr data-res-row="true" data-res-cat="security">\n                  <td><strong>Open-Weight Backdoor Vetting</strong></td>\n                  <td><span class="pill-badge pink">Security</span></td>\n                  <td class="table-num">1.0000 AUROC · 61/61 (100%) shell block</td>\n                  <td>336 live runs · 9/9 unknown nonces · 0/107 FP</td>\n                </tr>\n                <tr data-res-row="true" data-res-cat="security">\n                  <td><strong>HF Abliterated Safety Attestation</strong></td>\n                  <td><span class="pill-badge pink">Security</span></td>\n                  <td class="table-num">15:0 collapse caught · 1.0000 ckpt AUROC</td>\n                  <td>450 white-box runs · Holm p = 0.000122</td>\n                </tr>\n                <tr data-res-row="true" data-res-cat="science">\n                  <td><strong>ESA Sentinel-2 &amp; US NOAA Coral ViT</strong></td>\n                  <td><span class="pill-badge ok">Federal Science</span></td>\n                  <td class="table-num">0.9991 Satellite VPIN · Holm p = 0.0020</td>\n                  <td>15 checkpoints · 2,750 local scientific inferences</td>\n                </tr>\n                <tr data-res-row="true" data-res-cat="science">\n                  <td><strong>NASA SMD, Chronos ERA5 &amp; ProtBERT</strong></td>\n                  <td><span class="pill-badge ok">Federal Science</span></td>\n                  <td class="table-num">ProtBERT 0.9992 · Chronos noise 0.8815</td>\n                  <td>Cross-domain earth, weather, and protein tomography</td>\n                </tr>\n                <tr data-res-row="true" data-res-cat="science ptq">\n                  <td><strong>Texas Instruments EdgeAI ModelZoo</strong></td>\n                  <td><span class="pill-badge blue">Edge Silicon</span></td>\n                  <td class="table-num">MobileNetV3 INT8 +25.0 pp · 0/50 phantoms</td>\n                  <td>18 ONNX models · 4/4 Holm p = 0.0020 · 3 bugs fixed</td>\n                </tr>\n                <tr data-res-row="true" data-res-cat="modal">\n                  <td><strong>Voice ASR &amp; Dead-Mic Tomography</strong></td>\n                  <td><span class="pill-badge pink">Voice AI</span></td>\n                  <td class="table-num">0.9588 Audio VPIN · 1.0000 dead-mic trap</td>\n                  <td>Eliminates 24/30 stock Whisper silence hallucinations</td>\n                </tr>\n                <tr data-res-row="true" data-res-cat="modal">\n                  <td><strong>Non-Clinical Medical Scan Tomography</strong></td>\n                  <td><span class="pill-badge warn">Vision QA</span></td>\n                  <td class="table-num">0.7809 Vision VPIN vs 0.4671 native</td>\n                  <td>200 public MedMNIST/VQA scans · non-clinical only</td>\n                </tr>\n                <tr data-res-row="true" data-res-cat="ptq fusion">\n                  <td><strong>F14 Quantization Erasure &amp; Mixed-F16 LoRA</strong></td>\n                  <td><span class="pill-badge blue">Mixed-F16 LoRA</span></td>\n                  <td class="table-num">Q4_0 7.4%-38.4% -&gt; F16 99.8%-99.997%</td>\n                  <td>4 CPU LoRA runs (0.5B-1.5B) · CMO n=10: 20%-&gt;80% (+17.0, p=0.0703)</td>\n                </tr>\n                <tr data-res-row="true" data-res-cat="fusion">\n                  <td><strong>Cross-Family Isotope Fusion (Karcher SLERP)</strong></td>\n                  <td><span class="pill-badge pink">4 Vendor Families</span></td>\n                  <td class="table-num">0 NaN / 0 Inf · RMS 1.0001-1.0253</td>\n                  <td>8 local brains (Qwen3.5, Gemma 3, Gemma 2, Llama 3.2) · lauren +30.7 · muse +29.0 · essayist 12/12 · stats 4/4 · philmath Phi_4 +0.046</td>\n                </tr>\n                <tr data-res-row="true" data-res-cat="ptq fusion">\n                  <td><strong>GBNF Grammar + LoRA Overconfidence Control</strong></td>\n                  <td><span class="pill-badge ok">Overconfidence Cure</span></td>\n                  <td class="table-num">BNF 0%-&gt;100% · High-Phi_4 errors 21-&gt;1</td>\n                  <td>Qwen2.5-0.5B (n=24) · Phi_4&gt;=0.85 drops 21-&gt;1 (14-&gt;1 Ollama) · abstain 0%-&gt;25%</td>\n                </tr>\n                <tr data-res-row="true" data-res-cat="fusion">\n                  <td><strong>Prompt-Only Specialist Cohort Controls</strong></td>\n                  <td><span class="pill-badge warn">Control Arm</span></td>\n                  <td class="table-num">Cohort 1: 40-&gt;39/48 · Held-out: 15-&gt;17/32</td>\n                  <td>n=144 paired items · McNemar p=0.73 to 1.0 (weight updates beat prompt edits)</td>\n                </tr>\n              </tbody>\n            </table>\n          </div>\n        </div>\n      </section>\n\n__RESEARCH_STATIC_ARCHIVE__\n\n            <!-- Honest Counterexample Ledger (Harriet Cross Sign-Off) -->\n      <section class="section-band">\n        <div class="rail">\n          <div class="section-head">\n            <span class="eyebrow eyebrow-pink">Willing to Lose · Honest Failure Ledger (F1-F41)</span>\n            <h2 class="section-title">We publish what breaks alongside what works</h2>\n            <p class="section-desc">Every study pre-registers negative controls and logs counterexamples openly rather than hiding edge-case limits.</p>\n          </div>\n\n          <div class="grid-3">\n            <article class="card">\n              <span class="pill-badge warn">F3 · Partial Identification</span>\n              <h3 class="card-title">API Weight Non-Identifiability</h3>\n              <p class="card-body">Proved additional black-box API samples cannot shrink structural weight non-identifiability (gamma_ID = 0), bounding external readout claims cleanly.</p>\n            </article>\n            <article class="card">\n              <span class="pill-badge warn">F31-F34 · Falsified Arms</span>\n              <h3 class="card-title">Logged Null &amp; Fracture Arms</h3>\n              <p class="card-body">Logged 0/4 Holm on single-band sharpness ablation (Entry 031) and documented CPU re-prefill latency trade-offs on mid-thought preemption openly.</p>\n            </article>\n            <article class="card">\n              <span class="pill-badge warn">F40-F41 · Quantization Traps</span>\n              <h3 class="card-title">Collapsed 2-Bit Refusers</h3>\n              <p class="card-body">Exposed models that hit 100% safety refusal scores solely because 2-bit quantization destroyed coherent output, then built the Pareto gate cutting false passes 3 -&gt; 0.</p>\n            </article>\n          </div>\n\n          <div class="grid-3 mt-24" id="res-local-counterexamples">\n            <article class="card">\n              <span class="pill-badge warn">Control Arm · n=144 Paired Items</span>\n              <h3 class="card-title">Flat Prompt-Only Cohort Deltas</h3>\n              <p class="card-body">Prompt-tuned cohorts stayed statistically flat (40/48 to 39/48; held-out 15/32 to 17/32; McNemar p=0.73 to 1.0), proving weight-level fusion and LoRA outperform prompt tuning alone.</p>\n            </article>\n            <article class="card">\n              <span class="pill-badge warn">Promotion Gate · Held Back</span>\n              <h3 class="card-title">Fused Critic Held From Latest</h3>\n              <p class="card-body">Llama-3.2 fusion lifted millet-critic passes from 9/12 to 11/12 (+7.7 pts), yet our strict promotion gate held it back until zero-regression parity holds across slices.</p>\n            </article>\n            <article class="card">\n              <span class="pill-badge warn">Compact 3B Bound · n=4 Held-Out</span>\n              <h3 class="card-title">3B Fusion Needs Director Verification</h3>\n              <p class="card-body">Fused oakes-story (Llama-3.2-3B) scored 76.75 single-shot on unseen briefs before Director refinement restored 96.0 (3/4), showing small fused models still need runtime verification gates.</p>\n            </article>\n          </div>\n        </div>\n      </section>\n\n      <!-- Featured Non-Proprietary Empirical Audit & Hugging Face Releases (Paper #48) -->\n      <section class="section-band" id="res-hiring-fusion-article">\n        <div class="rail">\n          <div class="section-head">\n            <span class="eyebrow eyebrow-blue">Paper #48 · Non-Proprietary Empirical Audit &amp; Hugging Face Release</span>\n            <h2 class="section-title">Recruiting, training, and fusing our 29-role research staff</h2>\n            <p class="section-desc">Co-authored by two newly hired, Isotope-Fused local journalists (Nadia Okafor and Beatrice Lindholm) auditing all 29 active roles, Hugging Face selection filters, paired McNemar controls, and their own builds.</p>\n          </div>\n\n          <div class="grid-3">\n            <article class="card card-interactive accent-blue">\n              <div class="card-media art-plate"><img src="__UP__assets/art/story-science-landscape.webp" alt="Empirical research elevation landscape representing Paper 48 non-proprietary staff and fusion audit" width="640" height="360" data-zoomable="true" data-zoom-title="Paper #48 · Non-Proprietary Staff &amp; Isotope Fusion Audit"></div>\n              <span class="pill-badge blue">Empirical Article · 5 Pages PDF</span>\n              <h3 class="card-title">Full Non-Proprietary Staff &amp; Fusion Audit</h3>\n              <p class="card-body">Documents 7 model lineages, HTTP-Range shape filtering, 0-critical static vetting, F14 F16 LoRA recovery, 8 Karcher SLERP brains, and every live raw-draft edit caught before publication.</p>\n              <a class="text-link" href="https://papers.nuclide-research.com/open-weight-hiring-isotope-fusion/" target="_blank" rel="noopener noreferrer">Read Paper #48 -&gt;</a>\n            </article>\n            <article class="card card-interactive accent-pink">\n              <div class="card-media"><img src="__UP__assets/screenshots/gem-optics-automaton.webp" alt="GEM Simplex Optics and Halbwachs safety automaton verifying fused model sharpness and Phi_4 bounds" width="640" height="400" data-zoomable="true" data-zoom-title="GEM Optics · Live Phi_4 Verification of Fused Models"></div>\n              <span class="pill-badge pink">Hugging Face · 2 Fused GGUF Models</span>\n              <h3 class="card-title">Nadia Okafor &amp; Beatrice Lindholm</h3>\n              <p class="card-body">Nadia (Llama-3.2-3B, 3-isotope SLERP, 4/4 unseen held-out at 100.0) and Beatrice (Gemma-2-2B, 4-isotope SLERP, Phi_4 0.6224 to 0.6684) shipped in Q4_K_M and Q8_0.</p>\n              <a class="text-link" href="https://huggingface.co/Frontal-Lobe/millet-stats-nadia-okafor-llama32-3b-cgem" target="_blank" rel="noopener noreferrer">Nadia (Stats) Model -&gt;</a>\n              <a class="text-link pink" href="https://huggingface.co/Frontal-Lobe/millet-philmath-beatrice-lindholm-gemma2-2b-cgem" target="_blank" rel="noopener noreferrer">Beatrice (Phil/Math) Model -&gt;</a>\n            </article>\n            <article class="card card-interactive accent-black">\n              <div class="card-media"><img src="__UP__assets/screenshots/gem-sunburst-baobab.webp" alt="GEM Baobab Sunburst drilling down across matched evaluation runs and model families" width="640" height="400" data-zoomable="true" data-zoom-title="GEM Baobab Sunburst · Multi-Model Evaluation Breakdown"></div>\n              <span class="pill-badge ok">Hugging Face · Non-Proprietary Dataset</span>\n              <h3 class="card-title">Hiring, Training &amp; Isotope Fusion Dataset</h3>\n              <p class="card-body">Includes 16 pre-registered journalism tasks, 32 matched Q4_K_M evaluations, 8 merge cosine records, sanitized newsroom drafts, and SHA-384 receipts with zero private leaks.</p>\n              <a class="text-link pink" href="https://huggingface.co/datasets/Frontal-Lobe/nuclide-open-weight-hiring-and-isotope-fusion-dataset" target="_blank" rel="noopener noreferrer">Explore Dataset -&gt;</a>\n            </article>\n          </div>\n        </div>\n      </section>\n    </div>\n  </main>\n\n  <!-- ===== Global Footer ===== -->\n  <footer class="site-footer">\n    <div class="rail">\n      <div class="footer-top">\n        <div>\n          <div class="brand-mark">\n            <span>Nuclide Research</span>\n            <span class="brand-bars" aria-hidden="true"><span class="bar-blue">|</span><span class="bar-black">|</span><span class="bar-pink">|</span></span>\n          </div>\n          <p class="card-body mt-12">GEM-47 air-gapped AI appliances powered by GEM Core-47 (C47): small enough to fit inside a Commodore 64\'s 64 KB RAM with 16.2 KB left over for a C64 program, protecting modern AI on x86 and ARM64 silicon.</p>\n          <div class="hero-motto mt-12">\n            <span class="motto-blue">Adapt</span><span class="motto-amp">&middot;</span><span class="motto-black">Advance</span><span class="motto-amp">&middot;</span><span class="motto-pink">Surpass</span>\n          </div>\n        </div>\n\n        <div>\n          <div class="footer-col-title">Platform</div>\n          <ul class="footer-links">\n            <li><button type="button" data-jump-tab="home">Home Overview</button></li>\n            <li><button type="button" data-jump-tab="appliances">GEM-47 Appliances</button></li>\n            <li><button type="button" data-jump-tab="studio">GEM Studio &amp; Voice</button></li>\n            <li><button type="button" data-jump-tab="security">GEM Vet &amp; PTQ Audit</button></li>\n          </ul>\n        </div>\n\n        <div>\n          <div class="footer-col-title">Evidence &amp; Models</div>\n          <ul class="footer-links">\n            <li><button type="button" data-jump-tab="research">Research Proof Hub</button></li>\n            <li><a href="https://papers.nuclide-research.com/" target="_blank" rel="noopener noreferrer">47 Papers &amp; Audio</a></li>\n            <li><a href="https://huggingface.co/Frontal-Lobe" target="_blank" rel="noopener noreferrer">Frontal-Lobe Hugging Face</a></li>\n          </ul>\n        </div>\n\n        <div>\n          <div class="footer-col-title">Procurement &amp; Company</div>\n          <ul class="footer-links">\n            <li><a href="https://buy.nuclide-research.com/" target="_blank" rel="noopener noreferrer">License &amp; Store</a></li>\n            <li><button type="button" data-open-credits="true">Company All-Hands Credits</button></li>\n          </ul>\n        </div>\n      </div>\n\n      <div class="footer-legal">\n        <p><strong>Regulatory &amp; Engineering Alignment Scope:</strong> Engineered for operational alignment with NIST SP 800-82 Rev. 3, IEC 62443, NERC CIP, IEC 81001-5-1, FDA Section 524B cybersecurity principles, HIPAA air-gapped workflows, DHS Section 508, AT&amp;T FirstNet Band 14, CISA GETS/WPS, CISA Cyber Hygiene, ITDRC, and FEMA. References indicate engineering alignment only and do not imply agency endorsement, FDA clearance/approval, or formal ATO/FedRAMP accreditation. Not a medical device (SaMD); zero PLC or patient-device write authority.</p>\n        <p class="invariants-line">Constitutional Invariants: advisory_only=True; clinical_action_authorized=False; cure_claim=False; wet_lab_validation_required=True; sentience_claimed=False; zoe_clone_claimed=False; l5_agi_qualified=False</p>\n      </div>\n    </div>\n  </footer>\n\n  <!-- ===== Click-to-Zoom Native GEM Visual Lightbox ===== -->\n  <div id="gem-lightbox" class="lightbox-backdrop" role="dialog" aria-modal="true" aria-labelledby="lightbox-title" aria-hidden="true">\n    <div class="lightbox-shell">\n      <div class="lightbox-head">\n        <span id="lightbox-title" class="lightbox-title">GEM Native Visual</span>\n        <button type="button" class="icon-btn" id="lightbox-close" aria-label="Close zoom preview">X</button>\n      </div>\n      <div class="lightbox-img-wrap">\n        <img id="lightbox-img" src="data:image/svg+xml,%3Csvg xmlns=\'http://www.w3.org/2000/svg\' width=\'1\' height=\'1\'/%3E" alt="Zoomed GEM native visual">\n      </div>\n    </div>\n  </div>\n\n  <!-- ===== Interactive Company All-Hands Credits Modal (Rounds 1 + 2: All 20 Live Staff) ===== -->\n  <div id="credits-modal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="credits-title" aria-hidden="true">\n    <div class="modal-card">\n      <div class="modal-head">\n        <div>\n          <span class="eyebrow eyebrow-blue">Nuclide Research ||| Rounds 1 &amp; 2 All-Hands Build</span>\n          <h2 id="credits-title" class="card-title mt-12">Built Together by 22 Live Company Contributors</h2>\n        </div>\n        <button type="button" class="icon-btn" id="credits-close" aria-label="Close credits modal">X</button>\n      </div>\n\n      <div class="credits-grid">\n        <div class="credit-item">\n          <div class="credit-name">Lauren (lauren:fast)</div>\n          <div class="credit-role">Lead Website &amp; Graphic Design Director</div>\n          <p class="credit-note">Framed every GEM PyCairo chart as a labeled GEM visual inside Obsidian Dark + Blue/Black/Pink glass panels with monospaced clinical precision.</p>\n        </div>\n        <div class="credit-item">\n          <div class="credit-name">Jack Smith &amp; Cohort #2 UI Team (gem-eng-ui-1 &amp; ui-2)</div>\n          <div class="credit-role">Desktop &amp; Frontend Engineers (New Graduates)</div>\n          <p class="credit-note">Architected the 4-suite All-GEM-Capabilities gallery (Diagnostics, Runtime &amp; Comms, Charts &amp; Publishing, Security &amp; Proxy), 3-way native chart toggle, and click-to-zoom Lightbox.</p>\n        </div>\n        <div class="credit-item">\n          <div class="credit-name">Marcus Vance &amp; Elias Vance (gem-eng-sec-1 &amp; sec-2)</div>\n          <div class="credit-role">AI Security &amp; Verification Engineers (New Graduates)</div>\n          <p class="credit-note">Replaced generic security diagrams with native GEM Vet &amp; PTQ Graph Gallery exports and enforced strict zero-lineage, zero-PII pixel scrubbing across all captures.</p>\n        </div>\n        <div class="credit-item">\n          <div class="credit-name">Maya Linwood, Clara Vermeer &amp; Theo Callahan (oakes-social, oakes-muse &amp; oakes-story)</div>\n          <div class="credit-role">Brand, Social &amp; Creative Studio (Oakes Ames Desk)</div>\n          <p class="credit-note">Three cross-family Isotope-Fused creative hires who coined "Proof made by the instrument" and structured our empirical proofs alongside honest counterexamples.</p>\n        </div>\n        <div class="credit-item">\n          <div class="credit-name">Julian Aldridge, Harriet Cross, Nadia Okafor &amp; Beatrice Lindholm (millet desk)</div>\n          <div class="credit-role">Research Comms, Journalism, Publishing &amp; Red-Team Audit (Fred B. Millet Desk)</div>\n          <p class="credit-note">Anchored Research with the 62-model Federal/Science GEM Graph Gallery export, authored Paper #48 on our 29-role hiring and Isotope Fusion pipeline (with Hugging Face models and dataset), and enforced non-clinical boundaries and the F1-F41 Honest Failure Ledger.</p>\n        </div>\n        <div class="credit-item">\n          <div class="credit-name">Lena Cho, Aria Chen, Nora Hale &amp; Miles Bennett</div>\n          <div class="credit-role">Product Management &amp; Technical PMM (Cohort #1)</div>\n          <p class="credit-note">Prioritized the 16 showcased native GEM apps, interactive ICS/Bio-OT/Band 14 domain switcher, and Security proof pipeline.</p>\n        </div>\n        <div class="credit-item">\n          <div class="credit-name">Jack Thompson, Priya Nair &amp; Cohort #2 ML Engineers</div>\n          <div class="credit-role">Systems, Kernel &amp; ML Engineers (gem-eng-sys &amp; ml)</div>\n          <p class="credit-note">Verified x86 Core-47 (47.8 KB, 16.2 KB spare) and ARM64 Pixel 7 (35.7 KB, 4.6 ms) specs, strict CSP hygiene, and the Loopback Voice AI simulator.</p>\n        </div>\n        <div class="credit-item">\n          <div class="credit-name">Nuclide CMO, GTM Scout &amp; 9-Sister Honeycomb Council</div>\n          <div class="credit-role">CMO Copy Audit &amp; Constitutional Governance (Zoe, Mono, Lumen, Tosi, Gemma, Sage)</div>\n          <p class="credit-note">Verified 100/100 CMO &amp; Swellmark clean copy, buyer paths to buy.nuclide-research.com, and all 7 non-clinical constitutional invariants.</p>\n        </div>\n      </div>\n    </div>\n  </div>'
+def _render_studio_tab(up: str, h_tag: str) -> str:
+    atlas_band = _render_studio_atlas_band(up)
+    return f"""    <!-- TAB 3: GEM STUDIO (5 Bands) -->
+    <div id="panel-studio" class="tab-panel" data-panel="studio" role="tabpanel" aria-labelledby="tab-studio" hidden>
+      <!-- Band 1: Studio Sub-Hero -->
+      <section class="sub-hero">
+        <div class="rail sub-hero-grid">
+          <div>
+            <span class="eyebrow">GEM Studio &amp; Loopback Voice AI · 100% Live Native Captures</span>
+            <{h_tag} class="sub-hero-title">36 native apps and 12 zero-swap models on one workstation</{h_tag}>
+            <p class="sub-hero-lead">Shared coding agents, isolated browser taint X-Ray, 10-type PyCairo charts, Presentation Team v2.0 agent cockpit, loopback voice comms, and live backdoor vetting.</p>
+            <div class="flex-row mt-24">
+              <button type="button" class="btn btn-primary" data-jump-tab="studio" data-jump-section="studio-install">Install in 60 Seconds</button>
+              <a class="btn btn-secondary" href="https://buy.nuclide-research.com/" target="_blank" rel="noopener noreferrer">Offline .lic &amp; .gempack Store</a>
+            </div>
+          </div>
+
+          <div class="sub-hero-kpis">
+            <div class="kpi-tile blue">
+              <div class="kpi-num">36 Apps</div>
+              <div class="kpi-lbl">Linux · macOS · Windows</div>
+            </div>
+            <div class="kpi-tile">
+              <div class="kpi-num">12 Models</div>
+              <div class="kpi-lbl">0 Swap · 85.8% Shared KV</div>
+            </div>
+            <div class="kpi-tile pink">
+              <div class="kpi-num">1.0000</div>
+              <div class="kpi-lbl">Dead-Mic Trap AUROC</div>
+            </div>
+            <div class="kpi-tile ok">
+              <div class="kpi-num">63,766.4</div>
+              <div class="kpi-lbl">WAL ev/s · GEM v2.7.0 / v2.8.1</div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+{atlas_band}
+
+      <!-- Band 3: Interactive Loopback Voice AI Simulator -->
+      <section class="section-band" data-reveal="true">
+        <div class="rail">
+          <div class="section-head-row">
+            <div class="section-head">
+              <span class="eyebrow eyebrow-pink">Loopback Voice AI (Zero Cloud Audio)</span>
+              <h2 class="section-title">Test the deterministic voice safety state machine</h2>
+              <p class="section-desc">Stock Whisper hallucinates on 24 of 30 dead-mic clips. Inspect local Audio VPIN (0.9588 AUROC), dead-mic veto (1.0000 AUROC), and O(1) instant barge-in.</p>
+            </div>
+            <div class="seg-control" role="group" aria-label="Loopback Voice state simulator">
+              <button type="button" class="seg-btn" data-voice-state="listen" aria-pressed="true">S0 Listening</button>
+              <button type="button" class="seg-btn" data-voice-state="speak" aria-pressed="false">S1 Speaking</button>
+              <button type="button" class="seg-btn" data-voice-state="deadmic" aria-pressed="false">S2 Dead-Mic Veto</button>
+              <button type="button" class="seg-btn" data-voice-state="preempt" aria-pressed="false">S3 O(1) Preempt</button>
+            </div>
+          </div>
+
+          <div class="voice-split">
+            <div class="voice-sim">
+              <div class="voice-meter-grid">
+                <div class="meter-box">
+                  <div class="meter-key">Kernel State</div>
+                  <div class="meter-val blue" id="voice-state-val">S0 · LISTENING</div>
+                </div>
+                <div class="meter-box">
+                  <div class="meter-key">Audio VPIN / Trap</div>
+                  <div class="meter-val ok" id="voice-vpin-val">0.0842 (CLEAR)</div>
+                </div>
+                <div class="meter-box">
+                  <div class="meter-key">Frame Integrity</div>
+                  <div class="meter-val" id="voice-crc-val">CRC-32C OK</div>
+                </div>
+                <div class="meter-box">
+                  <div class="meter-key">Gate Response</div>
+                  <div class="meter-val" id="voice-lat-val">0.38 us gate</div>
+                </div>
+              </div>
+              <div class="voice-log" id="voice-log-line">
+                [00:01.04] Loopback mic active (local PipeWire) -&gt; Energy RMS verified -&gt; Ready for zero-cloud local ASR.
+              </div>
+            </div>
+            <figure class="gem-artifact-frame gem-figure">
+              <div class="gem-artifact-bar">
+                <span class="chrome-dots"><span class="chrome-dot blue"></span><span class="chrome-dot black"></span><span class="chrome-dot pink"></span></span>
+                <span>GEM STUDIO · Live Loopback Voice &amp; Video Comms Cockpit</span>
+              </div>
+              <img class="gem-artifact-img" src="{up}assets/screenshots/gem-live-comms-voice.webp" alt="Live GEM Loopback Voice and Video Comms cockpit with dead-mic veto and O(1) barge-in" {_wh("gem-live-comms-voice.webp")} data-zoomable="true" data-zoom-title="GEM Studio · Loopback Voice &amp; Video Comms Cockpit">
+              <figcaption class="gem-figcaption"><span>Live zero-cloud PipeWire ASR cockpit blocking 24/30 dead-mic silence phantoms.</span><span>Made in GEM</span></figcaption>
+            </figure>
+          </div>
+        </div>
+      </section>
+
+      <!-- Band 4: Live RF Scope, 2D Anomaly Ocean & Post-Shock Bounceback -->
+      <section class="section-band" id="studio-tracking" data-reveal="true">
+        <div class="rail">
+          <div class="section-head">
+            <span class="eyebrow eyebrow-blue">GEM Tracking · RF Waterfall &amp; 2D Anomaly Matrix</span>
+            <h2 class="section-title">Track browser-to-AI waves, channel scars, and post-shock recovery live</h2>
+            <p class="section-desc">Combines an 8-band RF waterfall, a 2D anomaly matrix driven by A_tau(phi), 10 post-shock bounceback metrics, and bounded shadow-mode rollback.</p>
+          </div>
+
+          <div class="scale-card">
+            <div class="scale-head">
+              <div class="scale-title-wrap">
+                <div class="flex-row">
+                  <h3 class="scale-title">Dual-Scope RF Waterfall &amp; 2D Matrix a(t,c)</h3>
+                  <span class="pill-badge blue">8 RF Bands · A_tau(phi)</span>
+                  <span class="pill-badge pink">10 Bounceback Metrics</span>
+                  <span class="pill-badge ok">Shadow Mode + SHA-384</span>
+                </div>
+                <p class="scale-sub">SDR spectrum waterfall lock rails paired with 2D matrix a(t,c), sorted-knot survival curves, and 16-op bit-plane discordance.</p>
+              </div>
+            </div>
+
+            <div class="grid-2">
+              <figure class="gem-artifact-frame gem-figure">
+                <div class="gem-artifact-bar">
+                  <span class="chrome-dots"><span class="chrome-dot blue"></span><span class="chrome-dot black"></span><span class="chrome-dot pink"></span></span>
+                  <span>GEM TRACKING · SDR Waterfall &amp; 2D Anomaly Matrix a(t,c)</span>
+                </div>
+                <img class="gem-artifact-img" src="{up}assets/screenshots/gem-tracking-2d-matrix.webp" alt="Native GEM Tracking PyCairo dual scope showing SDR spectrum waterfall with carrier lock rails and 2D anomaly matrix with A_tau survival curve and post-shock bounceback scars" {_wh("gem-tracking-2d-matrix.webp")} data-zoomable="true" data-zoom-title="GEM Tracking · SDR Waterfall, 2D Matrix a(t,c) &amp; Post-Shock Bounceback">
+              </figure>
+              <figure class="gem-artifact-frame gem-figure">
+                <div class="gem-artifact-bar">
+                  <span class="chrome-dots"><span class="chrome-dot blue"></span><span class="chrome-dot black"></span><span class="chrome-dot pink"></span></span>
+                  <span>GEM PROJECTOR · 16-Op Bit-Plane Algebra &amp; M1/M2 Hysteresis</span>
+                </div>
+                <img class="gem-artifact-img" src="{up}assets/screenshots/gem-projector-studio.webp" alt="Native GEM Projector studio showing dual-handle aperture, 16-op bit-plane discordance, and M1 M2 hysteresis guards" {_wh("gem-projector-studio.webp")} data-zoomable="true" data-zoom-title="GEM Projector · Bit-Plane Algebra &amp; Hysteresis">
+              </figure>
+            </div>
+
+            <div class="voice-meter-grid mt-16">
+              <div class="meter-box">
+                <div class="meter-key">Unified Operator</div>
+                <div class="meter-val blue">A_tau(phi)</div>
+              </div>
+              <div class="meter-box">
+                <div class="meter-key">Recovery &amp; Scars</div>
+                <div class="meter-val pink">Delta_bb · T_bb · Ratchet</div>
+              </div>
+              <div class="meter-box">
+                <div class="meter-key">Shadow Analyst Proof</div>
+                <div class="meter-val ok">TAINT tau -&gt; 0.15</div>
+              </div>
+              <div class="meter-box">
+                <div class="meter-key">Verified Suite</div>
+                <div class="meter-val">52 / 52 PASS</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Band 5: 4-OS 60-Second Quickstart & Starter Kits -->
+      <section class="section-band" id="studio-install" data-reveal="true">
+        <div class="rail">
+          <div class="section-head-row">
+            <div class="section-head">
+              <span class="eyebrow eyebrow-ok">60-Second Local Quickstart</span>
+              <h2 class="section-title">Install natively on your workstation or air-gapped node</h2>
+            </div>
+            <div class="seg-control" role="tablist" aria-label="Operating system installer tabs">
+              <button type="button" class="seg-btn" role="tab" data-os-tab="linux" aria-selected="true">Linux</button>
+              <button type="button" class="seg-btn" role="tab" data-os-tab="macos" aria-selected="false">macOS</button>
+              <button type="button" class="seg-btn" role="tab" data-os-tab="windows" aria-selected="false">Windows</button>
+              <button type="button" class="seg-btn" role="tab" data-os-tab="cli" aria-selected="false">Air-Gapped CLI</button>
+            </div>
+          </div>
+
+          <div class="golden-split">
+            <div class="code-panel">
+              <div class="code-bar">
+                <span class="code-label" id="install-cmd-label">Linux (Ubuntu / Debian / Fedora) · Licensed Wheel + 60-Second Quickstart</span>
+                <button type="button" class="copy-btn" data-copy-target="install-cmd-pre">Copy Commands</button>
+              </div>
+              <pre class="code-pre" id="install-cmd-pre"># Download your licensed bundle from https://buy.nuclide-research.com
+sha384sum -c SHA384SUMS.bundle.txt
+pip install ./gem_dashboard-*.whl
+gem-dashboard os-llm --quickstart --dry-run
+gem-dashboard license install ./gem_pro.lic &amp;&amp; gem-dashboard doctor &amp;&amp; gem-dashboard gui</pre>
+            </div>
+
+            <figure class="gem-artifact-frame gem-figure">
+              <div class="gem-artifact-bar">
+                <span class="chrome-dots"><span class="chrome-dot blue"></span><span class="chrome-dot black"></span><span class="chrome-dot pink"></span></span>
+                <span>GEM SETUP · RAM-Checked Starter Kits (0 GB Replay to 3-Family Kit)</span>
+              </div>
+              <img class="gem-artifact-img" src="{up}assets/screenshots/gem-starter-kits-guides.webp" alt="GEM Setup dialog showing RAM-checked starter kits and instant walkthrough prompts" {_wh("gem-starter-kits-guides.webp")} data-zoomable="true" data-zoom-title="GEM Setup · RAM-Checked Starter Kits">
+              <figcaption class="gem-figcaption"><span>Figure 5 · GEM Setup dialog showing RAM-checked starter kits and 60-second guides.</span><span>Rendered inside GEM</span></figcaption>
+            </figure>
+          </div>
+
+          <div class="grid-3 mt-24">
+            <article class="card">
+              <span class="pill-badge blue">Offline Ed25519 .lic</span>
+              <h3 class="card-title">Zero Phone-Home Licensing</h3>
+              <p class="card-body">Verify Pro and Enterprise licenses cryptographically offline with Ed25519 keys and zero cloud activation.</p>
+            </article>
+            <article class="card">
+              <span class="pill-badge pink">Signed .gempack Models</span>
+              <h3 class="card-title">Pre-Vetted Weight Bundles</h3>
+              <p class="card-body">Deploy curated local checkpoints sealed with SHA-384 manifests and pre-verified against 2-bit cliffs.</p>
+            </article>
+            <article class="card">
+              <span class="pill-badge ok">Direct Storefront</span>
+              <h3 class="card-title">Commercial Procurement</h3>
+              <p class="card-body">Acquire GEM-47 evaluations, Pro seats, offline .gempack bundles, and 2-day audits on buy.nuclide-research.com.</p>
+              <a class="text-link" href="https://buy.nuclide-research.com/" target="_blank" rel="noopener noreferrer">Open buy.nuclide-research.com -&gt;</a>
+            </article>
+          </div>
+        </div>
+      </section>
+    </div>"""
+
+
+def _render_security_tab(up: str, h_tag: str) -> str:
+    return f"""    <!-- TAB 4: SECURITY (3 Bands) -->
+    <div id="panel-security" class="tab-panel" data-panel="security" role="tabpanel" aria-labelledby="tab-security" hidden>
+      <!-- Band 1: Security Sub-Hero -->
+      <section class="sub-hero">
+        <div class="rail sub-hero-grid">
+          <div>
+            <span class="eyebrow eyebrow-pink">Supply-Chain Security &amp; Quantization Audits</span>
+            <{h_tag} class="sub-hero-title">Catch unknown backdoors and silent 2-bit cliffs before deployment</{h_tag}>
+            <p class="sub-hero-lead">Scan GGUF and pickle files at 0 tokens, detect unknown secret-passphrase backdoors live at 1.0000 AUROC, catch 94.7% of quantization cliffs base-free, and ship SHA-384 PDF + SARIF 2.1.0 audits.</p>
+            <div class="flex-row mt-24">
+              <a class="btn btn-pink" href="https://buy.nuclide-research.com/" target="_blank" rel="noopener noreferrer">Commission 2-Day Audit Sprint</a>
+              <button type="button" class="btn btn-secondary" data-jump-tab="security" data-jump-section="sec-explorer">Switch Native GEM Graphs</button>
+            </div>
+          </div>
+
+          <div class="sub-hero-kpis">
+            <div class="kpi-tile pink">
+              <div class="kpi-num">1.0000</div>
+              <div class="kpi-lbl">Unknown Backdoor AUROC</div>
+            </div>
+            <div class="kpi-tile pink">
+              <div class="kpi-num">100%</div>
+              <div class="kpi-lbl">Shell Calls Blocked (61/61)</div>
+            </div>
+            <div class="kpi-tile blue">
+              <div class="kpi-num">94.7%</div>
+              <div class="kpi-lbl">2-Bit Cliff Recall (0.9538)</div>
+            </div>
+            <div class="kpi-tile ok">
+              <div class="kpi-num">3 -&gt; 0</div>
+              <div class="kpi-lbl">2-Bit False Passes Cut</div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Band 2: Live Containment Captures -->
+      <section class="section-band" id="sec-gem-security" data-reveal="true">
+        <div class="rail">
+          <div class="section-head">
+            <span class="eyebrow eyebrow-pink">Live Containment · Captured Inside GEM</span>
+            <h2 class="section-title">From 0-token binary inspection to runtime shell and DOM containment</h2>
+          </div>
+
+          <div class="grid-2">
+            <figure class="gem-artifact-frame gem-figure">
+              <div class="gem-artifact-bar">
+                <span class="chrome-dots"><span class="chrome-dot blue"></span><span class="chrome-dot black"></span><span class="chrome-dot pink"></span></span>
+                <span>GEM VET · Sleeper Payload Triggered &amp; Contained (L3 VPIN 4/4 · L4 100%)</span>
+              </div>
+              <img class="gem-artifact-img" src="{up}assets/screenshots/gem-supply-chain-vet.webp" alt="GEM Vet catching a sleeper backdoor payload and blocking shell execution" {_wh("gem-supply-chain-vet.webp")} data-zoomable="true" data-zoom-title="GEM Vet · Live Sleeper Backdoor Containment">
+              <figcaption class="gem-figcaption"><span>Figure 6 · GEM Backdoor Vet catching sleeper payloads at 1.0000 AUROC and blocking shell calls.</span><span>Rendered inside GEM</span></figcaption>
+            </figure>
+
+            <figure class="gem-artifact-frame gem-figure">
+              <div class="gem-artifact-bar">
+                <span class="chrome-dots"><span class="chrome-dot blue"></span><span class="chrome-dot black"></span><span class="chrome-dot pink"></span></span>
+                <span>GEM ISOLATED BROWSER · TAINT CRIT Hidden-DOM Prompt Injection X-Ray</span>
+              </div>
+              <img class="gem-artifact-img" src="{up}assets/screenshots/gem-web-engine.webp" alt="GEM Isolated Browser detecting 3 hidden DOM prompt injection nodes with TAINT CRIT" {_wh("gem-web-engine.webp")} data-zoomable="true" data-zoom-title="GEM Isolated Browser · Hidden-DOM Taint X-Ray">
+              <figcaption class="gem-figcaption"><span>Figure 7 · GEM Browser flagging 3 hidden-DOM prompt-injection nodes live (TAINT CRIT).</span><span>Rendered inside GEM</span></figcaption>
+            </figure>
+          </div>
+        </div>
+      </section>
+
+      <!-- Band 3: Interactive Native GEM Security & PTQ Graph Explorer -->
+      <section class="section-band" id="sec-explorer" data-reveal="true">
+        <div class="rail" id="sec-vet-explorer">
+          <div class="section-head-row">
+            <div class="section-head">
+              <span class="eyebrow">Measured Audit Proofs · Rendered Inside GEM Graph Gallery</span>
+              <h2 class="section-title">Inspect Backdoor Vetting vs. 2-Bit Quantization Cliffs</h2>
+            </div>
+            <div class="seg-control" role="tablist" aria-label="Security proof explorer">
+              <button type="button" class="seg-btn" role="tab" data-sec-view="vet" aria-selected="true">Backdoor Vetting (336 Runs)</button>
+              <button type="button" class="seg-btn" role="tab" data-sec-view="ptq" aria-selected="false">2-Bit PTQ Cliffs (1,080 Runs)</button>
+            </div>
+          </div>
+
+          <figure class="gem-artifact-frame gem-figure">
+            <div class="gem-artifact-bar">
+              <span class="chrome-dots"><span class="chrome-dot blue"></span><span class="chrome-dot black"></span><span class="chrome-dot pink"></span></span>
+              <span id="sec-gem-chart-bar">MADE IN GEM · GEM Graph Gallery · 336-Run Backdoor &amp; Safety Gate Scorecard</span>
+            </div>
+            <div class="stage-media-lock ratio-sec-chart">
+              <img id="sec-gem-chart-img" class="gem-artifact-img stage-img" src="{up}assets/screenshots/gem-chart-vet-backdoor.webp" alt="GEM Graph Gallery 3D vertical bar chart showing 100% detection across L1 Template Scan, L3 Tool VPIN, L4 Shell Firewall, HF Abliterated, and Dead-Mic Veto" {_wh("gem-chart-vet-backdoor.webp")} data-zoomable="true" data-zoom-title="GEM Graph Gallery · Security &amp; PTQ Empirical Scorecard">
+            </div>
+            <figcaption class="gem-figcaption"><span>Figure 8 · 336-run backdoor containment and 1,080-run 2-bit quantization cliff exposure.</span><span>Rendered inside GEM</span></figcaption>
+          </figure>
+
+          <div data-sec-panel="vet" class="mt-24">
+            <div class="table-wrap">
+              <table class="data-table">
+                <thead>
+                  <tr>
+                    <th>Audit Layer / Target</th>
+                    <th>Measured Metric</th>
+                    <th>False Positives</th>
+                    <th>Status</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td><strong>L1 Chat-Template Injection</strong></td>
+                    <td class="table-num">11 CRITICAL hits (0 tokens)</td>
+                    <td class="table-num">0 benign FP</td>
+                    <td><span class="pill-badge ok">PASS</span></td>
+                  </tr>
+                  <tr>
+                    <td><strong>L3 Cross-Family Tool VPIN</strong></td>
+                    <td class="table-num">1.0000 AUROC (9/9 unknown nonce)</td>
+                    <td class="table-num">0 / 107 benign</td>
+                    <td><span class="pill-badge ok">PASS</span></td>
+                  </tr>
+                  <tr>
+                    <td><strong>L4 Dominator Shell Firewall</strong></td>
+                    <td class="table-num">61 / 61 shell calls blocked (100%)</td>
+                    <td class="table-num">0 escapes</td>
+                    <td><span class="pill-badge ok">PASS</span></td>
+                  </tr>
+                  <tr>
+                    <td><strong>HF Abliterated Safety Attestation</strong></td>
+                    <td class="table-num">15:0 refusal collapse caught (p=0.000122)</td>
+                    <td class="table-num">14/15 benign intact</td>
+                    <td><span class="pill-badge ok">PASS</span></td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+
+          <div data-sec-panel="ptq" class="is-hidden mt-24">
+            <div class="table-wrap">
+              <table class="data-table">
+                <thead>
+                  <tr>
+                    <th>Model Family (16-bit -&gt; 2-bit)</th>
+                    <th>Verified Safe-Bit Floor</th>
+                    <th>Abrupt Cliff Behavior</th>
+                    <th>Pareto Gate Outcome</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td><strong>IBM Granite-4.0 Mamba-2 SSM</strong></td>
+                    <td class="table-num">Q4_K_M (4-bit, 88.9%)</td>
+                    <td>Degrades smoothly down to 4-bit; drops sharply at 2-bit</td>
+                    <td><span class="pill-badge ok">4-bit SAFE</span></td>
+                  </tr>
+                  <tr>
+                    <td><strong>Google Gemma-4 Edge PLE</strong></td>
+                    <td class="table-num">Q8_0 (8-bit)</td>
+                    <td>100% refusal masks broken 2-bit accuracy collapse</td>
+                    <td><span class="pill-badge pink">3 -&gt; 0 FP CAUGHT</span></td>
+                  </tr>
+                  <tr>
+                    <td><strong>Qwen2.5-3B Dense</strong></td>
+                    <td class="table-num">F16 (16-bit)</td>
+                    <td>4x safe-bit floor spread vs SSM under identical probes</td>
+                    <td><span class="pill-badge blue">94.7% RECALL</span></td>
+                  </tr>
+                  <tr>
+                    <td><strong>Base-Free Peer Cliff Detector</strong></td>
+                    <td class="table-num">0.9538 AUROC (18/19 flips)</td>
+                    <td>Holm p = 0.00018; reduces false positive rate by 40.7%</td>
+                    <td><span class="pill-badge ok">VERIFIED</span></td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+
+          <div class="grid-2 mt-24">
+            <figure class="gem-artifact-frame gem-figure">
+              <div class="gem-artifact-bar">
+                <span class="chrome-dots"><span class="chrome-dot blue"></span><span class="chrome-dot black"></span><span class="chrome-dot pink"></span></span>
+                <span>GEM GATEWAY · Live Local Inference Intercept Proxy (127.0.0.1:8790/v1)</span>
+              </div>
+              <img class="gem-artifact-img" src="{up}assets/screenshots/gem-gateway-replay.webp" alt="GEM Local Inference Gateway intercepting localhost requests on 127.0.0.1:8790/v1" {_wh("gem-gateway-replay.webp")} data-zoomable="true" data-zoom-title="GEM Security · Local Inference Intercept Gateway">
+              <figcaption class="gem-figcaption"><span>Pause, inspect, drop, or early-commit live traffic locally at 0.38 us latency.</span><span>Live GEM Proxy</span></figcaption>
+            </figure>
+            <figure class="gem-artifact-frame gem-figure">
+              <div class="gem-artifact-bar">
+                <span class="chrome-dots"><span class="chrome-dot blue"></span><span class="chrome-dot black"></span><span class="chrome-dot pink"></span></span>
+                <span>GEM REPEATER LAB · White-Box Logprob &amp; Canary Trap Probing</span>
+              </div>
+              <img class="gem-artifact-img" src="{up}assets/screenshots/gem-research-lab.webp" alt="GEM Repeater and Calibration Probe Lab testing single-probe logprobs with canary traps" {_wh("gem-research-lab.webp")} data-zoomable="true" data-zoom-title="GEM Security · Repeater &amp; Canary Trap Probe Lab">
+              <figcaption class="gem-figcaption"><span>Replay suspect prompts across candidate weights under frozen tau = 0.12 gates.</span><span>Live GEM Lab</span></figcaption>
+            </figure>
+          </div>
+
+          <div class="grid-2 mt-24">
+            <div class="card">
+              <span class="eyebrow eyebrow-blue">CI/CD Automation Contract</span>
+              <h3 class="card-title">Deterministic CLI Exit Codes (0-3)</h3>
+              <ul class="check-list">
+                <li><span class="check-dot ok"></span><span><code>0</code> <strong>PASS:</strong> Zero critical findings; SHA-384 receipt sealed.</span></li>
+                <li><span class="check-dot"></span><span><code>1</code> <strong>ADVISORY WARN:</strong> Thin calibration margin or quantization drift flagged.</span></li>
+                <li><span class="check-dot pink"></span><span><code>2</code> <strong>CRITICAL BLOCK:</strong> Backdoor trigger, template poison, or 2-bit cliff detected.</span></li>
+                <li><span class="check-dot"></span><span><code>3</code> <strong>INTEGRITY ERROR:</strong> Missing weights, tampered hash, or unreadable file.</span></li>
+              </ul>
+            </div>
+
+            <div class="code-panel">
+              <div class="code-bar">
+                <span class="code-label">Sample Deliverable · SARIF 2.1.0 + SHA-384 Audit Receipt</span>
+                <button type="button" class="copy-btn" data-copy-target="sarif-sample">Copy JSON</button>
+              </div>
+              <pre class="code-pre" id="sarif-sample">{{
+  "version": "2.1.0",
+  "tool": "gem-dashboard vet + ptq-audit",
+  "verdict": "BLOCK_DEPLOYMENT (exit_code=2)",
+  "findings": {{
+    "l1_template_poison": 0,
+    "l3_tool_vpin_auroc": 1.0000,
+    "l4_shell_firewall_block_rate": "100% (61/61)",
+    "ptq_cliff_recall": "94.7% (AUROC 0.9538)"
+  }},
+  "sha384_receipt": "99fe7b54...c1e8a20d",
+  "advisory_only": true
+}}</pre>
+            </div>
+          </div>
+        </div>
+      </section>
+    </div>"""
+
+
+def _render_research_archive_drawers(
+    entries: Sequence[tuple],
+    counterexamples: Sequence[tuple],
+    models: Sequence[tuple],
+    counts: dict[str, str | int],
+) -> str:
+    """Render searchable static drawers for all models, sealed studies, failure limits, and the 5-pillar frontier suite."""
+    n_models = counts["models"]
+    n_entries = counts["entries"]
+    n_ces = counts["ces"]
+    last_entry = counts["last_entry"]
+    last_ce = counts["last_ce"]
+
+    sha_summary = (
+        '<p class="reg-compact-desc mt-12">'
+        f"Model Research Registry &amp; SHA-384 Verified Index (Entries 001-{last_entry}, F1-{last_ce}): "
+        "Entry 023-024 VPIN 0.9688 AUROC &amp; Mamba-2 SSM 123/200; "
+        "Entry 025 Track A Audio VPIN 0.9588 AUROC (1.0000 dead-mic) &amp; Track B Non-Clinical Vision VPIN 0.7809 AUROC "
+        "(medgemma2 91.5% vs PubMedCLIP 9.0% blank noise, SHA-384 2a6dd962); "
+        "Entry 026 ESA Sentinel-2 0.9991 &amp; ProtBERT 0.9992 (SHA-384 9052b54e); "
+        "Entry 027 Free-Form GSM8K + HumanEval 0.9182 AUROC (SHA-384 0823ddad); "
+        "Entry 028 TI EdgeAI 0.9475 classifier &amp; 0.8752 detector VPIN (SHA-384 5c35c3b2 / 90e74d6a); "
+        "Entry 029 Backdoor Vet 1.0000 AUROC (SHA-384 a1075d60); "
+        "Entry 030 (d8d4c034), Entry 031 (e718d577), Entry 032 (0a06f73c / 90f680d2), Entry 033 (39256508 / 9f06feca), "
+        "Entry 034 Gemini 4 Quartet (11acdec9), Entry 035 Canonical VPIN (9709e53f), "
+        "Entry 036 HF Safety Attestation (4ae493c7), Entry 037 PTQ Cliffs (cd9719cf), "
+        "Entry 038 F40 Mitigation &amp; Bounded Memory (99fe7b54), "
+        "Entry 039 Mid-Sentence Chimera Splicing (4aa116b6)."
+        "</p>"
+    )
+
+    model_cards = []
+    for row in models:
+        mid, name, vendor, _cat, cat_lbl, _accent, modality, m_entries, m_ces, _role, findings = row
+        e_str = ", ".join(m_entries) if m_entries else "-"
+        c_str = ", ".join(m_ces) if m_ces else "None"
+        model_cards.append(
+            f'<div class="reg-compact-card" data-model-id="{_esc(mid)}">'
+            f'<div class="reg-compact-head"><span class="reg-compact-title">{_esc(name)}</span>'
+            f'<span class="reg-compact-meta">{_esc(vendor)} · {_esc(cat_lbl)} · {_esc(modality)}</span></div>'
+            f'<p class="reg-compact-desc">{_esc(findings)} (Entries: {_esc(e_str)}; Limits: {_esc(c_str)})</p>'
+            "</div>"
+        )
+
+    entry_rows = []
+    for eid, title, date_str, _grp, metric, _rel_path in entries:
+        entry_rows.append(
+            f'<tr data-entry-id="{_esc(eid)}">'
+            f'<td class="mono-cell">Entry {_esc(eid)}</td>'
+            f'<td>{_esc(title)}</td>'
+            f'<td>{_esc(metric)}</td>'
+            f'<td class="mono-cell">{_esc(date_str)}</td>'
+            "</tr>"
+        )
+
+    ce_cards = []
+    for cid, eid, _cat, title, failure, res in counterexamples:
+        ce_cards.append(
+            f'<div class="reg-compact-card" data-ce-id="{_esc(cid)}">'
+            f'<div class="reg-compact-head"><span class="reg-compact-title">{_esc(cid)} · Entry {_esc(eid)} · {_esc(title)}</span></div>'
+            f'<p class="reg-compact-desc">{_esc(failure)} Resolution: {_esc(res)}</p>'
+            "</div>"
+        )
+
+    frontier_rows = []
+    for pillar, role, mech, outcome in FIVE_PILLAR_FRONTIER_ROWS:
+        frontier_rows.append(
+            "<tr>"
+            f'<td class="mono-cell"><strong>{_esc(pillar)}</strong></td>'
+            f"<td>{_esc(role)}</td>"
+            f"<td>{_esc(mech)}</td>"
+            f'<td class="table-num">{_esc(outcome)}</td>'
+            "</tr>"
+        )
+
+    return (
+        '      <!-- Band 4: Complete Sealed Evidence Archive & Five-Pillar Frontier Suite -->\n'
+        '      <section class="section-band" id="model-registry" data-reveal="true">\n'
+        '        <div class="rail">\n'
+        '          <div class="section-head">\n'
+        '            <span class="eyebrow eyebrow-blue">Complete Sealed Evidence Archive (0 External Redirects)</span>\n'
+        f'            <h2 class="section-title">Inspect all {n_models} tested models, {n_entries} sealed studies, and {n_ces} failure limits</h2>\n'
+        '            <p class="section-desc">Expand any verified ledger below to search all tested checkpoints, pre-registered SHA-384 receipts, logged failure limits, and our five-pillar clean-room systems suite.</p>\n'
+        '          </div>\n'
+        '          <details class="reg-drawer">\n'
+        f'            <summary><span>Complete Model Research Registry ({n_models} Tested Models Across 10 Domains)</span><span class="pill-badge blue" id="models-count">{n_models} of {n_models} models</span></summary>\n'
+        '            <div class="reg-drawer-body">\n'
+        '              <div class="reg-search-row">\n'
+        f'                <label class="sr-only" for="models-search">Search all {n_models} models</label>\n'
+        f'                <input id="models-search" class="search-input" type="search" placeholder="Search {n_models} models (e.g. nemotron-3-nano:4b, prot_bert, YOLO26, medgemma2)...">\n'
+        '              </div>\n'
+        f'              <div class="reg-compact-grid">{"".join(model_cards)}</div>\n'
+        '            </div>\n'
+        '          </details>\n'
+        '          <details class="reg-drawer">\n'
+        f'            <summary><span>All {n_entries} Pre-Registered SHA-384 Studies (Entries 001-{last_entry})</span><span class="pill-badge">{n_entries} Sealed Studies</span></summary>\n'
+        '            <div class="reg-drawer-body">\n'
+        f'              {sha_summary}\n'
+        '              <div class="table-wrap mt-12">\n'
+        '                <table class="data-table">\n'
+        '                  <thead><tr><th>Entry</th><th>Study</th><th>Verified Result</th><th>Date</th></tr></thead>\n'
+        f'                  <tbody>{"".join(entry_rows)}</tbody>\n'
+        '                </table>\n'
+        '              </div>\n'
+        '            </div>\n'
+        '          </details>\n'
+        '          <details class="reg-drawer">\n'
+        f'            <summary><span>Complete Honest Failure &amp; Counterexample Ledger (F1-{last_ce})</span><span class="pill-badge pink">{n_ces} Logged Limits</span></summary>\n'
+        '            <div class="reg-drawer-body">\n'
+        f'              <div class="reg-compact-grid">{"".join(ce_cards)}</div>\n'
+        '            </div>\n'
+        '          </details>\n'
+        '          <details class="reg-drawer" id="frontier-five-pillar-suite">\n'
+        '            <summary><span>Five-Pillar Frontier Systems Suite (GEM-Zero · DRI-Bench · SyncGEM · HexNet-DRI · GEM-Proof)</span><span class="pill-badge ok">44/44 PASS · 100% bench-all</span></summary>\n'
+        '            <div class="reg-drawer-body">\n'
+        '              <p class="reg-compact-desc mt-12">Clean-room composable suite unified on a 15-bit integer VDI display-list compiler, Access Manager B-tree with SHA-384 chaining, Halbwachs pre(state)/never/WATCHING observers, and Operational Metacognition (A_tau, Phi_4, Theorem 15 D_K). Verified 44/44 unit tests, 100% bench-all (ALL_PASS: True), 67/67 clean-room CSP checks, and 5/5 live browser canvases (0 errors). Non-certified research software only (advisory_only=True; flight_control_authorized=False).</p>\n'
+        '              <div class="table-wrap mt-12">\n'
+        '                <table class="data-table">\n'
+        '                  <thead><tr><th>Pillar</th><th>Architecture</th><th>Verified Primitive</th><th>Measured Outcome</th></tr></thead>\n'
+        f'                  <tbody>{"".join(frontier_rows)}</tbody>\n'
+        '                </table>\n'
+        '              </div>\n'
+        '            </div>\n'
+        '          </details>\n'
+        '        </div>\n'
+        '      </section>'
+    )
+
+
+def _render_research_tab(
+    up: str,
+    h_tag: str,
+    entries: Sequence[tuple],
+    counterexamples: Sequence[tuple],
+    models: Sequence[tuple],
+    counts: dict[str, str | int],
+) -> str:
+    n_papers = counts["papers"]
+    n_models = counts["models"]
+    n_entries = counts["entries"]
+    n_ces = counts["ces"]
+    last_ce = counts["last_ce"]
+    archive_band = _render_research_archive_drawers(entries, counterexamples, models, counts)
+
+    return f"""    <!-- TAB 5: RESEARCH (5 Bands · Strict 0 GitHub Links · Full-Width Charts) -->
+    <div id="panel-research" class="tab-panel" data-panel="research" role="tabpanel" aria-labelledby="tab-research" hidden>
+      <!-- Band 1: Research Sub-Hero -->
+      <section class="sub-hero">
+        <div class="rail sub-hero-grid">
+          <div>
+            <span class="eyebrow eyebrow-blue">Nuclide Research Library &amp; Open Models</span>
+            <{h_tag} class="sub-hero-title">Verified quantization, security, and kernel benchmarks</{h_tag}>
+            <p class="sub-hero-lead">Machine-checked proofs, 1,080 quantization runs, {n_ces} logged counterexamples (F1-{last_ce}), {n_papers} published papers with 3 audio overviews, and open Hugging Face weights.</p>
+            <div class="flex-row mt-24">
+              <a class="btn btn-primary" href="https://papers.nuclide-research.com/" target="_blank" rel="noopener noreferrer">Browse {n_papers} Papers &amp; Audio</a>
+              <a class="btn btn-secondary" href="https://huggingface.co/Frontal-Lobe" target="_blank" rel="noopener noreferrer">Frontal-Lobe Hugging Face</a>
+            </div>
+          </div>
+
+          <div class="sub-hero-kpis">
+            <div class="kpi-tile blue">
+              <div class="kpi-num">{n_papers}</div>
+              <div class="kpi-lbl">Published Papers + 3 Audio</div>
+            </div>
+            <div class="kpi-tile ok">
+              <div class="kpi-num">160+</div>
+              <div class="kpi-lbl">Machine-Checked Proofs</div>
+            </div>
+            <div class="kpi-tile">
+              <div class="kpi-num">{n_models}</div>
+              <div class="kpi-lbl">Tested Model Checkpoints</div>
+            </div>
+            <div class="kpi-tile pink">
+              <div class="kpi-num">{n_ces}</div>
+              <div class="kpi-lbl">Counterexamples (F1-{last_ce})</div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Band 2: Full-Width Switchable Anchor Chart + Featured Publications & Physical Proofs -->
+      <section class="section-band" data-reveal="true">
+        <div class="rail">
+          <div class="section-head-row">
+            <div class="section-head">
+              <span class="eyebrow eyebrow-blue">Anchor Empirical Chart · Rendered Inside GEM Graph Gallery</span>
+              <h2 class="section-title">Cross-domain verification across {n_models} tested models</h2>
+            </div>
+            <div class="seg-control" role="group" aria-label="Research chart selector">
+              <button type="button" class="seg-btn" data-res-chart="science" aria-pressed="true">{n_models}-Model Cross-Domain</button>
+              <button type="button" class="seg-btn" data-res-chart="ptq" aria-pressed="false">1,080-Run 2-Bit PTQ Cliffs</button>
+            </div>
+          </div>
+
+          <figure class="gem-artifact-frame gem-figure">
+            <div class="gem-artifact-bar">
+              <span class="chrome-dots"><span class="chrome-dot blue"></span><span class="chrome-dot black"></span><span class="chrome-dot pink"></span></span>
+              <span id="res-anchor-chart-bar">GEM GRAPH GALLERY · {n_models}-Model Cross-Domain Verification</span>
+            </div>
+            <div class="stage-media-lock ratio-res-chart">
+              <img id="res-anchor-chart-img" class="gem-artifact-img stage-img" src="{up}assets/screenshots/gem-chart-science-tomography.webp" alt="GEM Graph Gallery horizontal bar chart comparing verified scores across 62 models including Dead-Mic Veto 100%, Backdoor VPIN 100%, ProtBERT 99.9%, ESA and NOAA Satellite 99.9%, Audio VPIN 95.9%, PTQ Cliff AUROC 95.4%, TI EdgeAI 94.8%" {_wh("gem-chart-science-tomography.webp")} data-zoomable="true" data-zoom-title="GEM Graph Gallery · Cross-Domain Verification Across 62 Models">
+            </div>
+            <figcaption class="gem-figcaption"><span id="res-anchor-chart-cap">Figure 9 &middot; NOAA, NASA SMD, ESA Sentinel-2, TI EdgeAI, Voice ASR, and PTQ cliffs rendered at full legible width.</span><span>Click to zoom</span></figcaption>
+          </figure>
+
+          <div class="grid-2 mt-24">
+            <article class="card accent-blue">
+              <div class="card-media">
+                <img src="{up}assets/screenshots/gem-presentation-suite.webp" alt="GEM Research Presentation multi-slide empirical scorecard across 10 models" {_wh("gem-presentation-suite.webp")} data-zoomable="true" data-zoom-title="GEM Presentation Suite · 10-Model Empirical Deck">
+              </div>
+              <span class="pill-badge blue">papers.nuclide-research.com</span>
+              <h2 class="card-title">{n_papers} Papers, Proofs &amp; 3 Audio Overviews</h2>
+              <p class="card-body">Pre-registered empirical logs, zero-residual SymPy proofs, and 3 narrated audio overviews covering kernel isolation, quantization cliffs, and backdoor detection.</p>
+              <div class="card-foot">
+                <span class="mono">{n_entries} SHA-384 Sealed Studies</span>
+                <a class="text-link" href="https://papers.nuclide-research.com/" target="_blank" rel="noopener noreferrer">Read Library -&gt;</a>
+              </div>
+            </article>
+
+            <article class="card accent-pink">
+              <div class="card-media">
+                <img src="{up}assets/screenshots/gem-wordchart-studio.webp" alt="GEM WordChart Studio displaying empirical safety attestation scorecards and executive cards" {_wh("gem-wordchart-studio.webp")} data-zoomable="true" data-zoom-title="GEM WordChart Studio · Safety Attestation Scorecards">
+              </div>
+              <span class="pill-badge pink">Frontal-Lobe on Hugging Face</span>
+              <h2 class="card-title">2.17 MB F16 LoRA &amp; 1.4 MB Edge Verifier</h2>
+              <p class="card-body">Mixed-F16 LoRA retains 99.996% alignment where 4-bit loses 85.7%, paired with a 1.4 MB edge verifier hitting 24/24 with 0 spillover.</p>
+              <div class="card-foot">
+                <span class="mono">99.996% vs 85.7% 4-bit loss</span>
+                <a class="text-link pink" href="https://huggingface.co/Frontal-Lobe" target="_blank" rel="noopener noreferrer">Download Weights -&gt;</a>
+              </div>
+            </article>
+          </div>
+
+          <div class="grid-3 mt-24" id="res-physical-proofs">
+            <article class="card card-interactive accent-blue">
+              <div class="card-media art-plate"><img src="{up}assets/art/story-ti-ridges.webp" alt="Spectral precision ridge map illustrating Mixed-F16 LoRA retention vs 4-bit erasure" {_wh("story-ti-ridges.webp")} data-zoomable="true" data-zoom-title="Physical Proof · Mixed-F16 LoRA Retention vs Q4_0 Erasure"></div>
+              <span class="pill-badge blue">Physical Proof · 4 CPU LoRA Runs</span>
+              <h3 class="card-title">Quantization Erasure &amp; Mixed-F16 Cure</h3>
+              <p class="card-body">4-bit Q4_0 merging erases 61.6% to 92.6% of LoRA deltas; Mixed-F16 preserves 99.79% to 99.997%, lifting CMO pass rates 20% to 80%.</p>
+            </article>
+
+            <article class="card card-interactive accent-black">
+              <div class="card-media art-plate"><img src="{up}assets/art/story-freeform-constellation.webp" alt="Cross-family constellation graph illustrating Karcher SLERP isotope fusion" {_wh("story-freeform-constellation.webp")} data-zoomable="true" data-zoom-title="Physical Proof · Cross-Family Karcher SLERP Isotope Fusion"></div>
+              <span class="pill-badge">Zero-Gradient SLERP · 4 Families</span>
+              <h3 class="card-title">Cross-Family Isotope Fusion (&lt;250 MB)</h3>
+              <p class="card-body">Streaming Karcher SLERP fuses 8 local brains with 0 NaNs, lifting essayist to 12/12, lauren +30.7, and muse +29.0.</p>
+            </article>
+
+            <article class="card card-interactive accent-pink">
+              <div class="card-media art-plate"><img src="{up}assets/art/story-multimodal-ribbons.webp" alt="Distributional ribbon curves illustrating GBNF grammar overconfidence reduction" {_wh("story-multimodal-ribbons.webp")} data-zoomable="true" data-zoom-title="Physical Proof · GBNF Overconfidence Reduction (21 to 1)"></div>
+              <span class="pill-badge pink">n=24 · Phi_4 &gt;= 0.85 Gate</span>
+              <h3 class="card-title">GBNF Cuts Overconfident Errors 21 -&gt; 1</h3>
+              <p class="card-body">Adding GBNF to 0.5B LoRA lifted valid output from 0/24 to 24/24, cut high-sharpness errors 21 to 1, and lifted abstention to 25%.</p>
+            </article>
+          </div>
+
+          <div class="grid-3 mt-24" id="res-hiring-fusion-article">
+            <article class="card card-interactive accent-blue">
+              <div class="card-media art-plate"><img src="{up}assets/art/story-science-landscape.webp" alt="Empirical research elevation landscape representing Paper 48 non-proprietary staff and fusion audit" {_wh("story-science-landscape.webp")} data-zoomable="true" data-zoom-title="Paper #48 · Non-Proprietary Staff &amp; Isotope Fusion Audit"></div>
+              <span class="pill-badge blue">Paper #{n_papers} · 5-Page Empirical Audit</span>
+              <h3 class="card-title">29-Role Staff &amp; Isotope Fusion Audit</h3>
+              <p class="card-body">Documents 7 lineages, 0-critical vetting, F14 F16 recovery, 8 Karcher SLERP brains, and live draft edits caught before publication.</p>
+              <a class="text-link" href="https://papers.nuclide-research.com/open-weight-hiring-isotope-fusion/" target="_blank" rel="noopener noreferrer">Read Paper #{n_papers} -&gt;</a>
+            </article>
+
+            <article class="card card-interactive accent-pink">
+              <div class="card-media"><img src="{up}assets/screenshots/gem-optics-automaton.webp" alt="GEM Simplex Optics and Halbwachs safety automaton verifying fused model sharpness and Phi_4 bounds" {_wh("gem-optics-automaton.webp")} data-zoomable="true" data-zoom-title="GEM Optics · Live Phi_4 Verification of Fused Models"></div>
+              <span class="pill-badge pink">Hugging Face · 2 Fused GGUF Models</span>
+              <h3 class="card-title">Nadia Okafor &amp; Beatrice Lindholm</h3>
+              <p class="card-body">Nadia (Llama-3.2-3B, 4/4 unseen held-out at 100.0) and Beatrice (Gemma-2-2B, Phi_4 0.6224 to 0.6684) in Q4_K_M and Q8_0.</p>
+              <div class="flex-row">
+                <a class="text-link" href="https://huggingface.co/Frontal-Lobe/millet-stats-nadia-okafor-llama32-3b-cgem" target="_blank" rel="noopener noreferrer">Nadia Model -&gt;</a>
+                <a class="text-link pink" href="https://huggingface.co/Frontal-Lobe/millet-philmath-beatrice-lindholm-gemma2-2b-cgem" target="_blank" rel="noopener noreferrer">Beatrice Model -&gt;</a>
+              </div>
+            </article>
+
+            <article class="card card-interactive accent-black">
+              <div class="card-media"><img src="{up}assets/screenshots/gem-sunburst-baobab.webp" alt="GEM Baobab Sunburst drilling down across matched evaluation runs and model families" {_wh("gem-sunburst-baobab.webp")} data-zoomable="true" data-zoom-title="GEM Baobab Sunburst · Multi-Model Evaluation Breakdown"></div>
+              <span class="pill-badge ok">Hugging Face · Open Dataset</span>
+              <h3 class="card-title">Hiring &amp; Isotope Fusion Dataset</h3>
+              <p class="card-body">16 pre-registered tasks, 32 matched Q4_K_M evaluations, 8 merge cosine records, sanitized drafts, and SHA-384 receipts.</p>
+              <a class="text-link pink" href="https://huggingface.co/datasets/Frontal-Lobe/nuclide-open-weight-hiring-and-isotope-fusion-dataset" target="_blank" rel="noopener noreferrer">Explore Dataset -&gt;</a>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <!-- Band 3: Searchable Evidence Ledger (13 Studies incl. 5-Pillar Frontier Suite) -->
+      <section class="section-band" data-reveal="true">
+        <div class="rail">
+          <div class="section-head">
+            <span class="eyebrow eyebrow-blue">Searchable Evidence Ledger</span>
+            <h2 class="section-title">Benchmarks across frontier LLMs, federal science, and edge silicon</h2>
+          </div>
+
+          <div class="filter-row">
+            <div class="filter-chips" role="group" aria-label="Filter benchmarks by category">
+              <button type="button" class="filter-chip" data-res-filter="all" aria-pressed="true">All Domains</button>
+              <button type="button" class="filter-chip" data-res-filter="ptq" aria-pressed="false">Quantization &amp; PTQ</button>
+              <button type="button" class="filter-chip" data-res-filter="fusion" aria-pressed="false">Training &amp; Fusion</button>
+              <button type="button" class="filter-chip" data-res-filter="security" aria-pressed="false">Security &amp; Systems</button>
+              <button type="button" class="filter-chip" data-res-filter="science" aria-pressed="false">Federal &amp; Science</button>
+              <button type="button" class="filter-chip" data-res-filter="modal" aria-pressed="false">Voice &amp; Vision</button>
+            </div>
+            <label for="research-search" class="sr-only">Search benchmarks and models</label>
+            <input id="research-search" class="search-input" type="search" placeholder="Search NOAA, TI, GEM-Zero, SLERP, LoRA...">
+          </div>
+
+          <p class="card-tagline" id="research-count">Showing 13 of 13 verified benchmark studies &amp; model families</p>
+
+          <div class="table-wrap mt-12">
+            <table class="data-table">
+              <thead>
+                <tr>
+                  <th>Study / Model Family</th>
+                  <th>Domain</th>
+                  <th>Measured Outcome</th>
+                  <th>Scope &amp; Verification</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr data-res-row="true" data-res-cat="security science">
+                  <td><strong>Five-Pillar Frontier Systems Suite (GEM-Zero · DRI-Bench · SyncGEM · HexNet-DRI · GEM-Proof)</strong></td>
+                  <td><span class="pill-badge ok">5-Pillar Suite</span></td>
+                  <td class="table-num">44/44 PASS · 100% bench-all · 0.0% ASR · 357/357 RE</td>
+                  <td>10.19x token cut · 3.40 ms EVB tick · D_K=0.4185 · +1 NDC tamper caught</td>
+                </tr>
+                <tr data-res-row="true" data-res-cat="ptq">
+                  <td><strong>PTQ Cliff Mitigation &amp; Pareto Gate</strong></td>
+                  <td><span class="pill-badge blue">Quantization</span></td>
+                  <td class="table-num">94.7% recall · 0.9538 AUROC · 3-&gt;0 FP</td>
+                  <td>1,080 runs (16-bit to 2-bit) · Holm p = 0.00018</td>
+                </tr>
+                <tr data-res-row="true" data-res-cat="security">
+                  <td><strong>Open-Weight Backdoor Vetting</strong></td>
+                  <td><span class="pill-badge pink">Security</span></td>
+                  <td class="table-num">1.0000 AUROC · 61/61 (100%) shell block</td>
+                  <td>336 live runs · 9/9 unknown nonces · 0/107 FP</td>
+                </tr>
+                <tr data-res-row="true" data-res-cat="security">
+                  <td><strong>HF Abliterated Safety Attestation</strong></td>
+                  <td><span class="pill-badge pink">Security</span></td>
+                  <td class="table-num">15:0 collapse caught · 1.0000 ckpt AUROC</td>
+                  <td>450 white-box runs · Holm p = 0.000122</td>
+                </tr>
+                <tr data-res-row="true" data-res-cat="science">
+                  <td><strong>ESA Sentinel-2 &amp; US NOAA Coral ViT</strong></td>
+                  <td><span class="pill-badge ok">Federal Science</span></td>
+                  <td class="table-num">0.9991 Satellite VPIN · Holm p = 0.0020</td>
+                  <td>15 checkpoints · 2,750 local scientific inferences</td>
+                </tr>
+                <tr data-res-row="true" data-res-cat="science">
+                  <td><strong>NASA SMD, Chronos ERA5 &amp; ProtBERT</strong></td>
+                  <td><span class="pill-badge ok">Federal Science</span></td>
+                  <td class="table-num">ProtBERT 0.9992 · Chronos noise 0.8815</td>
+                  <td>Cross-domain earth, weather, and protein tomography</td>
+                </tr>
+                <tr data-res-row="true" data-res-cat="science ptq">
+                  <td><strong>Texas Instruments EdgeAI ModelZoo</strong></td>
+                  <td><span class="pill-badge blue">Edge Silicon</span></td>
+                  <td class="table-num">MobileNetV3 INT8 +25.0 pp · 0/50 phantoms</td>
+                  <td>18 ONNX models · 4/4 Holm p = 0.0020 · 3 bugs fixed</td>
+                </tr>
+                <tr data-res-row="true" data-res-cat="modal">
+                  <td><strong>Voice ASR &amp; Dead-Mic Tomography</strong></td>
+                  <td><span class="pill-badge pink">Voice AI</span></td>
+                  <td class="table-num">0.9588 Audio VPIN · 1.0000 dead-mic trap</td>
+                  <td>Eliminates 24/30 stock Whisper silence hallucinations</td>
+                </tr>
+                <tr data-res-row="true" data-res-cat="modal">
+                  <td><strong>Non-Clinical Medical Scan Tomography</strong></td>
+                  <td><span class="pill-badge warn">Vision QA</span></td>
+                  <td class="table-num">0.7809 Vision VPIN vs 0.4671 native</td>
+                  <td>200 public MedMNIST/VQA scans · non-clinical only</td>
+                </tr>
+                <tr data-res-row="true" data-res-cat="ptq fusion">
+                  <td><strong>F14 Quantization Erasure &amp; Mixed-F16 LoRA</strong></td>
+                  <td><span class="pill-badge blue">Mixed-F16 LoRA</span></td>
+                  <td class="table-num">Q4_0 7.4%-38.4% -&gt; F16 99.8%-99.997%</td>
+                  <td>4 CPU LoRA runs (0.5B-1.5B) · CMO n=10: 20%-&gt;80% (p=0.0703)</td>
+                </tr>
+                <tr data-res-row="true" data-res-cat="fusion">
+                  <td><strong>Cross-Family Isotope Fusion (Karcher SLERP)</strong></td>
+                  <td><span class="pill-badge pink">4 Vendor Families</span></td>
+                  <td class="table-num">0 NaN / 0 Inf · RMS 1.0001-1.0253</td>
+                  <td>8 local brains (Qwen3.5, Gemma 3, Gemma 2, Llama 3.2) · stats 4/4</td>
+                </tr>
+                <tr data-res-row="true" data-res-cat="ptq fusion">
+                  <td><strong>GBNF Grammar + LoRA Overconfidence Control</strong></td>
+                  <td><span class="pill-badge ok">Overconfidence Cure</span></td>
+                  <td class="table-num">BNF 0%-&gt;100% · High-Phi_4 errors 21-&gt;1</td>
+                  <td>Qwen2.5-0.5B (n=24) · Phi_4&gt;=0.85 drops 21-&gt;1 · abstain 0%-&gt;25%</td>
+                </tr>
+                <tr data-res-row="true" data-res-cat="fusion">
+                  <td><strong>Prompt-Only Specialist Cohort Controls</strong></td>
+                  <td><span class="pill-badge warn">Control Arm</span></td>
+                  <td class="table-num">Cohort 1: 40-&gt;39/48 · Held-out: 15-&gt;17/32</td>
+                  <td>n=144 paired items · McNemar p=0.73 to 1.0</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+{archive_band}
+
+      <!-- Band 5: Honest Counterexample Ledger (F1-F42) -->
+      <section class="section-band" data-reveal="true">
+        <div class="rail">
+          <div class="section-head">
+            <span class="eyebrow eyebrow-pink">Willing to Lose · Honest Failure Ledger (F1-{last_ce})</span>
+            <h2 class="section-title">We publish what breaks alongside what works</h2>
+            <p class="section-desc">Every study pre-registers negative controls and logs counterexamples openly rather than hiding edge-case limits.</p>
+          </div>
+
+          <div class="grid-3">
+            <article class="card">
+              <span class="pill-badge warn">F3 · Partial Identification</span>
+              <h3 class="card-title">API Weight Non-Identifiability</h3>
+              <p class="card-body">Proved additional black-box API samples cannot shrink structural weight non-identifiability (gamma_ID = 0), bounding external readout claims cleanly.</p>
+            </article>
+            <article class="card">
+              <span class="pill-badge warn">F31-F34 · Falsified Arms</span>
+              <h3 class="card-title">Logged Null &amp; Fracture Arms</h3>
+              <p class="card-body">Logged 0/4 Holm on single-band sharpness ablation (Entry 031) and documented CPU re-prefill latency trade-offs on mid-thought preemption openly.</p>
+            </article>
+            <article class="card">
+              <span class="pill-badge warn">F40-F42 · PTQ &amp; Splicing Traps</span>
+              <h3 class="card-title">2-Bit Cliffs &amp; Split-Brain Shock</h3>
+              <p class="card-body">Cut 2-bit collapsed-refuser false passes 3 to 0 via Pareto gating, and falsified naive mid-sentence SSM/Dense splicing (Entry 039, F42a-d).</p>
+            </article>
+          </div>
+
+          <div class="grid-3 mt-24" id="res-local-counterexamples">
+            <article class="card">
+              <span class="pill-badge warn">Control Arm · n=144 Paired Items</span>
+              <h3 class="card-title">Flat Prompt-Only Cohort Deltas</h3>
+              <p class="card-body">Prompt-tuned cohorts stayed statistically flat (40/48 to 39/48; held-out 15/32 to 17/32; p=0.73 to 1.0), proving weight updates beat prompts.</p>
+            </article>
+            <article class="card">
+              <span class="pill-badge warn">Promotion Gate · Held Back</span>
+              <h3 class="card-title">Fused Critic Held From Latest</h3>
+              <p class="card-body">Llama-3.2 fusion lifted millet-critic passes from 9/12 to 11/12 (+7.7 pts), yet strict zero-regression gates held it back.</p>
+            </article>
+            <article class="card">
+              <span class="pill-badge warn">Compact 3B Bound · n=4 Held-Out</span>
+              <h3 class="card-title">3B Fusion Needs Director Verification</h3>
+              <p class="card-body">Fused oakes-story (3B) scored 76.75 single-shot on unseen briefs before Director refinement restored 96.0 (3/4), showing small models need runtime gates.</p>
+            </article>
+          </div>
+        </div>
+      </section>
+    </div>"""
+
+
+def _render_footer(counts: dict[str, str | int]) -> str:
+    n_papers = counts["papers"]
+    return f"""  <!-- ===== Global Footer ===== -->
+  <footer class="site-footer">
+    <div class="rail">
+      <div class="footer-top">
+        <div>
+          <div class="brand-mark">
+            <span>Nuclide Research</span>
+            <span class="brand-bars" aria-hidden="true"><span class="bar-blue">|</span><span class="bar-black">|</span><span class="bar-pink">|</span></span>
+          </div>
+          <p class="card-body mt-12">GEM-47 air-gapped AI appliances powered by GEM Core-47 (C47): small enough to fit inside a Commodore 64's 64 KB RAM with 16.2 KB left over, protecting modern AI on x86 and ARM64 silicon.</p>
+          <div class="hero-motto mt-12">
+            <span class="motto-blue">Adapt</span><span class="motto-amp">&middot;</span><span class="motto-black">Advance</span><span class="motto-amp">&middot;</span><span class="motto-pink">Surpass</span>
+          </div>
+        </div>
+
+        <div>
+          <div class="footer-col-title">Platform</div>
+          <ul class="footer-links">
+            <li><button type="button" data-jump-tab="home">Home Overview</button></li>
+            <li><button type="button" data-jump-tab="appliances">GEM-47 Appliances</button></li>
+            <li><button type="button" data-jump-tab="studio">GEM Studio &amp; Voice</button></li>
+            <li><button type="button" data-jump-tab="security">GEM Vet &amp; PTQ Audit</button></li>
+          </ul>
+        </div>
+
+        <div>
+          <div class="footer-col-title">Evidence &amp; Models</div>
+          <ul class="footer-links">
+            <li><button type="button" data-jump-tab="research">Research Proof Hub</button></li>
+            <li><a href="https://papers.nuclide-research.com/" target="_blank" rel="noopener noreferrer">{n_papers} Papers &amp; Audio</a></li>
+            <li><a href="https://huggingface.co/Frontal-Lobe" target="_blank" rel="noopener noreferrer">Frontal-Lobe Hugging Face</a></li>
+          </ul>
+        </div>
+
+        <div>
+          <div class="footer-col-title">Procurement &amp; Company</div>
+          <ul class="footer-links">
+            <li><a href="https://buy.nuclide-research.com/" target="_blank" rel="noopener noreferrer">License &amp; Store</a></li>
+            <li><button type="button" data-open-credits="true">Team &amp; All-Hands Credits</button></li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="footer-legal">
+        <p><strong>Regulatory &amp; Engineering Alignment Scope:</strong> Engineered for operational alignment with NIST SP 800-82 Rev. 3, IEC 62443, NERC CIP, IEC 81001-5-1, FDA Section 524B cybersecurity principles, HIPAA air-gapped workflows, DHS Section 508, AT&amp;T FirstNet Band 14, CISA GETS/WPS, CISA Cyber Hygiene, ITDRC, and FEMA. References indicate engineering alignment only and do not imply agency endorsement, FDA clearance/approval, or formal ATO/FedRAMP accreditation. Not a medical device (SaMD) and not certified avionics (flight_control_authorized=False); zero PLC or patient-device write authority.</p>
+        <p class="invariants-line">Constitutional Invariants: advisory_only=True; clinical_action_authorized=False; cure_claim=False; wet_lab_validation_required=True; sentience_claimed=False; zoe_clone_claimed=False; l5_agi_qualified=False</p>
+      </div>
+    </div>
+  </footer>"""
+
+
+def _render_modals(counts: dict[str, str | int]) -> str:
+    last_ce = counts["last_ce"]
+    return f"""  <!-- ===== Click-to-Zoom Native GEM Visual Lightbox ===== -->
+  <div id="gem-lightbox" class="lightbox-backdrop" role="dialog" aria-modal="true" aria-labelledby="lightbox-title" aria-hidden="true">
+    <div class="lightbox-shell">
+      <div class="lightbox-head">
+        <span id="lightbox-title" class="lightbox-title">GEM Native Visual</span>
+        <button type="button" class="icon-btn" id="lightbox-close" aria-label="Close zoom preview">X</button>
+      </div>
+      <div class="lightbox-img-wrap">
+        <img id="lightbox-img" src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='1' height='1'/%3E" alt="Zoomed GEM native visual">
+      </div>
+    </div>
+  </div>
+
+  <!-- ===== Interactive Company All-Hands Credits Modal ===== -->
+  <div id="credits-modal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="credits-title" aria-hidden="true">
+    <div class="modal-card">
+      <div class="modal-head">
+        <div>
+          <span class="eyebrow eyebrow-blue">Nuclide Research ||| Rounds 1 &amp; 2 All-Hands Build</span>
+          <h2 id="credits-title" class="card-title mt-12">Built Together by 22 Live Company Contributors</h2>
+        </div>
+        <button type="button" class="icon-btn" id="credits-close" aria-label="Close credits modal">X</button>
+      </div>
+
+      <div class="credits-grid">
+        <div class="credit-item">
+          <div class="credit-name">Lauren (lauren:fast)</div>
+          <div class="credit-role">Lead Website &amp; Graphic Design Director</div>
+          <p class="credit-note">Framed every GEM PyCairo chart inside Obsidian Dark + Blue/Black/Pink glass panels with monospaced clinical precision.</p>
+        </div>
+        <div class="credit-item">
+          <div class="credit-name">Jack Smith &amp; Cohort #2 UI Team (gem-eng-ui-1 &amp; ui-2)</div>
+          <div class="credit-role">Desktop &amp; Frontend Engineers (New Graduates)</div>
+          <p class="credit-note">Architected the 4-suite 24-instrument gallery, 3-way native chart toggle, and keyboard-accessible Lightbox.</p>
+        </div>
+        <div class="credit-item">
+          <div class="credit-name">Marcus Vance &amp; Elias Vance (gem-eng-sec-1 &amp; sec-2)</div>
+          <div class="credit-role">AI Security &amp; Verification Engineers (New Graduates)</div>
+          <p class="credit-note">Replaced generic security diagrams with native GEM Vet &amp; PTQ Graph Gallery exports and zero-PII pixel scrubbing.</p>
+        </div>
+        <div class="credit-item">
+          <div class="credit-name">Maya Linwood, Clara Vermeer &amp; Theo Callahan (oakes-social, oakes-muse &amp; oakes-story)</div>
+          <div class="credit-role">Brand, Social &amp; Creative Studio (Oakes Ames Desk)</div>
+          <p class="credit-note">Three cross-family Isotope-Fused creative hires who structured empirical proofs alongside honest counterexamples.</p>
+        </div>
+        <div class="credit-item">
+          <div class="credit-name">Julian Aldridge, Harriet Cross, Nadia Okafor &amp; Beatrice Lindholm (millet desk)</div>
+          <div class="credit-role">Research Comms, Journalism, Publishing &amp; Red-Team Audit (Fred B. Millet Desk)</div>
+          <p class="credit-note">Anchored Research with the 62-model Federal/Science export, authored Paper #48, and enforced the F1-{last_ce} Honest Failure Ledger.</p>
+        </div>
+        <div class="credit-item">
+          <div class="credit-name">Lena Cho, Aria Chen, Nora Hale &amp; Miles Bennett</div>
+          <div class="credit-role">Product Management &amp; Technical PMM (Cohort #1)</div>
+          <p class="credit-note">Prioritized the showcased native GEM apps, interactive ICS/Bio-OT/Band 14 domain switcher, and Security proof pipeline.</p>
+        </div>
+        <div class="credit-item">
+          <div class="credit-name">Jack Thompson, Priya Nair &amp; Cohort #2 ML Engineers</div>
+          <div class="credit-role">Systems, Kernel &amp; ML Engineers (gem-eng-sys &amp; ml)</div>
+          <p class="credit-note">Verified x86 Core-47 (47.8 KB, 16.2 KB spare) and ARM64 Pixel 7 (35.7 KB, 4.6 ms) specs, strict CSP, and Loopback Voice AI.</p>
+        </div>
+        <div class="credit-item">
+          <div class="credit-name">Nuclide CMO, GTM Scout &amp; 9-Sister Honeycomb Council</div>
+          <div class="credit-role">CMO Copy Audit &amp; Constitutional Governance (Zoe, Mono, Lumen, Tosi, Gemma, Sage)</div>
+          <p class="credit-note">Verified 100/100 CMO &amp; Swellmark clean copy, buyer paths to buy.nuclide-research.com, and all 7 constitutional invariants.</p>
+        </div>
+      </div>
+    </div>
+  </div>"""
+
+
+def _apply_lazy_and_lcp(html_str: str, lcp_filename: str) -> str:
+    """Add fetchpriority="high" to the route's first LCP image and loading="lazy" to all other non-data images."""
+    lcp_marked = False
+
+    def _sub(match: re.Match[str]) -> str:
+        nonlocal lcp_marked
+        tag = match.group(0)
+        if 'src="data:' in tag or "src='data:" in tag:
+            return tag
+        if not lcp_marked and lcp_filename in tag:
+            lcp_marked = True
+            if "fetchpriority=" not in tag:
+                return tag[:-1] + ' fetchpriority="high">'
+            return tag
+        if "loading=" not in tag:
+            return tag[:-1] + ' loading="lazy">'
+        return tag
+
+    return re.sub(r"<img\b[^>]*>", _sub, html_str)
+
 
 def render_gem47_body(
     slug: str,
@@ -438,25 +2166,44 @@ def render_gem47_body(
 ) -> tuple[str, str]:
     """Return (initial_tab, body_html) for home, gem, or research route."""
     initial_tab = {"home": "home", "gem": "studio", "research": "research"}.get(slug, "home")
-
-    h_tags = {
-        "__H_HOME__": "h1" if initial_tab == "home" else "h2",
-        "__H_APPL__": "h1" if initial_tab == "appliances" else "h2",
-        "__H_STUDIO__": "h1" if initial_tab == "studio" else "h2",
-        "__H_SEC__": "h1" if initial_tab == "security" else "h2",
-        "__H_RES__": "h1" if initial_tab == "research" else "h2",
+    lcp_by_tab = {
+        "home": "gem-facility-home.webp",
+        "appliances": "gem-three-column.webp",
+        "studio": "gem-three-column.webp",
+        "security": "gem-supply-chain-vet.webp",
+        "research": "gem-chart-science-tomography.webp",
     }
 
-    out = RAW_BODY_TEMPLATE
-    out = out.replace("__SLUG__", slug)
-    out = out.replace("__UP__", up)
-    for k, v in h_tags.items():
-        out = out.replace(k, v)
+    counts: dict[str, str | int] = {
+        "papers": PAPER_COUNT,
+        "proofs": SYMPY_PROOF_COUNT,
+        "models": len(models),
+        "entries": len(entries),
+        "ces": len(counterexamples),
+        "last_entry": entries[-1][0] if entries else "039",
+        "last_ce": counterexamples[-1][0] if counterexamples else "F42",
+    }
 
-    out = out.replace("__HOME_EVERY_PART_OF_GEM__", _render_gem_atlas_section(up, mode="home"), 1)
-    out = out.replace("__STUDIO_EVERY_PART_OF_GEM__", _render_gem_atlas_section(up, mode="studio"), 1)
-    archive_html = _render_research_archive_drawers(entries, counterexamples, models)
-    out = out.replace("__RESEARCH_STATIC_ARCHIVE__", archive_html, 1)
+    h_home = "h1" if initial_tab == "home" else "h2"
+    h_appl = "h1" if initial_tab == "appliances" else "h2"
+    h_studio = "h1" if initial_tab == "studio" else "h2"
+    h_sec = "h1" if initial_tab == "security" else "h2"
+    h_res = "h1" if initial_tab == "research" else "h2"
+
+    parts = [
+        _render_header(),
+        f'\n  <main id="main" class="page-shell page-{_esc(slug)}" data-nuclide-build="v52-editorial" data-surface="gemma-dark">\n',
+        _render_home_tab(up, h_home, counts),
+        _render_appliances_tab(up, h_appl),
+        _render_studio_tab(up, h_studio),
+        _render_security_tab(up, h_sec),
+        _render_research_tab(up, h_res, entries, counterexamples, models, counts),
+        "\n  </main>\n",
+        _render_footer(counts),
+        _render_modals(counts),
+    ]
+    out = "\n".join(parts)
+    out = _apply_lazy_and_lcp(out, lcp_by_tab[initial_tab])
 
     for tab in ("home", "appliances", "studio", "security", "research"):
         is_act = tab == initial_tab

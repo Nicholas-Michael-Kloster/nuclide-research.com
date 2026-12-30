@@ -1,16 +1,16 @@
 # Nuclide Research ||| (`nuclide-research.com`)
 
-Zero-CDN static research and product portal for **`Nuclide Research |||`** (`Adapt · Advance · Surpass`), built on Obsidian Dark (`#0B0B0D` / `#14161D` / `#F8F9FA`) with Blue / Black / Pink optical identity, strict CSP, zero items for sale on the main site, and a **100% Made-Inside-GEM visual canon** (`23` native PyCairo charts, WordCharts, Artline vector diagrams, and live GEM captures). Hosted on **New Google Sites** at **[www.nuclide-research.com](https://www.nuclide-research.com/)**, linked to the 47-paper library at **[papers.nuclide-research.com](https://papers.nuclide-research.com/)** and commercial licensing at **[buy.nuclide-research.com](https://buy.nuclide-research.com/)**.
+Zero-CDN static research and product portal for **`Nuclide Research |||`** (`Adapt · Advance · Surpass`), built on Obsidian Dark (`#0B0B0D` / `#14161D` / `#F8F9FA`) with Blue / Black / Pink optical identity, strict CSP, zero items for sale on the main site, and a **100% Made-Inside-GEM visual canon** (`31` native PyCairo charts, WordCharts, Artline vector diagrams, and live GEM captures). Hosted on **New Google Sites** at **[www.nuclide-research.com](https://www.nuclide-research.com/)**, linked to the 48-paper library at **[papers.nuclide-research.com](https://papers.nuclide-research.com/)** and commercial licensing at **[buy.nuclide-research.com](https://buy.nuclide-research.com/)**.
 
 ## Architecture & Routes
 
-All three static entrypoints (`/`, `/gem/`, `/research/`) render the unified 5-tab **`GEM-47`** experience (`Home | GEM-47 | GEM Studio | Security | Research`) initialized to the matching route tab with a single `<h1>` per page and zero clickable GitHub links:
+All three static entrypoints (`/`, `/gem/`, `/research/`) render the unified 5-tab **`GEM-47`** experience (`Home | GEM-47 | GEM Studio | Security | Research`) initialized to the matching route tab with a single `<h1>` per page, visible top-left `Nuclide Research |||` brand button, `pushState` tab history, zero-CLS locked media stages, and zero clickable GitHub links:
 
 | Route | Default Active Tab | Highlights |
 | :--- | :--- | :--- |
-| `/` | **Home** | **`GEM: A Research Facility for AI and Human`**, promoting your AI Assistant to Collaborator, Partner, Colleague, and Research Scientist, interactive live GEM Research Facility (`Inspect · Operate · Secure`) and 50/50 Antigravity + Lume split switcher, 4 shared research rooms, 24-instrument visual atlas, and 36-App Spatial Library spotlight. |
-| `/gem/` | **GEM Studio** | All 16 native GEM capabilities filtered across 4 engineering suites (`Diagnostics`, `Runtime & Comms`, `Charts & Publishing`, `Security & Proxy`), interactive Loopback Voice AI `S0-S3` dead-mic veto simulator (`1.0000 AUROC`), and 4-OS quickstart commands. |
-| `/research/` | **Research** | 62-model cross-domain PyCairo chart (`NOAA`, `NASA SMD`, `ESA Sentinel-2`, `TI EdgeAI`, Voice ASR, PTQ cliffs), searchable benchmark study table, expandable static archive of all **62 tested models**, **38 sealed studies (001-038)**, and **41 logged counterexamples (F1-F41)** with `0` external GitHub redirects. |
+| `/` | **Home** | **`GEM: A Research Facility for AI and Human`** across 4 calm editorial bands: interactive live GEM Research Facility (`Inspect · Operate · Secure`) and 50/50 Antigravity + Lume split switcher, 4 shared research rooms, 47.8 KB Core-47 Technical OS spec, and 36-App Spatial Library spotlight. |
+| `/gem/` | **GEM Studio** | All 24 native GEM instruments grouped across 4 suites (`Diagnostics`, `OS & Comms`, `Publishing` incl. Presentation Team v2.0 cockpit, `Security & RF`), interactive Loopback Voice AI `S0-S3` dead-mic veto simulator (`1.0000 AUROC`), RF Tracking matrix, and 4-OS 60-second quickstart (`gem-dashboard os-llm --quickstart`). |
+| `/research/` | **Research** | Full-width switchable 62-model cross-domain and 2-bit PTQ PyCairo charts, searchable 13-row benchmark ledger (including the Five-Pillar Frontier Systems Suite: `GEM-Zero`, `DRI-Bench`, `SyncGEM`, `HexNet-DRI`, `GEM-Proof`, `44/44` tests + `100%` `bench-all`), and expandable static archive of **62 tested models**, **39 sealed studies (001-039)**, and **42 logged counterexamples (F1-F42)** with `0` external GitHub redirects. |
 
 ## Build, Verify & Reseal
 

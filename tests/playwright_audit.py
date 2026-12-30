@@ -4,9 +4,14 @@
 Verifies all 3 static routes (/, /gem/, /research/) across desktop (1440x900) and mobile (390x844):
   - Zero console errors, zero uncaught page errors, zero broken images
   - Zero horizontal overflow across all 5 tabs on desktop and mobile
-  - Interactive checks: 5-tab navigation, Hero 3-way native GEM chart toggle,
-    Appliances 3-domain switcher, GEM Studio 4-suite capability filter & Voice S0-S3 simulator,
-    Security Vet/PTQ chart toggle, Click-to-Zoom Lightbox, 62-Model search, and Credits modal.
+  - Visible top-left Nuclide Research ||| brand button on desktop and mobile
+  - Zero vertical CLS jump on Core-47 chart view switch (Under 64 KB -> GEM WordChart Brief)
+  - Working pushState + Browser Back tab history navigation
+  - Zero interactive touch targets < 44 px height on Home desktop and mobile
+  - Interactive checks: 5-tab navigation, Facility 50/50 toggle, Core-47 3-way chart toggle,
+    Appliances 3-domain switcher, GEM Studio default 6 -> All 24 -> Publishing 6 filter,
+    Voice S0-S3 simulator, Security Vet/PTQ toggle, Research full-width chart toggle,
+    Click-to-Zoom Lightbox (scroll-lock + Escape), 62-Model search, and Credits modal.
 """
 
 from __future__ import annotations
@@ -17,7 +22,6 @@ import json
 from pathlib import Path
 import shutil
 import socketserver
-import sys
 import threading
 
 from playwright.sync_api import sync_playwright
@@ -51,6 +55,20 @@ def launch_chromium(p):
     raise RuntimeError("No Chromium executable available for Playwright audit")
 
 
+SMALL_TARGET_JS = """() => {
+  const els = Array.from(document.querySelectorAll('header a, header button, .tab-panel.is-active button, .tab-panel.is-active a, .tab-panel.is-active summary, footer a, footer button'));
+  const small = [];
+  for (const el of els) {
+    const r = el.getBoundingClientRect();
+    if (r.width === 0 || r.height === 0) continue;
+    if (r.height < 43.5) {
+      small.push({ tag: el.tagName, cls: el.className, text: (el.textContent || '').trim().slice(0, 32), h: Math.round(r.height) });
+    }
+  }
+  return small;
+}"""
+
+
 def main() -> int:
     httpd, port = start_server(REPO_ROOT)
     base = f"http://127.0.0.1:{port}"
@@ -61,6 +79,7 @@ def main() -> int:
         "overflow_px": {},
         "routes": {},
         "interactive": {},
+        "ux": {},
     }
 
     try:
@@ -78,19 +97,30 @@ def main() -> int:
                 page.wait_for_timeout(200)
                 active_panel = page.locator(".tab-panel.is-active").get_attribute("data-panel")
                 h1_count = page.locator("h1").count()
+                brand_visible = page.locator("header .brand-mark").is_visible()
                 ov = page.evaluate("() => Math.max(0, document.documentElement.scrollWidth - window.innerWidth)")
-                report["routes"][route] = {"active_panel": active_panel, "expected_tab": expected_tab, "h1_count": h1_count}
+                report["routes"][route] = {
+                    "active_panel": active_panel,
+                    "expected_tab": expected_tab,
+                    "h1_count": h1_count,
+                    "brand_visible": brand_visible,
+                }
                 report["overflow_px"][f"desktop:{route}"] = ov
 
             # Full 5-tab sweep & interactive widget assertions on /
             page.goto(f"{base}/", wait_until="networkidle")
             page.wait_for_timeout(200)
+            report["ux"]["desktop_small_targets"] = page.evaluate(SMALL_TARGET_JS)
+
             for tab in ("home", "appliances", "studio", "security", "research"):
                 page.locator(f'.nav-tabs [data-tab="{tab}"]').click()
-                page.wait_for_timeout(140)
+                page.wait_for_timeout(160)
                 report["overflow_px"][f"desktop_tab:{tab}"] = page.evaluate(
                     "() => Math.max(0, document.documentElement.scrollWidth - window.innerWidth)"
                 )
+                # Scroll down so lazy images in active tab load and verify 0 broken
+                page.evaluate("() => document.querySelectorAll('.tab-panel.is-active img').forEach(i => i.loading = 'eager')")
+                page.wait_for_timeout(180)
                 broken = page.evaluate(
                     """() => Array.from(document.querySelectorAll('.tab-panel.is-active img')).filter(im => {
                         const r = im.getBoundingClientRect();
@@ -100,40 +130,68 @@ def main() -> int:
                 for b in broken:
                     report["broken_images"].append(f"{tab}:{b}")
 
-            # Interactive tests
+            # pushState + Browser Back navigation check
             page.locator('.nav-tabs [data-tab="home"]').click()
-            page.locator('[data-facility-view="split"]').click()
+            page.wait_for_timeout(100)
+            page.locator('.nav-tabs [data-tab="security"]').click()
+            page.wait_for_timeout(100)
+            page.go_back()
             page.wait_for_timeout(120)
+            report["interactive"]["back_restored_tab"] = page.locator(".tab-panel.is-active").get_attribute("data-panel")
+
+            # Facility 50/50 switcher
+            page.locator('[data-facility-view="split"]').click()
+            page.wait_for_timeout(220)
             report["interactive"]["facility_split_src"] = page.locator("#hero-facility-img").get_attribute("src")
 
+            # Core-47 chart switcher + 0 px CLS check
             page.locator('.nav-tabs [data-tab="appliances"]').click()
-            page.wait_for_timeout(120)
+            page.wait_for_timeout(160)
+            h_before = page.locator("#core47-footprint-proof .stage-media-lock").bounding_box()["height"]
             page.locator('[data-hero-chart="log"]').click()
-            page.wait_for_timeout(120)
+            page.wait_for_timeout(220)
             report["interactive"]["hero_log_src"] = page.locator("#hero-gem-chart-img").get_attribute("src")
+            page.locator('[data-hero-chart="brief"]').click()
+            page.wait_for_timeout(220)
+            h_after = page.locator("#core47-footprint-proof .stage-media-lock").bounding_box()["height"]
+            report["ux"]["chart_switch_delta_px"] = round(abs(h_after - h_before), 2)
+
             page.locator('[data-domain="medical"]').click()
-            page.wait_for_timeout(100)
+            page.wait_for_timeout(160)
             report["interactive"]["medical_title"] = page.locator("#dom-title").inner_text()
 
+            # Studio 6 default -> All 24 -> Publishing 6 + Voice simulator
             page.locator('.nav-tabs [data-tab="studio"]').click()
-            page.wait_for_timeout(120)
+            page.wait_for_timeout(140)
             report["interactive"]["studio_default_visible"] = page.locator('[data-cap-group]:visible').count()
+            page.locator('[data-cap-pillar="all"]').click()
+            page.wait_for_timeout(100)
+            report["interactive"]["studio_all_visible"] = page.locator('[data-cap-group]:visible').count()
             page.locator('[data-cap-pillar="create"]').click()
             page.wait_for_timeout(100)
             report["interactive"]["studio_create_visible"] = page.locator('[data-cap-group="create"]:visible').count()
             page.locator('[data-voice-state="deadmic"]').click()
             report["interactive"]["voice_deadmic"] = page.locator("#voice-state-val").inner_text()
 
+            # Security chart switcher + Lightbox scroll-lock & close
             page.locator('.nav-tabs [data-tab="security"]').click()
+            page.wait_for_timeout(140)
             page.locator('[data-sec-view="ptq"]').click()
-            page.wait_for_timeout(100)
+            page.wait_for_timeout(220)
             report["interactive"]["sec_ptq_src"] = page.locator("#sec-gem-chart-img").get_attribute("src")
             page.locator("#sec-gem-chart-img").click()
-            page.wait_for_timeout(120)
-            report["interactive"]["lightbox_open"] = page.locator("#gem-lightbox").is_visible()
+            page.wait_for_timeout(240)
+            report["interactive"]["lightbox_open"] = page.locator("#gem-lightbox.is-open").is_visible()
+            report["interactive"]["lightbox_scroll_lock"] = page.evaluate("() => document.body.classList.contains('modal-open')")
             page.locator("#lightbox-close").click()
+            page.wait_for_timeout(220)
 
+            # Research full-width chart switcher + 62-model search + Credits modal
             page.locator('.nav-tabs [data-tab="research"]').click()
+            page.wait_for_timeout(140)
+            page.locator('[data-res-chart="ptq"]').click()
+            page.wait_for_timeout(220)
+            report["interactive"]["res_ptq_src"] = page.locator("#res-anchor-chart-img").get_attribute("src")
             page.locator('#model-registry details').first.locator("summary").click()
             page.wait_for_timeout(120)
             page.locator("#models-search").fill("prot_bert")
@@ -141,8 +199,8 @@ def main() -> int:
             report["interactive"]["models_search_count"] = page.locator("#models-count").inner_text()
 
             page.locator("[data-open-credits]").first.click()
-            page.wait_for_timeout(120)
-            report["interactive"]["credits_open"] = page.locator("#credits-modal").is_visible()
+            page.wait_for_timeout(240)
+            report["interactive"]["credits_open"] = page.locator("#credits-modal.is-open").is_visible()
             page.locator("#credits-close").click()
             ctx.close()
 
@@ -153,6 +211,8 @@ def main() -> int:
             mpage.on("pageerror", lambda e: report["page_errors"].append("mobile:" + str(e)))
             mpage.goto(f"{base}/", wait_until="networkidle")
             mpage.wait_for_timeout(200)
+            report["ux"]["mobile_brand_visible"] = mpage.locator("header .brand-mark").is_visible()
+            report["ux"]["mobile_small_targets"] = mpage.evaluate(SMALL_TARGET_JS)
             for tab in ("home", "appliances", "studio", "security", "research"):
                 mpage.locator(f'.mobile-nav-bar [data-tab="{tab}"]').click()
                 mpage.wait_for_timeout(120)
@@ -169,14 +229,25 @@ def main() -> int:
         and len(report["page_errors"]) == 0
         and len(report["broken_images"]) == 0
         and all(v == 0 for v in report["overflow_px"].values())
-        and all(r["active_panel"] == r["expected_tab"] and r["h1_count"] == 1 for r in report["routes"].values())
+        and all(
+            r["active_panel"] == r["expected_tab"] and r["h1_count"] == 1 and r["brand_visible"] is True
+            for r in report["routes"].values()
+        )
+        and report["ux"].get("mobile_brand_visible") is True
+        and len(report["ux"].get("desktop_small_targets", [])) == 0
+        and len(report["ux"].get("mobile_small_targets", [])) == 0
+        and report["ux"].get("chart_switch_delta_px", 999) <= 1.0
+        and report["interactive"].get("back_restored_tab") == "home"
         and str(report["interactive"].get("facility_split_src", "")).endswith("gem-facility-ai-human-split.webp")
         and str(report["interactive"].get("hero_log_src", "")).endswith("gem-chart-core47-log.webp")
-        and report["interactive"].get("studio_default_visible") == 24
+        and report["interactive"].get("studio_default_visible") == 6
+        and report["interactive"].get("studio_all_visible") == 24
         and report["interactive"].get("studio_create_visible") == 6
         and "DEAD-MIC" in str(report["interactive"].get("voice_deadmic", ""))
         and str(report["interactive"].get("sec_ptq_src", "")).endswith("gem-chart-ptq-cliffs.webp")
+        and str(report["interactive"].get("res_ptq_src", "")).endswith("gem-chart-ptq-cliffs.webp")
         and report["interactive"].get("lightbox_open") is True
+        and report["interactive"].get("lightbox_scroll_lock") is True
         and report["interactive"].get("credits_open") is True
         and str(report["interactive"].get("models_search_count", "")).startswith("1 of 62")
     )
