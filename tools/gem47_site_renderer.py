@@ -721,8 +721,8 @@ def _render_home_tab(up: str, h_tag: str, counts: dict[str, str | int]) -> str:
                     </tr>
                     <tr>
                       <td class="mono-cell">LCB C_68 BMI2 &amp; Z3 Gate</td>
-                      <td>Palindromic rate-invariance proof (eps &lt; 0.243802, Theorems 86-88, 88 SymPy proofs), 1 ns C99 BMI2/LLR bench, 88-LUT Xilinx SystemVerilog Halbwachs P' wrapper (Z3 unbounded k-induction PASS, 256/256 GHDL parity), 100% WaitK1 / 75% K-slot grammar rescue, and F45a-b limits (Entry 043).</td>
-                      <td class="mono-cell">88 LUTs / 0 DSP &middot; Z3 k-induction &middot; 88 SymPy proofs</td>
+                      <td>Entries 043-044 (Theorems 86-90, 90 cum proofs at E044): palindromic rate-invariance proof (eps &lt; 0.243802), 1 ns C99 BMI2/LLR kernel, parameter-free Dual-Gate closing F45a (-51.33% silent errors across 400k OOS AWGN trials, 1,956 -&gt; 952, 4/4 SNRs beat hard), 88-LUT Halbwachs P' passing Z3 unbounded k-induction on both FELIG/HCCStar revisions, 10-phase GHDL RTL co-sim (10/10 BCR parity, 28/28 WaitK1 rescue), SVG painter's-order QA (0 collisions), and F45b/F46a-b limits.</td>
+                      <td class="mono-cell">88 LUTs / 0 DSP &middot; -51.3% OOS SER &middot; 28/28 WaitK1</td>
                     </tr>
                     <tr>
                       <td class="mono-cell">CERN Wave &amp; Timing</td>
@@ -1745,6 +1745,7 @@ def _render_research_archive_drawers(
         "Entry 039 Mid-Sentence Chimera Splicing (4aa116b6), "
         "Entry 040 Lexeme-Complete &amp; Clause-Gated Chimera Splicing (5c58a856 / e67419ae; 82 SymPy proofs, F43a-c); "
         "Entry 041 9-Pillar CERN Hardware, ROOT 84 TH2F, DAQ Logs &amp; 19-Subsystem Multi-Detector Fleet (4851bc10; Theorems 83-85, 85 cum proofs, D_19 = 0.2255, F44a-c); "
+        "Entry 043-044 CERN LCB C_68 Silicon BMI2/Dual-Gate LLR &amp; 10-Phase Sequential RTL Co-Sim (3bb41e23 / 4ddf8ea1; Theorems 86-90, 90 cum proofs, -51.33% 400k OOS SER, Z3 k-induction 2/2 revs, WaitK1 28/28 rescue, F45a closed, F45b/F46a-b); "
         "Entry 045 CERN Wave 2-5 Truncated-Tail Envelopes, Endeavour 625-Case Separability &amp; 9,965-Manifest Total Brier Variance (e01bdd47; Theorems 91-93, 93 cum proofs, 0.0000 RTL err, 1.11e-16 Brier res, F47a-c)."
         "</p>"
     )
