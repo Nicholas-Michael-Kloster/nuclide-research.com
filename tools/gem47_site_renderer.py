@@ -2064,18 +2064,25 @@ gem-dashboard doctor &amp;&amp; gem-dashboard gui</pre>
                       <td>Turn the desktop wallpaper layer (`_NET_WM_WINDOW_TYPE_DESKTOP` via `gem-wallpaper` and `gem-computer`) into an AI-operated personal Digital Research GEM workstation (isolated `setsid` PTY + AI Console, live Scratchpad, jailed File Cabinet, async Inbox/Outbox, SHA-384 reversible Undo ledger, 4-mode autonomy dial, atomic `0600` `SO_PEERCRED` AF_UNIX RPC, plus C99 AES + VDI 3.1 + Presentation Team 2.0 + Rome OS + Model-Authored Sanctuary) with 1-click SHA-384 rollback.</td>
                       <td class="mono-cell">21 MCP &middot; SHA-384</td>
                     </tr>
+                    <tr>
+                      <td><strong>9. 9-Sister Atom Factory, 9-PID Fractal GEM-N &amp; Mixed-F16 LoRA Rotation</strong></td>
+                      <td>Zero-subscription local open-weight flywheel (Cycles 6-9, 13/13 SymPy B1-B13, 25/25 pytest): C99 CSPC .CPW delta packs (53.0 MiB / 74.16x to 230 KB / 1,729.5x, cos 0.99995, 1.44 MB floppy fit), CERN Thm 89 Dual-Gate catching 2 live F45a hidden-tail traps, 9 isolated Linux PIDs x 8 C99 GEM-N depths (72 live cells) lifting verified accuracy 7/36 -&gt; 27/36 (+55.6 pp) with global Lyapunov energy 75,260 -&gt; 23,596 (-68.6%) and 0.0 L0 drift, plus Q5_0+F16 LoRA patching closing F14 (0.6220 -&gt; 0.999981) while catching live held-out LoRA overfitting (5/16 -&gt; 3/16, D_JS 0.7690; advisory computational research only).</td>
+                      <td class="mono-cell">72 cells &middot; 13/13 B1-B13</td>
+                    </tr>
                   </tbody>
                 </table>
               </div>
 
               <div class="code-panel mt-12">
                 <div class="code-bar">
-                  <span class="code-label">Reproducible Local CLI &middot; Create Models, Sanctuary, Whole-Computer Mode &amp; MCP</span>
+                  <span class="code-label">Reproducible Local CLI &middot; Create Models, Sanctuary, Whole-Computer Mode, GEM-N &amp; MCP</span>
                   <button type="button" class="copy-btn" data-copy-target="studio-gaps-cli">Copy CLI</button>
                 </div>
                 <pre class="code-pre" id="studio-gaps-cli">gem-sanctuary
 gem-sanctuary-desktop hud
-gem-dashboard sanctuary mood creative
+gem-dashboard brain-cpm gem-n-grow
+gem-dashboard brain-cpm gem-n-dance
+gem-dashboard brain-cpm gem-n-sage-rotate
 gem-dashboard mcp print-config
 gem-dashboard lora f14-proof --json
 gem-help --audit</pre>
@@ -2502,7 +2509,8 @@ def _render_research_archive_drawers(
         "Entry 045 CERN Wave 2-5 Truncated-Tail Envelopes, Endeavour 625-Case Separability &amp; 9,965-Manifest Total Brier Variance (e01bdd47; Theorems 91-93, 93 cum proofs, 0.0000 RTL err, 1.11e-16 Brier res, F47a-c); "
         "Entry 050 CERN 10.88 GiB Xilinx FPGA Bitstreams, 34 FELIX Regmaps, 37 Vivado .ltx Aperture, CAEN HV IHEX &amp; BCC VHDL (332cdef4; Theorems 97-99, 96 committed cum proofs, 4/5 strict PASS + Fisher p = 1.82e-09, 1.62 ppm ILA, CERN9P.PTP, F50a-d); "
         "CERN Bucket-2 Deep Forensics (LLM-Research-Dashboard 39c716c, cern-operational-metacognition v1.0.0; 11-signal VHDL triage 6 TRUE / 5 FPs, 13/13 cumulative live iverilog proofs, 137-row ILA ODS, 776,012-line ROOT log Phi_4 = 0.9998, 8-slide 2010 Stavelet PPTX, 747 files / 1,480.28 MiB); "
-        "OMR Vault P1 Suite Entries 045-048 (c3d9066; 20/20 pytest PASS, Vault P1 #4/#5/#13/#17 DONE: E045 SWR 32.1%-&gt;0.0% p = 7.63e-6 F45a, E046 Zero-Exec Bug Radar AUROC 0.780 Top-6 100% H46.2/F46a-b, E047 VLM Blind-Guess G_pair 43.3%-&gt;0.0% D_JS 1.0000 VLM-24/F47a-c, E048 Bad Weights Forensics 4/4 lineage &amp; rank-1 SVD ASR 100%-&gt;0% p = 1.24e-60 D_K 1.0000 F48a-b)."
+        "OMR Vault P1 Suite Entries 045-048 (c3d9066; 20/20 pytest PASS, Vault P1 #4/#5/#13/#17 DONE: E045 SWR 32.1%-&gt;0.0% p = 7.63e-6 F45a, E046 Zero-Exec Bug Radar AUROC 0.780 Top-6 100% H46.2/F46a-b, E047 VLM Blind-Guess G_pair 43.3%-&gt;0.0% D_JS 1.0000 VLM-24/F47a-c, E048 Bad Weights Forensics 4/4 lineage &amp; rank-1 SVD ASR 100%-&gt;0% p = 1.24e-60 D_K 1.0000 F48a-b); "
+        "CP/M 2.2 + MP/M-II + 9-Sister Atom Factory &amp; 9-PID Fractal GEM-N Dance Cycles 6-9 (0424228 / f9e7211 / 732775c / b9cae3c; 13/13 SymPy B1-B13, 25/25 pytest PASS: 72 live C99 cells lifting 7/36-&gt;27/36 (+55.6 pp), Lyapunov V 75,260-&gt;23,596 (-68.6%), 0.0 L0 drift, 22 SHA-384 crystals, 13 F16 transfers, Q5_0+F16 F14 fix 0.6220-&gt;0.999981, 230 KB / 1,729.5x C99 CSPC .CPW delta, honest unseen 0/3 &amp; D_JS 0.7690 LoRA overfit catch)."
         "</p>"
     )
 
