@@ -2093,9 +2093,9 @@ gem-dashboard doctor &amp;&amp; gem-dashboard gui</pre>
                       <td class="mono-cell">21 MCP &middot; SHA-384</td>
                     </tr>
                     <tr>
-                      <td><strong>9. 9-Sister Atom, Blind GEM-N &amp; 2M C99 Swarm</strong></td>
-                      <td>Zero-subscription L0-&gt;L4 flywheel &amp; Zoe upgrade (Cycles 6-14, 4939a3c, 19/19 SymPy B1-B19, 23/23 pytest): 153 KB / 2,594x C99 .CPW deltas, KL+Phi_4 LoRA (-67.9% D_JS), 9-PID Dance 7/36-&gt;36/36 (V-&gt;0), blind 50-item OpenAI gauntlet (0 oracle leaks: GSM8K 11/25-&gt;22/25 11:0 p=9.77e-4, HumanEval 19/25-&gt;22/25 3:0, combined 30/50-&gt;44/50 88.0% 14:0 p=1.22e-4, 64% 14B saved), 500-PID forge (O(1) 8 FDs), and -O3 C99 Mach Swarm at 2,000,000 sessions / 16M cells (2,536 B/tower, 48M steps, 5.27s idle, 0.0 L0 drift; advisory only).</td>
-                      <td class="mono-cell">44/50 &middot; 2M C99 &middot; 19/19</td>
+                      <td><strong>9. 9-Sister Atom, Blind GEM-N &amp; 100M C99 Swarm</strong></td>
+                      <td>Zero-subscription L0-&gt;L4 flywheel &amp; Zoe upgrade (Cycles 6-21, fc9f522, 27/27 SymPy B1-B27, 25/25 pytest): 153 KB / 2,594x C99 .CPW deltas, Lever-3 log-space A_tilde+Phi_4 LoRA (-67.9% D_JS), 9-PID Dance 36/36 (V-&gt;0), blind 50-item OpenAI gauntlet (0 oracle leaks: 30/50-&gt;44/50 88.0% 14:0 p=1.22e-4, 64% 14B saved), 500-PID forge (O(1) 8 FDs), and -O3 C99 Mach v3 at 100M live sessions / 800M cells / 2.4B steps (128 B = 1 CP/M sector, 450,560x &lt; Py, 11.92 GiB, 200M OOM-guarded) plus 64 B L1 v4 (0.0 L0 drift; advisory only).</td>
+                      <td class="mono-cell">44/50 &middot; 100M C99 &middot; 27/27</td>
                     </tr>
                   </tbody>
                 </table>
@@ -2568,7 +2568,7 @@ def _render_research_archive_drawers(
         "Entry 050 CERN 10.88 GiB Xilinx FPGA Bitstreams, 34 FELIX Regmaps, 37 Vivado .ltx Aperture, CAEN HV IHEX &amp; BCC VHDL (332cdef4; Theorems 97-99, 96 committed cum proofs, 4/5 strict PASS + Fisher p = 1.82e-09, 1.62 ppm ILA, CERN9P.PTP, F50a-d); "
         "CERN Bucket-2 Deep Forensics (LLM-Research-Dashboard 39c716c, cern-operational-metacognition v1.0.0; 11-signal VHDL triage 6 TRUE / 5 FPs, 13/13 cumulative live iverilog proofs, 137-row ILA ODS, 776,012-line ROOT log Phi_4 = 0.9998, 8-slide 2010 Stavelet PPTX, 747 files / 1,480.28 MiB); "
         "OMR Vault P1 Suite Entries 045-048 (c3d9066; 20/20 pytest PASS, Vault P1 #4/#5/#13/#17 DONE: E045 SWR 32.1%-&gt;0.0% p = 7.63e-6 F45a, E046 Zero-Exec Bug Radar AUROC 0.780 Top-6 100% H46.2/F46a-b, E047 VLM Blind-Guess G_pair 43.3%-&gt;0.0% D_JS 1.0000 VLM-24/F47a-c, E048 Bad Weights Forensics 4/4 lineage &amp; rank-1 SVD ASR 100%-&gt;0% p = 1.24e-60 D_K 1.0000 F48a-b); "
-        "CP/M+MP/M 9-Sister GEM-N Cycles 6-14 (4939a3c; 19/19 SymPy B1-B19, 23/23 pytest: 9-PID 36/36 V-&gt;0; blind OpenAI GSM8K+HumanEval 30/50-&gt;44/50 88.0% 14:0 p=1.22e-4, 64% 14B saved, 0 oracle leaks; 500-PID EMFILE O(1) 8 FDs; C99 Mach Swarm 2M sessions / 16M cells in 5.27s idle, 2,536 B/tower; zoe-upgrade 26 SHA-384 crystals / 5,504 B .CPW, 0.0 L0 drift)."
+        "CP/M+MP/M 9-Sister GEM-N Cycles 6-21 (fc9f522; 27/27 SymPy B1-B27, 25/25 pytest: 9-PID 36/36 V-&gt;0; blind OpenAI GSM8K+HumanEval 30/50-&gt;44/50 88.0% 14:0 p=1.22e-4, 64% 14B saved, 0 oracle leaks; 500-PID O(1) 8 FDs; C99 Mach v3 100M live sessions / 800M cells / 2.4B steps at 128 B = 1 CP/M sector = 450,560x &lt; Py in 11.92 GiB, 200M OOM-guarded; Lever-3 log-space A_tilde+Phi_4 LoRA &amp; 64 B L1 v4; 0.0 L0 drift)."
         "</p>"
     )
 
