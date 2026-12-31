@@ -5,7 +5,7 @@
   "use strict";
 
   var VALID_TABS = ["home", "appliances", "studio", "security", "research", "heritage"];
-  var MEDIA_CACHE_VER = "20261230b";
+  var MEDIA_CACHE_VER = "20261230c";
   var REDUCED_MOTION = false;
   try {
     REDUCED_MOTION = !!(window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches);
