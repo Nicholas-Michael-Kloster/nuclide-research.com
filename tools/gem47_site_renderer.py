@@ -740,7 +740,7 @@ def _render_home_tab(up: str, h_tag: str, counts: dict[str, str | int], *, allow
             </div>
           </div>
 
-          <div id="home-facility-stage" class="cisco-tech-glow" aria-label="Interactive GEM Research Facility preview stage">
+          <div id="home-facility-stage" class="cisco-tech-stage-wrap" aria-label="Interactive GEM Research Facility preview stage">
             <figure class="cisco-tech-frame gem-figure">
               <div class="stage-media-lock ratio-facility">
                 <img id="hero-facility-img" class="gem-artifact-img stage-img" src="{up}assets/screenshots/gem-facility-home.webp" alt="GEM v2.9.2 unbranded editable canvas home showing Inspect, Operate, and Secure zones with Terminal, GEM Rome OS, Zoe Creative Intelligence, and Lume on the Quick Dock" {_wh("gem-facility-home.webp")} data-zoomable="true" data-zoom-title="GEM v2.9.2 · Editable Canvas · Inspect · Operate · Secure">
@@ -749,7 +749,7 @@ def _render_home_tab(up: str, h_tag: str, counts: dict[str, str | int], *, allow
                 <div class="cisco-tech-copy">
                   <h3 class="cisco-tech-name" id="hero-facility-bar">Nuclide Research ||| &middot; GEM Research Facility</h3>
                   <p class="cisco-tech-desc" id="facility-stage-sub">Inspect live traces, browse with prompt-taint X-Ray, run 12 local models, and speak over Lume voice.</p>
-                  <span class="cisco-tech-meta" id="hero-facility-caption">Figure 1 &middot; GEM v2.9.2 hardened desktop OS uniting 102 apps, Live Cisco Server Rack &amp; Webex/Fortinet NetSec Lab, and one SHA-384 bus &middot; Click image to zoom</span>
+                  <span class="sr-only" id="hero-facility-caption">Figure 1 &middot; GEM v2.9.2 hardened desktop OS uniting 102 apps, Live Cisco Server Rack &amp; Webex/Fortinet NetSec Lab, and one SHA-384 bus</span>
                 </div>
                 <div class="cisco-tech-action">
                   <button type="button" id="facility-stage-cta" class="btn btn-cisco-white" data-jump-tab="studio">Explore GEM Studio</button>
@@ -1086,6 +1086,44 @@ def _render_home_tab(up: str, h_tag: str, counts: dict[str, str | int], *, allow
           </div>
         </div>
 
+        <div class="cisco-carousel-wrap" aria-label="Innovation in action spotlight carousel">
+          <div class="rail cisco-section-center">
+            <h3 class="cisco-display-h2">Innovation in action: Real results verified locally</h3>
+          </div>
+
+          <div class="cisco-peek-viewport" data-carousel-index="1">
+            <div class="cisco-peek-track">
+              <div class="cisco-peek-slide is-prev" data-carousel-slide="0" role="button" tabindex="0" aria-label="View Live 3D Transformer Weight Manifold spotlight">
+                <img src="{up}assets/screenshots/gem-weights-3d-manifold.webp" alt="Live 3D Transformer Weight Manifold inside GEM showing 24 local layers and attention arcs" {_wh("gem-weights-3d-manifold.webp")}>
+              </div>
+              <div class="cisco-peek-slide is-active" data-carousel-slide="1" role="button" tabindex="0" aria-label="View Backdoor and 2-bit Quantization Vetting spotlight">
+                <img src="{up}assets/screenshots/gem-supply-chain-vet.webp" alt="GEM Vet catching an unknown secret-passphrase backdoor payload before execution" {_wh("gem-supply-chain-vet.webp")} data-zoomable="true" data-zoom-title="GEM Vet · 1.0000 AUROC Supply-Chain Backdoor Containment">
+              </div>
+              <div class="cisco-peek-slide is-next" data-carousel-slide="2" role="button" tabindex="0" aria-label="View 102 Native Apps Spatial Bus spotlight">
+                <img src="{up}assets/screenshots/gem-live-app-library.webp" alt="GEM Spatial Application Library uniting 102 native apps over one SHA-384 SpeedStartBus" {_wh("gem-live-app-library.webp")}>
+              </div>
+            </div>
+          </div>
+
+          <div class="rail cisco-carousel-meta">
+            <div class="cisco-carousel-copy">
+              <h4 id="carousel-slide-title" class="cisco-carousel-title">Zero-token supply-chain backdoor and 2-bit cliff vetting</h4>
+              <p id="carousel-slide-desc" class="cisco-carousel-desc">Catch unknown secret-passphrase triggers at 1.0000 AUROC, block 61/61 unauthorized shell calls, and flag 94.7% of broken 2-bit cliffs locally.</p>
+            </div>
+            <div class="cisco-carousel-cta-wrap">
+              <button type="button" id="carousel-slide-cta" class="btn btn-cisco-white" data-jump-tab="security">Explore Security Audit</button>
+            </div>
+          </div>
+
+          <div class="cisco-dots-wrap">
+            <div class="cisco-dots-capsule" role="group" aria-label="Spotlight slides">
+              <button type="button" class="cisco-dot-btn" data-carousel-dot="0" aria-pressed="false" aria-label="Slide 1: Live 3D Weight Manifold"></button>
+              <button type="button" class="cisco-dot-btn" data-carousel-dot="1" aria-pressed="true" aria-label="Slide 2: Backdoor and 2-Bit Vetting"></button>
+              <button type="button" class="cisco-dot-btn" data-carousel-dot="2" aria-pressed="false" aria-label="Slide 3: 102 Native Apps Spatial Bus"></button>
+            </div>
+          </div>
+        </div>
+
         <div class="rail cisco-latest-wrap">
           <div class="cisco-section-center">
             <h3 class="cisco-display-h2">The latest from Nuclide Research</h3>
@@ -1146,14 +1184,14 @@ def _render_home_tab(up: str, h_tag: str, counts: dict[str, str | int], *, allow
 
         <div class="rail mt-32">
           <div class="dl-flagship-grid">
-            <article class="card dl-flagship-card accent-blue">
+            <article class="card dl-flagship-card">
               <div>
-                <span class="pill-badge blue">GEM v2.9.2 &middot; Linux &middot; macOS &middot; Windows</span>
+                <span class="cisco-dl-kicker">GEM v2.9.2 &middot; Linux &middot; macOS &middot; Windows</span>
                 <h3 class="card-title mt-12">GEM Desktop &amp; CLI</h3>
                 <p class="card-body mt-12">102 apps with Live Cisco Server Rack, Webex, Fortinet VPN, Create Models (Fusion + F16 LoRA), Lab Partners, 11-tool MCP, 4-pillar CAC security, and signed Updater.</p>
               </div>
               <div class="flex-row">
-                <a class="btn btn-primary" href="{DL_BASE}/llm_research_dashboard-source.tar.gz">Download GEM v2.9.2 (8.9 MB)</a>
+                <a class="btn btn-cisco-white" href="{DL_BASE}/llm_research_dashboard-source.tar.gz">Download GEM v2.9.2 (8.9 MB)</a>
                 {gem_rel_link}
               </div>
             </article>
@@ -1171,33 +1209,33 @@ gem-dashboard gui</pre>
           </div>
 
           <div class="grid-3 mt-24">
-            <article class="card accent-blue">
-              <span class="pill-badge blue">61 Clean-Room C99 + Python Files</span>
+            <article class="card">
+              <span class="cisco-dl-kicker blue">61 Clean-Room C99 + Python Files</span>
               <h3 class="card-title">Original Presentation Team Source</h3>
               <p class="card-body">22 freestanding C99 AES+VDI 3.1 files, 28 Python PT v2.0 &amp; .PTP compiler modules, 11 Zoe PT v1 files, decks, and 617 formulas.</p>
               <div class="flex-row mt-12">
-                <a class="btn btn-primary btn-sm" href="{DL_BASE}/nuclide-presentation-team-source.tar.gz">Download PT Source (927 KB)</a>
+                <a class="btn btn-cisco-outline btn-sm" href="{DL_BASE}/nuclide-presentation-team-source.tar.gz">Download PT Source (927 KB)</a>
                 {pt_repo_link}
               </div>
             </article>
 
-            <article class="card accent-black">
-              <span class="pill-badge ok">x86 &middot; ARM64 &middot; FPGA &middot; WASM</span>
+            <article class="card">
+              <span class="cisco-dl-kicker">x86 &middot; ARM64 &middot; FPGA &middot; WASM</span>
               <h3 class="card-title">Core-47 OS, RTL &amp; Workbench</h3>
               <p class="card-body">47.8 KB zero-heap C99 kernel, 11 SystemVerilog RTL files, UEFI/BIOS images, Android ARM64 APK, and unlocked Nuclide Workbench.</p>
               <div class="flex-row mt-12">
-                <a class="btn btn-secondary btn-sm" href="{DL_BASE}/nuclide-gem-core47-ai-source.tar.gz">Core-47 Source (2.3 MB)</a>
+                <a class="btn btn-cisco-outline btn-sm" href="{DL_BASE}/nuclide-gem-core47-ai-source.tar.gz">Core-47 Source (2.3 MB)</a>
                 <a class="text-link" href="{DL_BASE}/nuclide-workbench-1.1.0-offline.tar.gz">Workbench (3.1 MB) -&gt;</a>
                 {core_rel_link}
               </div>
             </article>
 
-            <article class="card accent-pink">
-              <span class="pill-badge pink">Entries 001-051 &middot; 9 HF Datasets</span>
+            <article class="card">
+              <span class="cisco-dl-kicker pink">Entries 001-051 &middot; 9 HF Datasets</span>
               <h3 class="card-title">All Research Data &amp; Papers</h3>
               <p class="card-body">140 sealed JSON/JSONL evidence files, 21 benchmark suites, 37 SymPy proofs, reproduce_results.py, 9 Hugging Face datasets, and {n_papers} papers.</p>
               <div class="flex-row mt-12">
-                <a class="btn btn-pink btn-sm" href="{DL_BASE}/omr-research-data.tar.gz">Download All Data (5.3 MB)</a>
+                <a class="btn btn-cisco-outline btn-sm" href="{DL_BASE}/omr-research-data.tar.gz">Download All Data (5.3 MB)</a>
                 <a class="text-link" href="https://papers.nuclide-research.com/" target="_blank" rel="noopener noreferrer">{n_papers} Papers -&gt;</a>
                 {omr_repo_link}
               </div>

@@ -352,6 +352,87 @@
     }
   }
 
+  /* ===== 2A-3. Cisco-Style 3-Card Peeking Innovation Spotlight Carousel ===== */
+  var CAROUSEL_SLIDES = [
+    {
+      title: "Live 3D Transformer Weight Manifold & 24-Layer Logit Lens",
+      desc: "Watch real local Qwen2.5-0.5B weights, attention arcs, and the A_tau attractor plane crystallize across all 24 layers in real time.",
+      ctaText: "Inspect GEM-47 Optics",
+      ctaTab: "appliances"
+    },
+    {
+      title: "Zero-token supply-chain backdoor and 2-bit cliff vetting",
+      desc: "Catch unknown secret-passphrase triggers at 1.0000 AUROC, block 61/61 unauthorized shell calls, and flag 94.7% of broken 2-bit cliffs locally.",
+      ctaText: "Explore Security Audit",
+      ctaTab: "security"
+    },
+    {
+      title: "102 native apps united over one tamper-evident SHA-384 bus",
+      desc: "Pair Antigravity, Claude Code, and Codex with GEM Browser, Lume voice, Presentation Team v2.0, and 12 zero-swap local models.",
+      ctaText: "Explore GEM Studio",
+      ctaTab: "studio"
+    }
+  ];
+
+  function wireSpotlightCarousel() {
+    var viewport = document.querySelector(".cisco-peek-viewport");
+    var slides = document.querySelectorAll("[data-carousel-slide]");
+    var dots = document.querySelectorAll("[data-carousel-dot]");
+    var titleEl = document.getElementById("carousel-slide-title");
+    var descEl = document.getElementById("carousel-slide-desc");
+    var ctaEl = document.getElementById("carousel-slide-cta");
+    if (!viewport || !slides.length) return;
+
+    function selectSlide(idx) {
+      var n = CAROUSEL_SLIDES.length;
+      var active = ((idx % n) + n) % n;
+      var prev = (active - 1 + n) % n;
+      var next = (active + 1) % n;
+      viewport.setAttribute("data-carousel-index", String(active));
+
+      for (var i = 0; i < slides.length; i++) {
+        var sIdx = Number(slides[i].getAttribute("data-carousel-slide"));
+        slides[i].classList.toggle("is-active", sIdx === active);
+        slides[i].classList.toggle("is-prev", sIdx === prev);
+        slides[i].classList.toggle("is-next", sIdx === next);
+      }
+      for (var j = 0; j < dots.length; j++) {
+        var dIdx = Number(dots[j].getAttribute("data-carousel-dot"));
+        dots[j].setAttribute("aria-pressed", dIdx === active ? "true" : "false");
+      }
+      var cfg = CAROUSEL_SLIDES[active];
+      if (titleEl) titleEl.textContent = cfg.title;
+      if (descEl) descEl.textContent = cfg.desc;
+      if (ctaEl) {
+        ctaEl.textContent = cfg.ctaText;
+        ctaEl.setAttribute("data-jump-tab", cfg.ctaTab);
+      }
+    }
+
+    for (var k = 0; k < dots.length; k++) {
+      dots[k].addEventListener("click", function (ev) {
+        selectSlide(Number(ev.currentTarget.getAttribute("data-carousel-dot") || 0));
+      });
+    }
+    for (var s = 0; s < slides.length; s++) {
+      (function (slideEl) {
+        slideEl.addEventListener("click", function (ev) {
+          if (slideEl.classList.contains("is-active")) return;
+          ev.stopPropagation();
+          selectSlide(Number(slideEl.getAttribute("data-carousel-slide") || 0));
+        });
+        slideEl.addEventListener("keydown", function (ev) {
+          if (ev.key === "Enter" || ev.key === " ") {
+            if (!slideEl.classList.contains("is-active")) {
+              ev.preventDefault();
+              selectSlide(Number(slideEl.getAttribute("data-carousel-slide") || 0));
+            }
+          }
+        });
+      })(slides[s]);
+    }
+  }
+
   /* ===== 2B. GEM-47 Tab Native GEM Graph Gallery Switcher (Zero CLS) ===== */
   var HERO_CHARTS = {
     zoom: {
@@ -995,6 +1076,7 @@
     wireInteractiveCards();
     wireFacilityViewSwitcher();
     wireOutcomesAccordion();
+    wireSpotlightCarousel();
     wireHeroGraphSwitcher();
     wireResearchChartSwitcher();
     wireDomainSwitcher();
