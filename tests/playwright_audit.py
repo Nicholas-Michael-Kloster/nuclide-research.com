@@ -141,10 +141,10 @@ def main() -> int:
 
             # Facility 50/50 & Live 3D Weights switcher
             page.locator('[data-facility-view="split"]').click()
-            page.wait_for_timeout(220)
+            page.wait_for_function("() => document.querySelector('#hero-facility-img').getAttribute('src').endsWith('gem-facility-ai-human-split.webp')", timeout=5000)
             report["interactive"]["facility_split_src"] = page.locator("#hero-facility-img").get_attribute("src")
             page.locator('[data-facility-view="weights"]').click()
-            page.wait_for_timeout(220)
+            page.wait_for_function("() => document.querySelector('#hero-facility-img').getAttribute('src').endsWith('gem-weights-3d-manifold.webp')", timeout=5000)
             report["interactive"]["facility_weights_src"] = page.locator("#hero-facility-img").get_attribute("src")
 
             # Core-47 chart switcher + 0 px CLS check
@@ -152,10 +152,10 @@ def main() -> int:
             page.wait_for_timeout(160)
             h_before = page.locator("#core47-footprint-proof .stage-media-lock").bounding_box()["height"]
             page.locator('[data-hero-chart="log"]').click()
-            page.wait_for_timeout(220)
+            page.wait_for_function("() => document.querySelector('#hero-gem-chart-img').getAttribute('src').endsWith('gem-chart-core47-log.webp')", timeout=5000)
             report["interactive"]["hero_log_src"] = page.locator("#hero-gem-chart-img").get_attribute("src")
             page.locator('[data-hero-chart="brief"]').click()
-            page.wait_for_timeout(220)
+            page.wait_for_function("() => document.querySelector('#hero-gem-chart-img').getAttribute('src').endsWith('gem-wordchart-core47-brief.webp')", timeout=5000)
             h_after = page.locator("#core47-footprint-proof .stage-media-lock").bounding_box()["height"]
             report["ux"]["chart_switch_delta_px"] = round(abs(h_after - h_before), 2)
 
@@ -180,7 +180,7 @@ def main() -> int:
             page.locator('.nav-tabs [data-tab="security"]').click()
             page.wait_for_timeout(140)
             page.locator('[data-sec-view="ptq"]').click()
-            page.wait_for_timeout(220)
+            page.wait_for_function("() => document.querySelector('#sec-gem-chart-img').getAttribute('src').endsWith('gem-chart-ptq-cliffs.webp')", timeout=5000)
             report["interactive"]["sec_ptq_src"] = page.locator("#sec-gem-chart-img").get_attribute("src")
             page.locator("#sec-gem-chart-img").click()
             page.wait_for_timeout(240)
@@ -193,7 +193,7 @@ def main() -> int:
             page.locator('.nav-tabs [data-tab="research"]').click()
             page.wait_for_timeout(140)
             page.locator('[data-res-chart="ptq"]').click()
-            page.wait_for_timeout(220)
+            page.wait_for_function("() => document.querySelector('#res-anchor-chart-img').getAttribute('src').endsWith('gem-chart-ptq-cliffs.webp')", timeout=5000)
             report["interactive"]["res_ptq_src"] = page.locator("#res-anchor-chart-img").get_attribute("src")
             page.locator('#model-registry details').first.locator("summary").click()
             page.wait_for_timeout(120)

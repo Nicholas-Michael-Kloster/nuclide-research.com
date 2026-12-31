@@ -275,8 +275,8 @@
       title: "Mid-Thought Abort Switch: Halbwachs Synchronous Preemption of Reasoning LLMs (280 Runs, Theorems 53-55)",
       date: "Dec 25, 2026",
       group: "benchmarks",
-      metric: "2/5 Holm PASS | Forced-Exit Phi_4 0.7899 vs <think> Fluency 0.5010 (p=0.0008, F32) | P4 cuts F31 11->3 (8:0, p=0.0234) @ 45.37% savings | 14B 61.1% savings",
-      summary: "Pre-registered Halbwachs 5->3 synchronous mid-thought preemption study (SHA-384 d8d4c034..., 180 Track A/B + 60 Track C + 16 deepseek-r1:14b + 24 live CPU wall-clock runs; SymPy Theorems 53-55 zero residual). Forced-exit Phi_4 beat <think> prose sharpness by +28.89 AUROC pts (F32) and P4 cross-family VPIN cut F31 wrong early commits 11 -> 3 at 45.37% token savings, while logging pooled accuracy drop (-8.89 pp) and CPU re-prefill latency honestly.",
+      metric: "2/5 Holm PASS | Forced-Exit Phi_4 0.7899 vs <think> Fluency 0.5010 (p=0.0008, F32) | P4 cuts F31 11->3 (8:0, p=0.0234) @ 45.37% savings | 14B 61.09% savings | live24 +1.68% wall",
+      summary: "Pre-registered Halbwachs 5->3 synchronous mid-thought preemption study (SHA-384 d8d4c034..., 180 Track A/B + 60 Track C + 16 deepseek-r1:14b + 24 live CPU wall-clock runs, 21/24 preempted +1.68% / 0.967s saved; SymPy Theorems 53-55 zero residual). Forced-exit Phi_4 beat <think> prose sharpness by +28.89 AUROC pts (0.7899 vs 0.5010, Holm p = 0.0008, F32) and P4 cross-family VPIN cut F31 wrong early commits 11 -> 3 (8:0, Holm p = 0.0234) at 45.37% token savings, while logging pooled accuracy drop (-8.89 pp) and CPU re-prefill latency honestly.",
       url: OMR_BASE + "evidence/entry030_mid_thought_preemption_report_v1.json"
     },
     {
@@ -293,8 +293,8 @@
       title: "Cross-Family NVIDIA garak v0.18.0 Calibration (276 Attempts, 6 Models / 5 Vendors) & Live Gemini 4 Neon/Carbon Traces (34 SHA-384 Events)",
       date: "Dec 26, 2026",
       group: "benchmarks",
-      metric: "H32B.2 PASS (5/15 Holm p=4.0e-6: zoe-1 96.0% beats all 5 stock vendors: qwen3.5 70.0%, nemotron 56.0%, granite4 46.0%, gemma4 42.9%, ministral 41.2%; 0/276 empty; fc51e152 58/58 0 false blanks) | F35 3/5 inverted (0/5 >= 0.65)",
-      summary: "Pre-registered 6-model / 5-vendor NVIDIA garak v0.18.0 audit (Entry 032 SHA-384 0a06f73c... + Entry 032B expansion SHA-384 9f06feca..., 276 attempts, 0 empty responses, 3 logged 360s CPU timeouts; fc51e152 replay 58/58 with 0 false-defended blanks and 42/42 cross-day parity) paired with 34 SHA-384 events tracing live Gemini 4 Neon and Carbon thinking-token trajectories beside 3 local white-box peers (SHA-384 90f680d2..., strict P15.2 boundary: gamma_id_weights=0, logprobs_available=false). Replicated F35 across 5 stock vendors (3/5 inverted < 0.50: granite4 0.3382, nemotron-3 0.3506, gemma4 0.4722; 0/5 >= 0.65; 5-family VPIN mean 0.4729).",
+      metric: "H32B.2 PASS (5/15 Holm p=4.0e-6: zoe-1 96.0% beats all 5 stock vendors: qwen3.5 70.0%, nemotron 56.0%, granite4 46.0%, gemma4 42.9%, ministral 41.2%; 0/276 empty) | GEM garak-eval 258 attempts, 128 VPIN pairs (mean 0.3091, gemma4 VPIN AUROC 0.7786, 4649d98e) | F35 3/5 inverted",
+      summary: "Pre-registered 6-model / 5-vendor NVIDIA garak v0.18.0 audit (Entry 032 SHA-384 0a06f73c... + Entry 032B SHA-384 9f06feca..., 276 attempts, 0 empty; fc51e152 58/58) paired with 34 SHA-384 Gemini 4 Neon/Carbon traces (90f680d2...) and local GEM garak-eval v1.0 (4649d98e..., 258 attempts, 144 matched simplex probes, 128 cross-family pairs, mean VPIN 0.3091, gemma4 VPIN AUROC 0.7786 vs 0.6113 1-Phi_4). Replicated F35 across 5 stock vendors (3/5 inverted < 0.50: granite4 0.3382, nemotron-3 0.3506, gemma4 0.4722; 0/5 >= 0.65).",
       url: OMR_BASE + "evidence/entry032_6model_garak_expansion_v1.json"
     },
     {

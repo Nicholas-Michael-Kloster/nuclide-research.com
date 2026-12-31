@@ -306,6 +306,8 @@ test("GEM-47 Adapt Advance Surpass architecture, 62 models, 40 entries, F1-F43c 
   assert.equal((researchHtml.match(/data-model-id="/g) || []).length, 62, "research/index.html expected 62 model cards");
   assert.equal((researchHtml.match(/data-entry-id="/g) || []).length, 51, "research/index.html expected 51 entry rows");
   assert.equal((researchHtml.match(/data-ce-id="/g) || []).length, 50, "research/index.html expected 50 counterexample cards");
+  assert.ok(researchHtml.includes("d8d4c034"), "research/index.html missing Entry 030 SHA-384 prefix d8d4c034");
+  assert.ok(researchHtml.includes("4649d98e"), "research/index.html missing garak-eval SHA-384 prefix 4649d98e");
 
   // Open-source & zero-paywall enforcement: ZERO buy.nuclide-research.com references anywhere
   for (const [label, content] of [
