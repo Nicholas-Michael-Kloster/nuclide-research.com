@@ -1,10 +1,10 @@
 {
   "contract": "nuclide-site-integrity/v1",
   "site_name": "nuclide-research.com",
-  "generated_at": "2026-12-31T13:26:04Z",
+  "generated_at": "2026-12-31T13:32:18Z",
   "hash_algorithm": "SHA-384",
   "file_count": 120,
-  "merkle_root_sha384": "75cae14fb854bd90f1d0a2a4b02be913308e775fabd7f7ebd5b6316882a0f46b229127bf47df2e54efb3ad6e8a5b3fad",
+  "merkle_root_sha384": "27bd740168d887d83542ccc76dd8c45ef073d3c215f6089f68051e45afd77d533f339f5a39830a20fd7bdd1ac9ec52d8",
   "security_audit": {
     "external_cdn_refs": [],
     "inline_event_handlers": [],
@@ -625,24 +625,24 @@
     },
     {
       "path": "gem/index.html",
-      "size_bytes": 376388,
-      "sha256": "068b8b73c84ccd3be1e1cf2fd8629f490f6f3d7fb8599f65326d107dae993896",
-      "sha384": "db5c3dd41225821df78c5402a982176bf5cd2b6150a50a5bf25c16d7b0b6f88bce6bd1a63c5d33fd5c8a009ce1eebe6c",
-      "sri": "sha384-21w91BIlgh33jFQCqYIXa/XNK2FQpQpb8lwW17C2+IvOa9GmPF0z/VyKAJzh7r5s"
+      "size_bytes": 376539,
+      "sha256": "2a4cd49ac050167a602d59df4fda38468c6a638b0bbfb8521d42214192a83e20",
+      "sha384": "ea38ca209dda46f558252c61191a6c368f91a233529fc418f2ad4facea9253cc75c4df7103505e2c48aba6616b87f5a3",
+      "sri": "sha384-6jjKIJ3aRvVYJSxhGRpsNo+RojNSn8QY8q1PrOqSU8x1xN9xA1BeLEirpmFrh/Wj"
     },
     {
       "path": "index.html",
-      "size_bytes": 373397,
-      "sha256": "e99dbcc5deca6bdf06df5ac22889f26878315f9e76c2d56498492ecf970d0eee",
-      "sha384": "0d2b117c0609af09a60ea2b1a4dbee02819a6a16c2cf308908be68d48f850723464e4ccabcac69870fccef87be8deb2a",
-      "sri": "sha384-DSsRfAYJrwmmDqKxpNvuAoGaahbCzzCJCL5o1I+FByNGTkzKvKxphw/M74e+jesq"
+      "size_bytes": 373548,
+      "sha256": "66d98121f5644adf65b2664036c9a3527a7823f1b67c720735af7a44f14c79ad",
+      "sha384": "07e7378dc69327cf3a7eaedee7bbd15886c8ac2815f29f92c09d7495c8480b49f6ff103afd7ca0f3f3278c98a51549ea",
+      "sri": "sha384-B+c3jcaTJ886fq7e57vRWIbIrCgV8p+SwJ10lchIC0n2/xA6/Xyg8/MnjJilFUnq"
     },
     {
       "path": "llms-full.txt",
-      "size_bytes": 99584,
-      "sha256": "d98f7fd35d326efd22e37b130f057e96935985d28848ee1aa428225f66b2a583",
-      "sha384": "35299c51a95d9a3a9333f225edc4de9685999aa66de7e8f97fb2441e9ab7c164eeb03007b2b523e69e9a57dcf2bd8cd1",
-      "sri": "sha384-NSmcUaldmjqTM/Il7cTeloWZmqZt5+j5f7JEHpq3wWTusDAHsrUj5p6aV9zyvYzR"
+      "size_bytes": 99915,
+      "sha256": "f621f5da8d57d3bbdb4363766bf862682338c969e270c151c2d46f92bbc4e6f9",
+      "sha384": "075b5da072e686e425c793212ab75ce3a68153f289423b201b1a42e0cba4487ac5d646920a0515cba664261b1d07e42b",
+      "sri": "sha384-B1tdoHLmhuQlx5MhKrdc46aBU/KJQjsgGxpC4MukSHrF1kaSCgUVy6ZkJhsdB+Qr"
     },
     {
       "path": "llms.txt",
@@ -744,10 +744,10 @@
     },
     {
       "path": "research/index.html",
-      "size_bytes": 372331,
-      "sha256": "44ea7f54a075ac676203acf6729c4102b184eb020c8fbd50ce51038007e25912",
-      "sha384": "1d939b4eed4aab8e72fa2a71aa48c7587255712665cb564f1efcd3755f1f17e5088f0c0965d885a2add5ec1d73451cfb",
-      "sri": "sha384-HZObTu1Kq45y+ipxqkjHWHJVcSZly1ZPHvzTdV8fF+UIjwwJZdiFoq3V7B1zRRz7"
+      "size_bytes": 372482,
+      "sha256": "e7cea73fac4fa2d680202e5fe77212a189952d5202a8ed0dedc80ec1c3092440",
+      "sha384": "ea82e49d283c9f95f18557c4c685f5585c65e4d8263cfbbd3cf762bc12245fb622f78de9631d3a1e1fcb4b0a0de93b9a",
+      "sri": "sha384-6oLknSg8n5XxhVfExoX1WFxl5NgmPPu9PPdivBIkX7Yi943pYx06Hh/LSwoN6Tua"
     },
     {
       "path": "robots.txt",
@@ -800,10 +800,10 @@
     },
     {
       "path": "tools/build_research_site.py",
-      "size_bytes": 173987,
-      "sha256": "735f5bee775a5b9edd0d7faf0d2d4afce85ad4eb09e9fad8a5d374f5c4944a53",
-      "sha384": "f51e46b64cf649874cd4c26f08767ae7b972faba0af13ea50364929cfae7adccc3088d4d755e0e264e81ae818109699c",
-      "sri": "sha384-9R5Gtkz2SYdM1MJvCHZ657ly+roK8T6lA2SSnPrnrczDCI1NdV4OJk6BroGBCWmc"
+      "size_bytes": 174318,
+      "sha256": "91c6da25537a653a8b9638cf96c891be0ab714d10ada76eb778e712eadef2620",
+      "sha384": "47bd78f572ebba1efdbade6d6fd68afd1f1a6d3a463634cd4c57cb7a963301b3e188240751e269bfb73ee3c11a259d04",
+      "sri": "sha384-R7149XLruh79ut5tb9aK/R8abTpGNjTNTFfLepYzAbPhiCQHUeJpv7c+48EaJZ0E"
     },
     {
       "path": "tools/build_rome_os_web.py",
@@ -821,10 +821,10 @@
     },
     {
       "path": "tools/gem47_site_renderer.py",
-      "size_bytes": 262329,
-      "sha256": "f08b8d066876de2d0589ffcdc468609e5a2e9f20297df04b84143ded048c2162",
-      "sha384": "f02cd2acac59d0a7b905c38118cdc23c22957bd771b7a491770b5e5c51180e5d3203aa9aeee674a9ce503ab7361307f6",
-      "sri": "sha384-8CzSrKxZ0Ke5BcOBGM3CPCKVe9dxt6SRdwteXFEYDl0yA6qa7uZ0qc5QOrc2Ewf2"
+      "size_bytes": 262480,
+      "sha256": "e4b4f27c44967fb0d2e42fa76dd70319a38b081e65c530200c6007370b7d418b",
+      "sha384": "ff2d9516988774d6e7009022b01ff2437fcf36c84ed2c88e6b98ec1feae1abd0eff09bc3fa44677e79c90786087756f7",
+      "sri": "sha384-/y2VFpiHdNbnAJAisB/yQ3/PNshO0siOa5jsH+rhq9Dv8JvD+kRnfnnJB4YId1b3"
     },
     {
       "path": "tools/gem_icons_data.py",
