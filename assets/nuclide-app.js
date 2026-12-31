@@ -214,7 +214,7 @@
       file: "gem-weights-3d-manifold.webp",
       alt: "GEM 3D Model Tomography Observatory in GLSL Fresnel Glass X-Ray showing Attention and MLP hemispheres, KV-cache core, and 3-plane orthogonal slices",
       bar: "Nuclide Research ||| · 3D Model Tomography Observatory",
-      sub: "Orbit Attention and MLP hemispheres in Fresnel Glass X-Ray, sweep Kloster A_tau(p) contours live, slice 3 orthogonal planes, and probe local :8080 weights.",
+      sub: "Switch among 100 live telemetry views (plain-English gauges to Fresnel X-Ray), right-click anything to ask what it is, slice 3 planes, and probe :8080 weights.",
       caption: "Figure 1 · 3D Model Tomography Observatory (homage to Dorothy McEwen Kildall) with collapsible raw-rows drawer · Click image to zoom",
       ctaText: "Inspect GEM-47 Optics",
       ctaTab: "appliances"
@@ -356,7 +356,7 @@
   var CAROUSEL_SLIDES = [
     {
       title: "3D Model Tomography Observatory & Kloster A_tau(p) Slicing",
-      desc: "Orbit Attention and MLP hemispheres in Fresnel Glass X-Ray, slice 3 orthogonal planes, probe local PyTorch :8080 weights, and open raw rows on demand.",
+      desc: "Switch among 100 live telemetry views, right-click Explain Anything across 3D/2D surfaces, probe local :8080 weights, and pause/step raw fill-bar rows.",
       ctaText: "Inspect GEM-47 Optics",
       ctaTab: "appliances"
     },

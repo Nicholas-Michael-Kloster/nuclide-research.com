@@ -228,7 +228,7 @@ GEM_INSTRUMENTS_ATLAS: tuple[tuple[str, str, str, str, str, str, str], ...] = (
         "Diagnostics · 3D Tomography",
         "gem-weights-3d-manifold.webp",
         "3D Model Tomography Observatory",
-        "Orbit Attention and MLP hemispheres in Fresnel Glass X-Ray with live :8080 probing and raw-rows drawer.",
+        "Switch among 100 live telemetry views (plain-English gauges to Fresnel X-Ray), right-click Explain Anything, and pause/step raw rows.",
         "GEM 3D Model Tomography Observatory in Fresnel Glass X-Ray mode showing Attention and MLP hemispheres, Transformer layer rings, sapphire KV-cache, and 3-plane slice strip",
     ),
     (
