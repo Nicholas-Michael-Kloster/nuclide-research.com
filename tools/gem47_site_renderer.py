@@ -712,7 +712,7 @@ def _render_home_tab(up: str, h_tag: str, counts: dict[str, str | int], *, allow
       <section class="cisco-hero-band">
         <div class="cisco-announce-bar">
           <div class="rail cisco-announce-inner">
-            <span class="cisco-announce-text">GEM v2.9.2: 103 native apps, Model-Authored AI Sanctuary, Cisco/Fortinet Lab, and {n_papers} papers.</span>
+            <span class="cisco-announce-text">GEM v2.9.3: Built-in Zoe L0-&gt;L4 (88% blind), 103 apps, AI Sanctuary, and {n_papers} papers.</span>
             <button type="button" class="cisco-announce-link" data-jump-tab="home" data-jump-section="home-downloads">See downloads <span aria-hidden="true">&gt;</span></button>
           </div>
         </div>
@@ -805,13 +805,13 @@ def _render_home_tab(up: str, h_tag: str, counts: dict[str, str | int], *, allow
           <div id="home-facility-stage" class="cisco-tech-stage-wrap" aria-label="Interactive GEM Research Facility preview stage">
             <figure class="cisco-tech-frame gem-figure">
               <div class="stage-media-lock ratio-facility">
-                <img id="hero-facility-img" class="gem-artifact-img stage-img" src="{up}assets/screenshots/gem-facility-home.webp" alt="GEM v2.9.2 unbranded editable canvas home showing Inspect, Operate, and Secure zones with Terminal, GEM Rome OS, Zoe Creative Intelligence, and Lume on the Quick Dock" {_wh("gem-facility-home.webp")} data-zoomable="true" data-zoom-title="GEM v2.9.2 · Editable Canvas · Inspect · Operate · Secure">
+                <img id="hero-facility-img" class="gem-artifact-img stage-img" src="{up}assets/screenshots/gem-facility-home.webp" alt="GEM v2.9.3 unbranded editable canvas home showing Inspect, Operate, and Secure zones with Terminal, GEM Rome OS, Zoe Creative Intelligence, and Lume on the Quick Dock" {_wh("gem-facility-home.webp")} data-zoomable="true" data-zoom-title="GEM v2.9.3 · Editable Canvas · Inspect · Operate · Secure">
               </div>
               <figcaption class="cisco-tech-foot">
                 <div class="cisco-tech-copy">
                   <h3 class="cisco-tech-name" id="hero-facility-bar">Nuclide Research ||| &middot; GEM Research Facility</h3>
                   <p class="cisco-tech-desc" id="facility-stage-sub">Inspect live traces, browse with prompt-taint X-Ray, run 12 local models, and speak over Lume voice.</p>
-                  <span class="sr-only" id="hero-facility-caption">Figure 1 &middot; GEM v2.9.2 hardened desktop OS uniting 103 apps, Model-Authored AI Sanctuary, Live Cisco Server Rack &amp; Webex/Fortinet NetSec Lab, and one SHA-384 bus</span>
+                  <span class="sr-only" id="hero-facility-caption">Figure 1 &middot; GEM v2.9.3 hardened desktop OS uniting 103 apps, Built-in Zoe L0-&gt;L4, AI Sanctuary, Live Cisco/Fortinet NetSec Lab, and one SHA-384 bus</span>
                 </div>
                 <div class="cisco-tech-action">
                   <button type="button" id="facility-stage-cta" class="btn btn-cisco-white" data-jump-tab="studio">Explore GEM Studio</button>
@@ -1257,9 +1257,9 @@ def _render_home_tab(up: str, h_tag: str, counts: dict[str, str | int], *, allow
           <div class="dl-flagship-grid">
             <article class="card dl-flagship-card">
               <div>
-                <span class="cisco-dl-kicker">GEM v2.9.2 &middot; Linux &middot; macOS &middot; Windows</span>
+                <span class="cisco-dl-kicker">GEM v2.9.3 &middot; Linux &middot; macOS &middot; Windows</span>
                 <h3 class="card-title mt-12">GEM Desktop &amp; CLI</h3>
-                <p class="card-body mt-12">103 apps with Model-Authored AI Sanctuary, Shared-Space Desktop Mode, Live Cisco/Fortinet Lab, Create Models, Lab Partners, 18-tool MCP, and 4-pillar CAC security.</p>
+                <p class="card-body mt-12">103 apps with Built-in Zoe L0-&gt;L4 (27 starter crystals, 0.0 L0 drift), AI Sanctuary, Cisco/Fortinet Lab, Create Models, Lab Partners, and CAC security.</p>
               </div>
               <div class="flex-row">
                 <a class="btn btn-cisco-white" href="{DL_BASE}/llm_research_dashboard-source.tar.gz">Download GEM v2.9.2 (8.9 MB)</a>
@@ -1839,7 +1839,7 @@ def _render_studio_tab(up: str, h_tag: str, allow_github_anchors: bool = True) -
             </div>
             <div class="kpi-tile ok">
               <div class="kpi-num">63,766.4</div>
-              <div class="kpi-lbl">WAL ev/s · GEM v2.7.0 / v2.9.2</div>
+              <div class="kpi-lbl">WAL ev/s · GEM v2.7.0 / v2.9.3</div>
             </div>
           </div>
         </div>

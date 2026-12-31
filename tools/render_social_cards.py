@@ -369,7 +369,7 @@ def render_all() -> None:
             _render_card_html(
                 font_uri=font_uri,
                 bg_uri=prism_uri,
-                route_tag="GEM v2.9.2 · GNU GPL v3.0",
+                route_tag="GEM v2.9.3 · GNU GPL v3.0",
                 title_html="A Shared Research Lab<br>for AI and Human.",
                 motto_html='<span class="blue">Adapt</span><span class="amp">&middot;</span><span class="white">Advance</span><span class="amp">&middot;</span><span class="pink">Surpass</span>',
                 dek="Inspect live model weights in 3D, run 103 native apps, and verify every answer with cross-family critics, symbolic proofs, and a 47 KB safety kernel.",
@@ -407,7 +407,7 @@ def render_all() -> None:
             _render_card_html(
                 font_uri=font_uri,
                 bg_uri=honeycomb_uri,
-                route_tag="GEM v2.9.2 · Studio &amp; Security",
+                route_tag="GEM v2.9.3 · Studio &amp; Security",
                 title_html="GEM Studio.",
                 motto_html='<span class="blue">Adapt</span><span class="amp">&middot;</span><span class="white">Advance</span><span class="amp">&middot;</span><span class="pink">Surpass</span>',
                 dek="103 native workstation apps, 12 zero-swap local models, layered self-correction, a 47 KB zero-heap safety kernel, and 4-layer backdoor verification.",

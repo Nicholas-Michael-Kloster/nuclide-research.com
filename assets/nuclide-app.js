@@ -197,7 +197,7 @@
       alt: "GEM Research Facility home screen showing Nuclide Research ||| masthead, Inspect, Operate, and Secure quick-launch zones, and bottom instrument dock",
       bar: "Nuclide Research ||| · GEM Research Facility",
       sub: "Inspect live traces, browse with prompt-taint X-Ray, run 12 local models, and speak over Lume voice.",
-      caption: "Figure 1 · GEM v2.9.2 hardened desktop OS uniting 103 apps, Model-Authored AI Sanctuary, Live Cisco Server Rack & Webex/Fortinet NetSec Lab, and one SHA-384 bus · Click image to zoom",
+      caption: "Figure 1 · GEM v2.9.3 hardened desktop OS uniting 103 apps, Built-in Zoe L0->L4, AI Sanctuary, Live Cisco/Fortinet NetSec Lab, and one SHA-384 bus · Click image to zoom",
       ctaText: "Explore GEM Studio",
       ctaTab: "studio"
     },
