@@ -38,8 +38,8 @@ HF_PUBLIC_DATASETS: tuple[tuple[str, str, str, str], ...] = (
     ),
     (
         "nuclide-metacognition-benchmarks-and-steering",
-        "39 files · Apache-2.0",
-        "Hard math/code/logic (300), executable Python (60), external ARC/GSM8K/HumanEval/MMLU suites, and cross-family steering data.",
+        "41 files · Apache-2.0",
+        "14,000 rows across 38 configs: hard math/code/logic (300), executable Python (60), external ARC/GSM8K/HumanEval/MBPP/MMLU suites, and steering data.",
         "https://huggingface.co/datasets/Frontal-Lobe/nuclide-metacognition-benchmarks-and-steering",
     ),
     (
@@ -83,6 +83,24 @@ HF_PUBLIC_DATASETS: tuple[tuple[str, str, str, str], ...] = (
         "5 files · Apache-2.0",
         "29-role non-proprietary local staff evaluation prompts, calibration rubrics, and audit logs across 7 model lineages.",
         "https://huggingface.co/datasets/Frontal-Lobe/nuclide-research-staff",
+    ),
+    (
+        "nuclide-chimera-splicing-and-hybrid-ssm-evals",
+        "9 files · Apache-2.0",
+        "Entries 039-040: 375 GSM8K mid-sentence SSM-to-Dense splicing trajectories (Granite-4, Nemotron-3, Ministral-3) plus continuation-shock and lexeme-complete proofs.",
+        "https://huggingface.co/datasets/Frontal-Lobe/nuclide-chimera-splicing-and-hybrid-ssm-evals",
+    ),
+    (
+        "nuclide-sycophancy-bug-radar-vlm-and-weight-forensics",
+        "73 files · Apache-2.0",
+        "Entries 045-048: 288 rows plus 60 paired intact/masked VLM PNG scenes covering sycophancy gating (0% R->W), zero-exec bug radar (0.8125 AUROC), and bad-weights forensics.",
+        "https://huggingface.co/datasets/Frontal-Lobe/nuclide-sycophancy-bug-radar-vlm-and-weight-forensics",
+    ),
+    (
+        "nuclide-cern-hardware-silicon-and-gpu-metacog",
+        "24 files · Apache-2.0",
+        "Entries 041-045 & 050-051: 249 verified CERN ATLAS FPGA/FELIX/LCB 8b/6b silicon records, 400k AWGN Dual-Gate sweeps, and live Intel Iris Xe GPU bandpass benchmarks.",
+        "https://huggingface.co/datasets/Frontal-Lobe/nuclide-cern-hardware-silicon-and-gpu-metacog",
     ),
 )
 
@@ -228,7 +246,7 @@ GEM_INSTRUMENTS_ATLAS: tuple[tuple[str, str, str, str, str, str, str], ...] = (
         "Diagnostics · 3D Tomography",
         "gem-weights-3d-manifold.webp",
         "3D Model Tomography Observatory",
-        "Switch among 100 live telemetry views (plain-English gauges to Fresnel X-Ray), right-click Explain Anything, and pause/step raw rows.",
+        "Switch among 100 live diagnostic views (readable gauges to Fresnel X-Ray), right-click Explain Anything, and pause/step raw rows.",
         "GEM 3D Model Tomography Observatory in Fresnel Glass X-Ray mode showing Attention and MLP hemispheres, Transformer layer rings, sapphire KV-cache, and 3-plane slice strip",
     ),
     (
@@ -2588,7 +2606,7 @@ def _render_research_archive_drawers(
         '            </div>\n'
         '          </details>\n'
         '          <details class="reg-drawer" id="hf-open-datasets-drawer">\n'
-        '            <summary><span>All 9 Public Hugging Face Datasets &amp; 4 GGUF Models (Frontal-Lobe Hub + Direct Source Tarballs)</span><span class="pill-badge pink">9 Datasets · 4 GGUFs</span></summary>\n'
+        '            <summary><span>All 12 Public Hugging Face Datasets &amp; 4 GGUF Models (Frontal-Lobe Hub + Direct Source Tarballs)</span><span class="pill-badge pink">12 Datasets · 4 GGUFs</span></summary>\n'
         '            <div class="reg-drawer-body">\n'
         '              <p class="reg-compact-desc mt-12">Every empirical dataset, checkpoint, Presentation Team source module, and Core-47 OS file is free under GNU GPL v3.0 / Apache-2.0 / MIT. Clone directly: <code>git clone https://github.com/Nicholas-Michael-Kloster/Operational-Metacognition-Research.git</code>, <code>LLM-Research-Dashboard.git</code>, <code>nuclide-gem-core47-ai.git</code>, <code>nuclide-workbench.git</code>, or download the SHA-384 tarballs above.</p>\n'
         f'              <div class="reg-compact-grid mt-12">{"".join(hf_dataset_cards)}{"".join(hf_model_cards)}</div>\n'
