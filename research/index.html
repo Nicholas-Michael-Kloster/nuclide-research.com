@@ -1960,15 +1960,15 @@ gem-help --audit</pre>
                   </thead>
                   <tbody>
                     <tr>
-                      <td><strong>1. Data-at-Rest Vault, SQLite Hash DB &amp; RAM Wipe</strong></td>
+                      <td><strong>1. Data-at-Rest Vault, .PTP Hidden Compartment &amp; SQLite Hash DB</strong></td>
                       <td class="mono-cell">SC-28 &middot; SC-13 &middot; MP-6</td>
-                      <td>Misuse-proof .nuclide.seal v1 (AES-256-GCM + PBKDF2-HMAC-SHA-384 600,000 iter + AAD + O_NOFOLLOW + 0600 atomic writes), CAC Slot 9D RSA-OAEP-SHA-256 wrapping, an Isolated SQLite WAL Password Hash Vault (auth_vault.db) paired with a background peppered verifier (HMAC-SHA-384 + scrypt N=65536 64 MiB + AES-256-GCM envelopes, zero plaintext, binary MATCH/BYE oracle, zero-downtime epoch rotation), and RAM + clipboard wipe on lock.</td>
+                      <td>Misuse-proof .nuclide.seal v1 (AES-256-GCM + PBKDF2-HMAC-SHA-384 600k iter), Presentation Team (.PTP) 32 KiB headerless dual-slot vault (GF(256) Shamir 2-of-3 split-key custody, NIST FIPS 203 ML-KEM-1024 + FIPS 204 ML-DSA-87 / Ed25519 hybrid challenge-response, key-committing AES-256-GCM + HMAC-SHA-384), Isolated SQLite WAL Hash DB (auth_vault.db + 0600 AF_UNIX SO_PEERCRED MATCH/BYE oracle, scrypt N=65536), and C99 mlock() + explicit_bzero() RAM wipe.</td>
                       <td><span class="pill-badge ok">VERIFIED</span></td>
                     </tr>
                     <tr>
-                      <td><strong>2. Ubuntu-Style CAC Lock Shield, 2FA &amp; Air-Gap</strong></td>
+                      <td><strong>2. Ubuntu-Style CAC Lock Shield, VDI Seal &amp; Air-Gap</strong></td>
                       <td class="mono-cell">SC-7 &middot; AC-11 &middot; AC-7</td>
-                      <td>Ubuntu GDM-style Login &amp; CAC Lock Shield (blurred wallpaper, 5s auto-re-masking eye, live Caps Lock &amp; PC/SC hot-plug, True 2FA CAC + Password, persistent AuthLockoutGuard exponential backoff, HMAC-SHA-384 profile tamper seal, popout window &amp; shortcut containment, idle auto-lock), 1-click Air-Gap Mode (loopback-only), and opt-in host loginctl lock-session.</td>
+                      <td>Ubuntu GDM-style Login &amp; CAC Lock Shield (blurred wallpaper, deterministic C99 Per-Device VDI Anti-Phishing Seal, 5s auto-re-masking eye, live Caps Lock &amp; PC/SC hot-plug, True 2FA CAC + Password, persistent AuthLockoutGuard backoff, HMAC-SHA-384 profile tamper seal, popout &amp; shortcut containment, idle auto-lock), 1-click Air-Gap Mode, and opt-in host loginctl lock-session.</td>
                       <td><span class="pill-badge ok">VERIFIED</span></td>
                     </tr>
                     <tr>
@@ -1978,9 +1978,9 @@ gem-help --audit</pre>
                       <td><span class="pill-badge ok">VERIFIED</span></td>
                     </tr>
                     <tr>
-                      <td><strong>4. 12-Control Self-Audit &amp; SBOM</strong></td>
+                      <td><strong>4. 12-Control Self-Audit, CBOM &amp; Forensics Store</strong></td>
                       <td class="mono-cell">AU-9 &middot; SI-7 &middot; CM-8 &middot; SSDF RV.1</td>
-                      <td>Live 12-control NIST SP 800-53 / DISA ASD STIG / CISA SSDF workstation audit, CycloneDX 1.5 SBOM with SHA-384 module digests, tamper-evident SHA-384 hash-chained audit ledger, Ablation PDF signature verifier, zero-argv PKCS#11 detached signing (.cac.sig.json), and cryptography 51.0.1 (0 known vulnerabilities via pip-audit).</td>
+                      <td>Live 12-control NIST SP 800-53 / DISA ASD STIG / CISA SSDF workstation audit, CycloneDX 1.5 SBOM + CryptoGate CNSA 2.0 CBOM (live ML-KEM-1024/ML-DSA-87 + Kloster A_tau(p) CSPRNG audit), optional App Store entries for Cerotto Forensics v0.6.0 &amp; PALA Recovery v0.3.0 (0 Canvas clutter), SHA-384 hash-chained audit ledger, and cryptography 51.0.1 (0 known vulnerabilities via pip-audit).</td>
                       <td><span class="pill-badge ok">0 VULNS</span></td>
                     </tr>
                   </tbody>
