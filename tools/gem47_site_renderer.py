@@ -225,29 +225,29 @@ GEM_INSTRUMENTS_ATLAS: tuple[tuple[str, str, str, str, str, str, str], ...] = (
     (
         "diagnostics",
         "pink",
-        "Diagnostics · 3D Weights",
+        "Diagnostics · 3D Tomography",
         "gem-weights-3d-manifold.webp",
-        "Live 3D Weight Manifold",
-        "Watch all 24 local transformer layers, attention arcs, and the A_tau plane fire live.",
-        "GEM Live 3D Transformer Weight Manifold showing 24 layers, attention arcs, 24x24 weight matrix, and A_tau attractor plane",
+        "3D Model Tomography Observatory",
+        "Orbit Attention and MLP hemispheres in Fresnel Glass X-Ray with live :8080 probing and raw-rows drawer.",
+        "GEM 3D Model Tomography Observatory in Fresnel Glass X-Ray mode showing Attention and MLP hemispheres, Transformer layer rings, sapphire KV-cache, and 3-plane slice strip",
     ),
     (
         "diagnostics",
         "blue",
-        "Diagnostics · Logit Lens",
+        "Diagnostics · Kloster A_tau",
         "gem-weights-layer-lens.webp",
-        "24-Layer Weight & Logit Lens",
-        "Inspect real attention, MLP, and output-head matrices as early noise sharpens into the final token.",
-        "GEM 24-Layer Weight Matrix Anatomy comparing q_proj, gate_proj, and lm_head matrices with Logit-Lens sharpness curve",
+        "Kloster A_tau(p) Superlevel Contours",
+        "Sweep tau live across 3D probability contours synced with orthogonal Layer, Simplex, and Model x Case slices.",
+        "GEM 3D Model Tomography Observatory in Kloster A_tau(p) contour mode synced with Thermal 3-plane orthogonal slice matrices",
     ),
     (
         "diagnostics",
         "ok",
-        "Diagnostics · Honesty Lock",
+        "Diagnostics · Exploded Dissection",
         "gem-weights-session-trace.webp",
-        "5-Type Session Trace & gamma_ID",
-        "Separates model think time from tool runtime with zero hidden reasoning leaked (cloud gamma_ID=0).",
-        "GEM 5-Type Session Execution Trace showing think vs tool runtime split, cache reuse, compaction cliffs, and gamma_ID boundary",
+        "Exploded Dissection & gamma_ID Lock",
+        "Separate Attention, MLP, KV-cache, and RoPE layers while enforcing strict gamma_ID=1 vs 0 epistemic honesty.",
+        "GEM 3D Model Tomography Observatory showing exploded layer dissection with 3D anatomical callouts and Viridis 3-plane tomography strip",
     ),
     # --- Suite 2: OS, Browser & Comms (6) ---
     (
@@ -732,7 +732,7 @@ def _render_home_tab(up: str, h_tag: str, counts: dict[str, str | int], *, allow
             <div class="cisco-pill-rail" role="group" aria-label="GEM Research Facility technology views">
               <button type="button" class="cisco-pill-btn" data-facility-view="home" aria-pressed="true">Facility Home</button>
               <button type="button" class="cisco-pill-btn" data-facility-view="split" aria-pressed="false">50/50 AI + Human</button>
-              <button type="button" class="cisco-pill-btn" data-facility-view="weights" aria-pressed="false">Live 3D Weights</button>
+              <button type="button" class="cisco-pill-btn" data-facility-view="weights" aria-pressed="false">Model Tomography</button>
               <button type="button" class="cisco-pill-btn" data-facility-view="shared" aria-pressed="false">3-Column Lab</button>
               <button type="button" class="cisco-pill-btn" data-facility-view="browser" aria-pressed="false">Browser &amp; Lume</button>
               <button type="button" class="cisco-pill-btn" data-facility-view="vet" aria-pressed="false">Backdoor Vet</button>
@@ -1093,8 +1093,8 @@ def _render_home_tab(up: str, h_tag: str, counts: dict[str, str | int], *, allow
 
           <div class="cisco-peek-viewport" data-carousel-index="1">
             <div class="cisco-peek-track">
-              <div class="cisco-peek-slide is-prev" data-carousel-slide="0" role="button" tabindex="0" aria-label="View Live 3D Transformer Weight Manifold spotlight">
-                <img src="{up}assets/screenshots/gem-weights-3d-manifold.webp" alt="Live 3D Transformer Weight Manifold inside GEM showing 24 local layers and attention arcs" {_wh("gem-weights-3d-manifold.webp")}>
+              <div class="cisco-peek-slide is-prev" data-carousel-slide="0" role="button" tabindex="0" aria-label="View 3D Model Tomography Observatory spotlight">
+                <img src="{up}assets/screenshots/gem-weights-3d-manifold.webp" alt="GEM 3D Model Tomography Observatory in GLSL Fresnel Glass X-Ray showing Attention and MLP layers, KV-cache, and 3-plane slice strip" {_wh("gem-weights-3d-manifold.webp")}>
               </div>
               <div class="cisco-peek-slide is-active" data-carousel-slide="1" role="button" tabindex="0" aria-label="View Backdoor and 2-bit Quantization Vetting spotlight">
                 <img src="{up}assets/screenshots/gem-supply-chain-vet.webp" alt="GEM Vet catching an unknown secret-passphrase backdoor payload before execution" {_wh("gem-supply-chain-vet.webp")} data-zoomable="true" data-zoom-title="GEM Vet · 1.0000 AUROC Supply-Chain Backdoor Containment">
@@ -1117,7 +1117,7 @@ def _render_home_tab(up: str, h_tag: str, counts: dict[str, str | int], *, allow
 
           <div class="cisco-dots-wrap">
             <div class="cisco-dots-capsule" role="group" aria-label="Spotlight slides">
-              <button type="button" class="cisco-dot-btn" data-carousel-dot="0" aria-pressed="false" aria-label="Slide 1: Live 3D Weight Manifold"></button>
+              <button type="button" class="cisco-dot-btn" data-carousel-dot="0" aria-pressed="false" aria-label="Slide 1: 3D Model Tomography Observatory"></button>
               <button type="button" class="cisco-dot-btn" data-carousel-dot="1" aria-pressed="true" aria-label="Slide 2: Backdoor and 2-Bit Vetting"></button>
               <button type="button" class="cisco-dot-btn" data-carousel-dot="2" aria-pressed="false" aria-label="Slide 3: 102 Native Apps Spatial Bus"></button>
             </div>

@@ -212,10 +212,10 @@
     },
     weights: {
       file: "gem-weights-3d-manifold.webp",
-      alt: "Live 3D Transformer Weight Manifold inside GEM showing 24 local layers, attention arcs, 24x24 q_proj parameter matrix with raw floats, and A_tau attractor plane",
-      bar: "Nuclide Research ||| · Live 3D Weight Manifold (gamma_ID = 1)",
-      sub: "Watch real local Qwen2.5-0.5B weights, 24-layer Logit-Lens crystallization, and the A_tau plane slice next-token options live.",
-      caption: "Figure 1 · Live 3D Weight Manifold inspecting local PyTorch parameters beside 24x24 q_proj floats · Click image to zoom",
+      alt: "GEM 3D Model Tomography Observatory in GLSL Fresnel Glass X-Ray showing Attention and MLP hemispheres, KV-cache core, and 3-plane orthogonal slices",
+      bar: "Nuclide Research ||| · 3D Model Tomography Observatory",
+      sub: "Orbit Attention and MLP hemispheres in Fresnel Glass X-Ray, sweep Kloster A_tau(p) contours live, slice 3 orthogonal planes, and probe local :8080 weights.",
+      caption: "Figure 1 · 3D Model Tomography Observatory (homage to Dorothy McEwen Kildall) with collapsible raw-rows drawer · Click image to zoom",
       ctaText: "Inspect GEM-47 Optics",
       ctaTab: "appliances"
     },
@@ -355,8 +355,8 @@
   /* ===== 2A-3. Cisco-Style 3-Card Peeking Innovation Spotlight Carousel ===== */
   var CAROUSEL_SLIDES = [
     {
-      title: "Live 3D Transformer Weight Manifold & 24-Layer Logit Lens",
-      desc: "Watch real local Qwen2.5-0.5B weights, attention arcs, and the A_tau attractor plane crystallize across all 24 layers in real time.",
+      title: "3D Model Tomography Observatory & Kloster A_tau(p) Slicing",
+      desc: "Orbit Attention and MLP hemispheres in Fresnel Glass X-Ray, slice 3 orthogonal planes, probe local PyTorch :8080 weights, and open raw rows on demand.",
       ctaText: "Inspect GEM-47 Optics",
       ctaTab: "appliances"
     },
