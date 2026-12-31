@@ -1960,15 +1960,15 @@ gem-help --audit</pre>
                   </thead>
                   <tbody>
                     <tr>
-                      <td><strong>1. Data-at-Rest Vault &amp; RAM Wipe</strong></td>
+                      <td><strong>1. Data-at-Rest Vault, SQLite Hash DB &amp; RAM Wipe</strong></td>
                       <td class="mono-cell">SC-28 &middot; SC-13 &middot; MP-6</td>
-                      <td>Misuse-proof .nuclide.seal v1 (AES-256-GCM + PBKDF2-HMAC-SHA-384 600,000 iter + canonical header AAD + O_NOFOLLOW symlink rejection + 0600 atomic writes), CAC Slot 9D RSA-OAEP-SHA-256 hybrid key wrapping, and immediate in-memory secret zeroization on lock or card pull.</td>
+                      <td>Misuse-proof .nuclide.seal v1 (AES-256-GCM + PBKDF2-HMAC-SHA-384 600,000 iter + AAD + O_NOFOLLOW + 0600 atomic writes), CAC Slot 9D RSA-OAEP-SHA-256 wrapping, an Isolated SQLite WAL Password Hash Vault (auth_vault.db) paired with a background peppered verifier (HMAC-SHA-384 + scrypt N=65536 64 MiB + AES-256-GCM envelopes, zero plaintext, binary MATCH/BYE oracle, zero-downtime epoch rotation), and RAM + clipboard wipe on lock.</td>
                       <td><span class="pill-badge ok">VERIFIED</span></td>
                     </tr>
                     <tr>
-                      <td><strong>2. Air-Gap / SCIF Isolation &amp; OS Lock</strong></td>
-                      <td class="mono-cell">SC-7 &middot; AC-11 &middot; V-222577</td>
-                      <td>1-click Air-Gap Mode (live top-bar AIR-GAP LOCK badge) hard-blocking all non-loopback sockets and URLs across GEM Browser, Hugging Face, GitHub, and OCSP while keeping 127.0.0.1 / ::1 local inference open; full-window lock shield with card-removal auto-lock and opt-in host loginctl lock-session.</td>
+                      <td><strong>2. Ubuntu-Style CAC Lock Shield, 2FA &amp; Air-Gap</strong></td>
+                      <td class="mono-cell">SC-7 &middot; AC-11 &middot; AC-7</td>
+                      <td>Ubuntu GDM-style Login &amp; CAC Lock Shield (blurred wallpaper, 5s auto-re-masking eye, live Caps Lock &amp; PC/SC hot-plug, True 2FA CAC + Password, persistent AuthLockoutGuard exponential backoff, HMAC-SHA-384 profile tamper seal, popout window &amp; shortcut containment, idle auto-lock), 1-click Air-Gap Mode (loopback-only), and opt-in host loginctl lock-session.</td>
                       <td><span class="pill-badge ok">VERIFIED</span></td>
                     </tr>
                     <tr>
