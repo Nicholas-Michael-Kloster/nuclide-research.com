@@ -18,7 +18,7 @@
 export const INDEXNOW_KEY = "nuclide-indexnow-2026-4a9c7e1b8f0d";
 export const PAPERS_HUB_ORIGIN = "https://papers.nuclide-research.com";
 export const WWW_ORIGIN = "https://www.nuclide-research.com";
-export const SOCIAL_CARD_VERSION = "20261231a";
+export const SOCIAL_CARD_VERSION = "20261231b";
 export const DOWNLOADS_PREFIX = "/downloads/";
 export const ROME_OS_ASSETS = Object.freeze({
   "/rome-os": { asset: "/rome-os/index.html", contentType: "text/html; charset=utf-8" },

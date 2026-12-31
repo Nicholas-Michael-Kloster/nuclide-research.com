@@ -208,10 +208,17 @@ IMAGE_DIMS: dict[str, tuple[int, int]] = {
     "gem-weights-session-trace.webp": (1240, 782),
     "gem-wordchart-core47-brief.webp": (1280, 720),
     "gem-wordchart-studio.webp": (1240, 782),
-    "story-ti-ridges.webp": (640, 400),
-    "story-freeform-constellation.webp": (640, 400),
-    "story-multimodal-ribbons.webp": (640, 400),
-    "story-science-landscape.webp": (640, 400),
+    "hero-prism-obsidian.webp": (1600, 900),
+    "hero-silicon-monolith.webp": (1600, 900),
+    "hero-studio-honeycomb.webp": (1600, 900),
+    "hero-interferometry-wave.webp": (1600, 900),
+    "hero-crystal-proofs.webp": (1600, 900),
+    "hero-heritage-glass.webp": (1600, 900),
+    "story-caustic-arch.webp": (1200, 750),
+    "story-ti-ridges.webp": (1200, 750),
+    "story-freeform-constellation.webp": (1200, 750),
+    "story-multimodal-ribbons.webp": (1600, 900),
+    "story-science-landscape.webp": (1200, 750),
 }
 
 
@@ -712,10 +719,11 @@ def _render_home_tab(up: str, h_tag: str, counts: dict[str, str | int], *, allow
 
         <div class="cisco-hero-stage">
           <div class="cisco-hero-art" aria-hidden="true">
-            <img class="cisco-hero-wave" src="{up}assets/art/story-multimodal-ribbons.webp" alt="" {_wh("story-multimodal-ribbons.webp")}>
+            <img class="cisco-hero-wave" src="{up}assets/art/hero-prism-obsidian.webp" alt="" {_wh("hero-prism-obsidian.webp")}>
           </div>
           <div class="rail cisco-hero-inner">
             <div class="cisco-hero-copy">
+              <div class="hero-triad-rule" aria-hidden="true"><span></span><span></span><span></span></div>
               <{h_tag} class="cisco-hero-title">GEM: A Research Facility for AI and Human</{h_tag}>
               <p class="cisco-hero-sub">A shared lab for AI &amp; you. GEM promotes your AI Assistant to author its own Sanctuary across 103 native apps, 12 local models, and one SHA-384 bus.</p>
               <div class="cisco-hero-ctas">
@@ -1226,6 +1234,9 @@ def _render_home_tab(up: str, h_tag: str, counts: dict[str, str | int], *, allow
       <!-- Band 5: Take Your Next Steps + 100% Free GNU GPL v3.0 Download Hub -->
       <section class="section-band cisco-next-band" id="home-downloads" data-reveal="true">
         <div class="cisco-next-hero">
+          <div class="cisco-next-art" aria-hidden="true">
+            <img class="cisco-next-bg" src="{up}assets/art/story-caustic-arch.webp" alt="" {_wh("story-caustic-arch.webp")}>
+          </div>
           <div class="rail cisco-next-inner">
             <h2 class="cisco-display-h2">Take your next steps</h2>
             <p class="cisco-next-sub">100% free under GNU GPL v3.0 with SHA-384 checksums. Install GEM first, or pull Presentation Team source, Core-47 OS, and all research data below.</p>
@@ -1317,8 +1328,12 @@ def _render_appliances_tab(up: str, h_tag: str) -> str:
     <div id="panel-appliances" class="tab-panel" data-panel="appliances" role="tabpanel" aria-labelledby="tab-appliances" hidden>
       <!-- Band 1: Visual-First Hero Stage -->
       <section class="appl-hero">
+        <div class="sub-hero-art appl-hero-art" aria-hidden="true">
+          <img class="sub-hero-bg-img" src="{up}assets/art/hero-silicon-monolith.webp" alt="" {_wh("hero-silicon-monolith.webp")}>
+        </div>
         <div class="rail appl-hero-grid">
           <div class="appl-hero-copy">
+            <div class="hero-triad-rule" aria-hidden="true"><span></span><span></span><span></span></div>
             <span class="eyebrow eyebrow-blue">GEM-47 · Core-47 (C47 &lt; C64)</span>
             <{h_tag} class="appl-hero-title">Air-gapped AI. Hardware-isolated.</{h_tag}>
             <p class="appl-hero-tagline">47.8 KB zero-heap kernel. Full local GEM workstation on x86 and ARM64.</p>
@@ -1784,9 +1799,13 @@ def _render_studio_tab(up: str, h_tag: str, allow_github_anchors: bool = True) -
     return f"""    <!-- TAB 3: GEM STUDIO (5 Bands) -->
     <div id="panel-studio" class="tab-panel" data-panel="studio" role="tabpanel" aria-labelledby="tab-studio" hidden>
       <!-- Band 1: Studio Sub-Hero -->
-      <section class="sub-hero">
+      <section class="sub-hero sub-hero-studio">
+        <div class="sub-hero-art" aria-hidden="true">
+          <img class="sub-hero-bg-img" src="{up}assets/art/hero-studio-honeycomb.webp" alt="" {_wh("hero-studio-honeycomb.webp")}>
+        </div>
         <div class="rail sub-hero-grid">
           <div>
+            <div class="hero-triad-rule" aria-hidden="true"><span></span><span></span><span></span></div>
             <span class="eyebrow">GEM Studio &amp; Loopback Voice AI · 100% Free GNU GPL v3.0</span>
             <{h_tag} class="sub-hero-title">36 native apps and 12 zero-swap models on one workstation</{h_tag}>
             <p class="sub-hero-lead">Shared coding agents, isolated browser taint X-Ray, 10-type PyCairo charts, Presentation Team v2.0 C99+Python source code, loopback voice comms, and live backdoor vetting.</p>
@@ -2098,9 +2117,13 @@ def _render_security_tab(up: str, h_tag: str) -> str:
     return f"""    <!-- TAB 4: SECURITY (3 Bands) -->
     <div id="panel-security" class="tab-panel" data-panel="security" role="tabpanel" aria-labelledby="tab-security" hidden>
       <!-- Band 1: Security Sub-Hero -->
-      <section class="sub-hero">
+      <section class="sub-hero sub-hero-security">
+        <div class="sub-hero-art" aria-hidden="true">
+          <img class="sub-hero-bg-img" src="{up}assets/art/hero-interferometry-wave.webp" alt="" {_wh("hero-interferometry-wave.webp")}>
+        </div>
         <div class="rail sub-hero-grid">
           <div>
+            <div class="hero-triad-rule" aria-hidden="true"><span></span><span></span><span></span></div>
             <span class="eyebrow eyebrow-pink">Supply-Chain Security &amp; Quantization Audits</span>
             <{h_tag} class="sub-hero-title">Catch unknown backdoors and silent 2-bit cliffs before deployment</{h_tag}>
             <p class="sub-hero-lead">Scan GGUF weights at 0 tokens, catch unknown backdoors at 1.0000 AUROC and 94.7% of 2-bit cliffs, and harden local workstations with 4-pillar CAC/PIV, Air-Gap, and 12-control NIST 800-53 / DISA STIG audits.</p>
@@ -2757,9 +2780,13 @@ def _render_research_tab(
     return f"""    <!-- TAB 5: RESEARCH (5 Bands · Strict 0 GitHub Links · Full-Width Charts) -->
     <div id="panel-research" class="tab-panel" data-panel="research" role="tabpanel" aria-labelledby="tab-research" hidden>
       <!-- Band 1: Research Sub-Hero -->
-      <section class="sub-hero">
+      <section class="sub-hero sub-hero-research">
+        <div class="sub-hero-art" aria-hidden="true">
+          <img class="sub-hero-bg-img" src="{up}assets/art/hero-crystal-proofs.webp" alt="" {_wh("hero-crystal-proofs.webp")}>
+        </div>
         <div class="rail sub-hero-grid">
           <div>
+            <div class="hero-triad-rule" aria-hidden="true"><span></span><span></span><span></span></div>
             <span class="eyebrow eyebrow-blue">Nuclide Research Library &amp; Open Models</span>
             <{h_tag} class="sub-hero-title">Verified quantization, security, and kernel benchmarks</{h_tag}>
             <p class="sub-hero-lead">Machine-checked proofs, 1,080 quantization runs, {n_ces} logged counterexamples (F1-{last_ce}), {n_papers} published papers with 3 audio overviews, and open Hugging Face weights.</p>
@@ -2859,7 +2886,7 @@ def _render_research_tab(
             </article>
 
             <article class="card card-interactive accent-pink">
-              <div class="card-media art-plate"><img src="{up}assets/art/story-multimodal-ribbons.webp" alt="Distributional ribbon curves illustrating GBNF grammar overconfidence reduction" {_wh("story-multimodal-ribbons.webp")} data-zoomable="true" data-zoom-title="Physical Proof · GBNF Overconfidence Reduction (21 to 1)"></div>
+              <div class="card-media art-plate"><img src="{up}assets/art/story-caustic-arch.webp" alt="Parabolic smoked-sapphire optical caustic lens illustrating GBNF grammar overconfidence reduction" {_wh("story-caustic-arch.webp")} data-zoomable="true" data-zoom-title="Physical Proof · GBNF Overconfidence Reduction (21 to 1)"></div>
               <span class="pill-badge pink">n=24 · Phi_4 &gt;= 0.85 Gate</span>
               <h3 class="card-title">GBNF Cuts Overconfident Errors 21 -&gt; 1</h3>
               <p class="card-body">Adding GBNF to 0.5B LoRA lifted valid output from 0/24 to 24/24, cut high-sharpness errors 21 to 1, and lifted abstention to 25%.</p>
@@ -3223,10 +3250,14 @@ def _render_heritage_tab(up: str, h_tag: str, *, allow_github_anchors: bool = Tr
     return f"""    <!-- TAB 6: ORIGINAL GEM · GARY KILDALL TRIBUTE & REFERENCE LIBRARY (5 Bands) -->
     <div id="panel-heritage" class="tab-panel" data-panel="heritage" role="tabpanel" aria-labelledby="tab-heritage" hidden>
       <!-- Band 1: Tribute Hero for Gary Arlen Kildall & Dorothy Gene McEwen Kildall -->
-      <section class="sub-hero">
+      <section class="sub-hero sub-hero-heritage">
+        <div class="sub-hero-art" aria-hidden="true">
+          <img class="sub-hero-bg-img" src="{up}assets/art/hero-heritage-glass.webp" alt="" {_wh("hero-heritage-glass.webp")}>
+        </div>
         <div class="rail">
           <div class="sub-hero-grid">
             <div>
+              <div class="hero-triad-rule" aria-hidden="true"><span></span><span></span><span></span></div>
               <span class="eyebrow eyebrow-blue">In Tribute &middot; February 28, 1985 &middot; Original GEM Lineage</span>
               <{h_tag} class="sub-hero-title">Honoring Gary Kildall and the Original GEM</{h_tag}>
               <p class="sub-hero-lead">Built in respect for Gary Arlen Kildall and Dorothy Gene McEwen Kildall, co-founders of Digital Research, whose Graphics Environment Manager defined portable, programmer-composed graphical systems.</p>
@@ -3599,7 +3630,7 @@ def _apply_lazy_and_lcp(html_str: str, lcp_filename: str) -> str:
         tag = match.group(0)
         if 'src="data:' in tag or "src='data:" in tag:
             return tag
-        if "story-multimodal-ribbons.webp" in tag:
+        if "hero-prism-obsidian.webp" in tag or "story-multimodal-ribbons.webp" in tag:
             if "fetchpriority=" not in tag:
                 return tag[:-1] + ' fetchpriority="high">'
             return tag
@@ -3625,11 +3656,11 @@ def render_gem47_body(
     """Return (initial_tab, body_html) for home, gem, or research route."""
     initial_tab = {"home": "home", "gem": "studio", "research": "research"}.get(slug, "home")
     lcp_by_tab = {
-        "home": "gem-facility-home.webp",
-        "appliances": "gem-three-column.webp",
-        "studio": "gem-three-column.webp",
-        "security": "gem-supply-chain-vet.webp",
-        "research": "gem-chart-science-tomography.webp",
+        "home": "hero-prism-obsidian.webp",
+        "appliances": "hero-silicon-monolith.webp",
+        "studio": "hero-studio-honeycomb.webp",
+        "security": "hero-interferometry-wave.webp",
+        "research": "hero-crystal-proofs.webp",
     }
 
     counts: dict[str, str | int] = {

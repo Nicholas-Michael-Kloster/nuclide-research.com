@@ -184,11 +184,42 @@ pre,
   position: sticky;
   top: 0;
   z-index: 100;
-  background: rgba(0, 0, 0, 0.92);
-  backdrop-filter: blur(20px);
-  -webkit-backdrop-filter: blur(20px);
+  background: rgba(2, 3, 5, 0.90);
+  backdrop-filter: blur(22px);
+  -webkit-backdrop-filter: blur(22px);
   border-bottom: 1px solid rgba(255, 255, 255, 0.09);
 }
+
+.site-header::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 2px;
+  background: linear-gradient(90deg, #1D4ED8 0%, #60A5FA 28%, rgba(229, 231, 235, 0.48) 50%, #F472B6 72%, #EC4899 100%);
+  pointer-events: none;
+}
+
+/* Rule-of-3 Studio Optical Accent Hairline */
+.hero-triad-rule {
+  display: flex;
+  width: fit-content;
+  align-items: center;
+  gap: 6px;
+  margin-bottom: 14px;
+}
+
+.hero-triad-rule span {
+  display: block;
+  width: 24px;
+  height: 2px;
+  border-radius: 1px;
+}
+
+.hero-triad-rule span:nth-child(1) { background: #3B82F6; }
+.hero-triad-rule span:nth-child(2) { background: #E5E7EB; }
+.hero-triad-rule span:nth-child(3) { background: #EC4899; }
 
 .header-inner {
   display: grid;
@@ -735,15 +766,50 @@ html.js-motion [data-reveal].is-revealed {
   cursor: pointer;
 }
 
-/* Sub-Page Hero (Cisco Atmospheric Dark Glow Across All Tabs) */
+/* Sub-Page Hero (Obsidian Optical Studio Macro Photography Backdrop Across All Tabs) */
 .sub-hero {
-  padding-top: clamp(52px, 5.8vw, 84px);
-  padding-bottom: clamp(40px, 4.4vw, 60px);
-  border-bottom: none;
+  position: relative;
+  overflow: hidden;
+  padding-top: clamp(56px, 6.2vw, 92px);
+  padding-bottom: clamp(44px, 4.8vw, 68px);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+  background: #020305;
+}
+
+.sub-hero > .rail,
+.appl-hero > .rail {
+  position: relative;
+  z-index: 2;
+}
+
+.sub-hero-art {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  overflow: hidden;
+  z-index: 0;
+}
+
+.sub-hero-art::after {
+  content: "";
+  position: absolute;
+  inset: 0;
   background:
-    radial-gradient(56% 72% at 84% 28%, rgba(29, 78, 216, 0.22), transparent 68%),
-    radial-gradient(42% 58% at 92% 72%, rgba(236, 72, 153, 0.14), transparent 66%),
-    #000000;
+    linear-gradient(90deg, #020305 0%, rgba(2, 3, 5, 0.92) 34%, rgba(2, 3, 5, 0.44) 64%, rgba(2, 3, 5, 0.28) 100%),
+    linear-gradient(180deg, rgba(2, 3, 5, 0.50) 0%, rgba(2, 3, 5, 0.08) 26%, rgba(2, 3, 5, 0.14) 76%, #000000 100%);
+}
+
+.sub-hero-bg-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 74% 50%;
+  opacity: 0.84;
+}
+
+.appl-hero-art .sub-hero-bg-img {
+  object-position: 62% 52%;
+  opacity: 0.44;
 }
 
 .sub-hero-grid {
@@ -773,15 +839,29 @@ html.js-motion [data-reveal].is-revealed {
 }
 
 .kpi-tile {
-  background: rgba(255, 255, 255, 0.03);
-  border: 1px solid rgba(255, 255, 255, 0.14);
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.05) 0%, rgba(255, 255, 255, 0.01) 100%), rgba(6, 8, 13, 0.78);
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  border-top-color: rgba(255, 255, 255, 0.28);
   border-radius: 14px;
   padding: 18px 20px;
 }
 
-.kpi-tile.blue { border-color: var(--gem-blue-border); }
-.kpi-tile.pink { border-color: var(--gem-pink-border); }
-.kpi-tile.ok { border-color: var(--ok-border); }
+.kpi-tile.blue {
+  border-color: var(--gem-blue-border);
+  border-top-color: rgba(96, 165, 250, 0.72);
+}
+
+.kpi-tile.pink {
+  border-color: var(--gem-pink-border);
+  border-top-color: rgba(244, 114, 182, 0.72);
+}
+
+.kpi-tile.ok {
+  border-color: var(--ok-border);
+  border-top-color: rgba(129, 201, 149, 0.72);
+}
 
 .kpi-num {
   font-family: var(--font-mono);
@@ -969,8 +1049,8 @@ html.js-motion [data-reveal].is-revealed {
 }
 
 .card {
-  background: var(--surface);
-  border: 1px solid var(--border);
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.032) 0%, rgba(255, 255, 255, 0.006) 100%), var(--surface);
+  border: 1px solid rgba(255, 255, 255, 0.12);
   border-radius: var(--radius-md);
   padding: 24px;
   display: flex;
@@ -1372,9 +1452,11 @@ html.js-motion [data-reveal].is-revealed {
   margin-top: 28px;
   padding: 24px 28px;
   border-radius: var(--radius-lg);
-  border: 1px solid var(--border-strong);
-  border-left: 3px solid var(--gem-blue);
-  background: linear-gradient(135deg, rgba(29, 78, 216, 0.08), rgba(20, 22, 29, 0.96) 46%, rgba(236, 72, 153, 0.06));
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  border-left: 3px solid var(--gem-blue-ink);
+  background: linear-gradient(135deg, rgba(29, 78, 216, 0.10), rgba(8, 10, 16, 0.84) 46%, rgba(236, 72, 153, 0.08));
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: 24px;
@@ -1939,7 +2021,8 @@ html.js-motion [data-reveal].is-revealed {
 
 .card-media.art-plate {
   aspect-ratio: 16 / 10;
-  background: #07080B;
+  background: #020305;
+  border-color: rgba(255, 255, 255, 0.15);
 }
 
 .voice-split {
@@ -2388,13 +2471,12 @@ pre,
 
 /* ===== GEM-47 Visual-First Luxury Product Showcase (Minimal Copy + Full-Canvas Tool Views) ===== */
 .appl-hero {
-  padding-top: clamp(44px, 5vw, 72px);
-  padding-bottom: clamp(40px, 4.6vw, 60px);
-  border-bottom: none;
-  background:
-    radial-gradient(52% 68% at 80% 34%, rgba(29, 78, 216, 0.22), transparent 68%),
-    radial-gradient(38% 52% at 90% 78%, rgba(236, 72, 153, 0.14), transparent 64%),
-    #000000;
+  position: relative;
+  overflow: hidden;
+  padding-top: clamp(48px, 5.2vw, 76px);
+  padding-bottom: clamp(44px, 4.8vw, 64px);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+  background: #020305;
 }
 
 .appl-hero-grid {
@@ -2432,8 +2514,10 @@ pre,
 }
 
 .appl-stat-pill {
-  background: var(--surface);
-  border: 1px solid var(--border);
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.045) 0%, rgba(255, 255, 255, 0.01) 100%), rgba(6, 8, 13, 0.80);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border: 1px solid rgba(255, 255, 255, 0.14);
   border-radius: var(--radius-sm);
   padding: 10px 14px;
   display: flex;
@@ -2826,13 +2910,11 @@ pre,
 .cisco-hero-stage {
   position: relative;
   overflow: hidden;
-  background:
-    radial-gradient(64% 82% at 76% 74%, rgba(29, 78, 216, 0.28), transparent 68%),
-    radial-gradient(48% 62% at 88% 82%, rgba(236, 72, 153, 0.22), transparent 64%),
-    #000000;
-  min-height: clamp(500px, 64vh, 650px);
+  background: #020305;
+  min-height: clamp(540px, 68vh, 690px);
   display: flex;
   align-items: center;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
 }
 
 .cisco-hero-art {
@@ -2847,18 +2929,18 @@ pre,
   position: absolute;
   inset: 0;
   background:
-    linear-gradient(90deg, #000000 0%, rgba(0, 0, 0, 0.90) 32%, rgba(0, 0, 0, 0.28) 62%, rgba(0, 0, 0, 0.08) 100%),
-    linear-gradient(180deg, rgba(0, 0, 0, 0.30) 0%, transparent 24%, transparent 76%, #000000 100%);
+    linear-gradient(90deg, #020305 0%, rgba(2, 3, 5, 0.90) 32%, rgba(2, 3, 5, 0.30) 58%, rgba(2, 3, 5, 0.04) 100%),
+    linear-gradient(180deg, rgba(2, 3, 5, 0.42) 0%, transparent 22%, transparent 78%, #000000 100%);
 }
 
 .cisco-hero-wave {
   position: absolute;
-  right: -2%;
-  bottom: -4%;
-  width: min(82%, 1080px);
-  height: auto;
+  inset: 0;
+  width: 100%;
+  height: 100%;
   opacity: 0.98;
   object-fit: cover;
+  object-position: 70% 50%;
 }
 
 .cisco-hero-inner {
@@ -2926,9 +3008,9 @@ pre,
   width: 100%;
   min-height: 62px;
   padding: 16px 24px;
-  border-radius: 10px;
-  background: #000000;
-  border: 1px solid rgba(255, 255, 255, 0.22);
+  border-radius: 12px;
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.04) 0%, rgba(255, 255, 255, 0.01) 100%), #07090F;
+  border: 1px solid rgba(255, 255, 255, 0.16);
   color: #FFFFFF;
   font-size: 0.96rem;
   font-weight: 500;
@@ -3285,8 +3367,8 @@ pre,
   min-height: 172px;
   padding: 28px 18px;
   border-radius: 16px;
-  background: #000000;
-  border: 1px solid rgba(255, 255, 255, 0.18);
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.036) 0%, rgba(255, 255, 255, 0.008) 100%), #07090F;
+  border: 1px solid rgba(255, 255, 255, 0.16);
   color: #FFFFFF;
   cursor: pointer;
   transition: transform 240ms var(--ease-quint), border-color 180ms var(--ease-std), background-color 180ms var(--ease-std);
@@ -3616,16 +3698,43 @@ pre,
 }
 
 .cisco-next-hero {
-  padding-block: clamp(68px, 7.6vw, 108px);
+  position: relative;
+  overflow: hidden;
+  padding-block: clamp(72px, 8vw, 116px);
   text-align: center;
+  background: #020305;
+  border-top: 1px solid rgba(255, 255, 255, 0.08);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.cisco-next-art {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  overflow: hidden;
+  z-index: 0;
+}
+
+.cisco-next-art::after {
+  content: "";
+  position: absolute;
+  inset: 0;
   background:
-    radial-gradient(58% 96% at 36% 100%, rgba(29, 78, 216, 0.42), transparent 72%),
-    radial-gradient(50% 88% at 68% 100%, rgba(236, 72, 153, 0.28), transparent 70%),
-    #000000;
-  border-bottom: none;
+    radial-gradient(62% 84% at 50% 50%, rgba(2, 3, 5, 0.56), rgba(2, 3, 5, 0.90) 80%),
+    linear-gradient(180deg, #000000 0%, transparent 22%, transparent 78%, #000000 100%);
+}
+
+.cisco-next-bg {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 60% 56%;
+  opacity: 0.62;
 }
 
 .cisco-next-inner {
+  position: relative;
+  z-index: 2;
   display: flex;
   flex-direction: column;
   align-items: center;
@@ -3688,11 +3797,19 @@ pre,
     padding: 9px 6px;
   }
   .cisco-hero-stage {
-    min-height: 400px;
+    min-height: 440px;
   }
   .cisco-hero-wave {
-    width: 110%;
-    opacity: 0.45;
+    object-position: 78% 50%;
+    opacity: 0.54;
+  }
+  .cisco-hero-art::after,
+  .sub-hero-art::after {
+    background:
+      linear-gradient(180deg, rgba(2, 3, 5, 0.72) 0%, rgba(2, 3, 5, 0.64) 55%, #000000 100%);
+  }
+  .sub-hero-bg-img {
+    opacity: 0.46;
   }
   .cisco-quick-grid,
   .cisco-domain-grid,
