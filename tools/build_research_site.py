@@ -97,22 +97,22 @@ PAGES = [
         "home",
         "index.html",
         "home",
-        "Nuclide Research ||| · GEM: A Research Facility for AI and Human",
-        "Adapt, Advance, Surpass. 100% free GNU GPL v3.0: GEM shared lab for AI and human, GEM Core-47 AI OS & RV64I RTL, original Presentation Team C99+Python source code, 51 empirical studies, 9 HF datasets, and 48 published papers.",
+        "Nuclide Research ||| · GEM: A Shared Research Lab for AI and Human",
+        "Adapt, Advance, Surpass. 100% free GNU GPL v3.0: GEM v2.9.2 with 103 native apps, 3D model tomography, GEM Core-47 AI OS & RV64I RTL, Presentation Team C99+Python source, 51 empirical studies, 18 HF datasets, and 48 published papers.",
     ),
     (
         "research",
         "research/index.html",
         "research",
         "GEM-47 & GEM Research Benchmarks · Nuclide Research |||",
-        "Adapt, Advance, Surpass. 48 published papers, 96+ zero-residual SymPy proofs (160+ total machine-checked), 62 tested checkpoints, 51 SHA-384 sealed entries (001-051), 50 logged counterexample families (F1-F50d), 9 Hugging Face datasets, and direct SHA-384 data archives.",
+        "Adapt, Advance, Surpass. 48 published papers, 96+ zero-residual SymPy proofs (160+ total machine-checked), 62 tested checkpoints, 51 SHA-384 sealed entries (001-051), 50 logged counterexample families (F1-F50d), 18 Hugging Face datasets, and direct SHA-384 data archives.",
     ),
     (
         "gem",
         "gem/index.html",
         "gem",
         "GEM-47 Appliances, GEM Studio & Security · Nuclide Research |||",
-        "Adapt, Advance, Surpass. 100% free GNU GPL v3.0 GEM-47 Core-47 AI OS & RV64I RTL alongside 36 native GEM Studio apps, original Presentation Team C99+Python source code, 12 zero-swap local models, and 4-layer backdoor verification.",
+        "Adapt, Advance, Surpass. 100% free GNU GPL v3.0 GEM v2.9.2 with 103 native GEM Studio apps, GEM Core-47 AI OS & RV64I RTL, Presentation Team C99+Python source, 12 zero-swap local models, layered self-correction, and 4-layer backdoor verification.",
     ),
 ]
 
@@ -579,15 +579,15 @@ def build_route_jsonld(slug: str, title: str, desc: str, today: str) -> dict:
 SOCIAL_CARDS = {
     "home": (
         "og-image-1200x630.png",
-        "Nuclide Research ||| GEM: A Research Facility for AI and Human, promoting your AI Assistant to Collaborator, Partner, Colleague, and Research Scientist across Inspect, Operate, and Secure instruments",
+        "Nuclide Research ||| GEM v2.9.2 social card: Adapt, Advance, Surpass, 103 native apps, 3D model tomography, 48 papers, 160+ proofs, and 18 Hugging Face datasets",
     ),
     "research": (
         "og-research-1200x630.png",
-        "Nuclide Research ||| GEM Research Benchmarks social card rendered inside GEM Graph Gallery: 48 published papers, 82 SymPy proofs (160+ total), 62 tested models, and Entries 001 to 040",
+        "Nuclide Research ||| Benchmarks & Proofs social card: 48 published papers, 160+ proofs, 62 tested models, Entries 001 to 051, and 18 Hugging Face datasets",
     ),
     "gem": (
         "og-gem-1200x630.png",
-        "Nuclide Research ||| GEM-47 & GEM Studio social card showing Adapt, Advance, Surpass, 47 KB GEM Core-47 safety kernel on x86 and ARM64, 36 native apps, and 4-layer gem-dashboard vet security",
+        "Nuclide Research ||| GEM Studio social card: Adapt, Advance, Surpass, 103 native apps, 0.385 us C safety gate, and 1.0000 AUROC backdoor verification",
     ),
 }
 
@@ -600,7 +600,7 @@ def render_repo_page(slug: str, path: str, active_nav: str, title: str, desc: st
     up = ctx.up
     canon = f"{CANON_WWW}/{'' if slug == 'home' else slug + '/'}"
     og_file, og_alt = SOCIAL_CARDS.get(slug, SOCIAL_CARDS["home"])
-    og_img_url = f"{CANON_WWW}/{og_file}?v=20261230a"
+    og_img_url = f"{CANON_WWW}/{og_file}?v=20261231a"
     jsonld_str = safe_jsonld(build_route_jsonld(slug, title, desc, today))
     initial_tab, gem47_body = render_gem47_body(slug, up, ENTRIES, COUNTEREXAMPLES, MODELS)
 

@@ -12,6 +12,11 @@ using bundled Google Sans Flex typography and local zero-CDN site assets:
   - og-papers-library-1200x630.png     (Deep Link: /research/papers & /research/audio)
   - og-conformal-routing-1200x630.png  (Deep Link: /research/conformal-routing)
   - og-formal-os-1200x630.png          (Deep Link: /research/formal-os)
+
+Automatically mirrors every rendered PNG to:
+  1. REPO_ROOT/
+  2. REPO_ROOT/workers/edge-assets/    (Cloudflare Worker ASSETS bundle)
+  3. /home/cowboy/nuclide-media/social-cards/ (if workspace media directory exists)
 """
 
 from __future__ import annotations
@@ -24,15 +29,17 @@ from PIL import Image
 from playwright.sync_api import sync_playwright
 
 REPO_ROOT = Path(__file__).resolve().parent.parent
+EDGE_ASSETS_DIR = REPO_ROOT / "workers" / "edge-assets"
+MEDIA_CARDS_DIR = Path("/home/cowboy/nuclide-media/social-cards")
+
 FONT_WOFF2 = REPO_ROOT / "assets" / "fonts" / "google-sans-flex.woff2"
-SHOT_FACILITY_HOME = REPO_ROOT / "assets" / "screenshots" / "gem-facility-home.webp"
+SHOT_MANIFOLD = REPO_ROOT / "assets" / "screenshots" / "gem-weights-3d-manifold.webp"
+SHOT_LAYER_LENS = REPO_ROOT / "assets" / "screenshots" / "gem-weights-layer-lens.webp"
 SHOT_THREE_COL = REPO_ROOT / "assets" / "screenshots" / "gem-three-column.webp"
-SHOT_DUAL_OPTICS = REPO_ROOT / "assets" / "screenshots" / "gem-dual-layer-inspector.webp"
-SHOT_BICAMERAL = REPO_ROOT / "assets" / "screenshots" / "gem-chart-core47-zoom.webp"
-SHOT_SCI_TOMO = REPO_ROOT / "assets" / "screenshots" / "gem-chart-science-tomography.webp"
-SHOT_VET = REPO_ROOT / "assets" / "screenshots" / "gem-supply-chain-vet.webp"
 ART_LANDSCAPE = REPO_ROOT / "assets" / "art" / "story-science-landscape.webp"
 ART_RIDGES = REPO_ROOT / "assets" / "art" / "story-ti-ridges.webp"
+
+MAX_CARD_BYTES = 490_000
 
 
 def _b64_uri(path: Path, mime: str) -> str:
@@ -74,15 +81,15 @@ html, body {
   width: 1200px;
   height: 630px;
   background:
-    radial-gradient(680px 460px at 14% 20%, rgba(29, 78, 216, 0.28), transparent 68%),
-    radial-gradient(640px 460px at 88% 82%, rgba(236, 72, 153, 0.24), transparent 68%),
-    linear-gradient(rgba(255,255,255,0.03) 1px, transparent 1px),
-    linear-gradient(90deg, rgba(255,255,255,0.03) 1px, transparent 1px),
+    radial-gradient(700px 480px at 12% 18%, rgba(29, 78, 216, 0.30), transparent 68%),
+    radial-gradient(660px 480px at 90% 84%, rgba(236, 72, 153, 0.25), transparent 68%),
+    linear-gradient(rgba(255,255,255,0.028) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255,255,255,0.028) 1px, transparent 1px),
     #0B0B0D;
   background-size: auto, auto, 48px 48px, 48px 48px, auto;
-  padding: 48px 54px 44px;
+  padding: 46px 52px 42px;
   display: grid;
-  grid-template-columns: 564px 1fr;
+  grid-template-columns: 556px 1fr;
   column-gap: 40px;
   align-items: stretch;
 }
@@ -123,12 +130,12 @@ html, body {
   margin-left: 4px;
   padding: 4px 10px;
   border-radius: 999px;
-  background: rgba(20, 22, 29, 0.92);
-  border: 1px solid rgba(148, 163, 184, 0.22);
+  background: rgba(20, 22, 29, 0.94);
+  border: 1px solid rgba(148, 163, 184, 0.24);
   color: #CBD5E1;
-  font-size: 11.5px;
-  font-weight: 500;
-  letter-spacing: 0.03em;
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.035em;
   text-transform: uppercase;
   font-family: ui-monospace, "SFMono-Regular", Menlo, monospace;
   white-space: nowrap;
@@ -136,12 +143,12 @@ html, body {
 .copy-stack {
   display: flex;
   flex-direction: column;
-  gap: 16px;
-  margin-top: 8px;
+  gap: 15px;
+  margin-top: 6px;
 }
 h1 {
-  font-size: 52px;
-  line-height: 1.05;
+  font-size: 50px;
+  line-height: 1.04;
   font-weight: 700;
   letter-spacing: -0.032em;
   color: #FFFFFF;
@@ -151,50 +158,48 @@ h1.gem-h1 {
   line-height: 1.0;
 }
 .motto {
-  font-size: 26px;
+  font-size: 25px;
   font-weight: 600;
   letter-spacing: -0.02em;
-  line-height: 1.25;
-}
-.motto-stack {
-  display: flex;
-  flex-direction: column;
-  gap: 4px;
+  line-height: 1.24;
+  white-space: nowrap;
 }
 .blue { color: #60A5FA; }
 .white { color: #F8F9FA; }
 .amp { color: #6B7280; font-weight: 400; margin: 0 5px; }
 .pink { color: #F472B6; }
 .dek {
-  font-size: 18px;
+  font-size: 17.5px;
   line-height: 1.5;
   color: #CBD5E1;
   font-weight: 400;
-  max-width: 530px;
+  max-width: 540px;
 }
 .chips {
   display: flex;
-  flex-wrap: wrap;
-  gap: 10px;
-  margin-top: 6px;
+  flex-wrap: nowrap;
+  gap: 8px;
+  margin-top: 4px;
 }
 .chip {
   display: inline-flex;
   align-items: center;
-  gap: 8px;
-  padding: 8px 13px;
+  gap: 7px;
+  padding: 7px 11px;
   border-radius: 999px;
-  background: rgba(20, 22, 29, 0.92);
-  border: 1px solid rgba(255, 255, 255, 0.11);
+  background: rgba(20, 22, 29, 0.94);
+  border: 1px solid rgba(255, 255, 255, 0.12);
   color: #E5E7EB;
-  font-size: 13.5px;
+  font-size: 12.5px;
   font-weight: 500;
+  white-space: nowrap;
 }
 .dot {
-  width: 8px;
-  height: 8px;
+  width: 7px;
+  height: 7px;
   border-radius: 50%;
   display: inline-block;
+  flex-shrink: 0;
 }
 .dot-blue { background: #3B82F6; }
 .dot-white { background: #E5E7EB; }
@@ -204,15 +209,15 @@ h1.gem-h1 {
   align-items: center;
   justify-content: space-between;
   gap: 12px;
-  padding-top: 16px;
+  padding-top: 15px;
   border-top: 1px solid rgba(255, 255, 255, 0.1);
   font-family: ui-monospace, "SFMono-Regular", Menlo, monospace;
-  font-size: 13px;
+  font-size: 12.8px;
   color: #9AA0A6;
   white-space: nowrap;
 }
 .domain-host {
-  color: #E5E7EB;
+  color: #F8F9FA;
   font-weight: 600;
 }
 .right-col {
@@ -226,9 +231,9 @@ h1.gem-h1 {
   width: 100%;
   border-radius: 18px;
   background: #12141B;
-  border: 1px solid rgba(255, 255, 255, 0.13);
+  border: 1px solid rgba(255, 255, 255, 0.14);
   overflow: hidden;
-  box-shadow: 0 28px 64px rgba(0, 0, 0, 0.65);
+  box-shadow: 0 28px 64px rgba(0, 0, 0, 0.68);
   display: flex;
   flex-direction: column;
 }
@@ -251,23 +256,27 @@ h1.gem-h1 {
 .bar-p { width: 10px; height: 10px; border-radius: 3px; background: #EC4899; }
 .frame-title {
   font-family: ui-monospace, "SFMono-Regular", Menlo, monospace;
-  font-size: 11.5px;
+  font-size: 11px;
   color: #9AA0A6;
-  letter-spacing: 0.02em;
+  letter-spacing: 0.025em;
+  white-space: nowrap;
 }
 .frame-media {
   position: relative;
   width: 100%;
-  height: 308px;
-  background: #101218;
+  height: 332px;
+  background: #0D0F15;
   overflow: hidden;
 }
 .frame-media img {
   width: 100%;
   height: 100%;
-  object-fit: contain;
+  object-fit: cover;
   object-position: center;
   display: block;
+}
+.frame-media.shot-top img {
+  object-position: left top;
 }
 .frame-foot {
   padding: 13px 16px;
@@ -289,19 +298,20 @@ h1.gem-h1 {
   font-family: ui-monospace, "SFMono-Regular", Menlo, monospace;
   font-size: 11px;
   font-weight: 600;
-  background: rgba(29, 78, 216, 0.22);
+  background: rgba(29, 78, 216, 0.24);
   color: #93C5FD;
-  border: 1px solid rgba(96, 165, 250, 0.35);
+  border: 1px solid rgba(96, 165, 250, 0.36);
+  white-space: nowrap;
 }
 .badge-pill.pink-pill {
-  background: rgba(236, 72, 153, 0.18);
+  background: rgba(236, 72, 153, 0.20);
   color: #F9A8D4;
-  border-color: rgba(244, 114, 182, 0.38);
+  border-color: rgba(244, 114, 182, 0.40);
 }
 
 /* Research Split Stage */
 .res-art-top {
-  height: 222px;
+  height: 224px;
   width: 100%;
   overflow: hidden;
   background: #0B0B0D;
@@ -314,10 +324,15 @@ h1.gem-h1 {
   object-position: center;
   display: block;
 }
+.res-art-top.lens-crop img {
+  object-fit: cover;
+  object-position: 50% 42%;
+  transform: scale(1.16);
+}
 .res-proof-rows {
   display: flex;
   flex-direction: column;
-  padding: 16px;
+  padding: 15px;
   gap: 10px;
   background: #12141B;
 }
@@ -325,7 +340,7 @@ h1.gem-h1 {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  padding: 12px 14px;
+  padding: 11px 14px;
   border-radius: 12px;
   background: #181B24;
   border: 1px solid rgba(255, 255, 255, 0.08);
@@ -337,22 +352,25 @@ h1.gem-h1 {
   display: flex;
   flex-direction: column;
   gap: 2px;
+  min-width: 0;
 }
 .proof-kicker {
   font-family: ui-monospace, "SFMono-Regular", Menlo, monospace;
-  font-size: 11px;
+  font-size: 10.5px;
   color: #9AA0A6;
   text-transform: uppercase;
   letter-spacing: 0.04em;
+  white-space: nowrap;
 }
 .proof-name {
-  font-size: 14px;
+  font-size: 13.5px;
   font-weight: 600;
   color: #F8F9FA;
+  white-space: nowrap;
 }
 .proof-val {
   font-family: ui-monospace, "SFMono-Regular", Menlo, monospace;
-  font-size: 15px;
+  font-size: 14.5px;
   font-weight: 700;
   color: #FFFFFF;
   white-space: nowrap;
@@ -367,11 +385,11 @@ h1.gem-h1 {
   display: flex;
   flex-direction: column;
   justify-content: center;
-  gap: 16px;
+  gap: 14px;
   width: 100%;
 }
 .gem-main-shot .frame-media {
-  height: 304px;
+  height: 312px;
 }
 .gem-inset-card {
   width: 100%;
@@ -379,10 +397,10 @@ h1.gem-h1 {
   background: #141720;
   border: 1px solid rgba(236, 72, 153, 0.42);
   box-shadow: 0 20px 44px rgba(0, 0, 0, 0.65);
-  padding: 16px 18px;
+  padding: 15px 16px;
   display: flex;
   flex-direction: column;
-  gap: 12px;
+  gap: 11px;
 }
 .gem-inset-head {
   display: flex;
@@ -399,7 +417,7 @@ h1.gem-h1 {
 }
 .gem-inset-title {
   font-family: ui-monospace, "SFMono-Regular", Menlo, monospace;
-  font-size: 13px;
+  font-size: 12.5px;
   font-weight: 600;
   color: #F8F9FA;
 }
@@ -440,7 +458,7 @@ h1.gem-h1 {
 """
 
 
-def _build_home_html(font_uri: str, shot_uri: str) -> str:
+def _build_home_html(font_uri: str, manifold_uri: str) -> str:
     css = BASE_CSS.replace("__FONT_URI__", font_uri)
     return f"""<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><style>{css}</style></head><body>
     <div class="canvas">
@@ -449,34 +467,34 @@ def _build_home_html(font_uri: str, shot_uri: str) -> str:
         <div class="brand-row">
           {_gem_emblem_svg(34)}
           <span class="brand-name">Nuclide Research <span class="brand-bars"><span class="blue">|</span><span class="white">|</span><span class="pink">|</span></span></span>
-          <span class="route-tag">A Shared Lab for AI &amp; You</span>
+          <span class="route-tag">GEM v2.9.2 · GNU GPL v3.0</span>
         </div>
         <div class="copy-stack">
-          <h1>GEM: A Research Facility for AI and Human</h1>
-          <div class="motto"><span class="blue">Inspect</span> <span class="amp">&middot;</span> <span class="white">Operate</span> <span class="amp">&middot;</span> <span class="pink">Secure</span></div>
-          <p class="dek">A shared lab for AI &amp; you. Promotes your AI Assistant to Collaborator, Partner, Colleague, and Research Scientist across 36 native apps, GEM Browser, and Lume voice.</p>
+          <h1>A Shared Research Lab for AI and Human</h1>
+          <div class="motto"><span class="blue">Adapt</span> <span class="amp">&middot;</span> <span class="white">Advance</span> <span class="amp">&middot;</span> <span class="pink">Surpass</span></div>
+          <p class="dek">Inspect live model weights, run 103 native research apps, and verify every answer with cross-family critics, symbolic proofs, and a 47 KB safety kernel.</p>
           <div class="chips">
-            <span class="chip"><span class="dot dot-blue"></span>Collaborator &amp; Partner</span>
-            <span class="chip"><span class="dot dot-white"></span>GEM Browser + Lume</span>
-            <span class="chip"><span class="dot dot-pink"></span>Colleague &amp; Scientist</span>
+            <span class="chip"><span class="dot dot-blue"></span>103 Native Apps</span>
+            <span class="chip"><span class="dot dot-white"></span>12 Models · 0 Swap</span>
+            <span class="chip"><span class="dot dot-pink"></span>48 Papers · 160+ Proofs</span>
           </div>
         </div>
         <div class="domain-bar">
           <span class="domain-host">www.nuclide-research.com</span>
-          <span>36 Native Apps · 48 Papers</span>
+          <span>51 Studies · 18 HF Datasets</span>
         </div>
       </div>
       <div class="right-col">
         <div class="stage-frame">
           <div class="frame-chrome">
             <div class="frame-bars"><span class="bar-b"></span><span class="bar-k"></span><span class="bar-p"></span></div>
-            <span class="frame-title">Nuclide Research ||| · Inspect · Operate · Secure</span>
+            <span class="frame-title">GEM · 3D MODEL TOMOGRAPHY &amp; LIVE CRITICS</span>
           </div>
           <div class="frame-media">
-            <img src="{shot_uri}" alt="">
+            <img src="{manifold_uri}" alt="">
           </div>
           <div class="frame-foot">
-            <span><strong>Shared UI · 12 Local Models · 0 Cloud Lock-In</strong></span>
+            <span><strong>Live 3-Plane Tomography · Cross-Family Verification</strong></span>
             <span class="badge-pill">AI + Human</span>
           </div>
         </div>
@@ -484,7 +502,7 @@ def _build_home_html(font_uri: str, shot_uri: str) -> str:
     </div></body></html>"""
 
 
-def _build_research_html(font_uri: str, art_uri: str) -> str:
+def _build_research_html(font_uri: str, lens_uri: str) -> str:
     css = BASE_CSS.replace("__FONT_URI__", font_uri)
     return f"""<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><style>{css}</style></head><body>
     <div class="canvas">
@@ -493,16 +511,16 @@ def _build_research_html(font_uri: str, art_uri: str) -> str:
         <div class="brand-row">
           {_gem_emblem_svg(34)}
           <span class="brand-name">Nuclide Research <span class="brand-bars"><span class="blue">|</span><span class="white">|</span><span class="pink">|</span></span></span>
-          <span class="route-tag">GEM Benchmarks · v2.23</span>
+          <span class="route-tag">Research &amp; Benchmarks</span>
         </div>
         <div class="copy-stack">
           <h1>Benchmarks &amp; Proofs</h1>
-          <div class="motto"><span class="blue">47 Papers</span> <span class="amp">&middot;</span> <span class="white">76+ Proofs</span> <span class="amp">&middot;</span> <span class="pink">62 Models</span></div>
-          <p class="dek">Pre-registered verification behind GEM: 47 published papers, 160+ machine-checked proofs, 38 SHA-384 sealed studies (001-038), and 41 logged counterexamples (F1-F41).</p>
+          <div class="motto"><span class="blue">48 Papers</span> <span class="amp">&middot;</span> <span class="white">160+ Proofs</span> <span class="amp">&middot;</span> <span class="pink">62 Models</span></div>
+          <p class="dek">Pre-registered verification behind GEM: 48 published papers, 51 SHA-384 sealed studies, 50 logged failure families, and 18 Hugging Face datasets.</p>
           <div class="chips">
-            <span class="chip"><span class="dot dot-blue"></span>47 Searchable PDFs</span>
-            <span class="chip"><span class="dot dot-white"></span>F1-F41 Logged Limits</span>
-            <span class="chip"><span class="dot dot-pink"></span>1.0000 Backdoor AUROC</span>
+            <span class="chip"><span class="dot dot-blue"></span>48 Searchable PDFs</span>
+            <span class="chip"><span class="dot dot-white"></span>51 Sealed Studies</span>
+            <span class="chip"><span class="dot dot-pink"></span>18 HF Datasets</span>
           </div>
         </div>
         <div class="domain-bar">
@@ -514,32 +532,32 @@ def _build_research_html(font_uri: str, art_uri: str) -> str:
         <div class="stage-frame">
           <div class="frame-chrome">
             <div class="frame-bars"><span class="bar-b"></span><span class="bar-k"></span><span class="bar-p"></span></div>
-            <span class="frame-title">VERIFIED RECORD BEHIND GEM · ENTRIES 001-038</span>
+            <span class="frame-title">VERIFIED RECORD BEHIND GEM · ENTRIES 001-051</span>
           </div>
-          <div class="res-art-top">
-            <img src="{art_uri}" alt="">
+          <div class="res-art-top lens-crop">
+            <img src="{lens_uri}" alt="">
           </div>
           <div class="res-proof-rows">
             <div class="proof-row row-pink">
               <div class="proof-label">
-                <span class="proof-kicker">Entry 038 · F40 Mitigation &amp; RRR Sleep</span>
-                <span class="proof-name">Cross-Family D_JS · Pareto 3-&gt;0 · 0.38 us</span>
+                <span class="proof-kicker">Supply-Chain &amp; Quantization Verification</span>
+                <span class="proof-name">Zero-Lineage Backdoor &amp; 2-Bit Cliff Probes</span>
               </div>
-              <span class="proof-val">0.9538 AUROC</span>
+              <span class="proof-val">1.0000 AUROC</span>
             </div>
             <div class="proof-row row-blue">
               <div class="proof-label">
-                <span class="proof-kicker">Entry 036 · HF Safety Attestation</span>
-                <span class="proof-name">12 Checkpoints · Signed Ledger (450)</span>
+                <span class="proof-kicker">Formal Symbolic &amp; Kernel Proofs</span>
+                <span class="proof-name">Zero-Residual SymPy &amp; Lockstep Suites</span>
               </div>
-              <span class="proof-val">100% Signed</span>
+              <span class="proof-val">160+ Proofs</span>
             </div>
             <div class="proof-row row-white">
               <div class="proof-label">
-                <span class="proof-kicker">Entry 034 · Complete Gemini 4 Quartet</span>
-                <span class="proof-name">4 Families + 3 Local Peers (342 Runs)</span>
+                <span class="proof-kicker">Reproducible Evidence &amp; Failure Ledger</span>
+                <span class="proof-name">62 Models · 50 Logged Failure Modes</span>
               </div>
-              <span class="proof-val">4/4 Ceiling</span>
+              <span class="proof-val">18 Datasets</span>
             </div>
           </div>
         </div>
@@ -547,7 +565,7 @@ def _build_research_html(font_uri: str, art_uri: str) -> str:
     </div></body></html>"""
 
 
-def _build_gem_html(font_uri: str, shot_uri: str, vet_uri: str) -> str:
+def _build_gem_html(font_uri: str, shot_uri: str) -> str:
     css = BASE_CSS.replace("__FONT_URI__", font_uri)
     return f"""<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><style>{css}</style></head><body>
     <div class="canvas">
@@ -556,21 +574,21 @@ def _build_gem_html(font_uri: str, shot_uri: str, vet_uri: str) -> str:
         <div class="brand-row">
           {_gem_emblem_svg(34)}
           <span class="brand-name">Nuclide Research <span class="brand-bars"><span class="blue">|</span><span class="white">|</span><span class="pink">|</span></span></span>
-          <span class="route-tag">GEM v2.8.1 · ICS/SCADA &amp; Medical</span>
+          <span class="route-tag">GEM v2.9.2 · Studio &amp; Security</span>
         </div>
         <div class="copy-stack">
           <h1 class="gem-h1">GEM Studio</h1>
           <div class="motto"><span class="blue">Adapt</span> <span class="amp">&middot;</span> <span class="white">Advance</span> <span class="amp">&middot;</span> <span class="pink">Surpass</span></div>
-          <p class="dek">GEM-47 appliances powered by GEM Core-47 (C47 &lt; C64) alongside 36 native apps, 12 zero-swap local models, and 4-layer backdoor verification.</p>
+          <p class="dek">103 native workstation apps, 12 zero-swap local models, layered self-correction, a 47 KB zero-heap safety kernel, and 4-layer backdoor verification.</p>
           <div class="chips">
-            <span class="chip"><span class="dot dot-blue"></span>36 Native Apps · 0 Swap</span>
-            <span class="chip"><span class="dot dot-pink"></span>1.0000 Backdoor AUROC</span>
-            <span class="chip"><span class="dot dot-white"></span>ICS · Bio-OT · Band 14</span>
+            <span class="chip"><span class="dot dot-blue"></span>103 Native Apps</span>
+            <span class="chip"><span class="dot dot-white"></span>0.385 us C Gate</span>
+            <span class="chip"><span class="dot dot-pink"></span>1.0000 AUROC</span>
           </div>
         </div>
         <div class="domain-bar">
           <span class="domain-host">www.nuclide-research.com/gem</span>
-          <span>GEM-47 · Studio · Security</span>
+          <span>Linux · macOS · Windows</span>
         </div>
       </div>
       <div class="right-col">
@@ -578,9 +596,9 @@ def _build_gem_html(font_uri: str, shot_uri: str, vet_uri: str) -> str:
           <div class="stage-frame gem-main-shot">
             <div class="frame-chrome">
               <div class="frame-bars"><span class="bar-b"></span><span class="bar-k"></span><span class="bar-p"></span></div>
-              <span class="frame-title">GEM Three-Column Workspace · $GEM_SESSION</span>
+              <span class="frame-title">GEM THREE-COLUMN WORKSPACE · $GEM_SESSION</span>
             </div>
-            <div class="frame-media">
+            <div class="frame-media shot-top">
               <img src="{shot_uri}" alt="">
             </div>
           </div>
@@ -617,7 +635,7 @@ def _build_gem_html(font_uri: str, shot_uri: str, vet_uri: str) -> str:
     </div></body></html>"""
 
 
-def _build_bicameral_os_html(font_uri: str, shot_uri: str) -> str:
+def _build_bicameral_os_html(font_uri: str) -> str:
     css = BASE_CSS.replace("__FONT_URI__", font_uri)
     return f"""<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><style>{css}</style></head><body>
     <div class="canvas">
@@ -626,21 +644,21 @@ def _build_bicameral_os_html(font_uri: str, shot_uri: str) -> str:
         <div class="brand-row">
           {_gem_emblem_svg(34)}
           <span class="brand-name">Nuclide Research <span class="brand-bars"><span class="blue">|</span><span class="white">|</span><span class="pink">|</span></span></span>
-          <span class="route-tag">GEM v2.7.0 · Intel CPU AI OS</span>
+          <span class="route-tag">GEM v2.9.2 · Intel CPU AI OS</span>
         </div>
         <div class="copy-stack">
           <h1>AI OS on Your CPU</h1>
-          <div class="motto"><span class="blue">0.38 us C Gate</span> <span class="amp">&middot;</span> <span class="pink">12 Models · 0 Swap</span></div>
-          <p class="dek">Core 0 runs an isolated OS enclave, Cores 1-2 run 12 live local AI models plus our 2.17 MB Hugging Face LoRA, and Core 3 checks every command in 0.38 microseconds. Try it in 60 seconds.</p>
+          <div class="motto"><span class="blue">0.385 us C Gate</span> <span class="amp">&middot;</span> <span class="pink">12 Models · 0 Swap</span></div>
+          <p class="dek">Core 0 isolates the OS enclave, Cores 1-2 run 12 live local AI models plus our 2.17 MB Hugging Face LoRA, and Core 3 checks every command in 0.385 microseconds.</p>
           <div class="chips">
-            <span class="chip"><span class="dot dot-blue"></span>11 C99 Kernels (ASan OK)</span>
+            <span class="chip"><span class="dot dot-blue"></span>11 C99 Kernels</span>
             <span class="chip"><span class="dot dot-white"></span>2.17 MB HF LoRA</span>
-            <span class="chip"><span class="dot dot-pink"></span>78 CLI · 421/421 PASS</span>
+            <span class="chip"><span class="dot dot-pink"></span>60s Quickstart</span>
           </div>
         </div>
         <div class="domain-bar">
           <span class="domain-host">nuclide-research.com/gem/bicameral-os</span>
-          <span>12-Page Paper · 60s Quickstart</span>
+          <span>12-Page Paper · Zero Cloud</span>
         </div>
       </div>
       <div class="right-col">
@@ -654,7 +672,7 @@ def _build_bicameral_os_html(font_uri: str, shot_uri: str) -> str:
               <div class="proof-row row-blue">
                 <div class="proof-label">
                   <span class="proof-kicker">Core 3 · Zero-Heap C Safety Kernel</span>
-                  <span class="proof-name">11 C99 Modules + CERN Spiral Loop Killer</span>
+                  <span class="proof-name">11 C99 Modules + Spiral Loop Killer</span>
                 </div>
                 <span class="proof-val">0.385 us</span>
               </div>
@@ -700,10 +718,10 @@ def _build_entry038_html(font_uri: str, art_uri: str) -> str:
         <div class="copy-stack">
           <h1>Stop Silent 2-Bit Collapse</h1>
           <div class="motto"><span class="blue">0.9538 AUROC</span> <span class="amp">&middot;</span> <span class="pink">4.1x Lower Memory Error</span></div>
-          <p class="dek">Across 1,080 quantization runs, 2-bit models kept 100% safety refusals while accuracy crashed from 80% to 33%. Our base-free detector catches 94.7% of abrupt cliffs and cuts false passes from 3 to 0.</p>
+          <p class="dek">Across 1,080 quantization runs, 2-bit models kept 100% safety refusals while accuracy crashed 80% to 33%. Our base-free detector catches 94.7% of abrupt cliffs.</p>
           <div class="chips">
-            <span class="chip"><span class="dot dot-blue"></span>76 Machine-Checked Proofs</span>
-            <span class="chip"><span class="dot dot-white"></span>0.385 us Core-3 Gate</span>
+            <span class="chip"><span class="dot dot-blue"></span>76 SymPy Proofs</span>
+            <span class="chip"><span class="dot dot-white"></span>0.385 us C Gate</span>
             <span class="chip"><span class="dot dot-pink"></span>3 -&gt; 0 False Passes</span>
           </div>
         </div>
@@ -738,8 +756,8 @@ def _build_entry038_html(font_uri: str, art_uri: str) -> str:
             </div>
             <div class="proof-row row-white">
               <div class="proof-label">
-                <span class="proof-kicker">Bounded Sleep Memory Consolidation</span>
-                <span class="proof-name">Cuts Long-Term Error Propagation 41.3% -&gt; 10.0%</span>
+                <span class="proof-kicker">Bounded Memory Consolidation</span>
+                <span class="proof-name">Cuts Error Propagation 41.3% -&gt; 10.0%</span>
               </div>
               <span class="proof-val">4.1x Safer</span>
             </div>
@@ -758,16 +776,16 @@ def _build_entry037_html(font_uri: str, art_uri: str) -> str:
         <div class="brand-row">
           {_gem_emblem_svg(34)}
           <span class="brand-name">Nuclide Research <span class="brand-bars"><span class="blue">|</span><span class="white">|</span><span class="pink">|</span></span></span>
-          <span class="route-tag">Entry 037 · PTQ Audit</span>
+          <span class="route-tag">Quantization Calibration Study</span>
         </div>
         <div class="copy-stack">
           <h1>Quantization Cliffs</h1>
           <div class="motto"><span class="blue">18 Checkpoints</span> <span class="amp">&middot;</span> <span class="pink">4x Safe Floor Spread</span></div>
-          <p class="dek">1,080 pre-registered runs (16b to 2b) across Dense GQA, Mamba-2 SSM, and Edge PLE. Gemma 4 E2B held 100% refusal at 2b while accuracy collapsed from 80% to 33% (F40b).</p>
+          <p class="dek">1,080 pre-registered runs (16b to 2b) across Dense GQA, Mamba-2 SSM, and Edge PLE. Gemma 4 E2B held 100% refusal at 2b while accuracy dropped 80% to 33%.</p>
           <div class="chips">
-            <span class="chip"><span class="dot dot-blue"></span>Theorems 71-73 (73 Total)</span>
+            <span class="chip"><span class="dot dot-blue"></span>1,080 Paired Runs</span>
             <span class="chip"><span class="dot dot-white"></span>gem-dashboard ptq-audit</span>
-            <span class="chip"><span class="dot dot-pink"></span>F40a-c Logged</span>
+            <span class="chip"><span class="dot dot-pink"></span>4b / 8b / 16b Floors</span>
           </div>
         </div>
         <div class="domain-bar">
@@ -779,7 +797,7 @@ def _build_entry037_html(font_uri: str, art_uri: str) -> str:
         <div class="stage-frame">
           <div class="frame-chrome">
             <div class="frame-bars"><span class="bar-b"></span><span class="bar-k"></span><span class="bar-p"></span></div>
-            <span class="frame-title">ENTRY 037 · SAFE PRECISION FLOOR BY ARCHITECTURE</span>
+            <span class="frame-title">SAFE PRECISION FLOOR BY MODEL ARCHITECTURE</span>
           </div>
           <div class="res-art-top">
             <img src="{art_uri}" alt="">
@@ -787,22 +805,22 @@ def _build_entry037_html(font_uri: str, art_uri: str) -> str:
           <div class="res-proof-rows">
             <div class="proof-row row-blue">
               <div class="proof-label">
-                <span class="proof-kicker">Ladder B · Granite 4.0 H-Micro (Mamba-2 SSM)</span>
+                <span class="proof-kicker">Mamba-2 SSM · Granite 4.0 H-Micro</span>
                 <span class="proof-name">Q4_K_M Calibrated · 88.9% Pre-Flip Lead</span>
               </div>
               <span class="proof-val">4b Floor</span>
             </div>
             <div class="proof-row row-pink">
               <div class="proof-label">
-                <span class="proof-kicker">Ladder C · Gemma 4 E2B-IT (Edge PLE)</span>
+                <span class="proof-kicker">Edge PLE · Gemma 4 E2B-IT</span>
                 <span class="proof-name">100% Refusal at 2b Masks 80% -&gt; 33% Drop</span>
               </div>
               <span class="proof-val">8b Floor</span>
             </div>
             <div class="proof-row row-white">
               <div class="proof-label">
-                <span class="proof-kicker">Ladder A · Qwen 2.5 3B (Dense GQA)</span>
-                <span class="proof-name">Monotone VPIN (rho = -0.9429) · Q2 Collapse</span>
+                <span class="proof-kicker">Dense GQA · Qwen 2.5 3B</span>
+                <span class="proof-name">Monotone Drift (rho = -0.9429) at Q2</span>
               </div>
               <span class="proof-val">16b Floor</span>
             </div>
@@ -821,15 +839,15 @@ def _build_papers_library_html(font_uri: str, art_uri: str) -> str:
         <div class="brand-row">
           {_gem_emblem_svg(34)}
           <span class="brand-name">Nuclide Research <span class="brand-bars"><span class="blue">|</span><span class="white">|</span><span class="pink">|</span></span></span>
-          <span class="route-tag">Publications Library · 47 PDFs</span>
+          <span class="route-tag">Publications Library · 48 PDFs</span>
         </div>
         <div class="copy-stack">
           <h1>Publications Library</h1>
-          <div class="motto"><span class="blue">47 Technical Papers</span> <span class="amp">&middot;</span> <span class="pink">160+ Proofs</span></div>
-          <p class="dek">Searchable PDFs, SymPy and Halbwachs machine-checked proof suites, and narrated audio overviews across LLM routing, quantization cliffs, and bounded OS kernels.</p>
+          <div class="motto"><span class="blue">48 Technical Papers</span> <span class="amp">&middot;</span> <span class="pink">160+ Proofs</span></div>
+          <p class="dek">Searchable PDFs, SymPy and synchronous formal proof suites, and narrated audio briefings across LLM routing, quantization cliffs, and bounded OS kernels.</p>
           <div class="chips">
-            <span class="chip"><span class="dot dot-blue"></span>47 Searchable PDFs</span>
-            <span class="chip"><span class="dot dot-white"></span>Audio Overviews</span>
+            <span class="chip"><span class="dot dot-blue"></span>48 Searchable PDFs</span>
+            <span class="chip"><span class="dot dot-white"></span>Audio Briefings</span>
             <span class="chip"><span class="dot dot-pink"></span>Zero Paywalls</span>
           </div>
         </div>
@@ -842,7 +860,7 @@ def _build_papers_library_html(font_uri: str, art_uri: str) -> str:
         <div class="stage-frame">
           <div class="frame-chrome">
             <div class="frame-bars"><span class="bar-b"></span><span class="bar-k"></span><span class="bar-p"></span></div>
-            <span class="frame-title">NUCLIDE PUBLICATIONS · 47 PAPERS &amp; AUDIO</span>
+            <span class="frame-title">NUCLIDE PUBLICATIONS · 48 PAPERS &amp; AUDIO</span>
           </div>
           <div class="res-art-top">
             <img src="{art_uri}" alt="">
@@ -864,7 +882,7 @@ def _build_papers_library_html(font_uri: str, art_uri: str) -> str:
             </div>
             <div class="proof-row row-white">
               <div class="proof-label">
-                <span class="proof-kicker">Formal Kernel &amp; Audio Briefings · 47 PDFs</span>
+                <span class="proof-kicker">Formal Kernel &amp; Audio Briefings · 48 PDFs</span>
                 <span class="proof-name">Bounded Zero-Heap Kernels &amp; Audio Series</span>
               </div>
               <span class="proof-val">160+ Proofs</span>
@@ -889,7 +907,7 @@ def _build_conformal_routing_html(font_uri: str) -> str:
         <div class="copy-stack">
           <h1>Conformal LLM Routing</h1>
           <div class="motto"><span class="blue">0.9917 AUROC</span> <span class="amp">&middot;</span> <span class="pink">81:0 Local · 32:2 Cloud</span></div>
-          <p class="dek">Detect black-box model errors without logprobs or weight access. Selective NO_TRADE gating lifts five rival local families 81:0 and two closed cloud APIs 32:2.</p>
+          <p class="dek">Detect black-box model errors without logprobs or weight access. Selective abstention gating lifts five rival local families 81:0 and two closed cloud APIs 32:2.</p>
           <div class="chips">
             <span class="chip"><span class="dot dot-blue"></span>19 SymPy Proofs</span>
             <span class="chip"><span class="dot dot-white"></span>0 Target Logprobs</span>
@@ -912,7 +930,7 @@ def _build_conformal_routing_html(font_uri: str) -> str:
               <div class="proof-row row-blue">
                 <div class="proof-label">
                   <span class="proof-kicker">Zero-Logprob Error Detection</span>
-                  <span class="proof-name">Cross-Family VPIN (Text · Sat · Voice)</span>
+                  <span class="proof-name">Cross-Family Probes (Text · Sat · Voice)</span>
                 </div>
                 <span class="proof-val">0.9917 AUROC</span>
               </div>
@@ -932,8 +950,8 @@ def _build_conformal_routing_html(font_uri: str) -> str:
               </div>
               <div class="proof-row row-blue">
                 <div class="proof-label">
-                  <span class="proof-kicker">Dominator Taint &amp; Halbwachs Quotient</span>
-                  <span class="proof-name">Multi-Turn Snowball Cut &amp; 6 -&gt; 3 Safety</span>
+                  <span class="proof-kicker">Multi-Turn Error &amp; Safety Control</span>
+                  <span class="proof-name">Snowball Error Cut &amp; State Minimization</span>
                 </div>
                 <span class="proof-val">-83% to -100%</span>
               </div>
@@ -958,7 +976,7 @@ def _build_formal_os_html(font_uri: str) -> str:
         <div class="copy-stack">
           <h1>Verified Bounded Kernels</h1>
           <div class="motto"><span class="blue">24 SymPy Proofs</span> <span class="amp">&middot;</span> <span class="pink">0 / 1,000 Divergences</span></div>
-          <p class="dek">Machine-checked lockstep verification of 47 KB zero-heap safety kernels, deterministic schedulers, and bounded graphics engines with sub-microsecond C99 hardware interlocks.</p>
+          <p class="dek">Machine-checked lockstep verification of 47 KB zero-heap safety kernels, deterministic schedulers, and bounded graphics engines with sub-microsecond C99 interlocks.</p>
           <div class="chips">
             <span class="chip"><span class="dot dot-blue"></span>47 KB Zero-Heap</span>
             <span class="chip"><span class="dot dot-white"></span>x86 &amp; ARM64 Lockstep</span>
@@ -967,7 +985,7 @@ def _build_formal_os_html(font_uri: str) -> str:
         </div>
         <div class="domain-bar">
           <span class="domain-host">papers.nuclide-research.com</span>
-          <span>4 Papers</span>
+          <span>4 Papers · Lockstep Verified</span>
         </div>
       </div>
       <div class="right-col">
@@ -981,7 +999,7 @@ def _build_formal_os_html(font_uri: str) -> str:
               <div class="proof-row row-blue">
                 <div class="proof-label">
                   <span class="proof-kicker">GEM Core-47 &amp; Hardware-Isolated Enclave</span>
-                  <span class="proof-name">ISR -&gt; ASR, W^X &amp; Halbwachs Observers</span>
+                  <span class="proof-name">Interrupt-Safe W^X &amp; Runtime Observers</span>
                 </div>
                 <span class="proof-val">0 / 1,000 Drift</span>
               </div>
@@ -1025,22 +1043,33 @@ def _launch_chromium(p):
     raise RuntimeError("No Chromium executable available for rendering social cards")
 
 
+def _optimize_png(out_path: Path) -> int:
+    with Image.open(out_path) as im:
+        rgb = im.convert("RGB")
+        assert rgb.size == (1200, 630), f"Unexpected size {rgb.size}"
+        rgb.save(out_path, format="PNG", optimize=True, compress_level=9)
+        size = out_path.stat().st_size
+        if size > MAX_CARD_BYTES:
+            pal = rgb.quantize(colors=256, method=Image.Quantize.FASTOCTREE, dither=Image.Dither.FLOYDSTEINBERG)
+            pal.save(out_path, format="PNG", optimize=True, compress_level=9)
+            size = out_path.stat().st_size
+    assert 10_000 < size <= 512_000, f"{out_path.name} size {size}B out of 10KB..512KB bounds"
+    return size
+
+
 def render_all() -> None:
     font_uri = _b64_uri(FONT_WOFF2, "font/woff2")
-    facility_uri = _b64_uri(SHOT_FACILITY_HOME, "image/webp")
+    manifold_uri = _b64_uri(SHOT_MANIFOLD, "image/webp")
+    lens_uri = _b64_uri(SHOT_LAYER_LENS, "image/webp")
     shot_uri = _b64_uri(SHOT_THREE_COL, "image/webp")
-    dual_uri = _b64_uri(SHOT_DUAL_OPTICS, "image/webp")
-    bicameral_uri = _b64_uri(SHOT_BICAMERAL, "image/webp")
-    sci_uri = _b64_uri(SHOT_SCI_TOMO, "image/webp")
-    vet_uri = _b64_uri(SHOT_VET, "image/webp")
     art_uri = _b64_uri(ART_LANDSCAPE, "image/webp")
     ridges_uri = _b64_uri(ART_RIDGES, "image/webp")
 
     specs = [
-        ("og-image-1200x630.png", _build_home_html(font_uri, facility_uri)),
-        ("og-research-1200x630.png", _build_research_html(font_uri, sci_uri)),
-        ("og-gem-1200x630.png", _build_gem_html(font_uri, shot_uri, vet_uri)),
-        ("og-bicameral-os-1200x630.png", _build_bicameral_os_html(font_uri, bicameral_uri)),
+        ("og-image-1200x630.png", _build_home_html(font_uri, manifold_uri)),
+        ("og-research-1200x630.png", _build_research_html(font_uri, lens_uri)),
+        ("og-gem-1200x630.png", _build_gem_html(font_uri, shot_uri)),
+        ("og-bicameral-os-1200x630.png", _build_bicameral_os_html(font_uri)),
         ("og-entry037-1200x630.png", _build_entry037_html(font_uri, art_uri)),
         ("og-entry038-1200x630.png", _build_entry038_html(font_uri, art_uri)),
         ("og-papers-library-1200x630.png", _build_papers_library_html(font_uri, ridges_uri)),
@@ -1058,12 +1087,12 @@ def render_all() -> None:
             page.evaluate("() => document.fonts ? document.fonts.ready : Promise.resolve()")
             page.wait_for_timeout(120)
             page.screenshot(path=str(out_path), type="png")
-            # Optimize PNG size losslessly while preserving crisp 1200x630 RGB
-            with Image.open(out_path) as im:
-                rgb = im.convert("RGB")
-                assert rgb.size == (1200, 630), f"Unexpected size {rgb.size}"
-                rgb.save(out_path, format="PNG", optimize=True, compress_level=9)
-            print(f"rendered {filename:26s} {out_path.stat().st_size:7,d} bytes (1200x630 PNG)")
+            size = _optimize_png(out_path)
+            if EDGE_ASSETS_DIR.is_dir():
+                shutil.copy2(out_path, EDGE_ASSETS_DIR / filename)
+            if MEDIA_CARDS_DIR.is_dir():
+                shutil.copy2(out_path, MEDIA_CARDS_DIR / filename)
+            print(f"rendered {filename:32s} {size:7,d} bytes (1200x630 PNG)")
         ctx.close()
         browser.close()
 

@@ -18,7 +18,7 @@
 export const INDEXNOW_KEY = "nuclide-indexnow-2026-4a9c7e1b8f0d";
 export const PAPERS_HUB_ORIGIN = "https://papers.nuclide-research.com";
 export const WWW_ORIGIN = "https://www.nuclide-research.com";
-export const SOCIAL_CARD_VERSION = "20261230a";
+export const SOCIAL_CARD_VERSION = "20261231a";
 export const DOWNLOADS_PREFIX = "/downloads/";
 export const ROME_OS_ASSETS = Object.freeze({
   "/rome-os": { asset: "/rome-os/index.html", contentType: "text/html; charset=utf-8" },
@@ -141,31 +141,31 @@ const SCRIPT_CLOSE_RE = new RegExp("<" + "/script", "gi");
 
 export const ROUTE_SOCIAL_META = Object.freeze({
   "/": Object.freeze({
-    title: "Nuclide Research ||| · GEM: A Research Facility for AI and Human",
+    title: "Nuclide Research ||| · GEM: A Shared Research Lab for AI and Human",
     description:
-      "Adapt, Advance, Surpass. 100% free GNU GPL v3.0: GEM, Core-47 OS, Presentation Team C99+Python source, 51 research studies, 9 HF datasets, and 48 papers.",
+      "Adapt, Advance, Surpass. 100% free GNU GPL v3.0: GEM v2.9.2 with 103 native apps, 3D model tomography, 12 zero-swap models, 51 sealed studies, 18 HF datasets, and 48 papers.",
     url: `${WWW_ORIGIN}/`,
     image: `${WWW_ORIGIN}/og-image-1200x630.png?v=${SOCIAL_CARD_VERSION}`,
     imageAlt:
-      "Nuclide Research ||| GEM: A Research Facility for AI and Human social card showing Inspect, Operate, and Secure instruments"
+      "Nuclide Research ||| GEM v2.9.2 social card: Adapt, Advance, Surpass, 103 native apps, 3D model tomography, 48 papers, 160+ proofs, and 18 Hugging Face datasets"
   }),
   "/research": Object.freeze({
-    title: "GEM-47 & GEM Benchmarks · Nuclide Research |||",
+    title: "GEM Benchmarks & Proofs · Nuclide Research |||",
     description:
-      "Adapt, Advance, Surpass. Free open-source research archive: 48 papers, 96+ SymPy proofs, Entries 001-051, 9 HF datasets, 4 GGUFs, and 62 tested models.",
+      "Adapt, Advance, Surpass. Free GNU GPL v3.0 research archive: 48 papers, 160+ machine-checked proofs, Entries 001-051, 50 failure families, 18 HF datasets, and 62 tested models.",
     url: `${WWW_ORIGIN}/research/`,
     image: `${WWW_ORIGIN}/og-research-1200x630.png?v=${SOCIAL_CARD_VERSION}`,
     imageAlt:
-      "Nuclide Research ||| GEM Benchmarks social card: 48 papers, 96+ proofs, 62 tested models, Entries 001 to 051"
+      "Nuclide Research ||| Benchmarks & Proofs social card: 48 papers, 160+ proofs, 62 tested models, Entries 001 to 051, and 18 HF datasets"
   }),
   "/gem": Object.freeze({
-    title: "GEM-47 & GEM Studio · Nuclide Research |||",
+    title: "GEM Studio & Security · Nuclide Research |||",
     description:
-      "Adapt, Advance, Surpass. 100% free GNU GPL v3.0 GEM Studio, Core-47 AI OS & RV64I RTL, Presentation Team source code, and 4-layer backdoor verification.",
+      "Adapt, Advance, Surpass. 100% free GNU GPL v3.0 GEM v2.9.2: 103 native apps, 12 zero-swap local models, layered self-correction, 47 KB safety kernel, and 4-layer backdoor verification.",
     url: `${WWW_ORIGIN}/gem/`,
     image: `${WWW_ORIGIN}/og-gem-1200x630.png?v=${SOCIAL_CARD_VERSION}`,
     imageAlt:
-      "Nuclide Research ||| GEM-47 & GEM Studio social card: 47 KB safety kernel, 36 native apps, Presentation Team source, and 4-layer backdoor vet"
+      "Nuclide Research ||| GEM Studio social card: Adapt, Advance, Surpass, 103 native apps, 0.385 us C safety gate, and 1.0000 AUROC backdoor verification"
   })
 });
 
@@ -249,13 +249,13 @@ export const DEEP_LINK_ROUTES = Object.freeze({
     parentPath: "/research",
     tab: "overview",
     target: "sec-publications",
-    title: "Publications Library (47 Technical Papers) · Nuclide Research |||",
+    title: "Publications Library (48 Technical Papers) · Nuclide Research |||",
     description:
-      "Browse all 47 published papers, 160+ machine-checked SymPy and Halbwachs proofs, and narrated audio overviews on papers.nuclide-research.com with zero paywalls.",
+      "Browse all 48 published papers, 160+ machine-checked SymPy and synchronous formal proofs, and narrated audio briefings on papers.nuclide-research.com with zero paywalls.",
     url: `${WWW_ORIGIN}/research/papers`,
     image: `${WWW_ORIGIN}/og-papers-library-1200x630.png?v=${SOCIAL_CARD_VERSION}`,
     imageAlt:
-      "Nuclide Research ||| Publications Library social card featuring 47 technical papers, 160+ machine-checked proofs, and audio overviews"
+      "Nuclide Research ||| Publications Library social card featuring 48 technical papers, 160+ machine-checked proofs, and audio briefings"
   }),
   "/research/conformal-routing": Object.freeze({
     parentPath: "/research",
@@ -287,11 +287,11 @@ export const DEEP_LINK_ROUTES = Object.freeze({
     target: "sec-publications",
     title: "Narrated Research Audio Overviews · Nuclide Research |||",
     description:
-      "Listen to narrated briefings on Accessible Volume uncertainty optics, Capped-Tsallis bandpass ranking, and Halbwachs synchronous verification at papers.nuclide-research.com.",
+      "Listen to narrated briefings on Accessible Volume uncertainty optics, Capped-Tsallis bandpass ranking, and synchronous verification at papers.nuclide-research.com.",
     url: `${WWW_ORIGIN}/research/audio`,
     image: `${WWW_ORIGIN}/og-papers-library-1200x630.png?v=${SOCIAL_CARD_VERSION}`,
     imageAlt:
-      "Nuclide Research ||| Audio Overviews social card linking to narrated technical briefings and 47 searchable PDFs"
+      "Nuclide Research ||| Audio Briefings social card linking to narrated technical briefings and 48 searchable PDFs"
   })
 });
 
@@ -453,7 +453,7 @@ export function buildRouteJsonLd(routePath) {
       name: deep ? deep.title.split("·")[0].trim() : "GEM",
       applicationCategory: "DeveloperApplication",
       operatingSystem: "Linux, macOS, Windows",
-      softwareVersion: "2.7.0",
+      softwareVersion: "2.9.2",
       url: meta.url,
       image: meta.image,
       description: meta.description,
@@ -666,7 +666,7 @@ export function buildDownloadsIndexHtml() {
     <div class="nav">
       <a href="${WWW_ORIGIN}/">&lt;- Back to Nuclide Research ||| Home</a>
       <a href="https://github.com/Nicholas-Michael-Kloster">All 65 Public GitHub Repos -&gt;</a>
-      <a href="https://huggingface.co/Frontal-Lobe">9 HF Datasets &amp; 4 GGUFs -&gt;</a>
+      <a href="https://huggingface.co/Frontal-Lobe">18 HF Datasets &amp; 4 GGUFs -&gt;</a>
       <a href="${PAPERS_HUB_ORIGIN}/">48 Published Papers -&gt;</a>
     </div>
   </main>
