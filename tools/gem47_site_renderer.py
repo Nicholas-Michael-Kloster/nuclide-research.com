@@ -2093,9 +2093,9 @@ gem-dashboard doctor &amp;&amp; gem-dashboard gui</pre>
                       <td class="mono-cell">21 MCP &middot; SHA-384</td>
                     </tr>
                     <tr>
-                      <td><strong>9. 9-Sister Atom Factory, 9-PID Fractal GEM-N &amp; KL+Phi_4 Mixed-F16 LoRA</strong></td>
-                      <td>Zero-subscription local open-weight flywheel (Cycles 6-11, 15/15 SymPy B1-B15, 26/26 pytest): C99 CSPC .CPW delta packs (53.0 MiB / 74.16x down to 153 KB / 2,594.2x, cos 0.99997, 1.44 MB floppy fit), Lever-3 KL+Phi_4 Mixed-F16 LoRA closing Q5_0 F14 (0.1166 -&gt; 0.999699) and cutting Mean D_JS -67.9% (0.2233 -&gt; 0.0717), plus 9 isolated Linux PIDs x 8 C99 GEM-N depths (72 live cells) with L1 .CPW + L2 F16 peer + L4 PoT AST repair lifting verified accuracy 7/36 -&gt; 34/36 -&gt; 36/36 (100.0%, +80.6 pp; Sage 0/4 -&gt; 4/4; V: 75,025 -&gt; 5,182 -&gt; 0, Round 2 in 0.032s 36/36 SLEEP_CALM, 0.0 L0 drift, advisory computational research only).</td>
-                      <td class="mono-cell">36/36 &middot; 15/15 B1-B15</td>
+                      <td><strong>9. 9-Sister Atom, Blind GEM-N &amp; 2M C99 Swarm</strong></td>
+                      <td>Zero-subscription L0-&gt;L4 flywheel &amp; Zoe upgrade (Cycles 6-14, 4939a3c, 19/19 SymPy B1-B19, 23/23 pytest): 153 KB / 2,594x C99 .CPW deltas, KL+Phi_4 LoRA (-67.9% D_JS), 9-PID Dance 7/36-&gt;36/36 (V-&gt;0), blind 50-item OpenAI gauntlet (0 oracle leaks: GSM8K 11/25-&gt;22/25 11:0 p=9.77e-4, HumanEval 19/25-&gt;22/25 3:0, combined 30/50-&gt;44/50 88.0% 14:0 p=1.22e-4, 64% 14B saved), 500-PID forge (O(1) 8 FDs), and -O3 C99 Mach Swarm at 2,000,000 sessions / 16M cells (2,536 B/tower, 48M steps, 5.27s idle, 0.0 L0 drift; advisory only).</td>
+                      <td class="mono-cell">44/50 &middot; 2M C99 &middot; 19/19</td>
                     </tr>
                   </tbody>
                 </table>
@@ -2110,7 +2110,10 @@ gem-dashboard doctor &amp;&amp; gem-dashboard gui</pre>
 gem-sanctuary-desktop hud
 gem-dashboard brain-cpm gem-n-grow
 gem-dashboard brain-cpm gem-n-dance
-gem-dashboard brain-cpm gem-n-sage-v2
+gem-dashboard brain-cpm gem-n-gauntlet
+gem-dashboard brain-cpm gem-n-mach
+gem-dashboard brain-cpm zoe-upgrade
+gem-dashboard brain-cpm zoe-ask --prompt "..."
 gem-dashboard mcp print-config
 gem-dashboard lora f14-proof --json
 gem-help --audit</pre>
@@ -2565,7 +2568,7 @@ def _render_research_archive_drawers(
         "Entry 050 CERN 10.88 GiB Xilinx FPGA Bitstreams, 34 FELIX Regmaps, 37 Vivado .ltx Aperture, CAEN HV IHEX &amp; BCC VHDL (332cdef4; Theorems 97-99, 96 committed cum proofs, 4/5 strict PASS + Fisher p = 1.82e-09, 1.62 ppm ILA, CERN9P.PTP, F50a-d); "
         "CERN Bucket-2 Deep Forensics (LLM-Research-Dashboard 39c716c, cern-operational-metacognition v1.0.0; 11-signal VHDL triage 6 TRUE / 5 FPs, 13/13 cumulative live iverilog proofs, 137-row ILA ODS, 776,012-line ROOT log Phi_4 = 0.9998, 8-slide 2010 Stavelet PPTX, 747 files / 1,480.28 MiB); "
         "OMR Vault P1 Suite Entries 045-048 (c3d9066; 20/20 pytest PASS, Vault P1 #4/#5/#13/#17 DONE: E045 SWR 32.1%-&gt;0.0% p = 7.63e-6 F45a, E046 Zero-Exec Bug Radar AUROC 0.780 Top-6 100% H46.2/F46a-b, E047 VLM Blind-Guess G_pair 43.3%-&gt;0.0% D_JS 1.0000 VLM-24/F47a-c, E048 Bad Weights Forensics 4/4 lineage &amp; rank-1 SVD ASR 100%-&gt;0% p = 1.24e-60 D_K 1.0000 F48a-b); "
-        "CP/M 2.2 + MP/M-II + 9-Sister Atom Factory &amp; 9-PID Fractal GEM-N Dance Cycles 6-11 (0424228 / f9e7211 / 732775c / b9cae3c / f9e428e / e58ab4c; 15/15 SymPy B1-B15, 26/26 pytest PASS: 72 live C99 cells with L1 153 KB .CPW + L2 F16 Peer + L4 PoT AST repair lifting 7/36-&gt;34/36-&gt;36/36 (+80.6 pp; Sage 0/4-&gt;4/4), Lyapunov V 75,025-&gt;5,182-&gt;0 (-100.0%, Round 2 in 0.032s 36/36 SLEEP_CALM), 0.0 L0 drift, 31 SHA-384 crystals, 9 F16 transfers, 17 PoT repairs, Lever-3 KL+Phi_4 Q5_0+F16 F14 fix 0.1166-&gt;0.999699, Mean D_JS -67.9% 0.2233-&gt;0.0717, 153 KB / 2,594.2x C99 CSPC .CPW delta, 0.5B zero-overlap unseen math 0/7-&gt;4/7 via L4 PoT)."
+        "CP/M+MP/M 9-Sister GEM-N Cycles 6-14 (4939a3c; 19/19 SymPy B1-B19, 23/23 pytest: 9-PID 36/36 V-&gt;0; blind OpenAI GSM8K+HumanEval 30/50-&gt;44/50 88.0% 14:0 p=1.22e-4, 64% 14B saved, 0 oracle leaks; 500-PID EMFILE O(1) 8 FDs; C99 Mach Swarm 2M sessions / 16M cells in 5.27s idle, 2,536 B/tower; zoe-upgrade 26 SHA-384 crystals / 5,504 B .CPW, 0.0 L0 drift)."
         "</p>"
     )
 
