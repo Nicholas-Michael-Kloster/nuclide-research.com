@@ -197,7 +197,7 @@
       alt: "GEM Research Facility home screen showing Nuclide Research ||| masthead, Inspect, Operate, and Secure quick-launch zones, and bottom instrument dock",
       bar: "Nuclide Research ||| · GEM Research Facility",
       sub: "Inspect live traces, browse with prompt-taint X-Ray, run 12 local models, and speak over Lume voice.",
-      caption: "Figure 1 · GEM v2.9.2 hardened desktop OS uniting 102 apps, Live Cisco Server Rack & Webex/Fortinet NetSec Lab, and one SHA-384 bus · Click image to zoom",
+      caption: "Figure 1 · GEM v2.9.2 hardened desktop OS uniting 103 apps, Model-Authored AI Sanctuary, Live Cisco Server Rack & Webex/Fortinet NetSec Lab, and one SHA-384 bus · Click image to zoom",
       ctaText: "Explore GEM Studio",
       ctaTab: "studio"
     },
@@ -319,7 +319,7 @@
       file: "gem-live-app-library.webp",
       alt: "GEM Spatial Application Library showing native instruments united over one SHA-384 SpeedStartBus",
       title: "GEM Spatial Application Library · SHA-384 SpeedStartBus",
-      cap: "36 core instruments and 102 native apps stream over one tamper-evident SHA-384 SQLite WAL bus at 63,766 events/s."
+      cap: "36 core instruments and 103 native apps stream over one tamper-evident SHA-384 SQLite WAL bus at 63,766 events/s."
     }
   };
 
@@ -367,7 +367,7 @@
       ctaTab: "security"
     },
     {
-      title: "102 native apps united over one tamper-evident SHA-384 bus",
+      title: "103 native apps united over one tamper-evident SHA-384 bus",
       desc: "Pair Antigravity, Claude Code, and Codex with GEM Browser, Lume voice, Presentation Team v2.0, and 12 zero-swap local models.",
       ctaText: "Explore GEM Studio",
       ctaTab: "studio"
