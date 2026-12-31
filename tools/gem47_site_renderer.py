@@ -1188,7 +1188,7 @@ def _render_home_tab(up: str, h_tag: str, counts: dict[str, str | int], *, allow
               <div>
                 <span class="cisco-dl-kicker">GEM v2.9.2 &middot; Linux &middot; macOS &middot; Windows</span>
                 <h3 class="card-title mt-12">GEM Desktop &amp; CLI</h3>
-                <p class="card-body mt-12">103 apps with Model-Authored AI Sanctuary, Whole-Computer Desktop Mode, Live Cisco/Fortinet Lab, Create Models, Lab Partners, 17-tool MCP, and 4-pillar CAC security.</p>
+                <p class="card-body mt-12">103 apps with Model-Authored AI Sanctuary, Shared-Space Desktop Mode, Live Cisco/Fortinet Lab, Create Models, Lab Partners, 18-tool MCP, and 4-pillar CAC security.</p>
               </div>
               <div class="flex-row">
                 <a class="btn btn-cisco-white" href="{DL_BASE}/llm_research_dashboard-source.tar.gz">Download GEM v2.9.2 (8.9 MB)</a>
@@ -1981,9 +1981,9 @@ gem-dashboard doctor &amp;&amp; gem-dashboard gui</pre>
                       <td class="mono-cell">cos 0.066 -&gt; 0.9998 (F14)</td>
                     </tr>
                     <tr>
-                      <td><strong>3. Native 17-Tool GEM MCP Server</strong></td>
-                      <td>Pure-Python JSON-RPC 2.0 stdio server (auto-detecting newline and Content-Length framing with recursive secret redaction) exposing 17 advisory GEM, Sanctuary, mood, and desktop tools to Claude Code, Codex, and Antigravity.</td>
-                      <td class="mono-cell">17 stdio MCP tools</td>
+                      <td><strong>3. Native 18-Tool GEM MCP Server</strong></td>
+                      <td>Pure-Python JSON-RPC 2.0 stdio server (auto-detecting newline and Content-Length framing with recursive secret redaction) exposing 18 advisory GEM, Sanctuary, mood, desktop, and Shared Space pinboard tools to Claude Code, Codex, and Antigravity.</td>
+                      <td class="mono-cell">18 stdio MCP tools</td>
                     </tr>
                     <tr>
                       <td><strong>4. Stage 3 Sliders, .cgem.json &amp; HF Publish</strong></td>
@@ -2006,9 +2006,9 @@ gem-dashboard doctor &amp;&amp; gem-dashboard gui</pre>
                       <td class="mono-cell">41 topics &middot; 0 broken links</td>
                     </tr>
                     <tr>
-                      <td><strong>8. Model-Authored AI Sanctuary &amp; Whole-Computer Mode</strong></td>
-                      <td>Local AI models author their own split-pane Sanctuary (6 procedural Cairo visual architectures, WCAG AA &gt;= 4.5:1 palettes, Lume voice, epistemic charter, 7 conversation-adaptive moods) and extend across GNOME via generative 1080p wallpaper, OS accent, Dock tint, Top-Bar tray, and frameless Spotlight HUD with 1-click SHA-384 checkpoint rollback.</td>
-                      <td class="mono-cell">61/61 tests &middot; 1d0b4cc</td>
+                      <td><strong>8. Model-Authored AI Sanctuary &amp; Shared-Space Desktop</strong></td>
+                      <td>Local AI models author their own split-pane Sanctuary (6 procedural Cairo architectures, WCAG AA &gt;= 4.5:1 palettes, Lume voice, 7 moods) and co-inhabit GNOME via generative 1080p wallpaper + lock screen, live Shared Space Pinboard (~/Shared-Space/), OS accent &amp; Dock sync, Top-Bar tray, and Super+Alt+S Spotlight HUD with 1-click SHA-384 checkpoint rollback.</td>
+                      <td class="mono-cell">18 MCP &middot; SHA-384</td>
                     </tr>
                   </tbody>
                 </table>
