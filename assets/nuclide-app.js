@@ -190,28 +190,70 @@
     activateTab(hashTab || qTab || initialTab, false, false);
   }
 
-  /* ===== 2A. Front-Page GEM Research Facility Stage Switcher ===== */
+  /* ===== 2A. Front-Page Cisco-Inspired Interactive Tech Rail Switcher ===== */
   var FACILITY_VIEWS = {
     home: {
       file: "gem-facility-home.webp",
       alt: "GEM Research Facility home screen showing Nuclide Research ||| masthead, Inspect, Operate, and Secure quick-launch zones, and bottom instrument dock",
       bar: "Nuclide Research ||| · GEM Research Facility",
       sub: "Inspect live traces, browse with prompt-taint X-Ray, run 12 local models, and speak over Lume voice.",
-      caption: "Figure 1 · GEM Research Facility home screen uniting Inspect, Operate, and Secure over one SHA-384 bus."
+      caption: "Figure 1 · GEM v2.9.2 hardened desktop OS uniting 102 apps, Live Cisco Server Rack & Webex/Fortinet NetSec Lab, and one SHA-384 bus · Click image to zoom",
+      ctaText: "Explore GEM Studio",
+      ctaTab: "studio"
     },
     split: {
       file: "gem-facility-ai-human-split.webp",
       alt: "GEM Research Facility 50/50 shared screen with Antigravity CLI and Lume voice controls on the left beside Nuclide Research ||| Inspect, Operate, and Secure instruments on the right",
       bar: "Nuclide Research ||| · 50/50 AI + Human + Lume Voice",
       sub: "Your AI agent and Lume voice bar work on the left while you share the exact same Inspect, Operate, and Secure tools on the right.",
-      caption: "Figure 1 · Live 50/50 Human + AI view pairing Antigravity CLI and Lume voice readout beside GEM."
+      caption: "Figure 1 · Live 50/50 Human + AI view pairing Antigravity CLI and Lume voice readout beside GEM · Click image to zoom",
+      ctaText: "Explore Shared Studio",
+      ctaTab: "studio"
     },
     weights: {
       file: "gem-weights-3d-manifold.webp",
       alt: "Live 3D Transformer Weight Manifold inside GEM showing 24 local layers, attention arcs, 24x24 q_proj parameter matrix with raw floats, and A_tau attractor plane",
       bar: "Nuclide Research ||| · Live 3D Weight Manifold (gamma_ID = 1)",
       sub: "Watch real local Qwen2.5-0.5B weights, 24-layer Logit-Lens crystallization, and the A_tau plane slice next-token options live.",
-      caption: "Figure 1 · Live 3D Weight Manifold inspecting local PyTorch parameters (gamma_ID = 1) beside real 24x24 q_proj floats."
+      caption: "Figure 1 · Live 3D Weight Manifold inspecting local PyTorch parameters beside 24x24 q_proj floats · Click image to zoom",
+      ctaText: "Inspect GEM-47 Optics",
+      ctaTab: "appliances"
+    },
+    shared: {
+      file: "gem-three-column.webp",
+      alt: "GEM Studio native three-column shared lab with Antigravity CLI, immutable SHA-384 traces, and live Output Distribution Simplex",
+      bar: "3-Column Shared Lab · Antigravity, Claude Code & Codex",
+      sub: "Run your coding CLI beside immutable SHA-384 traces, cross-family discordance checks, and live Simplex bars.",
+      caption: "Figure 1 · Three-column shared workbench running live terminal agents beside probability diagnostics · Click image to zoom",
+      ctaText: "Open GEM Studio",
+      ctaTab: "studio"
+    },
+    browser: {
+      file: "gem-browser-workspace.webp",
+      alt: "GEM Browser and Lume Voice shared workspace with top tabs, isolated browsing, and hidden-DOM taint X-Ray",
+      bar: "GEM Browser & Lume Voice · Hidden-DOM Taint X-Ray",
+      sub: "Browse beside your agent with real-time hidden-DOM prompt-injection scanning and 1.0000 dead-mic silence veto.",
+      caption: "Figure 1 · Isolated human-first browser paired with zero-cloud Lume loopback voice · Click image to zoom",
+      ctaText: "Explore Voice & Browser",
+      ctaTab: "studio"
+    },
+    vet: {
+      file: "gem-supply-chain-vet.webp",
+      alt: "GEM Vet catching an unknown backdoor payload and blocking unauthorized shell execution before runtime",
+      bar: "Supply-Chain Backdoor Vet · 1.0000 AUROC Containment",
+      sub: "Zero-token local screening catches unknown secret-passphrase triggers at 1.0000 AUROC and blocks 61/61 unauthorized shell calls.",
+      caption: "Figure 1 · Four-layer checkpoint vetting isolating sleeper payloads before local deployment · Click image to zoom",
+      ctaText: "Open Security Audit",
+      ctaTab: "security"
+    },
+    graphs: {
+      file: "gem-graph-gallery.webp",
+      alt: "GEM 10-Type Interactive PyCairo Graph Gallery showcasing publication-ready analytical charts",
+      bar: "PyCairo Graph Gallery & Presentation Team v2.0",
+      sub: "Generate 10 native chart formats, 6 WordChart executive briefs, and C99 VDI vector slide decks over one bus.",
+      caption: "Figure 1 · Native PyCairo chart gallery and vector publishing studio built inside GEM · Click image to zoom",
+      ctaText: "Explore Research Hub",
+      ctaTab: "research"
     }
   };
 
@@ -222,6 +264,7 @@
     var bar = document.getElementById("hero-facility-bar");
     var sub = document.getElementById("facility-stage-sub");
     var cap = document.getElementById("hero-facility-caption");
+    var cta = document.getElementById("facility-stage-cta");
     var stage = document.getElementById("home-facility-stage");
 
     function setFacilityView(key) {
@@ -231,6 +274,10 @@
       if (bar) bar.textContent = cfg.bar;
       if (sub) sub.textContent = cfg.sub;
       if (cap) cap.textContent = cfg.caption;
+      if (cta) {
+        if (cfg.ctaText) cta.textContent = cfg.ctaText;
+        if (cfg.ctaTab) cta.setAttribute("data-jump-tab", cfg.ctaTab);
+      }
       for (var j = 0; j < btns.length; j++) {
         btns[j].setAttribute("aria-pressed", btns[j].getAttribute("data-facility-view") === resolved ? "true" : "false");
       }
@@ -250,6 +297,57 @@
         if (el.getAttribute("data-scroll-facility") === "true" && stage) {
           stage.scrollIntoView({ behavior: REDUCED_MOTION ? "auto" : "smooth", block: "nearest" });
         }
+      });
+    }
+  }
+
+  /* ===== 2A-2. Front-Page Cisco-Inspired Outcomes Accordion Switcher ===== */
+  var OUTCOME_VIEWS = {
+    kernel: {
+      file: "gem-chart-core47-zoom.webp",
+      alt: "GEM Graph Gallery chart proving Core-47 fits inside Commodore 64 64 KB RAM with 16.2 KB spare",
+      title: "GEM Core-47 · 47.8 KB x86 / 35.7 KB ARM64 Inside 64 KB RAM",
+      cap: "Core-47 fits inside a Commodore 64's 64 KB RAM with 16.2 KB spare and a 0.385 us p99 safety gate."
+    },
+    models: {
+      file: "gem-model-rack.webp",
+      alt: "GEM 12-Model Zero-Swap Local Rack managing Ollama checkpoints in fixed 512 MiB slots on 16 GB RAM",
+      title: "GEM 12-Model Zero-Swap Local Rack · 85.8% Shared KV",
+      cap: "Pack 12 live local models onto a 16 GB laptop with zero disk swap, Mixed-F16 LoRA, and 11 MCP tools."
+    },
+    bus: {
+      file: "gem-live-app-library.webp",
+      alt: "GEM Spatial Application Library showing native instruments united over one SHA-384 SpeedStartBus",
+      title: "GEM Spatial Application Library · SHA-384 SpeedStartBus",
+      cap: "36 core instruments and 102 native apps stream over one tamper-evident SHA-384 SQLite WAL bus at 63,766 events/s."
+    }
+  };
+
+  function wireOutcomesAccordion() {
+    var triggers = document.querySelectorAll("[data-outcome]");
+    var items = document.querySelectorAll("[data-outcome-item]");
+    var img = document.getElementById("outcome-stage-img");
+    var cap = document.getElementById("outcome-stage-cap");
+    if (!triggers.length) return;
+
+    function selectOutcome(key) {
+      var resolved = OUTCOME_VIEWS[key] ? key : "kernel";
+      var cfg = OUTCOME_VIEWS[resolved];
+      swapStageImage(img, cfg.file, cfg.alt, cfg.title);
+      if (cap) cap.textContent = cfg.cap;
+      for (var i = 0; i < items.length; i++) {
+        var match = items[i].getAttribute("data-outcome-item") === resolved;
+        items[i].classList.toggle("is-open", match);
+        var body = items[i].querySelector(".cisco-acc-body");
+        if (body) body.hidden = !match;
+        var btn = items[i].querySelector("[data-outcome]");
+        if (btn) btn.setAttribute("aria-expanded", match ? "true" : "false");
+      }
+    }
+
+    for (var i = 0; i < triggers.length; i++) {
+      triggers[i].addEventListener("click", function (ev) {
+        selectOutcome(ev.currentTarget.getAttribute("data-outcome"));
       });
     }
   }
@@ -856,7 +954,7 @@
 
   /* ===== 12. Full-Surface Clickable Cards ===== */
   function wireInteractiveCards() {
-    var cards = document.querySelectorAll(".card");
+    var cards = document.querySelectorAll(".card, .cisco-story-card");
     for (var i = 0; i < cards.length; i++) {
       (function (card) {
         var cta = card.querySelector("[data-jump-tab]");
@@ -896,6 +994,7 @@
     wireNavigation();
     wireInteractiveCards();
     wireFacilityViewSwitcher();
+    wireOutcomesAccordion();
     wireHeroGraphSwitcher();
     wireResearchChartSwitcher();
     wireDomainSwitcher();

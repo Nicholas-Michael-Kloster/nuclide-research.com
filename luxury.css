@@ -2716,3 +2716,806 @@ pre,
     grid-column: span 12;
   }
 }
+
+/* ===== Cisco-Inspired Editorial Flow, Ambient Optical Glows & Interactive Exploration ===== */
+.btn-cisco-header {
+  background: transparent;
+  color: var(--ink);
+  border: 1px solid rgba(96, 165, 250, 0.56);
+  padding: 8px 18px;
+  font-size: 0.86rem;
+}
+
+.btn-cisco-header:hover {
+  background: var(--gem-blue-soft);
+  border-color: var(--gem-blue-ink);
+  color: #FFFFFF;
+}
+
+.btn-cisco-white {
+  background: #FFFFFF;
+  color: #0B0B0D;
+  border-color: #FFFFFF;
+  padding: 12px 24px;
+  font-weight: 600;
+}
+
+.btn-cisco-white:hover {
+  background: #E8EEF9;
+  border-color: #E8EEF9;
+  color: #06070A;
+}
+
+.btn-cisco-outline {
+  background: rgba(11, 11, 13, 0.56);
+  color: #F8F9FA;
+  border: 1px solid rgba(255, 255, 255, 0.42);
+  padding: 12px 24px;
+  font-weight: 500;
+}
+
+.btn-cisco-outline:hover {
+  background: rgba(255, 255, 255, 0.10);
+  border-color: rgba(255, 255, 255, 0.76);
+  color: #FFFFFF;
+}
+
+.cisco-announce-bar {
+  background: #12151E;
+  border-bottom: 1px solid var(--border);
+}
+
+.cisco-announce-inner {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 14px;
+  flex-wrap: wrap;
+  min-height: 44px;
+  padding-block: 4px;
+  text-align: center;
+}
+
+.cisco-announce-text {
+  font-size: 0.86rem;
+  color: var(--ink-sec);
+  font-weight: 500;
+}
+
+.cisco-announce-link {
+  appearance: none;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 44px;
+  padding: 6px 4px;
+  background: none;
+  border: none;
+  color: #FFFFFF;
+  font-size: 0.86rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.cisco-announce-link:hover {
+  color: var(--gem-blue-ink);
+  text-decoration: underline;
+}
+
+.cisco-hero-band {
+  padding-bottom: clamp(44px, 5vw, 72px);
+}
+
+.cisco-hero-stage {
+  position: relative;
+  overflow: hidden;
+  background:
+    radial-gradient(62% 78% at 78% 72%, rgba(29, 78, 216, 0.24), transparent 68%),
+    radial-gradient(46% 58% at 88% 82%, rgba(236, 72, 153, 0.20), transparent 65%),
+    linear-gradient(180deg, #06070A 0%, #0B0B0D 100%);
+  min-height: clamp(460px, 58vh, 620px);
+  display: flex;
+  align-items: center;
+}
+
+.cisco-hero-art {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  overflow: hidden;
+}
+
+.cisco-hero-art::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background:
+    linear-gradient(90deg, #06070A 0%, rgba(6, 7, 10, 0.90) 34%, rgba(6, 7, 10, 0.34) 64%, rgba(6, 7, 10, 0.16) 100%),
+    linear-gradient(180deg, rgba(6, 7, 10, 0.36) 0%, transparent 28%, transparent 74%, #0B0B0D 100%);
+}
+
+.cisco-hero-wave {
+  position: absolute;
+  right: -4%;
+  bottom: -6%;
+  width: min(76%, 980px);
+  height: auto;
+  opacity: 0.92;
+  object-fit: cover;
+}
+
+.cisco-hero-inner {
+  position: relative;
+  z-index: 2;
+  padding-block: clamp(56px, 7vw, 104px);
+}
+
+.cisco-hero-copy {
+  max-width: 600px;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 20px;
+}
+
+.cisco-hero-title {
+  font-size: clamp(2.35rem, 4.4vw, 3.75rem);
+  font-weight: 500;
+  letter-spacing: -0.032em;
+  line-height: 1.07;
+  color: #FFFFFF;
+  max-width: 17ch;
+}
+
+.cisco-hero-sub {
+  font-size: clamp(1rem, 1.35vw, 1.16rem);
+  color: var(--ink-sec);
+  line-height: 1.56;
+  max-width: 54ch;
+  text-wrap: pretty;
+}
+
+.cisco-hero-ctas {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  flex-wrap: wrap;
+  margin-top: 4px;
+}
+
+.cisco-hero-motto {
+  font-size: 0.84rem;
+  opacity: 0.92;
+  margin-top: 4px;
+}
+
+/* 6-Tile Quick-Jump Action Bar */
+.cisco-quick-wrap {
+  margin-top: clamp(20px, 2.4vw, 32px);
+}
+
+.cisco-quick-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 16px;
+}
+
+.cisco-quick-tile {
+  appearance: none;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  width: 100%;
+  min-height: 60px;
+  padding: 16px 22px;
+  border-radius: 12px;
+  background: rgba(18, 21, 29, 0.78);
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  color: #F8F9FA;
+  font-size: 0.96rem;
+  font-weight: 500;
+  text-align: left;
+  cursor: pointer;
+  transition: border-color 180ms var(--ease-std), background-color 180ms var(--ease-std), transform 220ms var(--ease-quint);
+}
+
+.cisco-chev {
+  font-family: var(--font-mono);
+  color: var(--ink-muted);
+  transition: transform 220ms var(--ease-quint), color 180ms var(--ease-std);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .cisco-quick-tile:hover {
+    border-color: rgba(96, 165, 250, 0.62);
+    background: #171B27;
+    transform: translateY(-2px);
+  }
+  .cisco-quick-tile:hover .cisco-chev {
+    color: var(--gem-blue-ink);
+    transform: translateX(4px);
+  }
+}
+
+.cisco-quick-tile:focus-visible,
+.cisco-pill-btn:focus-visible,
+.cisco-acc-trigger:focus-visible,
+.cisco-domain-tile:focus-visible,
+.cisco-story-link:focus-visible,
+.cisco-announce-link:focus-visible {
+  outline: 2px solid var(--gem-blue-ink);
+  outline-offset: 2px;
+}
+
+/* Calm Grounded Proof Strip */
+.cisco-trust-strip {
+  margin-top: clamp(44px, 5.5vw, 76px);
+  text-align: center;
+}
+
+.cisco-trust-heading {
+  font-size: clamp(1.12rem, 1.75vw, 1.48rem);
+  font-weight: 500;
+  color: #F8F9FA;
+  letter-spacing: -0.02em;
+  max-width: 56ch;
+  margin: 0 auto 28px;
+}
+
+.cisco-emblem-grid {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 14px 20px;
+  align-items: center;
+  max-width: 1120px;
+  margin: 0 auto;
+}
+
+.cisco-emblem {
+  font-family: var(--font-mono);
+  font-size: 0.78rem;
+  letter-spacing: 0.08em;
+  color: rgba(248, 249, 250, 0.72);
+  padding: 10px 8px;
+  border-radius: 8px;
+  background: rgba(255, 255, 255, 0.025);
+  border: 1px solid rgba(255, 255, 255, 0.06);
+  white-space: nowrap;
+}
+
+/* Band 2: Interactive Pill-Rail Technology Showcase */
+.cisco-section-center {
+  text-align: center;
+  margin: 0 auto 30px;
+  max-width: 820px;
+}
+
+.cisco-display-h2 {
+  font-size: clamp(1.9rem, 3.3vw, 2.85rem);
+  font-weight: 500;
+  letter-spacing: -0.028em;
+  line-height: 1.12;
+  color: #FFFFFF;
+}
+
+.cisco-tech-band {
+  padding-block: clamp(56px, 6.2vw, 88px);
+}
+
+.cisco-pill-rail-wrap {
+  display: flex;
+  justify-content: center;
+  margin-bottom: 32px;
+  max-width: 100%;
+}
+
+.cisco-pill-rail {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px;
+  max-width: 100%;
+  overflow-x: auto;
+  scrollbar-width: none;
+  border-radius: var(--radius-pill);
+  background: rgba(255, 255, 255, 0.06);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+}
+
+.cisco-pill-rail::-webkit-scrollbar {
+  display: none;
+}
+
+.cisco-pill-btn {
+  appearance: none;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 44px;
+  padding: 8px 18px;
+  border-radius: var(--radius-pill);
+  border: 1px solid transparent;
+  background: transparent;
+  color: var(--ink-sec);
+  font-size: 0.88rem;
+  font-weight: 500;
+  white-space: nowrap;
+  flex-shrink: 0;
+  cursor: pointer;
+  transition: background-color 180ms var(--ease-std), color 180ms var(--ease-std), border-color 180ms var(--ease-std);
+}
+
+.cisco-pill-btn:hover {
+  color: #FFFFFF;
+  background: rgba(255, 255, 255, 0.07);
+}
+
+.cisco-pill-btn[aria-pressed="true"] {
+  background: #0B0B0D;
+  color: #FFFFFF;
+  border-color: rgba(96, 165, 250, 0.58);
+}
+
+.cisco-tech-glow {
+  max-width: 1040px;
+  margin: 0 auto;
+  padding: clamp(14px, 2vw, 24px);
+  border-radius: 28px;
+  background:
+    radial-gradient(64% 64% at 24% 36%, rgba(29, 78, 216, 0.28), transparent 70%),
+    radial-gradient(56% 56% at 80% 42%, rgba(236, 72, 153, 0.22), transparent 68%),
+    #0F121A;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+}
+
+.cisco-tech-frame {
+  border-radius: 18px;
+  overflow: hidden;
+  background: #090A0E;
+  border: 1px solid rgba(255, 255, 255, 0.10);
+}
+
+.cisco-tech-foot {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+  flex-wrap: wrap;
+  padding: 22px 26px;
+  background: rgba(11, 11, 13, 0.92);
+  border-top: 1px solid var(--border);
+}
+
+.cisco-tech-copy {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  max-width: 660px;
+}
+
+.cisco-tech-name {
+  font-size: 1.32rem;
+  font-weight: 500;
+  color: #FFFFFF;
+}
+
+.cisco-tech-desc {
+  font-size: 0.94rem;
+  color: var(--ink-sec);
+  line-height: 1.5;
+}
+
+.cisco-tech-meta {
+  font-family: var(--font-mono);
+  font-size: 0.74rem;
+  color: var(--ink-muted);
+}
+
+.cisco-tech-action {
+  flex-shrink: 0;
+}
+
+/* Band 3: Outcomes Accordion-Left + Synced Visual-Right Showcase */
+.cisco-outcomes-band {
+  padding-block: clamp(48px, 5.8vw, 80px);
+}
+
+.cisco-outcomes-card {
+  border-radius: 26px;
+  padding: clamp(28px, 4.2vw, 56px);
+  background:
+    radial-gradient(50% 60% at 14% 12%, rgba(29, 78, 216, 0.16), transparent 68%),
+    radial-gradient(45% 55% at 90% 88%, rgba(236, 72, 153, 0.12), transparent 68%),
+    #0E121C;
+  border: 1px solid rgba(255, 255, 255, 0.10);
+}
+
+.cisco-outcomes-head {
+  text-align: center;
+  max-width: 780px;
+  margin: 0 auto clamp(28px, 3.6vw, 44px);
+}
+
+.cisco-outcomes-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 19fr) minmax(0, 31fr);
+  gap: clamp(24px, 3.2vw, 44px);
+  align-items: center;
+}
+
+.cisco-outcomes-left {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+
+.cisco-accordion {
+  border-top: 1px solid rgba(255, 255, 255, 0.16);
+}
+
+.cisco-acc-item {
+  border-bottom: 1px solid rgba(255, 255, 255, 0.16);
+}
+
+.cisco-acc-trigger {
+  appearance: none;
+  width: 100%;
+  min-height: 60px;
+  padding: 18px 4px;
+  background: none;
+  border: none;
+  color: var(--ink-sec);
+  font-size: 1.12rem;
+  font-weight: 500;
+  text-align: left;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  cursor: pointer;
+  transition: color 180ms var(--ease-std);
+}
+
+.cisco-acc-trigger:hover,
+.cisco-acc-item.is-open .cisco-acc-trigger {
+  color: #FFFFFF;
+}
+
+.cisco-acc-icon {
+  position: relative;
+  width: 14px;
+  height: 14px;
+  flex-shrink: 0;
+}
+
+.cisco-acc-icon::before,
+.cisco-acc-icon::after {
+  content: "";
+  position: absolute;
+  top: 6px;
+  left: 0;
+  width: 14px;
+  height: 1.6px;
+  background: currentColor;
+  transition: transform 220ms var(--ease-quint), opacity 180ms var(--ease-std);
+}
+
+.cisco-acc-icon::after {
+  transform: rotate(90deg);
+}
+
+.cisco-acc-item.is-open .cisco-acc-icon::after {
+  transform: rotate(0deg);
+  opacity: 0;
+}
+
+.cisco-acc-body {
+  padding: 0 4px 18px;
+}
+
+.cisco-acc-body p {
+  font-size: 0.94rem;
+  line-height: 1.58;
+  color: var(--ink-sec);
+}
+
+.cisco-outcomes-cta {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.cisco-visual-frame {
+  border-radius: 18px;
+  overflow: hidden;
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  background: #0C0E14;
+}
+
+.cisco-visual-frame .stage-media-lock {
+  background: #0C0E14;
+}
+
+.ratio-16-10 {
+  aspect-ratio: 16 / 10;
+}
+
+/* Band 4: 4 Domain Icon Tiles + Full-Bleed 3-Stat Optical Horizon + 4-Card Editorial Story Shelf */
+.cisco-scale-band {
+  padding-top: clamp(56px, 6.2vw, 88px);
+  padding-bottom: clamp(56px, 6.2vw, 88px);
+}
+
+.cisco-domain-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 20px;
+}
+
+.cisco-domain-tile {
+  appearance: none;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  gap: 12px;
+  min-height: 168px;
+  padding: 26px 18px;
+  border-radius: 18px;
+  background: #10131C;
+  border: 1px solid rgba(255, 255, 255, 0.13);
+  color: #FFFFFF;
+  cursor: pointer;
+  transition: transform 240ms var(--ease-quint), border-color 180ms var(--ease-std), background-color 180ms var(--ease-std);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .cisco-domain-tile:hover {
+    transform: translateY(-4px);
+    background: #151926;
+    border-color: rgba(96, 165, 250, 0.56);
+  }
+  .cisco-domain-tile.accent-pink:hover {
+    border-color: rgba(244, 114, 182, 0.62);
+  }
+}
+
+.cisco-domain-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 52px;
+  height: 52px;
+}
+
+.cisco-domain-icon.blue { color: var(--gem-blue-ink); }
+.cisco-domain-icon.silver { color: var(--gem-black-ink); }
+.cisco-domain-icon.pink { color: var(--gem-pink-ink); }
+
+.cisco-domain-title {
+  font-size: 1rem;
+  font-weight: 500;
+  color: #FFFFFF;
+}
+
+.cisco-domain-sub {
+  font-family: var(--font-mono);
+  font-size: 0.76rem;
+  color: var(--ink-muted);
+}
+
+/* Full-Bleed Optical Glow Stat Horizon */
+.cisco-stat-horizon {
+  margin-top: clamp(44px, 5vw, 68px);
+  padding-block: clamp(52px, 6vw, 84px);
+  background:
+    radial-gradient(60% 100% at 30% 50%, rgba(29, 78, 216, 0.34), transparent 72%),
+    radial-gradient(54% 100% at 74% 55%, rgba(236, 72, 153, 0.24), transparent 70%),
+    linear-gradient(180deg, #0B0B0D 0%, #0D1528 48%, #0B0B0D 100%);
+  border-top: 1px solid rgba(255, 255, 255, 0.06);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+}
+
+.cisco-stat-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 28px;
+  text-align: center;
+}
+
+.cisco-stat-cell {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+}
+
+.cisco-stat-num {
+  font-family: var(--font-mono);
+  font-size: clamp(2.35rem, 4.2vw, 3.55rem);
+  font-weight: 500;
+  letter-spacing: -0.03em;
+  line-height: 1.05;
+  color: #FFFFFF;
+}
+
+.cisco-stat-lbl {
+  font-size: 0.94rem;
+  color: rgba(248, 249, 250, 0.82);
+  max-width: 26ch;
+  line-height: 1.45;
+}
+
+/* 4-Column Borderless Editorial Story Shelf */
+.cisco-latest-wrap {
+  margin-top: clamp(56px, 6.2vw, 84px);
+}
+
+.cisco-story-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 24px;
+}
+
+.cisco-story-card {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  cursor: pointer;
+}
+
+.cisco-story-thumb {
+  border-radius: 14px;
+  overflow: hidden;
+  border: 1px solid var(--border);
+  background: var(--code-bg);
+  aspect-ratio: 16 / 10;
+}
+
+.cisco-story-thumb img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 520ms var(--ease-quint);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .cisco-story-card:hover .cisco-story-thumb img {
+    transform: scale(1.045);
+  }
+}
+
+.cisco-story-cat {
+  font-family: var(--font-mono);
+  font-size: 0.76rem;
+  font-weight: 500;
+  color: var(--ink-muted);
+  margin-top: 2px;
+}
+
+.cisco-story-title {
+  font-size: 1.08rem;
+  font-weight: 500;
+  line-height: 1.35;
+  color: #FFFFFF;
+  flex: 1;
+}
+
+.cisco-story-link {
+  appearance: none;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  align-self: flex-start;
+  min-height: 44px;
+  padding: 6px 0;
+  background: none;
+  border: none;
+  color: #FFFFFF;
+  font-size: 0.9rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.cisco-story-link:hover {
+  color: var(--gem-blue-ink);
+  text-decoration: underline;
+}
+
+.cisco-story-link.pink:hover {
+  color: var(--gem-pink-ink);
+}
+
+/* Band 5: Take Your Next Steps Closing Glow + Downloads */
+.cisco-next-band {
+  padding-top: 0;
+  padding-bottom: clamp(56px, 6.4vw, 88px);
+}
+
+.cisco-next-hero {
+  padding-block: clamp(56px, 6.4vw, 88px);
+  text-align: center;
+  background:
+    radial-gradient(56% 90% at 38% 100%, rgba(29, 78, 216, 0.34), transparent 72%),
+    radial-gradient(48% 82% at 68% 100%, rgba(236, 72, 153, 0.24), transparent 70%),
+    linear-gradient(180deg, #0B0B0D 0%, #0E1220 100%);
+  border-bottom: 1px solid var(--border);
+}
+
+.cisco-next-inner {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 16px;
+}
+
+.cisco-next-sub {
+  font-size: 1.02rem;
+  color: var(--ink-sec);
+  max-width: 60ch;
+}
+
+.cisco-next-ctas {
+  justify-content: center;
+  margin-top: 8px;
+}
+
+@media (max-width: 1080px) {
+  .cisco-outcomes-grid {
+    grid-template-columns: 1fr;
+  }
+  .cisco-domain-grid,
+  .cisco-story-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .cisco-emblem-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 960px) {
+  .header-actions .btn-cisco-header {
+    display: none;
+  }
+  .cisco-quick-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 820px) {
+  .cisco-announce-inner {
+    gap: 2px 10px;
+    padding-block: 6px;
+  }
+  .cisco-announce-text {
+    font-size: 0.8rem;
+    line-height: 1.35;
+  }
+  .cisco-emblem {
+    font-size: 0.7rem;
+    letter-spacing: 0.04em;
+    padding: 9px 6px;
+  }
+  .cisco-hero-stage {
+    min-height: 400px;
+  }
+  .cisco-hero-wave {
+    width: 110%;
+    opacity: 0.45;
+  }
+  .cisco-quick-grid,
+  .cisco-domain-grid,
+  .cisco-stat-grid,
+  .cisco-story-grid {
+    grid-template-columns: 1fr;
+  }
+  .cisco-pill-rail {
+    border-radius: 16px;
+  }
+  .cisco-tech-foot {
+    padding: 18px;
+  }
+}
