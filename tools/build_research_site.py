@@ -749,7 +749,7 @@ def _build_llms_full_txt(today: str) -> str:
         f"SHA-384 Downloads Manifest: {DOWNLOADS_SUMS}",
         f"Sample Executive Audit PDF: {SAMPLE_AUDIT_PDF}",
         f"Publications Library (48 Papers & Audio Overviews): {PAPERS_HUB}/",
-        f"Hugging Face Datasets & Models (12 Datasets, 4 GGUF): {HF_ORG}",
+        f"Hugging Face Hub (18 Datasets, 4 GGUF Models, Live GEM Space https://huggingface.co/spaces/Frontal-Lobe/gem-workbench): {HF_ORG}",
         f"Contact: {CONTACT_NICHOLAS}",
         f"Constitutional Invariants: {CONSTITUTIONAL}",
         "",

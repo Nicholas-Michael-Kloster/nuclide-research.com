@@ -102,6 +102,42 @@ HF_PUBLIC_DATASETS: tuple[tuple[str, str, str, str], ...] = (
         "Entries 041-045 & 050-051: 249 verified CERN ATLAS FPGA/FELIX/LCB 8b/6b silicon records, 400k AWGN Dual-Gate sweeps, and live Intel Iris Xe GPU bandpass benchmarks.",
         "https://huggingface.co/datasets/Frontal-Lobe/nuclide-cern-hardware-silicon-and-gpu-metacog",
     ),
+    (
+        "nuclide-research-papers-and-sympy-proofs",
+        "98 files · 48 PDFs",
+        "All 48 open-access technical papers (NR-TR-2026-*), 102 SymPy theorem rows across 30 proof packets, 12 standalone formal proof packets, and OMR ledgers.",
+        "https://huggingface.co/datasets/Frontal-Lobe/nuclide-research-papers-and-sympy-proofs",
+    ),
+    (
+        "nuclide-frontier-quartet-and-hard-boundary-tomography",
+        "16 files · 831 rows",
+        "Entries 032-hosted through 035: hosted quartet test-time compute tomography, observer-effect drift, and canonical BPE-invariant VPIN proofs.",
+        "https://huggingface.co/datasets/Frontal-Lobe/nuclide-frontier-quartet-and-hard-boundary-tomography",
+    ),
+    (
+        "nuclide-zoe-autonomy-event-causal-and-kloster-theory",
+        "54 files · 532 rows",
+        "300-run Metacog Gate routing benchmark, all 27 Kloster mathematical theory & cryptanalysis reports, Zoe-Autonomy checks, and computational biomechanics.",
+        "https://huggingface.co/datasets/Frontal-Lobe/nuclide-zoe-autonomy-event-causal-and-kloster-theory",
+    ),
+    (
+        "nuclide-next-token-predictability-and-biobert-benchmarks",
+        "23 files · 968 rows",
+        "BioBERT calibration and optimization cases, 16-model cross-architecture accessible volume comparisons, context sweeps, and 532 rhythm/MIDI benchmarks.",
+        "https://huggingface.co/datasets/Frontal-Lobe/nuclide-next-token-predictability-and-biobert-benchmarks",
+    ),
+    (
+        "nuclide-ablation-re-and-partition-benchmarks",
+        "18 files · 456 rows",
+        "334-capability ABLATION defensive audit matrix, Qwen4 equation-partitioning and inverse-spine RE benchmarks, GRPO tuples, and BARE schema examples.",
+        "https://huggingface.co/datasets/Frontal-Lobe/nuclide-ablation-re-and-partition-benchmarks",
+    ),
+    (
+        "nuclide-gem-os-core47-and-dri-archive-catalog",
+        "29 files · 1,214 rows",
+        "GEM OS v2.1-v2.11 dm-verity boot proofs, Core-47 RV64I timing, 226 CERN docs, DRI OEM archives, 740 Artline page audits, and 62-model registry.",
+        "https://huggingface.co/datasets/Frontal-Lobe/nuclide-gem-os-core47-and-dri-archive-catalog",
+    ),
 )
 
 HF_PUBLIC_MODELS: tuple[tuple[str, str, str, str], ...] = (
@@ -2606,9 +2642,9 @@ def _render_research_archive_drawers(
         '            </div>\n'
         '          </details>\n'
         '          <details class="reg-drawer" id="hf-open-datasets-drawer">\n'
-        '            <summary><span>All 12 Public Hugging Face Datasets &amp; 4 GGUF Models (Frontal-Lobe Hub + Direct Source Tarballs)</span><span class="pill-badge pink">12 Datasets · 4 GGUFs</span></summary>\n'
+        '            <summary><span>All 18 Public Hugging Face Datasets, 4 GGUF Models &amp; Live GEM Space (Frontal-Lobe Hub + Direct Source Tarballs)</span><span class="pill-badge pink">18 Datasets · 4 GGUFs · 1 Space</span></summary>\n'
         '            <div class="reg-drawer-body">\n'
-        '              <p class="reg-compact-desc mt-12">Every empirical dataset, checkpoint, Presentation Team source module, and Core-47 OS file is free under GNU GPL v3.0 / Apache-2.0 / MIT. Clone directly: <code>git clone https://github.com/Nicholas-Michael-Kloster/Operational-Metacognition-Research.git</code>, <code>LLM-Research-Dashboard.git</code>, <code>nuclide-gem-core47-ai.git</code>, <code>nuclide-workbench.git</code>, or download the SHA-384 tarballs above.</p>\n'
+        '              <p class="reg-compact-desc mt-12">Run <strong>GEM live in your browser</strong> on <a class="text-link pink" href="https://huggingface.co/spaces/Frontal-Lobe/gem-workbench" target="_blank" rel="noopener noreferrer">Hugging Face Spaces (Frontal-Lobe/gem-workbench) -&gt;</a>. Every empirical dataset, checkpoint, Presentation Team source module, and Core-47 OS file is free under GNU GPL v3.0 / Apache-2.0 / MIT. Clone directly: <code>git clone https://github.com/Nicholas-Michael-Kloster/Operational-Metacognition-Research.git</code>, <code>LLM-Research-Dashboard.git</code>, <code>nuclide-gem-core47-ai.git</code>, <code>nuclide-workbench.git</code>, or download the SHA-384 tarballs above.</p>\n'
         f'              <div class="reg-compact-grid mt-12">{"".join(hf_dataset_cards)}{"".join(hf_model_cards)}</div>\n'
         '            </div>\n'
         '          </details>\n'
