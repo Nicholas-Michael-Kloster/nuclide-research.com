@@ -2093,9 +2093,9 @@ gem-dashboard doctor &amp;&amp; gem-dashboard gui</pre>
                       <td class="mono-cell">21 MCP &middot; SHA-384</td>
                     </tr>
                     <tr>
-                      <td><strong>9. 9-Sister Atom, Blind GEM-N &amp; 250M C99 Swarm</strong></td>
-                      <td>Zero-subscription L0-&gt;L4 flywheel &amp; all 4 levers (Cycles 6-22, 065067b, 30/30 SymPy B1-B30, 28/28 pytest): blind OpenAI 100-item split (0 oracle leaks: 61/100-&gt;91/100 91.0% McNemar 30:0 p=1.86e-9; Cycle 15 unseen 29/50-&gt;46/50 92.0%, GSM8K 24/25 96.0%, HE 22/25), 67.6 KB Lever-4 CSK4 keystone .CPW (D_JS 0.2633-&gt;0.0024 bits), F17 AST gate blocking LoRA regression, and 64 B L1 C99 Mach v4 at 250M live sessions / 2.0B cells / 6.0B steps (15.15M/s, 14.90 GiB, 400M OOM-guarded; advisory only).</td>
-                      <td class="mono-cell">91/100 &middot; 250M C99 &middot; 30/30</td>
+                      <td><strong>9. 9-Sister Atom, Blind GEM-N &amp; 600M C99 Swarm</strong></td>
+                      <td>Zero-subscription L0-&gt;L4 flywheel &amp; all 4 levers (Cycles 6-23, 7160b00, 32/32 SymPy B1-B32, 25/25 pytest): blind OpenAI 100-item split (0 oracle leaks: 61/100-&gt;91/100 91.0% McNemar 30:0 p=1.86e-9; Cycle 15 unseen 29/50-&gt;46/50 92.0%, GSM8K 24/25 96.0%, HE 22/25), 67.6 KB Lever-4 CSK4 keystone .CPW (D_JS 0.2633-&gt;0.0024 bits), F17 AST gate blocking LoRA regression, and 32 B half-L1 C99 Mach v5 at 600M live sessions / 4.8B cells / 14.4B steps (51.39M/s SSE4.2, 17.88 GiB, 750M OOM-guarded; advisory only).</td>
+                      <td class="mono-cell">91/100 &middot; 600M C99 &middot; 32/32</td>
                     </tr>
                   </tbody>
                 </table>
@@ -2568,7 +2568,7 @@ def _render_research_archive_drawers(
         "Entry 050 CERN 10.88 GiB Xilinx FPGA Bitstreams, 34 FELIX Regmaps, 37 Vivado .ltx Aperture, CAEN HV IHEX &amp; BCC VHDL (332cdef4; Theorems 97-99, 96 committed cum proofs, 4/5 strict PASS + Fisher p = 1.82e-09, 1.62 ppm ILA, CERN9P.PTP, F50a-d); "
         "CERN Bucket-2 Deep Forensics (LLM-Research-Dashboard 39c716c, cern-operational-metacognition v1.0.0; 11-signal VHDL triage 6 TRUE / 5 FPs, 13/13 cumulative live iverilog proofs, 137-row ILA ODS, 776,012-line ROOT log Phi_4 = 0.9998, 8-slide 2010 Stavelet PPTX, 747 files / 1,480.28 MiB); "
         "OMR Vault P1 Suite Entries 045-048 (c3d9066; 20/20 pytest PASS, Vault P1 #4/#5/#13/#17 DONE: E045 SWR 32.1%-&gt;0.0% p = 7.63e-6 F45a, E046 Zero-Exec Bug Radar AUROC 0.780 Top-6 100% H46.2/F46a-b, E047 VLM Blind-Guess G_pair 43.3%-&gt;0.0% D_JS 1.0000 VLM-24/F47a-c, E048 Bad Weights Forensics 4/4 lineage &amp; rank-1 SVD ASR 100%-&gt;0% p = 1.24e-60 D_K 1.0000 F48a-b); "
-        "CP/M+MP/M 9-Sister GEM-N Cycles 6-22 (065067b; 30/30 SymPy B1-B30, 28/28 pytest: 9-PID 36/36 V-&gt;0; blind OpenAI 100-item 61/100-&gt;91/100 91.0% 30:0 p=1.86e-9, Cycle 15 unseen 46/50 92.0%, GSM8K 24/25 96.0%, 0 oracle leaks; 64 B L1 C99 Mach v4 250M live sessions / 2.0B cells / 6.0B steps at 15.15M/s = 901,120x &lt; Py in 14.90 GiB, 400M OOM-guarded; Lever-4 CSK4 keystone .CPW rescuing 0.25 D_JS cliff 0.2633-&gt;0.0024 bits; F17 AST gate; 0.0 L0 drift)."
+        "CP/M+MP/M 9-Sister GEM-N Cycles 6-23 (7160b00; 32/32 SymPy B1-B32, 25/25 pytest: 9-PID 36/36 V-&gt;0; blind OpenAI 100-item 61/100-&gt;91/100 91.0% 30:0 p=1.86e-9, Cycle 15 unseen 46/50 92.0%, GSM8K 24/25 96.0%, 0 oracle leaks; 32 B half-L1 C99 Mach v5 600M live sessions / 4.8B cells / 14.4B steps at 51.39M/s = 1.80Mx &lt; Py in 17.88 GiB, 750M OOM-guarded; Lever-4 CSK4 keystone .CPW rescuing 0.25 D_JS cliff 0.2633-&gt;0.0024 bits; F17 AST gate; 0.0 L0 drift)."
         "</p>"
     )
 
