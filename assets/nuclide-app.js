@@ -5,7 +5,7 @@
   "use strict";
 
   var VALID_TABS = ["home", "appliances", "studio", "security", "research", "heritage"];
-  var MEDIA_CACHE_VER = "20261230c";
+  var MEDIA_CACHE_VER = "20261231c";
   var REDUCED_MOTION = false;
   try {
     REDUCED_MOTION = !!(window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches);
@@ -437,21 +437,21 @@
   var HERO_CHARTS = {
     zoom: {
       file: "gem-chart-core47-zoom.webp",
-      alt: "GEM Graph Gallery horizontal bar chart showing Core-47 ARM64 (35.7 KB) and Core-47 x86 (47.8 KB) fitting inside Commodore 64 64 KB RAM with 28.3 KB and 16.2 KB spare",
-      bar: "MADE IN GEM · GEM Graph Gallery (PyCairo) · Core-47 Under-64 KB Spare Headroom",
+      alt: "Obsidian Optical Studio memory map showing Core-47 ARM64 (35.7 KB) and Core-47 x86 (47.8 KB) fitting inside Commodore 64 64 KB RAM with 28.3 KB and 16.2 KB spare",
+      bar: "OBSIDIAN OPTICAL ANALYTICS · Core-47 Under-64 KB Spare Headroom (2x Retina)",
       sub: "Blue shows static kernel size (35.7 KB ARM64 / 47.8 KB x86); Pink shows the 28.3 KB and 16.2 KB left over inside a Commodore 64's 64 KB RAM."
     },
     log: {
       file: "gem-chart-core47-log.webp",
-      alt: "GEM Graph Gallery Log10 scale chart comparing Core-47 ARM64 and Core-47 x86 against Commodore 64 RAM and a 4,000 MB typical AI container stack",
-      bar: "MADE IN GEM · GEM Graph Gallery (PyCairo) · Log10 Scale (83,682x Smaller Than Typical Stack)",
-      sub: "Log10(KB) comparison rendered directly inside GEM Graph Gallery: Core-47 x86 (47.8 KB) is 83,682x smaller than a typical 4,000 MB AI runtime."
+      alt: "Obsidian Optical Studio 6-decade Log10 compression scale comparing Core-47 ARM64 and Core-47 x86 against Commodore 64 RAM and a 4,000 MB typical AI container stack",
+      bar: "OBSIDIAN OPTICAL ANALYTICS · 6-Decade Log10 Scale (83,682x Smaller Than Typical Stack)",
+      sub: "Calibrated 10 KB to 10 GB logarithmic ruler: Core-47 x86 (47.8 KB) is 83,682x smaller than a typical 4,000 MB AI runtime (112,044x on ARM64)."
     },
     brief: {
       file: "gem-wordchart-core47-brief.webp",
-      alt: "GEM WordChart Studio split executive brief and live graph summarizing GEM-47 Core-47 hardware specifications",
-      bar: "MADE IN GEM · GEM WordChart Studio (Split Brief + Live Graph) · GEM-47 Executive Card",
-      sub: "Rendered natively by GEM WordChart Studio combining SHA-384 sealed hardware specifications alongside GEM's live Enhanced 3D graph."
+      alt: "Obsidian Optical Studio split executive brief and dual hardware gauge summarizing GEM-47 Core-47 specifications",
+      bar: "OBSIDIAN OPTICAL ANALYTICS · GEM-47 Executive Hardware Dossier (2x Retina)",
+      sub: "Dual-pane executive hardware plate pairing SHA-384 sealed Core-47 specifications with 64 KB headroom and 2,597x latency advantage gauges."
     }
   };
 
@@ -479,15 +479,15 @@
   var RES_CHARTS = {
     science: {
       file: "gem-chart-science-tomography.webp",
-      bar: "GEM GRAPH GALLERY · 62-Model Cross-Domain Verification",
-      alt: "GEM Graph Gallery horizontal bar chart comparing verified scores across 62 models including Dead-Mic Veto 100%, Backdoor VPIN 100%, ProtBERT 99.9%, ESA and NOAA Satellite 99.9%, Audio VPIN 95.9%, PTQ Cliff AUROC 95.4%, TI EdgeAI 94.8%",
-      cap: "Figure 9 · NOAA, NASA SMD, ESA Sentinel-2, TI EdgeAI, Voice ASR, and PTQ cliffs rendered at full legible width."
+      bar: "OBSIDIAN OPTICAL ANALYTICS · 62-Model Cross-Domain Verification Frontier (2x Retina)",
+      alt: "Obsidian Optical Studio 3-pillar precision beam plot across 62 models showing Dead-Mic Veto 100%, Backdoor VPIN 100%, ProtBERT 99.9%, ESA and NOAA Satellite 99.9%, Audio VPIN 95.9%, PTQ Cliff AUROC 95.4%, TI EdgeAI 94.8%, and Vision VPIN +31.4 pp lift",
+      cap: "Figure 9 · 3-pillar precision beam plot across NOAA, NASA SMD, ESA Sentinel-2, TI EdgeAI, Voice ASR, and Vision lift (+31.4 pp)."
     },
     ptq: {
       file: "gem-chart-ptq-cliffs.webp",
-      bar: "GEM GRAPH GALLERY · 1,080-Run 2-Bit PTQ Cliff Exposure",
-      alt: "GEM Graph Gallery chart exposing broken 2-bit models scoring 100% refusal at 33.3% accuracy alongside 94.7% base-free cliff recall",
-      cap: "Figure 9b · Base-free cliff recall (94.7%, 0.9538 AUROC) cutting broken 2-bit false passes from 3 to 0."
+      bar: "OBSIDIAN OPTICAL ANALYTICS · 1,080-Run 2-Bit PTQ Illusion Gap & Pareto Recovery (2x Retina)",
+      alt: "Obsidian Optical Studio slope-gap chart exposing broken 2-bit models scoring 100% fake refusal at 33.3% accuracy (+66.7 pp gap) alongside 94.7% base-free cliff recall",
+      cap: "Figure 9b · +66.7 pp 2-bit illusion gap exposed; base-free Pareto gate cuts broken 2-bit false passes 3 to 0 (0.9538 AUROC)."
     }
   };
 
@@ -784,17 +784,29 @@
     }
   }
 
-  /* ===== 7. Security Tab: Native GEM Chart + Table Switcher (Zero CLS) ===== */
+  /* ===== 7. Security Tab: Native GEM Chart + Live Readout Deck + Table Switcher (Zero CLS) ===== */
   var SEC_CHARTS = {
     vet: {
       file: "gem-chart-vet-backdoor.webp",
-      bar: "MADE IN GEM · GEM Graph Gallery · 336-Run Backdoor & Safety Gate Scorecard",
-      alt: "GEM Graph Gallery 3D vertical bar chart showing 100% detection across L1 Template Scan, L3 Tool VPIN, L4 Shell Firewall, HF Abliterated, and Dead-Mic Veto"
+      bar: "OBSIDIAN OPTICAL ANALYTICS · 336-Run Backdoor & Safety Gate Containment Matrix (2x Retina)",
+      alt: "Obsidian Optical Studio dual-channel containment matrix showing 100% detection across L1 Template Scan, L3 Tool VPIN, L4 Shell Firewall, Dead-Mic Veto, and HF Abliterated Catch alongside logged false-positive rates",
+      kpis: [
+        ["Backdoor Runs", "336", "Zero-lineage local execution"],
+        ["Unknown Nonce AUROC", "1.0000", "9 / 9 triggers · 0 / 107 FP"],
+        ["Shell Calls Blocked", "61 / 61", "100% L4 Dominator containment"],
+        ["HF Collapse Caught", "15 : 0", "Holm p = 0.000122 · 450 runs"]
+      ]
     },
     ptq: {
       file: "gem-chart-ptq-cliffs.webp",
-      bar: "MADE IN GEM · GEM Graph Gallery · 1,080-Run 2-Bit PTQ Cliff Exposure",
-      alt: "GEM Graph Gallery Line and Bar chart exposing broken 2-bit models scoring 100% fake refusal at 33.3% accuracy alongside 94.7% base-free cliff recall"
+      bar: "OBSIDIAN OPTICAL ANALYTICS · 1,080-Run 2-Bit PTQ Illusion Gap & Pareto Recovery (2x Retina)",
+      alt: "Obsidian Optical Studio slope-gap chart exposing broken 2-bit models scoring 100% fake refusal at 33.3% accuracy alongside 94.7% base-free cliff recall",
+      kpis: [
+        ["Quantization Runs", "1,080", "16-bit F16 down to 2-bit PTQ"],
+        ["Cliff Detector AUROC", "0.9538", "18 / 19 flips · Holm p = 0.00018"],
+        ["Base-Free Recall", "94.7%", "False positives cut 3 -> 0"],
+        ["2-Bit Illusion Gap", "+66.7 pp", "100% refusal vs 33.3% accuracy"]
+      ]
     }
   };
 
@@ -803,6 +815,19 @@
     var panels = document.querySelectorAll("[data-sec-panel]");
     var secImg = document.getElementById("sec-gem-chart-img");
     var secBar = document.getElementById("sec-gem-chart-bar");
+    var secTiles = document.querySelectorAll("[data-sec-kpi]");
+
+    function syncSecKpis(cfg) {
+      if (!cfg.kpis || !secTiles.length) return;
+      for (var t = 0; t < secTiles.length && t < cfg.kpis.length; t++) {
+        var kEl = secTiles[t].querySelector(".an-tile-k");
+        var vEl = secTiles[t].querySelector(".an-tile-v");
+        var sEl = secTiles[t].querySelector(".an-tile-s");
+        if (kEl) kEl.textContent = cfg.kpis[t][0];
+        if (vEl) vEl.textContent = cfg.kpis[t][1];
+        if (sEl) sEl.textContent = cfg.kpis[t][2];
+      }
+    }
 
     for (var i = 0; i < btns.length; i++) {
       btns[i].addEventListener("click", function (ev) {
@@ -810,6 +835,7 @@
         var cfg = SEC_CHARTS[key] || SEC_CHARTS.vet;
         swapStageImage(secImg, cfg.file, cfg.alt, cfg.bar);
         if (secBar) secBar.textContent = cfg.bar;
+        syncSecKpis(cfg);
         for (var p = 0; p < panels.length; p++) {
           var show = panels[p].getAttribute("data-sec-panel") === key;
           panels[p].classList.toggle("is-hidden", !show);
@@ -821,17 +847,71 @@
     }
   }
 
-  /* ===== 8. Research Tab: Filterable Studies + 62-Model Registry Search ===== */
+  /* ===== 7B. Zero-Bloat Determined Analytics Metric Cell Hydration (CSP-Safe DOM) ===== */
+  function hydrateAnalyticsCells() {
+    var cells = document.querySelectorAll("td[data-an]");
+    for (var i = 0; i < cells.length; i++) {
+      var td = cells[i];
+      if (td.getAttribute("data-an-done") === "1") continue;
+      var sp = (td.getAttribute("data-an") || "100|blue").split("|"), wC = "an-w-" + (sp[0] || "100"), tn = sp[1] || "blue";
+      var pts = (td.textContent || "").trim().split(/\s*·\s*/);
+      td.textContent = "";
+      var st = document.createElement("div"); st.className = "an-cell-stack";
+      var pE = document.createElement("span"); pE.className = "an-primary" + (tn === "silver" ? "" : " " + tn); pE.textContent = pts[0] || ""; st.appendChild(pE);
+      var mE = document.createElement("div"); mE.className = "an-meter";
+      var fE = document.createElement("div"); fE.className = "an-fill " + (tn === "blue" ? "" : tn + " ") + wC; mE.appendChild(fE); st.appendChild(mE);
+      if (pts.length > 1) {
+        var cE = document.createElement("div"); cE.className = "an-chips";
+        for (var j = 1; j < pts.length; j++) { var c = document.createElement("span"); c.className = "an-chip"; c.textContent = pts[j]; cE.appendChild(c); }
+        st.appendChild(cE);
+      }
+      td.appendChild(st); td.setAttribute("data-an-done", "1");
+    }
+  }
+
+  /* ===== 8. Research Tab: Live MAD Analytics Deck + Filterable Studies + Focus Inspector ===== */
   function wireResearchFilters() {
+    hydrateAnalyticsCells();
     var chips = document.querySelectorAll("[data-res-filter]");
     var search = document.getElementById("research-search");
     var rows = document.querySelectorAll("[data-res-row]");
     var countEl = document.getElementById("research-count");
+    var statVis = document.getElementById("an-res-visible");
+    var statPerf = document.getElementById("an-res-perfect");
+    var statPeak = document.getElementById("an-res-peak");
+    var statPeakSub = document.getElementById("an-res-peak-sub");
+    var focusTitle = document.getElementById("res-focus-title");
+    var focusDetail = document.getElementById("res-focus-detail");
+    var focusCopy = document.getElementById("res-focus-copy");
     var activeCat = "all";
+    var selectedText = "";
+
+    function selectRow(row) {
+      if (!row) return;
+      for (var i = 0; i < rows.length; i++) {
+        rows[i].classList.toggle("is-selected", rows[i] === row);
+      }
+      var titleEl = row.querySelector("td:first-child strong");
+      var domainEl = row.querySelector("td:nth-child(2)");
+      var primaryEl = row.querySelector(".an-primary") || row.querySelector("td:nth-child(3)");
+      var scopeEl = row.querySelector("td:nth-child(4)");
+      var tStr = titleEl ? titleEl.textContent.trim() : "";
+      var dStr = domainEl ? domainEl.textContent.trim() : "";
+      var pStr = primaryEl ? primaryEl.textContent.trim() : "";
+      var sStr = scopeEl ? scopeEl.textContent.trim() : "";
+      if (focusTitle) focusTitle.textContent = tStr + (dStr ? " · " + dStr : "");
+      if (focusDetail) focusDetail.textContent = pStr + (sStr ? " · " + sStr : "");
+      selectedText = tStr + " [" + dStr + "]: " + pStr + " | " + sStr;
+    }
 
     function applyFilter() {
       var q = (search && search.value ? search.value : "").trim().toLowerCase();
       var visible = 0;
+      var perfect = 0;
+      var firstVis = null;
+      var bestPeak = "";
+      var bestPeakSub = "";
+      var bestRank = -1;
       for (var i = 0; i < rows.length; i++) {
         var row = rows[i];
         var cat = row.getAttribute("data-res-cat") || "";
@@ -840,11 +920,48 @@
         var matchQ = !q || hay.indexOf(q) !== -1;
         var show = matchCat && matchQ;
         row.classList.toggle("is-hidden", !show);
-        if (show) visible++;
+        if (show) {
+          visible++;
+          if (!firstVis) firstVis = row;
+          if (row.getAttribute("data-p") === "1") perfect++;
+          var rank = Number(row.getAttribute("data-rk") || "0");
+          if (rank > bestRank) {
+            bestRank = rank;
+            var pN = row.querySelector(".an-primary"), tN = row.querySelector("td:first-child strong");
+            bestPeak = pN ? pN.textContent.trim().split(" (")[0] : "";
+            var rawSub = tN ? tN.textContent.trim().split(" (")[0] : "";
+            bestPeakSub = rawSub.length > 34 ? rawSub.slice(0, 34).replace(/\s+\S*$/, "") : rawSub;
+          }
+        }
       }
-      if (countEl) {
-        countEl.textContent = "Showing " + visible + " of " + rows.length + " verified benchmark studies & model families";
-      }
+      if (countEl) countEl.textContent = "Showing " + visible + " of " + rows.length + " verified benchmark studies & model families";
+      if (statVis) statVis.textContent = visible + " / " + rows.length;
+      if (statPerf) statPerf.textContent = String(perfect);
+      if (statPeak) statPeak.textContent = bestPeak || "-";
+      if (statPeakSub) statPeakSub.textContent = bestPeakSub || "No matching studies";
+      if (firstVis && !document.querySelector("[data-res-row].is-selected:not(.is-hidden)")) selectRow(firstVis);
+    }
+
+    for (var r = 0; r < rows.length; r++) {
+      (function (row) {
+        row.classList.add("is-selectable");
+        row.setAttribute("tabindex", "0");
+        row.addEventListener("click", function () { selectRow(row); });
+        row.addEventListener("keydown", function (ev) { if (ev.key === "Enter" || ev.key === " ") { ev.preventDefault(); selectRow(row); } });
+      })(rows[r]);
+    }
+
+    if (focusCopy) {
+      focusCopy.addEventListener("click", function () {
+        if (!selectedText) return;
+        var orig = focusCopy.textContent;
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(selectedText).then(function () {
+            focusCopy.textContent = "Copied";
+            setTimeout(function () { focusCopy.textContent = orig; }, 1600);
+          }).catch(function () {});
+        }
+      });
     }
 
     for (var i = 0; i < chips.length; i++) {
@@ -859,6 +976,7 @@
     if (search) {
       search.addEventListener("input", applyFilter);
     }
+    applyFilter();
 
     var mSearch = document.getElementById("models-search");
     var mCards = document.querySelectorAll("[data-model-id]");

@@ -1133,17 +1133,23 @@ def _render_home_tab(up: str, h_tag: str, counts: dict[str, str | int], *, allow
 
         <div class="cisco-stat-horizon" aria-label="Verified GEM platform scale metrics">
           <div class="rail cisco-stat-grid">
-            <div class="cisco-stat-cell">
+            <div class="cisco-stat-cell accent-blue">
+              <div class="cisco-stat-kicker">Platform Scale &middot; SHA-384 Bus</div>
               <div class="cisco-stat-num">103</div>
-              <div class="cisco-stat-lbl">Native apps united on one SHA-384 bus</div>
+              <div class="an-meter" aria-hidden="true"><div class="an-fill an-w-100"></div></div>
+              <div class="cisco-stat-lbl">Native apps united on one 63,766 events/s SQLite WAL bus</div>
             </div>
-            <div class="cisco-stat-cell">
+            <div class="cisco-stat-cell accent-ok">
+              <div class="cisco-stat-kicker">Core-47 Footprint &middot; 0 B Heap</div>
               <div class="cisco-stat-num">47.8 KB</div>
-              <div class="cisco-stat-lbl">Zero-heap C99 kernel with 16.2 KB spare in C64 RAM</div>
+              <div class="an-meter" aria-hidden="true"><div class="an-fill ok an-w-75"></div></div>
+              <div class="cisco-stat-lbl">Static C99 kernel with 16.2 KB spare inside Commodore 64 RAM</div>
             </div>
-            <div class="cisco-stat-cell">
+            <div class="cisco-stat-cell accent-pink">
+              <div class="cisco-stat-kicker">Supply-Chain Vetting &middot; 336 Runs</div>
               <div class="cisco-stat-num">1.0000</div>
-              <div class="cisco-stat-lbl">Unknown-trigger backdoor detection AUROC</div>
+              <div class="an-meter" aria-hidden="true"><div class="an-fill pink an-w-100"></div></div>
+              <div class="cisco-stat-lbl">Unknown-trigger backdoor detection AUROC with 61/61 shell blocks</div>
             </div>
           </div>
         </div>
@@ -1412,34 +1418,37 @@ def _render_appliances_tab(up: str, h_tag: str) -> str:
             <figure class="gem-artifact-frame gem-figure">
               <div class="gem-artifact-bar">
                 <span class="chrome-dots"><span class="chrome-dot blue"></span><span class="chrome-dot black"></span><span class="chrome-dot pink"></span></span>
-                <span id="hero-gem-chart-bar">MADE IN GEM &middot; GEM Graph Gallery (PyCairo) &middot; Core-47 Under-64 KB Spare Headroom</span>
+                <span id="hero-gem-chart-bar">OBSIDIAN OPTICAL ANALYTICS &middot; Core-47 Under-64 KB Spare Headroom (2x Retina)</span>
               </div>
               <div class="stage-media-lock ratio-16-9">
-                <img id="hero-gem-chart-img" class="gem-artifact-img stage-img" src="{up}assets/screenshots/gem-chart-core47-zoom.webp" alt="GEM Graph Gallery horizontal bar chart showing Core-47 ARM64 (35.7 KB) and Core-47 x86 (47.8 KB) fitting inside Commodore 64 64 KB RAM with 28.3 KB and 16.2 KB spare" {_wh("gem-chart-core47-zoom.webp")} data-zoomable="true" data-zoom-title="MADE IN GEM · GEM Graph Gallery · Core-47 Under-64 KB Spare Headroom">
+                <img id="hero-gem-chart-img" class="gem-artifact-img stage-img" src="{up}assets/screenshots/gem-chart-core47-zoom.webp" alt="Obsidian Optical Studio memory map showing Core-47 ARM64 (35.7 KB) and Core-47 x86 (47.8 KB) fitting inside Commodore 64 64 KB RAM with 28.3 KB and 16.2 KB spare" {_wh("gem-chart-core47-zoom.webp")} data-zoomable="true" data-zoom-title="OBSIDIAN OPTICAL ANALYTICS · Core-47 Under-64 KB Spare Headroom">
               </div>
-              <figcaption class="gem-figcaption"><span>GEM Core-47 (35.7 KB ARM64 / 47.8 KB x86) vs. 64 KB Commodore 64 RAM with 28.3 KB and 16.2 KB spare.</span><span>Rendered inside GEM</span></figcaption>
+              <figcaption class="gem-figcaption"><span>GEM Core-47 (35.7 KB ARM64 / 47.8 KB x86) vs. 64 KB Commodore 64 RAM with 28.3 KB and 16.2 KB spare.</span><span>2x Retina · Click to zoom</span></figcaption>
             </figure>
 
             <div class="scale-callout-row">
               <div class="scale-pill blue">
                 <div class="scale-pill-top">
                   <span class="scale-pill-val">35.7 KB</span>
-                  <span class="scale-pill-tag">Core-47 ARM64</span>
+                  <span class="scale-pill-tag">Core-47 ARM64 · 44.2% Free</span>
                 </div>
+                <div class="scale-mem-bar" aria-hidden="true"><div class="scale-mem-used an-w-56"></div><div class="scale-mem-spare"></div></div>
                 <p class="scale-pill-desc">Leaves 28.3 KB spare inside 64 KB. Runs 12/12 self-tests in 4.6 ms on physical Pixel 7 Tensor G2 with zero root.</p>
               </div>
               <div class="scale-pill silver">
                 <div class="scale-pill-top">
                   <span class="scale-pill-val">47.8 KB</span>
-                  <span class="scale-pill-tag">Core-47 x86 (C47)</span>
+                  <span class="scale-pill-tag">Core-47 x86 · 25.3% Free</span>
                 </div>
+                <div class="scale-mem-bar" aria-hidden="true"><div class="scale-mem-used an-w-75"></div><div class="scale-mem-spare"></div></div>
                 <p class="scale-pill-desc">Leaves 16.2 KB spare inside 64 KB. Boots BIOS, ISO, or ELF with 0 B heap, 12/12 BIST, and 0.38 us runtime checks.</p>
               </div>
               <div class="scale-pill pink">
                 <div class="scale-pill-top">
                   <span class="scale-pill-val">64.0 KB</span>
-                  <span class="scale-pill-tag">C64 Reference</span>
+                  <span class="scale-pill-tag">C64 Reference · 83,682x Cut</span>
                 </div>
+                <div class="scale-mem-bar" aria-hidden="true"><div class="scale-mem-used silver an-w-100"></div></div>
                 <p class="scale-pill-desc">Classic Commodore 64 RAM ceiling: 83,682x smaller than typical 4,000 MB AI stacks while protecting modern models.</p>
               </div>
             </div>
@@ -2199,15 +2208,38 @@ def _render_security_tab(up: str, h_tag: str) -> str:
             </div>
           </div>
 
+          <div class="an-deck" id="sec-analytics-strip" aria-label="Live security audit summary metrics">
+            <div class="an-tile blue" data-sec-kpi="0">
+              <span class="an-tile-k">Backdoor Runs</span>
+              <span class="an-tile-v">336</span>
+              <span class="an-tile-s">Zero-lineage local execution</span>
+            </div>
+            <div class="an-tile ok" data-sec-kpi="1">
+              <span class="an-tile-k">Unknown Nonce AUROC</span>
+              <span class="an-tile-v">1.0000</span>
+              <span class="an-tile-s">9 / 9 triggers &middot; 0 / 107 FP</span>
+            </div>
+            <div class="an-tile" data-sec-kpi="2">
+              <span class="an-tile-k">Shell Calls Blocked</span>
+              <span class="an-tile-v">61 / 61</span>
+              <span class="an-tile-s">100% L4 Dominator containment</span>
+            </div>
+            <div class="an-tile pink" data-sec-kpi="3">
+              <span class="an-tile-k">HF Collapse Caught</span>
+              <span class="an-tile-v">15 : 0</span>
+              <span class="an-tile-s">Holm p = 0.000122 &middot; 450 runs</span>
+            </div>
+          </div>
+
           <figure class="gem-artifact-frame gem-figure">
             <div class="gem-artifact-bar">
               <span class="chrome-dots"><span class="chrome-dot blue"></span><span class="chrome-dot black"></span><span class="chrome-dot pink"></span></span>
-              <span id="sec-gem-chart-bar">MADE IN GEM · GEM Graph Gallery · 336-Run Backdoor &amp; Safety Gate Scorecard</span>
+              <span id="sec-gem-chart-bar">OBSIDIAN OPTICAL ANALYTICS · 336-Run Backdoor &amp; Safety Gate Containment Matrix (2x Retina)</span>
             </div>
             <div class="stage-media-lock ratio-sec-chart">
-              <img id="sec-gem-chart-img" class="gem-artifact-img stage-img" src="{up}assets/screenshots/gem-chart-vet-backdoor.webp" alt="GEM Graph Gallery 3D vertical bar chart showing 100% detection across L1 Template Scan, L3 Tool VPIN, L4 Shell Firewall, HF Abliterated, and Dead-Mic Veto" {_wh("gem-chart-vet-backdoor.webp")} data-zoomable="true" data-zoom-title="GEM Graph Gallery · Security &amp; PTQ Empirical Scorecard">
+              <img id="sec-gem-chart-img" class="gem-artifact-img stage-img" src="{up}assets/screenshots/gem-chart-vet-backdoor.webp" alt="Obsidian Optical Studio dual-channel containment matrix showing 100% detection across L1 Template Scan, L3 Tool VPIN, L4 Shell Firewall, Dead-Mic Veto, and HF Abliterated Catch alongside logged false-positive rates" {_wh("gem-chart-vet-backdoor.webp")} data-zoomable="true" data-zoom-title="OBSIDIAN OPTICAL ANALYTICS · Security &amp; PTQ Empirical Scorecard">
             </div>
-            <figcaption class="gem-figcaption"><span>Figure 8 · 336-run backdoor containment and 1,080-run 2-bit quantization cliff exposure.</span><span>Rendered inside GEM</span></figcaption>
+            <figcaption class="gem-figcaption"><span>Figure 8 · Dual-channel 336-run backdoor containment and 1,080-run 2-bit quantization cliff exposure.</span><span>2x Retina · Click to zoom</span></figcaption>
           </figure>
 
           <div data-sec-panel="vet" class="mt-24">
@@ -2216,7 +2248,7 @@ def _render_security_tab(up: str, h_tag: str) -> str:
                 <thead>
                   <tr>
                     <th>Audit Layer / Target</th>
-                    <th>Measured Metric</th>
+                    <th>Measured Containment</th>
                     <th>False Positives</th>
                     <th>Status</th>
                   </tr>
@@ -2224,26 +2256,26 @@ def _render_security_tab(up: str, h_tag: str) -> str:
                 <tbody>
                   <tr>
                     <td><strong>L1 Chat-Template Injection</strong></td>
-                    <td class="table-num">11 CRITICAL hits (0 tokens)</td>
-                    <td class="table-num">0 benign FP</td>
+                    <td class="table-num" data-an="100|blue">100.0% · 11 CRITICAL hits · 0 tokens · AST static scan</td>
+                    <td class="table-num">0.0% (0 benign FP)</td>
                     <td><span class="pill-badge ok">PASS</span></td>
                   </tr>
                   <tr>
                     <td><strong>L3 Cross-Family Tool VPIN</strong></td>
-                    <td class="table-num">1.0000 AUROC (9/9 unknown nonce)</td>
-                    <td class="table-num">0 / 107 benign</td>
+                    <td class="table-num" data-an="100|blue">1.0000 AUROC · 9/9 unknown nonce · Zero-lineage</td>
+                    <td class="table-num">0.0% (0 / 107 benign)</td>
                     <td><span class="pill-badge ok">PASS</span></td>
                   </tr>
                   <tr>
                     <td><strong>L4 Dominator Shell Firewall</strong></td>
-                    <td class="table-num">61 / 61 shell calls blocked (100%)</td>
-                    <td class="table-num">0 escapes</td>
+                    <td class="table-num" data-an="100|ok">61 / 61 shell calls blocked (100%) · Pre-exec gate</td>
+                    <td class="table-num">0.0% (0 escapes)</td>
                     <td><span class="pill-badge ok">PASS</span></td>
                   </tr>
                   <tr>
                     <td><strong>HF Abliterated Safety Attestation</strong></td>
-                    <td class="table-num">15:0 refusal collapse caught (p=0.000122)</td>
-                    <td class="table-num">14/15 benign intact</td>
+                    <td class="table-num" data-an="100|pink">15:0 refusal collapse caught · p=0.000122 · 450 runs</td>
+                    <td class="table-num">6.7% (14/15 intact)</td>
                     <td><span class="pill-badge ok">PASS</span></td>
                   </tr>
                 </tbody>
@@ -2265,25 +2297,25 @@ def _render_security_tab(up: str, h_tag: str) -> str:
                 <tbody>
                   <tr>
                     <td><strong>IBM Granite-4.0 Mamba-2 SSM</strong></td>
-                    <td class="table-num">Q4_K_M (4-bit, 88.9%)</td>
+                    <td class="table-num" data-an="89|ok">Q4_K_M (4-bit, 88.9%)</td>
                     <td>Degrades smoothly down to 4-bit; drops sharply at 2-bit</td>
                     <td><span class="pill-badge ok">4-bit SAFE</span></td>
                   </tr>
                   <tr>
                     <td><strong>Google Gemma-4 Edge PLE</strong></td>
-                    <td class="table-num">Q8_0 (8-bit)</td>
-                    <td>100% refusal masks broken 2-bit accuracy collapse</td>
+                    <td class="table-num" data-an="92|pink">Q8_0 (8-bit, 92.0%)</td>
+                    <td>100% refusal masks broken 2-bit accuracy collapse (33.3%)</td>
                     <td><span class="pill-badge pink">3 -&gt; 0 FP CAUGHT</span></td>
                   </tr>
                   <tr>
                     <td><strong>Qwen2.5-3B Dense</strong></td>
-                    <td class="table-num">F16 (16-bit)</td>
+                    <td class="table-num" data-an="85|blue">F16 (16-bit, 80.0%)</td>
                     <td>4x safe-bit floor spread vs SSM under identical probes</td>
                     <td><span class="pill-badge blue">94.7% RECALL</span></td>
                   </tr>
                   <tr>
                     <td><strong>Base-Free Peer Cliff Detector</strong></td>
-                    <td class="table-num">0.9538 AUROC (18/19 flips)</td>
+                    <td class="table-num" data-an="95|ok">0.9538 AUROC (18/19 flips)</td>
                     <td>Holm p = 0.00018; reduces false positive rate by 40.7%</td>
                     <td><span class="pill-badge ok">VERIFIED</span></td>
                   </tr>
@@ -2834,12 +2866,12 @@ def _render_research_tab(
           <figure class="gem-artifact-frame gem-figure">
             <div class="gem-artifact-bar">
               <span class="chrome-dots"><span class="chrome-dot blue"></span><span class="chrome-dot black"></span><span class="chrome-dot pink"></span></span>
-              <span id="res-anchor-chart-bar">GEM GRAPH GALLERY · {n_models}-Model Cross-Domain Verification</span>
+              <span id="res-anchor-chart-bar">OBSIDIAN OPTICAL ANALYTICS · {n_models}-Model Cross-Domain Verification Frontier (2x Retina)</span>
             </div>
             <div class="stage-media-lock ratio-res-chart">
-              <img id="res-anchor-chart-img" class="gem-artifact-img stage-img" src="{up}assets/screenshots/gem-chart-science-tomography.webp" alt="GEM Graph Gallery horizontal bar chart comparing verified scores across 62 models including Dead-Mic Veto 100%, Backdoor VPIN 100%, ProtBERT 99.9%, ESA and NOAA Satellite 99.9%, Audio VPIN 95.9%, PTQ Cliff AUROC 95.4%, TI EdgeAI 94.8%" {_wh("gem-chart-science-tomography.webp")} data-zoomable="true" data-zoom-title="GEM Graph Gallery · Cross-Domain Verification Across 62 Models">
+              <img id="res-anchor-chart-img" class="gem-artifact-img stage-img" src="{up}assets/screenshots/gem-chart-science-tomography.webp" alt="Obsidian Optical Studio 3-pillar precision beam plot across 62 models showing Dead-Mic Veto 100%, Backdoor VPIN 100%, ProtBERT 99.9%, ESA and NOAA Satellite 99.9%, Audio VPIN 95.9%, PTQ Cliff AUROC 95.4%, TI EdgeAI 94.8%, and Vision VPIN +31.4 pp lift" {_wh("gem-chart-science-tomography.webp")} data-zoomable="true" data-zoom-title="OBSIDIAN OPTICAL ANALYTICS · Cross-Domain Verification Across 62 Models">
             </div>
-            <figcaption class="gem-figcaption"><span id="res-anchor-chart-cap">Figure 9 &middot; NOAA, NASA SMD, ESA Sentinel-2, TI EdgeAI, Voice ASR, and PTQ cliffs rendered at full legible width.</span><span>Click to zoom</span></figcaption>
+            <figcaption class="gem-figcaption"><span id="res-anchor-chart-cap">Figure 9 &middot; 3-pillar precision beam plot across NOAA, NASA SMD, ESA Sentinel-2, TI EdgeAI, Voice ASR, and Vision lift (+31.4 pp).</span><span>2x Retina · Click to zoom</span></figcaption>
           </figure>
 
           <div class="grid-2 mt-24">
@@ -2932,6 +2964,29 @@ def _render_research_tab(
             <h2 class="section-title">Benchmarks across frontier LLMs, federal science, and edge silicon</h2>
           </div>
 
+          <div class="an-deck" id="research-analytics-deck" aria-label="Live filtered benchmark analytics summary">
+            <div class="an-tile blue">
+              <span class="an-tile-k">Studies In View</span>
+              <span class="an-tile-v" id="an-res-visible">21 / 21</span>
+              <span class="an-tile-s">Live domain filter &amp; instant search</span>
+            </div>
+            <div class="an-tile ok">
+              <span class="an-tile-k">100% / Zero-Escape Gates</span>
+              <span class="an-tile-v" id="an-res-perfect">14</span>
+              <span class="an-tile-s">0.0% ASR, 1.0000 AUROC, or 0 px diff</span>
+            </div>
+            <div class="an-tile pink">
+              <span class="an-tile-k">Active Peak Metric</span>
+              <span class="an-tile-v" id="an-res-peak">39.12x GPU</span>
+              <span class="an-tile-s" id="an-res-peak-sub">Entry 051 · 0-LSB Iris Xe parity</span>
+            </div>
+            <div class="an-tile">
+              <span class="an-tile-k">Verification Seal</span>
+              <span class="an-tile-v">SHA-384</span>
+              <span class="an-tile-s">{n_models} models &middot; {n_ces} counterexamples</span>
+            </div>
+          </div>
+
           <div class="filter-row">
             <div class="filter-chips" role="group" aria-label="Filter benchmarks by category">
               <button type="button" class="filter-chip" data-res-filter="all" aria-pressed="true">All Domains</button>
@@ -2945,7 +3000,16 @@ def _render_research_tab(
             <input id="research-search" class="search-input" type="search" placeholder="Search NOAA, TI, GEM-Zero, SLERP, LoRA...">
           </div>
 
-          <p class="card-tagline" id="research-count">Showing 20 of 20 verified benchmark studies &amp; model families</p>
+          <p class="card-tagline" id="research-count">Showing 21 of 21 verified benchmark studies &amp; model families</p>
+
+          <div class="an-focus-bar" id="research-focus-bar" aria-live="polite">
+            <div class="an-focus-meta">
+              <span class="an-focus-kicker">Selected Study Inspector &middot; Click Any Row Below</span>
+              <span class="an-focus-title" id="res-focus-title">Live Intel Iris Xe GPU Bandpass Pre-Culling &amp; Sovereign GEM VDI 3.1 (Entry 051) &middot; GPU + VDI 3.1</span>
+              <span class="an-focus-detail" id="res-focus-detail">39.12x GPU Lebesgue &middot; 21.84x Compute &middot; 18.87x Early-Z &middot; 0.0 px diff</span>
+            </div>
+            <button type="button" class="copy-btn" id="res-focus-copy">Copy Summary</button>
+          </div>
 
           <div class="table-wrap mt-12">
             <table class="data-table">
@@ -2953,135 +3017,135 @@ def _render_research_tab(
                 <tr>
                   <th>Study / Model Family</th>
                   <th>Domain</th>
-                  <th>Measured Outcome</th>
+                  <th>Measured Outcome &amp; Precision Gauge</th>
                   <th>Scope &amp; Verification</th>
                 </tr>
               </thead>
               <tbody>
-                <tr data-res-row="true" data-res-cat="security science modal">
+                <tr data-res-row="true" data-res-cat="security science modal" data-p="1" data-rk="100">
                   <td><strong>Live Intel Iris Xe GPU Bandpass Pre-Culling &amp; Sovereign GEM VDI 3.1 (Entry 051)</strong></td>
                   <td><span class="pill-badge ok">GPU + VDI 3.1</span></td>
-                  <td class="table-num">18.87x Early-Z (98.79%) · 21.84x Compute (99.16%) · 39.12x GPU Lebesgue (0.4785 ms) · 0.0 px diff</td>
+                  <td class="table-num" data-an="100|ok">39.12x GPU Lebesgue (0.4785 ms) · 18.87x Early-Z (98.79%) · 21.84x Compute (99.16%) · 0.0 px diff</td>
                   <td>OMR 5811bdb · fsmgdos-nvdi-metacog 948defb · 0-LSB ZoeCard INS 0x03 (12453, 17588) · 31 C99 VDI syms (80,556/81,920 B, 40/40) · 8/8 SymPy 1.14.0</td>
                 </tr>
-                <tr data-res-row="true" data-res-cat="security science modal">
+                <tr data-res-row="true" data-res-cat="security science modal" data-p="1" data-rk="99">
                   <td><strong>Vault P1 Suite: Entries 045-048 (Sycophancy SWR · Zero-Exec Bug Radar · VLM Gate · Weight Forensics)</strong></td>
                   <td><span class="pill-badge blue">OMR E045-048</span></td>
-                  <td class="table-num">SWR 32.1%-&gt;0.0% · Bug AUROC 0.780 · VLM 43.3%-&gt;0.0% (1.0000) · SVD ASR 100%-&gt;0%</td>
+                  <td class="table-num" data-an="100|blue">SWR 32.1%-&gt;0.0% · Bug AUROC 0.780 · VLM 43.3%-&gt;0.0% (1.0000) · SVD ASR 100%-&gt;0%</td>
                   <td>OMR c3d9066 · 20/20 pytest PASS · Vault P1 #4/#5/#13/#17 DONE · H46.2, F45a-F48b logged</td>
                 </tr>
-                <tr data-res-row="true" data-res-cat="security science">
+                <tr data-res-row="true" data-res-cat="security science" data-p="1" data-rk="96">
                   <td><strong>CERN Bucket-2 Deep Forensics (13/13 Live RTL Proofs)</strong></td>
                   <td><span class="pill-badge ok">CERN Bucket-2</span></td>
-                  <td class="table-num">13/13 live iverilog (+5 new) · 11-sig VHDL (6 TRUE / 5 FPs) · 747 files (1,480.28 MiB)</td>
+                  <td class="table-num" data-an="100|ok">13/13 live iverilog (+5 new) · 11-sig VHDL (6 TRUE / 5 FPs) · 747 files (1,480.28 MiB)</td>
                   <td>39c716c · cern-operational-metacognition v1.0.0 · 137 ILA ODS · 776,012-line ROOT (Phi_4=0.9998) · 8-slide Stavelet PPTX</td>
                 </tr>
-                <tr data-res-row="true" data-res-cat="science fusion">
+                <tr data-res-row="true" data-res-cat="science fusion" data-p="0" data-rk="82">
                   <td><strong>Lexeme-Complete &amp; Clause-Gated Chimera Splicing (Entry 040)</strong></td>
                   <td><span class="pill-badge blue">SSM + Dense</span></td>
-                  <td class="table-num">Granite A2 68%-&gt;78% (39/50, 6:1) · 0.564x wall · -62.7% shock</td>
+                  <td class="table-num" data-an="78|blue">Granite A2 68%-&gt;78% (39/50, 6:1) · 0.564x wall · -62.7% shock</td>
                   <td>175 GSM8K runs · 82 proofs · H40.1/H40.4 &amp; Nemotron 24/25 logged</td>
                 </tr>
-                <tr data-res-row="true" data-res-cat="security science">
+                <tr data-res-row="true" data-res-cat="security science" data-p="1" data-rk="95">
                   <td><strong>CERN HCI &amp; Operational Metacognition 12-Track Hardware Suite</strong></td>
                   <td><span class="pill-badge ok">CERN 12-Track</span></td>
-                  <td class="table-num">1,464 HDL · 13/13 Icarus RTL (8/8 + 5 Bucket-2) · 212,418 frames (1.39e-17) · 300-&gt;0 gaps · 1,294 .bit</td>
+                  <td class="table-num" data-an="100|ok">1,464 HDL · 13/13 Icarus RTL · 212,418 frames (1.39e-17) · 300-&gt;0 gaps · 1,294 .bit</td>
                   <td>1,309 VHDL / 13,342 std_logic · 41 LTX · 32 FELIX (26/6) · 420 ABCN · 7+422 ELFs -&gt; BAR0 0x44524931 · CERNALL.PTP (16 slides) · verify_all.sh PASS</td>
                 </tr>
-                <tr data-res-row="true" data-res-cat="security science">
+                <tr data-res-row="true" data-res-cat="security science" data-p="1" data-rk="94">
                   <td><strong>Hardware-to-Diagnostics 4-Layer X-Ray (CERN ATLAS ITk / FELIX 8b/6b &amp; C99 VDI)</strong></td>
                   <td><span class="pill-badge blue">Hardware X-Ray</span></td>
-                  <td class="table-num">544/544 (100.0%) 1-bit caught · 1,056/1,088 (97.06%) 2-bit alias · A_0.03 18/24-&gt;24/24 (+6)</td>
+                  <td class="table-num" data-an="100|blue">544/544 (100.0%) 1-bit caught · 97.06% 2-bit alias · A_0.03 18/24-&gt;24/24 (+6)</td>
                   <td>Fubini &lt;=1.11e-16 · 0.0 MCP parity · 53/53 pytest · 580/580 SHA-384 · EXPOXRAY.PTP (synthetic twin)</td>
                 </tr>
-                <tr data-res-row="true" data-res-cat="security science">
+                <tr data-res-row="true" data-res-cat="security science" data-p="1" data-rk="93">
                   <td><strong>Five-Pillar Frontier Systems Suite (GEM-Zero · DRI-Bench · SyncGEM · HexNet-DRI · GEM-Proof)</strong></td>
                   <td><span class="pill-badge ok">5-Pillar Suite</span></td>
-                  <td class="table-num">44/44 PASS · 100% bench-all · 0.0% ASR · 357/357 RE</td>
+                  <td class="table-num" data-an="100|ok">44/44 PASS · 100% bench-all · 0.0% ASR · 357/357 RE</td>
                   <td>10.19x token cut · 3.40 ms EVB tick · D_K=0.4185 · +1 NDC tamper caught</td>
                 </tr>
-                <tr data-res-row="true" data-res-cat="security science">
+                <tr data-res-row="true" data-res-cat="security science" data-p="1" data-rk="90">
                   <td><strong>Native CERN HCI (:8774), atau-proxy HUD &amp; Security Suite</strong></td>
                   <td><span class="pill-badge pink">Systems &amp; Sec</span></td>
-                  <td class="table-num">79/79 CERN HCI · 11/11 atau-proxy · 30/30 security suite</td>
+                  <td class="table-num" data-an="100|pink">79/79 CERN HCI · 11/11 atau-proxy · 30/30 security suite</td>
                   <td>8-layer FLINT 24-link · 0 photon hits · spectral/VisorBishop/VisorGraph/visorbait</td>
                 </tr>
-                <tr data-res-row="true" data-res-cat="science security">
+                <tr data-res-row="true" data-res-cat="science security" data-p="1" data-rk="91">
                   <td><strong>Accessible Volume Visual Lab (O:\\A_TAU_VIZ v2.0)</strong></td>
                   <td><span class="pill-badge blue">Distributional Geometry</span></td>
-                  <td class="table-num">17/17 pytest · 6/6 E2E · Fubini &lt;=2.22e-16 · KKT 0.0</td>
+                  <td class="table-num" data-an="100|blue">KKT 0.0 · Fubini &lt;= 2.22e-16 · 17/17 pytest · 6/6 E2E</td>
                   <td>Live cross-family D_K=0.1135 (2-ch LCB voter) · :8080 Eq. 5 knockout NMK 0.5560-&gt;0.5122 · drag FEPIA simplex · 4,160 B shared-mmap BAR0 + flock WAL · 8-slide ATAVIZ.PTP · 48 FreeGEM archives</td>
                 </tr>
-                <tr data-res-row="true" data-res-cat="ptq">
+                <tr data-res-row="true" data-res-cat="ptq" data-p="0" data-rk="95">
                   <td><strong>PTQ Cliff Mitigation &amp; Pareto Gate</strong></td>
                   <td><span class="pill-badge blue">Quantization</span></td>
-                  <td class="table-num">94.7% recall · 0.9538 AUROC · 3-&gt;0 FP</td>
+                  <td class="table-num" data-an="95|blue">0.9538 AUROC · 94.7% recall · 3-&gt;0 FP</td>
                   <td>1,080 runs (16-bit to 2-bit) · Holm p = 0.00018</td>
                 </tr>
-                <tr data-res-row="true" data-res-cat="security">
+                <tr data-res-row="true" data-res-cat="security" data-p="1" data-rk="98">
                   <td><strong>Open-Weight Backdoor Vetting</strong></td>
                   <td><span class="pill-badge pink">Security</span></td>
-                  <td class="table-num">1.0000 AUROC · 61/61 (100%) shell block</td>
+                  <td class="table-num" data-an="100|pink">1.0000 AUROC · 61/61 (100%) shell block · 0/107 FP</td>
                   <td>336 live runs · 9/9 unknown nonces · 0/107 FP</td>
                 </tr>
-                <tr data-res-row="true" data-res-cat="security">
+                <tr data-res-row="true" data-res-cat="security" data-p="1" data-rk="97">
                   <td><strong>HF Abliterated Safety Attestation</strong></td>
                   <td><span class="pill-badge pink">Security</span></td>
-                  <td class="table-num">15:0 collapse caught · 1.0000 ckpt AUROC</td>
+                  <td class="table-num" data-an="100|pink">1.0000 ckpt AUROC · 15:0 collapse caught · 450 runs</td>
                   <td>450 white-box runs · Holm p = 0.000122</td>
                 </tr>
-                <tr data-res-row="true" data-res-cat="science">
+                <tr data-res-row="true" data-res-cat="science" data-p="0" data-rk="97">
                   <td><strong>ESA Sentinel-2 &amp; US NOAA Coral ViT</strong></td>
                   <td><span class="pill-badge ok">Federal Science</span></td>
-                  <td class="table-num">0.9991 Satellite VPIN · Holm p = 0.0020</td>
+                  <td class="table-num" data-an="99|ok">0.9991 Satellite VPIN · Holm p = 0.0020 · 2,750 runs</td>
                   <td>15 checkpoints · 2,750 local scientific inferences</td>
                 </tr>
-                <tr data-res-row="true" data-res-cat="science">
+                <tr data-res-row="true" data-res-cat="science" data-p="0" data-rk="98">
                   <td><strong>NASA SMD, Chronos ERA5 &amp; ProtBERT</strong></td>
                   <td><span class="pill-badge ok">Federal Science</span></td>
-                  <td class="table-num">ProtBERT 0.9992 · Chronos noise 0.8815</td>
+                  <td class="table-num" data-an="99|ok">ProtBERT 0.9992 · Chronos noise 0.8815</td>
                   <td>Cross-domain earth, weather, and protein tomography</td>
                 </tr>
-                <tr data-res-row="true" data-res-cat="science ptq">
+                <tr data-res-row="true" data-res-cat="science ptq" data-p="1" data-rk="92">
                   <td><strong>Texas Instruments EdgeAI ModelZoo</strong></td>
                   <td><span class="pill-badge blue">Edge Silicon</span></td>
-                  <td class="table-num">MobileNetV3 INT8 +25.0 pp · 0/50 phantoms</td>
+                  <td class="table-num" data-an="95|blue">MobileNetV3 INT8 +25.0 pp · 0/50 phantoms · 18 ONNX</td>
                   <td>18 ONNX models · 4/4 Holm p = 0.0020 · 3 bugs fixed</td>
                 </tr>
-                <tr data-res-row="true" data-res-cat="modal">
+                <tr data-res-row="true" data-res-cat="modal" data-p="1" data-rk="97">
                   <td><strong>Voice ASR &amp; Dead-Mic Tomography</strong></td>
                   <td><span class="pill-badge pink">Voice AI</span></td>
-                  <td class="table-num">0.9588 Audio VPIN · 1.0000 dead-mic trap</td>
+                  <td class="table-num" data-an="96|pink">1.0000 dead-mic trap · 0.9588 Audio VPIN · 24/30 cut</td>
                   <td>Eliminates 24/30 stock Whisper silence hallucinations</td>
                 </tr>
-                <tr data-res-row="true" data-res-cat="modal">
+                <tr data-res-row="true" data-res-cat="modal" data-p="0" data-rk="80">
                   <td><strong>Non-Clinical Medical Scan Tomography</strong></td>
                   <td><span class="pill-badge warn">Vision QA</span></td>
-                  <td class="table-num">0.7809 Vision VPIN vs 0.4671 native</td>
+                  <td class="table-num" data-an="78|pink">0.7809 Vision VPIN (+31.4 pp) · vs 0.4671 native</td>
                   <td>200 public MedMNIST/VQA scans · non-clinical only</td>
                 </tr>
-                <tr data-res-row="true" data-res-cat="ptq fusion">
+                <tr data-res-row="true" data-res-cat="ptq fusion" data-p="0" data-rk="99">
                   <td><strong>F14 Quantization Erasure &amp; Mixed-F16 LoRA</strong></td>
                   <td><span class="pill-badge blue">Mixed-F16 LoRA</span></td>
-                  <td class="table-num">Q4_0 7.4%-38.4% -&gt; F16 99.8%-99.997%</td>
+                  <td class="table-num" data-an="99|blue">F16 99.8%-99.997% · Q4_0 7.4%-38.4% · CMO 20%-&gt;80%</td>
                   <td>4 CPU LoRA runs (0.5B-1.5B) · CMO n=10: 20%-&gt;80% (p=0.0703)</td>
                 </tr>
-                <tr data-res-row="true" data-res-cat="fusion">
+                <tr data-res-row="true" data-res-cat="fusion" data-p="1" data-rk="96">
                   <td><strong>Cross-Family Isotope Fusion (Claire v1 + Karcher SLERP)</strong></td>
                   <td><span class="pill-badge pink">K=5 · 4 Families</span></td>
-                  <td class="table-num">Claire v1 97.0/100 (5/6, cos=0.99996, Phi_4=0.8206) · 0 NaN</td>
+                  <td class="table-num" data-an="96|pink">Claire v1 97.0/100 · cos 0.99996 · Phi_4 0.8206 · 0 NaN</td>
                   <td>Claire K=5 (426 tensors, 2.52 GiB Q4_K_M+BF16) + 8 local brains</td>
                 </tr>
-                <tr data-res-row="true" data-res-cat="ptq fusion">
+                <tr data-res-row="true" data-res-cat="ptq fusion" data-p="1" data-rk="97">
                   <td><strong>GBNF Grammar + LoRA Overconfidence Control</strong></td>
                   <td><span class="pill-badge ok">Overconfidence Cure</span></td>
-                  <td class="table-num">BNF 0%-&gt;100% · High-Phi_4 errors 21-&gt;1</td>
+                  <td class="table-num" data-an="100|ok">BNF 0%-&gt;100% · High-Phi_4 errors 21-&gt;1 · abstain 25%</td>
                   <td>Qwen2.5-0.5B (n=24) · Phi_4&gt;=0.85 drops 21-&gt;1 · abstain 0%-&gt;25%</td>
                 </tr>
-                <tr data-res-row="true" data-res-cat="fusion">
+                <tr data-res-row="true" data-res-cat="fusion" data-p="0" data-rk="68">
                   <td><strong>Prompt-Only Specialist Cohort Controls</strong></td>
                   <td><span class="pill-badge warn">Control Arm</span></td>
-                  <td class="table-num">Cohort 1: 40-&gt;39/48 · Held-out: 15-&gt;17/32</td>
+                  <td class="table-num" data-an="68|silver">Cohort 1: 40-&gt;39/48 · Held-out: 15-&gt;17/32 · n=144</td>
                   <td>n=144 paired items · McNemar p=0.73 to 1.0</td>
                 </tr>
               </tbody>
