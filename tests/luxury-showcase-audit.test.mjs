@@ -88,6 +88,9 @@ const EXPECTED_GEM_SHOTS = [
   "gem-supply-chain-vet.webp",
   "gem-three-column.webp",
   "gem-tracking-2d-matrix.webp",
+  "gem-vtg-cosmos-flight.webp",
+  "gem-vtg-orbital-docking.webp",
+  "gem-vtg-starlight-sanctuary.webp",
   "gem-web-engine.webp",
   "gem-weights-3d-manifold.webp",
   "gem-weights-layer-lens.webp",
@@ -161,7 +164,7 @@ test("Clean 3-route static structure with 34 Made-Inside-GEM WebP visuals, 9 120
 
   const shotsDir = path.join(REPO_ROOT, "assets", "screenshots");
   const actualShots = fs.readdirSync(shotsDir).sort();
-  assert.deepEqual(actualShots, [...EXPECTED_GEM_SHOTS].sort(), "assets/screenshots must contain strictly the 34 pixel-audited Made-Inside-GEM WebP views");
+  assert.deepEqual(actualShots, [...EXPECTED_GEM_SHOTS].sort(), "assets/screenshots must contain strictly the 37 pixel-audited Made-Inside-GEM WebP views");
   for (const shot of EXPECTED_GEM_SHOTS) {
     assert.ok(fs.statSync(path.join(shotsDir, shot)).size > 1000, `GEM view ${shot} is unexpectedly small`);
   }

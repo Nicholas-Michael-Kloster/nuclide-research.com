@@ -863,6 +863,20 @@ def write_robots_and_ai_discovery(today: str) -> None:
     (REPO_ROOT / "llms-full.txt").write_text(_build_llms_full_txt(today), encoding="utf-8")
 
 
+def _compact_html_indent(html_text: str) -> str:
+    """Strip redundant leading indentation outside <pre> blocks to keep Google Sites embeds well under 485 KB."""
+    out_lines: list[str] = []
+    in_pre = False
+    for line in html_text.splitlines():
+        lo = line.lower()
+        if "<pre" in lo:
+            in_pre = True
+        out_lines.append(line if in_pre else line.lstrip(" \t"))
+        if "</pre>" in lo:
+            in_pre = False
+    return "\n".join(out_lines) + "\n"
+
+
 def main() -> int:
     ap = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     ap.parse_args()
@@ -871,7 +885,7 @@ def main() -> int:
     for slug, path, active_nav, title, desc in PAGES:
         out = REPO_ROOT / path
         out.parent.mkdir(parents=True, exist_ok=True)
-        out.write_text(render_repo_page(slug, path, active_nav, title, desc, today), encoding="utf-8")
+        out.write_text(_compact_html_indent(render_repo_page(slug, path, active_nav, title, desc, today)), encoding="utf-8")
         print(f"repo  {path}")
     write_sitemap(today)
     print("repo  sitemap.xml")

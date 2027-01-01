@@ -238,6 +238,9 @@ IMAGE_DIMS: dict[str, tuple[int, int]] = {
     "gem-supply-chain-vet.webp": (1240, 782),
     "gem-three-column.webp": (1240, 782),
     "gem-tracking-2d-matrix.webp": (960, 484),
+    "gem-vtg-cosmos-flight.webp": (1440, 900),
+    "gem-vtg-orbital-docking.webp": (1440, 900),
+    "gem-vtg-starlight-sanctuary.webp": (1440, 900),
     "gem-web-engine.webp": (1240, 782),
     "gem-weights-3d-manifold.webp": (1600, 960),
     "gem-weights-layer-lens.webp": (1240, 782),
@@ -401,7 +404,7 @@ GEM_INSTRUMENTS_ATLAS: tuple[tuple[str, str, str, str, str, str, str], ...] = (
         "Pop the Pink CLI agent pane onto a second monitor beside full-width Blue trace diagnostics.",
         "GEM Detachable Dual-Window Blue and Pink workspace running Claude Code beside live verifier",
     ),
-    # --- Suite 3: Charts & Publishing (6) ---
+    # --- Suite 3: Charts, Publishing & 3D Cosmos (9) ---
     (
         "create",
         "blue",
@@ -455,6 +458,33 @@ GEM_INSTRUMENTS_ATLAS: tuple[tuple[str, str, str, str, str, str, str], ...] = (
         "RAM-Checked Starter Kits & Setup",
         "Checks local RAM automatically and stages ready-to-run local model kits in 60 seconds.",
         "GEM Setup dialog showing RAM-checked starter kits and instant walkthrough prompts",
+    ),
+    (
+        "create",
+        "blue",
+        "3D Flight · OpenGL 4.6",
+        "gem-vtg-cosmos-flight.webp",
+        "VTG Cosmos 3D Flight Simulator",
+        "41-craft hardware-rasterized CAD fleet, 4-ship wingman formations, and 1-click launch from the GEM OS Canvas.",
+        "GEM-N VTG Cosmos 3D flight simulator showing AG-V5 Valkyrie Sovereign orbital carrier in 4-ship diamond formation over aurora ocean",
+    ),
+    (
+        "create",
+        "",
+        "Orbital · 6-DOF CWH Docking",
+        "gem-vtg-orbital-docking.webp",
+        "3D Orbital Station Docking",
+        "Live 6-DOF orbital rendezvous with rotating centrifuge starports, COAS alignment sight, and NASA/JPL DSN links.",
+        "GEM-N VTG Cosmos 6-DOF Clohessy-Wiltshire-Hill orbital rendezvous approaching Nuclide Obsidian Gateway twin centrifuge rings above Earth",
+    ),
+    (
+        "create",
+        "pink",
+        "Multiplayer · Shared Worlds",
+        "gem-vtg-starlight-sanctuary.webp",
+        "Human + AI Shared Cosmos",
+        "Token-gated LAN browser cockpit, CRDT collaborative custom worlds, and 48/48 SymPy formal aerospace proofs.",
+        "GEM-N VTG Cosmos Starlight Sanctuary twilight observatory with collaboratively built bio-domes, obsidian spire, fire bowls, and parked spacecraft",
     ),
     # --- Suite 4: Security & Signals (6) ---
     (
@@ -902,7 +932,7 @@ def _render_home_tab(up: str, h_tag: str, counts: dict[str, str | int], *, allow
 
                 <div class="cisco-outcomes-cta">
                   <button type="button" class="btn btn-cisco-white" data-jump-tab="appliances">Explore GEM-47 Mode</button>
-                  <button type="button" class="btn btn-cisco-outline" data-jump-tab="studio" data-jump-section="studio-capabilities">Browse All 27 Instruments</button>
+                  <button type="button" class="btn btn-cisco-outline" data-jump-tab="studio" data-jump-section="studio-capabilities">Browse All 30 Instruments</button>
                 </div>
               </div>
 
@@ -1816,9 +1846,9 @@ def _render_studio_atlas_band(up: str) -> str:
         '            <div class="seg-control" role="tablist" aria-label="GEM instrument suite filter">\n'
         '              <button type="button" class="seg-btn" role="tab" data-cap-pillar="diagnostics" aria-selected="true">Diagnostics (9)</button>\n'
         '              <button type="button" class="seg-btn" role="tab" data-cap-pillar="runtime" aria-selected="false">OS &amp; Comms (6)</button>\n'
-        '              <button type="button" class="seg-btn" role="tab" data-cap-pillar="create" aria-selected="false">Publishing (6)</button>\n'
+        '              <button type="button" class="seg-btn" role="tab" data-cap-pillar="create" aria-selected="false">Publishing &amp; 3D (9)</button>\n'
         '              <button type="button" class="seg-btn" role="tab" data-cap-pillar="security" aria-selected="false">Security &amp; RF (6)</button>\n'
-        '              <button type="button" class="seg-btn" role="tab" data-cap-pillar="all" aria-selected="false">All 27 Parts</button>\n'
+        '              <button type="button" class="seg-btn" role="tab" data-cap-pillar="all" aria-selected="false">All 30 Parts</button>\n'
         '            </div>\n'
         '          </div>\n'
         '          <div class="atlas-grid">\n'
