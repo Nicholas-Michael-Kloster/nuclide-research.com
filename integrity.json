@@ -1,10 +1,10 @@
 {
   "contract": "nuclide-site-integrity/v1",
   "site_name": "nuclide-research.com",
-  "generated_at": "2027-01-01T00:54:05Z",
+  "generated_at": "2027-01-01T01:05:26Z",
   "hash_algorithm": "SHA-384",
   "file_count": 128,
-  "merkle_root_sha384": "997ca443c54dbf83ca93f5c9a16b74dd0636a25266bfeddb29561a21ab2fc23467969a0d47a2a14f21b5de66e74b35a2",
+  "merkle_root_sha384": "b0a34ef5d4ade4d22bdb4f2518116da4970bfdd63c82bd206473b7c2881c7ebd22409bf7b74ae5fb9d095840c24a6412",
   "security_audit": {
     "external_cdn_refs": [],
     "inline_event_handlers": [],
@@ -688,17 +688,17 @@
     },
     {
       "path": "llms-full.txt",
-      "size_bytes": 107481,
-      "sha256": "d8f6e84c4c9ea72f3c25f4ce18b9324108193c8090aeebfde00f8c8617259fd1",
-      "sha384": "ca3cf2a2887657c7cd1458f41ac932271b0bcf946308bc1eb3716342653d09cfb6838379d4240ccd43dda51ebd1c540a",
-      "sri": "sha384-yjzyooh2V8fNFFj0GskyJxsLz5RjCLwes3FjQmU9Cc+2g4N51CQMzUPdpR69HFQK"
+      "size_bytes": 109620,
+      "sha256": "ed85cf0c6bea96e536af4736a2bb37aaf9cf241f6511c8dcf7a10f133d93d6cc",
+      "sha384": "1383036c9f3f5fca06bfe31f4b32cb24ea7104ff6fececa86708a9db63177baadbc0f9631dbe7f1322811bf1c794920b",
+      "sri": "sha384-E4MDbJ8/X8oGv+MfSzLLJOpxBP9v7OyoZwip22MXe6rbwPljHb5/EyKBG/HHlJIL"
     },
     {
       "path": "llms.txt",
-      "size_bytes": 22267,
-      "sha256": "2f9b458bab1fad13c7fc02bb30543da97bf7550599ae905c4aebf2866ba52940",
-      "sha384": "24621b001fd766ca56f07518ad294e158aade62ed3080540b861a49bfc7dc3e22779f56027ec03e664d60f83cf51dcd8",
-      "sri": "sha384-JGIbAB/XZspW8HUYrSlOFYqt5i7TCAVAuGGkm/x9w+InefVgJ+wD5mTWD4PPUdzY"
+      "size_bytes": 22373,
+      "sha256": "acaca2d7be38f946cd8f2d3935c65bd991f0d30a79b909b355c40fb7f76100c4",
+      "sha384": "aaf50c1bd36827c2d54431529e0451d24231d27fe936437f09e6b3def3e472d487426ab7924c72ad145a96a87997d972",
+      "sri": "sha384-qvUMG9NoJ8LVRDFSngRR0kIx0n/pNkN/Ceaz3vPkctSHQmq3kkxyrRRalqh5l9ly"
     },
     {
       "path": "luxury.css",
@@ -849,10 +849,10 @@
     },
     {
       "path": "tools/build_research_site.py",
-      "size_bytes": 182300,
-      "sha256": "58e4a9074309352d550c6e3cd3a771bfa18c1d4f935d6d53aad26a7f41de725a",
-      "sha384": "44bda8bfb3a6fc7701092934d526ac0955e4bf8fccf09669b603b94604eabd6a109ceb69bbab4aa1b1fb08e2d20ba01f",
-      "sri": "sha384-RL2ov7Om/HcBCSk01SasCVXkv4/M8JZptgO5RgTqvWoQnOtpu6tKobH7COLSC6Af"
+      "size_bytes": 184506,
+      "sha256": "56c97ea37bd1faae8bd11fdb7775482ab66ee4099d970b46300fa744e27d37a6",
+      "sha384": "d7d717554de751b1e06e3d4551b2343b227f6fba2ba17f3015c55f6e08f70adb2fa6fcb527f1e439bcd5f982351b2bb6",
+      "sri": "sha384-19cXVU3nUbHgbj1FUbI0OyJ/b7oroX8wFcVfbgj3Ctsvpvy1J/HkObzV+YI1Gyu2"
     },
     {
       "path": "tools/build_rome_os_web.py",
