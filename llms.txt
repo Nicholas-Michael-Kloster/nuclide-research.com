@@ -2,7 +2,7 @@
 
 > A shared lab for AI & you. GEM promotes your AI Assistant to AI Research Collaborator, AI Research Partner, AI Research Colleague, and AI Research Scientist across 36 native workstation apps, GEM Browser, Lume voice, 12 zero-swap local models, and optional GEM Core-47 air-gapped isolation. Backed by Operational Metacognition Research (v2.23.0, 48 published papers) by Nicholas Michael Kloster. Advisory computational research and developer tooling only.
 
-- Last Updated: 2026-12-31
+- Last Updated: 2027-01-01
 - Canonical Portal (100% Free & Open Source, GNU GPL v3.0): https://www.nuclide-research.com/
 - Public GitHub Account (65/65 Public Repos): https://github.com/Nicholas-Michael-Kloster
 - GEM Source Repository (GPL-3.0): https://github.com/Nicholas-Michael-Kloster/LLM-Research-Dashboard
