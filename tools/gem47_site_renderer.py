@@ -469,7 +469,7 @@ GEM_INSTRUMENTS_ATLAS: tuple[tuple[str, str, str, str, str, str, str], ...] = (
         "3D Flight · OpenGL 4.6",
         "gem-vtg-cosmos-flight.webp",
         "VTG Cosmos 3D Flight Simulator",
-        "41-craft hardware-rasterized CAD fleet, 4-ship wingman formations, and 1-click launch from the GEM OS Canvas.",
+        "42-craft hardware-rasterized CAD fleet, 4-ship wingman formations, and 1-click launch from the GEM OS Canvas.",
         "GEM-N VTG Cosmos 3D flight simulator showing AG-V5 Valkyrie Sovereign orbital carrier in 4-ship diamond formation over aurora ocean",
     ),
     (
@@ -484,10 +484,10 @@ GEM_INSTRUMENTS_ATLAS: tuple[tuple[str, str, str, str, str, str, str], ...] = (
     (
         "create",
         "pink",
-        "Multiplayer · Shared Worlds",
+        "SkyMesh P2P · Shared Worlds",
         "gem-vtg-starlight-sanctuary.webp",
-        "Human + AI Shared Cosmos",
-        "Token-gated LAN browser cockpit, CRDT collaborative custom worlds, and 62/62 SymPy formal aerospace proofs.",
+        "SkyMesh P2P & Shared Cosmos",
+        "Decentralized Kademlia DHT mesh, SHA-384 Merkle world chunk swarming, spatial sector sharding, and 68/68 SymPy formal proofs.",
         "GEM-N VTG Cosmos Starlight Sanctuary twilight observatory with collaboratively built bio-domes, obsidian spire, fire bowls, and parked spacecraft",
     ),
     (
@@ -505,7 +505,7 @@ GEM_INSTRUMENTS_ATLAS: tuple[tuple[str, str, str, str, str, str, str], ...] = (
         "FL850 · J58 Bleed-Bypass",
         "gem-vtg-sr71-mach32-fl850.webp",
         "Mach 3.2 FL850 Stratospheric Cruise",
-        "Standing J58 shock diamonds, 920 K stagnation glow, 62/62 SymPy proofs, USA Icarus Grit crew, and unarmed Habu RSO deck.",
+        "Standing J58 shock diamonds, 920 K stagnation glow, 68/68 SymPy proofs, USA Icarus Grit crew, and unarmed Habu RSO deck.",
         "SR-71A Blackbird cruising at Mach 3.23 and FL850 with J58 shock diamonds, leading-edge thermal glow, and Habu RSO HUD",
     ),
     (
