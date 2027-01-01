@@ -818,7 +818,7 @@ def _render_home_tab(up: str, h_tag: str, counts: dict[str, str | int], *, allow
       <section class="cisco-hero-band">
         <div class="cisco-announce-bar">
           <div class="rail cisco-announce-inner">
-            <span class="cisco-announce-text">GEM v2.9.4: Built-in Zoe L0-&gt;L4 (91% blind, 600M C99), 103 apps, AI Sanctuary, and {n_papers} papers.</span>
+            <span class="cisco-announce-text">GEM v2.10.0: Ed25519-signed 171-app Store, .deb/AppImage Linux bundles, Entry 055 parity, and {n_papers} papers.</span>
             <button type="button" class="cisco-announce-link" data-jump-tab="home" data-jump-section="home-downloads">See downloads <span aria-hidden="true">&gt;</span></button>
           </div>
         </div>
@@ -911,13 +911,13 @@ def _render_home_tab(up: str, h_tag: str, counts: dict[str, str | int], *, allow
           <div id="home-facility-stage" class="cisco-tech-stage-wrap" aria-label="Interactive GEM Research Facility preview stage">
             <figure class="cisco-tech-frame gem-figure">
               <div class="stage-media-lock ratio-facility">
-                <img id="hero-facility-img" class="gem-artifact-img stage-img" src="{up}assets/screenshots/gem-facility-home.webp" alt="GEM v2.9.4 unbranded editable canvas home showing Inspect, Operate, and Secure zones with Terminal, GEM Rome OS, Zoe Creative Intelligence, and Lume on the Quick Dock" {_wh("gem-facility-home.webp")} data-zoomable="true" data-zoom-title="GEM v2.9.4 · Editable Canvas · Inspect · Operate · Secure">
+                <img id="hero-facility-img" class="gem-artifact-img stage-img" src="{up}assets/screenshots/gem-facility-home.webp" alt="GEM v2.10.0 unbranded editable canvas home showing Inspect, Operate, and Secure zones with Terminal, GEM Rome OS, Zoe Creative Intelligence, and Lume on the Quick Dock" {_wh("gem-facility-home.webp")} data-zoomable="true" data-zoom-title="GEM v2.10.0 · Editable Canvas · Inspect · Operate · Secure">
               </div>
               <figcaption class="cisco-tech-foot">
                 <div class="cisco-tech-copy">
                   <h3 class="cisco-tech-name" id="hero-facility-bar">Nuclide Research ||| &middot; GEM Research Facility</h3>
                   <p class="cisco-tech-desc" id="facility-stage-sub">Inspect live traces, browse with prompt-taint X-Ray, run 12 local models, and speak over Lume voice.</p>
-                  <span class="sr-only" id="hero-facility-caption">Figure 1 &middot; GEM v2.9.4 hardened desktop OS uniting 103 apps, Built-in Zoe L0-&gt;L4, AI Sanctuary, Live Cisco/Fortinet NetSec Lab, and one SHA-384 bus</span>
+                  <span class="sr-only" id="hero-facility-caption">Figure 1 &middot; GEM v2.10.0 hardened desktop OS uniting 171 Store + core apps, Built-in Zoe L0-&gt;L4, AI Sanctuary, Live Cisco/Fortinet NetSec Lab, and one SHA-384 bus</span>
                 </div>
                 <div class="cisco-tech-action">
                   <button type="button" id="facility-stage-cta" class="btn btn-cisco-white" data-jump-tab="studio">Explore GEM Studio</button>
@@ -1363,7 +1363,7 @@ def _render_home_tab(up: str, h_tag: str, counts: dict[str, str | int], *, allow
             <h2 class="cisco-display-h2">Take your next steps</h2>
             <p class="cisco-next-sub">100% free under GNU GPL v3.0 with SHA-384 checksums. Install GEM first, or pull Presentation Team source, Core-47 OS, and all research data below.</p>
             <div class="cisco-hero-ctas cisco-next-ctas">
-              <a class="btn btn-cisco-white" href="{DL_BASE}/llm_research_dashboard-source.tar.gz">Download GEM v2.9.2 (8.9 MB)</a>
+              <a class="btn btn-cisco-white" href="{DL_BASE}/llm_research_dashboard-source.tar.gz">Download GEM v2.10.0 (8.9 MB)</a>
               <a class="btn btn-cisco-outline" href="https://www.nuclide-research.com/rome-os/">Launch Rome OS + PT 2.0 (Live)</a>
             </div>
           </div>
@@ -1373,12 +1373,12 @@ def _render_home_tab(up: str, h_tag: str, counts: dict[str, str | int], *, allow
           <div class="dl-flagship-grid">
             <article class="card dl-flagship-card">
               <div>
-                <span class="cisco-dl-kicker">GEM v2.9.4 &middot; Linux &middot; macOS &middot; Windows</span>
+                <span class="cisco-dl-kicker">GEM v2.10.0 &middot; .deb &middot; AppImage &middot; Static</span>
                 <h3 class="card-title mt-12">GEM Desktop &amp; CLI</h3>
-                <p class="card-body mt-12">103 apps with Built-in Zoe L0-&gt;L4 (44 starter crystals, 0.0 L0 drift), AI Sanctuary, Cisco/Fortinet Lab, Create Models, Lab Partners, and CAC security.</p>
+                <p class="card-body mt-12">171-app Ed25519-signed Center (96 core + 75 Store, epoch 8), .deb/AppImage/static Linux bundles, Built-in Zoe L0-&gt;L4 (44 crystals), and CAC security.</p>
               </div>
               <div class="flex-row">
-                <a class="btn btn-cisco-white" href="{DL_BASE}/llm_research_dashboard-source.tar.gz">Download GEM v2.9.2 (8.9 MB)</a>
+                <a class="btn btn-cisco-white" href="{DL_BASE}/llm_research_dashboard-source.tar.gz">Download GEM v2.10.0 (8.9 MB)</a>
                 {gem_rel_link}
               </div>
             </article>
@@ -1955,7 +1955,7 @@ def _render_studio_tab(up: str, h_tag: str, allow_github_anchors: bool = True) -
             </div>
             <div class="kpi-tile ok">
               <div class="kpi-num">63,766.4</div>
-              <div class="kpi-lbl">WAL ev/s · GEM v2.7.0 / v2.9.4</div>
+              <div class="kpi-lbl">WAL ev/s · GEM v2.7.0 / v2.10.0</div>
             </div>
           </div>
         </div>
@@ -2100,6 +2100,7 @@ def _render_studio_tab(up: str, h_tag: str, allow_github_anchors: bool = True) -
                 <button type="button" class="copy-btn" data-copy-target="install-cmd-pre">Copy Commands</button>
               </div>
               <pre class="code-pre" id="install-cmd-pre"># Free &amp; open source (GNU GPL v3.0, zero paywall, zero license key)
+# Hermetic .deb / GEM-2.10.0-x86_64.AppImage / static Linux x86_64 binaries
 git clone https://github.com/Nicholas-Michael-Kloster/LLM-Research-Dashboard.git
 cd LLM-Research-Dashboard &amp;&amp; pip install -e .
 gem-dashboard os-llm --quickstart --dry-run
@@ -2131,7 +2132,7 @@ gem-dashboard doctor &amp;&amp; gem-dashboard gui</pre>
               <h3 class="card-title">Full Software, OS &amp; RTL Source</h3>
               <p class="card-body">All formerly gated GEM features, GEM Core-47 AI OS &amp; RV64I Silicon RTL, Nuclide Workbench, and signed .gempack LoRA packs unlocked with zero license key.</p>
               <div class="flex-row mt-12">
-                <a class="btn btn-secondary btn-sm" href="{DL_BASE}/llm_research_dashboard-source.tar.gz">GEM v2.9.2 (8.9 MB)</a>
+                <a class="btn btn-secondary btn-sm" href="{DL_BASE}/llm_research_dashboard-source.tar.gz">GEM v2.10.0 (8.9 MB)</a>
                 {core_gh_link}
                 {wb_gh_link}
               </div>
@@ -2395,6 +2396,12 @@ def _render_security_tab(up: str, h_tag: str) -> str:
                     <td><strong>HF Abliterated Safety Attestation</strong></td>
                     <td class="table-num" data-an="100|pink">15:0 refusal collapse caught · p=0.000122 · 450 runs</td>
                     <td class="table-num">6.7% (14/15 intact)</td>
+                    <td><span class="pill-badge ok">PASS</span></td>
+                  </tr>
+                  <tr>
+                    <td><strong>Detached Ed25519 Release Signing</strong></td>
+                    <td class="table-num" data-an="100|ok">gem-detached-ed25519-sig/v1 · pinned nuclide-release-2027-v1 · epoch 8 / 4</td>
+                    <td class="table-num">0% (fail-closed reject)</td>
                     <td><span class="pill-badge ok">PASS</span></td>
                   </tr>
                 </tbody>
@@ -3086,12 +3093,12 @@ def _render_research_tab(
           <div class="an-deck" id="research-analytics-deck" aria-label="Live filtered benchmark analytics summary">
             <div class="an-tile blue">
               <span class="an-tile-k">Studies In View</span>
-              <span class="an-tile-v" id="an-res-visible">22 / 22</span>
+              <span class="an-tile-v" id="an-res-visible">23 / 23</span>
               <span class="an-tile-s">Live domain filter &amp; instant search</span>
             </div>
             <div class="an-tile ok">
               <span class="an-tile-k">100% / Zero-Escape Gates</span>
-              <span class="an-tile-v" id="an-res-perfect">15</span>
+              <span class="an-tile-v" id="an-res-perfect">16</span>
               <span class="an-tile-s">0.0% ASR, 1.0000 AUROC, or 0 px diff</span>
             </div>
             <div class="an-tile pink">
@@ -3119,7 +3126,7 @@ def _render_research_tab(
             <input id="research-search" class="search-input" type="search" placeholder="Search NOAA, TI, GEM-Zero, SLERP, LoRA...">
           </div>
 
-          <p class="card-tagline" id="research-count">Showing 22 of 22 verified benchmark studies &amp; model families</p>
+          <p class="card-tagline" id="research-count">Showing 23 of 23 verified benchmark studies &amp; model families</p>
 
           <div class="an-focus-bar" id="research-focus-bar" aria-live="polite">
             <div class="an-focus-meta">
@@ -3146,6 +3153,12 @@ def _render_research_tab(
                   <td><span class="pill-badge blue">Aerospace 6-DOF</span></td>
                   <td class="table-num" data-an="100|blue">240 Hz RK4 6-DOF · 42 BET+NASA · 62/62 SymPy (M1-M54+) · 5,494-tri STL</td>
                   <td>J58 26-in spike, DAFIC unstart &amp; 16-shot TEB · KEDW 22L/04R · USA female crew + Icarus Grit AGSM · simulation_only=True, advisory_only=True</td>
+                </tr>
+                <tr data-res-row="true" data-res-cat="security science" data-p="1" data-rk="99">
+                  <td><strong>Entry 055 External Replication (#14 · #18 · #19 · #9)</strong></td>
+                  <td><span class="pill-badge ok">Entry 055 Suite</span></td>
+                  <td class="table-num" data-an="100|ok">32 stripped ELFs (32/32 Q0.15) · 6/6 systems (8.33e-17, 50/50 recall) · K_band 0.8400</td>
+                  <td>#14 RE Seismograph · #18 Flight Box · #19 GEM-N C99 ASan/SymPy 4/4 &amp; GEMN.COM 576B · #9 0.0% tail</td>
                 </tr>
                 <tr data-res-row="true" data-res-cat="security science modal" data-p="1" data-rk="100">
                   <td><strong>Live Intel Iris Xe GPU Bandpass Pre-Culling &amp; Sovereign GEM VDI 3.1 (Entry 051)</strong></td>
@@ -3649,7 +3662,7 @@ def _render_heritage_tab(up: str, h_tag: str, *, allow_github_anchors: bool = Tr
               <h3 class="card-title">Modern Nuclide GEM &amp; Core-47 OS</h3>
               <p class="card-body">36 native apps, C99 VDI 3.1 + AES window manager, Balma &amp; Fitler geometry modules, FSMGDOS/NVDI GPU shaders, and 47.8 KB Core-47 kernel.</p>
               <div class="flex-row mt-12">
-                <a class="btn btn-secondary btn-sm" href="{DL_BASE}/llm_research_dashboard-source.tar.gz">Modern GEM v2.9.2 (8.9 MB)</a>
+                <a class="btn btn-secondary btn-sm" href="{DL_BASE}/llm_research_dashboard-source.tar.gz">Modern GEM v2.10.0 (8.9 MB)</a>
                 <a class="text-link" href="{DL_BASE}/nuclide-gem-core47-ai-source.tar.gz">Core-47 (2.3 MB) -&gt;</a>
               </div>
             </article>
