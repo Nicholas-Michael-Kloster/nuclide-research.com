@@ -1,10 +1,10 @@
 {
   "contract": "nuclide-site-integrity/v1",
   "site_name": "nuclide-research.com",
-  "generated_at": "2027-01-01T22:57:22Z",
+  "generated_at": "2027-01-01T23:40:41Z",
   "hash_algorithm": "SHA-384",
   "file_count": 135,
-  "merkle_root_sha384": "0e9900412f73aee888007e062b317b69dfc8c86e75366e0c67f36c4308439bd826c84b0fa726fc7c4236d06e0170c7ba",
+  "merkle_root_sha384": "4ada25ffc5f9c4e7084eb2c079ed0f5dad04f75a6be71166e47e20c9307aefa44cdb3ae26a06b870f9f71d3241949a41",
   "security_audit": {
     "external_cdn_refs": [],
     "inline_event_handlers": [],
@@ -660,17 +660,17 @@
     },
     {
       "path": "assets/screenshots/gem-weights-3d-manifold.webp",
-      "size_bytes": 106380,
-      "sha256": "f38db8d67b334b8639cd9dd9f169c5d88885e54ca5e645647d5db38f1173e686",
-      "sha384": "b1323d91ef8b06352159207e9add0b237753f5f3da26df99bc1b3e6a2f964120ec826dac2d0386a209a9d8d4f16dca46",
-      "sri": "sha384-sTI9ke+LBjUhWSB+mt0LI3dT9fPaJt+ZvBs+ai+WQSDsgm2sLQOGogmp2NTxbcpG"
+      "size_bytes": 127360,
+      "sha256": "f67f6a409fc44619e7cc4e32e59d13faec6a423298f5aed87ab5188ea5f9e8e5",
+      "sha384": "d4b98466bd96cda7c2cad36b8991de918fa29f7a38d38a44708ff79c2a2842fcf39b9e57caa2576aa87829c7a33569b9",
+      "sri": "sha384-1LmEZr2WzafCytNriZHekY+in3o404pEcI/3nCooQvzzm55XyqJXaqh4KcejNWm5"
     },
     {
       "path": "assets/screenshots/gem-weights-layer-lens.webp",
-      "size_bytes": 92490,
-      "sha256": "881d78cd7d39ce5ff0689152cf2bff0969eedc13b3cac215f2997ca7d0d54ead",
-      "sha384": "e5a548f16891d4487e8381643d8e8c451913fae6ca8667accecfba3fd245cb4e63e6f36ee50193dd0121c00b51277e8f",
-      "sri": "sha384-5aVI8WiR1Eh+g4FkPY6MRRkT+ubKhmeszs+6P9JFy05j5vNu5QGT3QEhwAtRJ36P"
+      "size_bytes": 133884,
+      "sha256": "9d155b13735d99501583f82e989b84f23265ae4e95249a4ee07cc801c29a5ede",
+      "sha384": "bcb5b2245262001dfb13a11019b2919c6ecdcedbe09d1888237dcfaf6416632ed6395cdb3c622e9e3776043f9840cee2",
+      "sri": "sha384-vLWyJFJiAB37E6EQGbKRnG7NztvgnRiII33Pr2QWYy7WOVzbPGIunjd2BD+YQM7i"
     },
     {
       "path": "assets/screenshots/gem-weights-session-trace.webp",
