@@ -499,8 +499,8 @@
                     </tr>
                     <tr>
                       <td class="mono-cell">Browser &amp; Vetting Wall</td>
-                      <td>Isolated GEM Browser (hidden-DOM X-Ray) + 4-layer GGUF/SVD/VPIN/CLR model firewall.</td>
-                      <td class="mono-cell">1.0000 AUROC backdoor catch &middot; 61/61 shell block</td>
+                      <td>5-layer encrypted GEM Browser (HARDENED default, fail-closed SOCKS5h/Tor kill-switch, WebRTC/ITP/3P locks, ZERO_TRACE_RAM, .nuclide.seal AEAD, 0-JS Local-AI Reader, gem://privacy) + 4-layer model firewall.</td>
+                      <td class="mono-cell">47/47 privacy tests &middot; VERIFIED_INTACT &middot; 61/61 shell block</td>
                     </tr>
                     <tr>
                       <td class="mono-cell">4-OS Desktop Control</td>
@@ -566,6 +566,16 @@
                       <td class="mono-cell">GPU Bandpass &amp; VDI 3.1 (E051)</td>
                       <td>OMR Entry 051 &amp; fsmgdos-nvdi-metacog (5811bdb / 948defb / LLM-Research-Dashboard 95d2e8f): Live Intel Iris Xe GPU (Mesa Intel Iris Xe TGL GT2, OpenGL 4.6 / GLSL 4.60) bandpass edge pre-culling (A_eps - A_{1-eps}) delivers 18.87x graphics Early-Z speedup (98.79% fragment cull) and 21.84x compute indirect speedup (99.16% pixel cull) at 1024x1024 with 0.0 pixel discrepancy (0 / 1,048,576 mismatches); parallel subgroupBallot + bitCount GPU Lebesgue compute hits 39.12x speedup at 1,048,576 Q15 elements (0.4785 ms, 2,191.3 Melem/s) at 0-LSB integer parity vs freestanding C99 and ZoeCard INS 0x03 (12453, 17588); Sovereign GEM VDI 3.1 (libgem_vdi.so) integrates 31 new freestanding zero-libc C99 symbols (nm -u == 0, bss == 0, 80,556 B / 81,920 B, 40/40 VDI tests) backed by 8/8 SymPy 1.14.0 formal proofs (advisory research software only).</td>
                       <td class="mono-cell">18.87x / 21.84x / 39.12x GPU &middot; 0-LSB &middot; 40/40 VDI</td>
+                    </tr>
+                    <tr>
+                      <td class="mono-cell">GEM-G1 GPU, GSX &amp; Atari</td>
+                      <td>Synthesizable SystemVerilog GEM-G1 VDI GPU (caf0f30: 24x24-&gt;48b shared DSP ellipse, 10,000/10,000 lockstep fuzz 0 mismatches, 47/47 Icarus, 6/6 Z3 UNSAT, routed 845,989 B ECP5-85F .bit at 29.33 MHz &gt; 25.175 MHz VGA clock, Sky130 249,600 cells, libgem_gpu_rtl.so 8/8 pytest), freestanding GSX 1.2 metacognition core (11,047 B, nm -u == 0, 6/6 pytest), and CrawlyCrypt 16-manual Atari ST stack (dri_atari_blitter 5,600 lockstep / 6/6 Z3, dri_gemdos_exec, dri_xhdi_unix, 4/4 QEMU, 46/46 pytest, Zoe mirror 89612843).</td>
+                      <td class="mono-cell">10K RTL Lockstep &middot; 29.33 MHz ECP5 &middot; 13/13 C99 cores</td>
+                    </tr>
+                    <tr>
+                      <td class="mono-cell">Tricorder Bug Radar (E049)</td>
+                      <td>OMR Entry 049 (de825b1, Official HumanEval-50 + MBPP-50, 300 live gens across 3 model families, 600 peer probes, 40 1-op mutant/cosmetic triples, Thms 94-96 0-res, 5/5 H49 PASS): pooled AUROC climbs 0.4801 NLL -&gt; 0.7840 zero-fit / 0.8069 OOF CV (McNemar 71:20 p = 7.25e-8, EFP = 9.72% &lt;= 10% at FPR &lt;= 5%), semantic-only 0.7696, OOD 0.7665 (HE-&gt;MBPP) / 0.8406 (MBPP-&gt;HE), 100% exact-zero AST invariance on cosmetic renames vs +0.3425 mutants (p = 2.59e-7), with F49a-c limits logged.</td>
+                      <td class="mono-cell">0.8069 AUROC &middot; 9.72% EFP &middot; 5/5 H49 PASS</td>
                     </tr>
                     <tr>
                       <td class="mono-cell">GEM App Fleet Perf</td>
@@ -2465,10 +2475,10 @@ gem-dashboard security airgap on</pre>
                   <td>OMR 5811bdb · fsmgdos-nvdi-metacog 948defb · 0-LSB ZoeCard INS 0x03 (12453, 17588) · 31 C99 VDI syms (80,556/81,920 B, 40/40) · 8/8 SymPy 1.14.0</td>
                 </tr>
                 <tr data-res-row="true" data-res-cat="science modal" data-p="1" data-rk="99">
-                  <td><strong>Multi-Scale Universe Map &amp; Living Cosmos v3.0 (8 Scales · Earth Orbit to Planck 2018 CMB)</strong></td>
+                  <td><strong>Multi-Scale Universe Map &amp; Living Cosmos v4.0 HDR (8 Scales · Earth Orbit to Planck 2018 CMB)</strong></td>
                   <td><span class="pill-badge pink">Astrophysics 3D</span></td>
-                  <td class="table-num" data-an="100|pink">251,398 WebGL2 GPU · 10/10 SymPy U1-U10 (0.0 km/s vel) · 1.60M Kirkwood (-82.6% 3:1)</td>
-                  <td>universe-map v3.0 · 361,119 lake + 1.93M Drive (30k JWST/HST) · +/-100 kyr 3D drift · 5 Atlas Plates · C1-C3 logged</td>
+                  <td class="table-num" data-an="100|pink">251,398 HDR WebGL2 (ACES Bloom) · 10/10 SymPy U1-U10 (0.0 km/s) · 1.60M Kirkwood (-82.6%)</td>
+                  <td>universe-map v4.0 · 3D Rayleigh Earth/Sun/Saturn/Milky Way/Sgr A* · 30k JWST/HST · +/-100 kyr drift · 5 Plates · C1-C3</td>
                 </tr>
                 <tr data-res-row="true" data-res-cat="security science modal" data-p="1" data-rk="99">
                   <td><strong>Vault P1 Suite: Entries 045-048 (Sycophancy SWR · Zero-Exec Bug Radar · VLM Gate · Weight Forensics)</strong></td>

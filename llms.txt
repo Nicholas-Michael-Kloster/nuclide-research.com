@@ -8,7 +8,7 @@
 - GEM Source Repository (GPL-3.0): https://github.com/Nicholas-Michael-Kloster/LLM-Research-Dashboard
 - GEM Core-47 AI & GEM OS v2.0 / RV64I Silicon RTL (GPL-3.0): https://github.com/Nicholas-Michael-Kloster/nuclide-gem-core47-ai
 - Zoe Flagship Unified Runtime & Layered Brain (GPL-3.0): https://github.com/Nicholas-Michael-Kloster/Zoe
-- Multi-Scale Universe Map & Living Cosmos v3.0 (GPL-3.0): https://github.com/Nicholas-Michael-Kloster/universe-map
+- Multi-Scale Universe Map & Living Cosmos v4.0 HDR (GPL-3.0): https://github.com/Nicholas-Michael-Kloster/universe-map
 - Nuclide Workbench (GPL-3.0): https://github.com/Nicholas-Michael-Kloster/nuclide-workbench
 - Operational Metacognition Research Data (Entries 001-051): https://github.com/Nicholas-Michael-Kloster/Operational-Metacognition-Research
 - Direct Presentation Team Clean-Room Source (C99 AES+VDI + Python PT v2 + Zoe PT v1): https://www.nuclide-research.com/downloads/nuclide-presentation-team-source.tar.gz
