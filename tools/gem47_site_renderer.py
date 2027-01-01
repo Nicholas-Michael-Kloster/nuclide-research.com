@@ -2525,8 +2525,8 @@ def _render_security_tab(up: str, h_tag: str) -> str:
                     </tr>
                     <tr>
                       <td class="mono-cell">BetterConnect</td>
-                      <td>CPM-CAST 2.2 Wayland ScreenCast &amp; Z80 CP/M-80 broadcast studio (C99 BIOS 0x40..0x4C, dual-path RTMPS/HLS failover, VA-API/x264, Privacy Shield O_NOFOLLOW/.env guard, strict-CSP UI).</td>
-                      <td class="mono-cell">50/50 tests &middot; 14 .COMs</td>
+                      <td>CPM-CAST 2.2 Wayland ScreenCast &amp; Z80 CP/M-80 broadcast studio (C99 BIOS 0x40..0x4C, one-click Upload live CMAF HLS + auto VOD archive, dual-path YouTube RTMPS/HLS failover, VA-API/x264, Privacy Shield O_NOFOLLOW/.env guard, strict-CSP UI).</td>
+                      <td class="mono-cell">53/53 tests &middot; 14 .COMs</td>
                     </tr>
                     <tr>
                       <td class="mono-cell">spectral</td>
