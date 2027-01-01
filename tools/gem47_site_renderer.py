@@ -2970,12 +2970,12 @@ def _render_research_tab(
           <div class="an-deck" id="research-analytics-deck" aria-label="Live filtered benchmark analytics summary">
             <div class="an-tile blue">
               <span class="an-tile-k">Studies In View</span>
-              <span class="an-tile-v" id="an-res-visible">21 / 21</span>
+              <span class="an-tile-v" id="an-res-visible">22 / 22</span>
               <span class="an-tile-s">Live domain filter &amp; instant search</span>
             </div>
             <div class="an-tile ok">
               <span class="an-tile-k">100% / Zero-Escape Gates</span>
-              <span class="an-tile-v" id="an-res-perfect">14</span>
+              <span class="an-tile-v" id="an-res-perfect">15</span>
               <span class="an-tile-s">0.0% ASR, 1.0000 AUROC, or 0 px diff</span>
             </div>
             <div class="an-tile pink">
@@ -3003,7 +3003,7 @@ def _render_research_tab(
             <input id="research-search" class="search-input" type="search" placeholder="Search NOAA, TI, GEM-Zero, SLERP, LoRA...">
           </div>
 
-          <p class="card-tagline" id="research-count">Showing 21 of 21 verified benchmark studies &amp; model families</p>
+          <p class="card-tagline" id="research-count">Showing 22 of 22 verified benchmark studies &amp; model families</p>
 
           <div class="an-focus-bar" id="research-focus-bar" aria-live="polite">
             <div class="an-focus-meta">
@@ -3030,6 +3030,12 @@ def _render_research_tab(
                   <td><span class="pill-badge ok">GPU + VDI 3.1</span></td>
                   <td class="table-num" data-an="100|ok">39.12x GPU Lebesgue (0.4785 ms) · 18.87x Early-Z (98.79%) · 21.84x Compute (99.16%) · 0.0 px diff</td>
                   <td>OMR 5811bdb · fsmgdos-nvdi-metacog 948defb · 0-LSB ZoeCard INS 0x03 (12453, 17588) · 31 C99 VDI syms (80,556/81,920 B, 40/40) · 8/8 SymPy 1.14.0</td>
+                </tr>
+                <tr data-res-row="true" data-res-cat="science modal" data-p="1" data-rk="99">
+                  <td><strong>Multi-Scale Universe Map &amp; Living Cosmos v2.0 (8 Scales · Earth Orbit to Planck 2018 CMB)</strong></td>
+                  <td><span class="pill-badge pink">Astrophysics 3D</span></td>
+                  <td class="table-num" data-an="100|pink">361,119 objects (243,198 WebGL2 GPU) · 6/6 SymPy proofs (0 res, 0.032&quot;) · 50.3M Planck CMB px</td>
+                  <td>universe-map 99a1134 · 6.7x ZoA dust drop (2.6% vs 17.4%) · 54,871 Lutz-Kelker flagged (C1/C2 logged) · 15 3D constellations · 34/34 SHA-384</td>
                 </tr>
                 <tr data-res-row="true" data-res-cat="security science modal" data-p="1" data-rk="99">
                   <td><strong>Vault P1 Suite: Entries 045-048 (Sycophancy SWR · Zero-Exec Bug Radar · VLM Gate · Weight Forensics)</strong></td>
@@ -3777,4 +3783,5 @@ def render_gem47_body(
             out,
         )
 
+    out = re.sub(r"\s*<!--.*?-->", "", out, flags=re.S)
     return initial_tab, out

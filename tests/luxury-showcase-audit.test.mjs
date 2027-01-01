@@ -108,6 +108,7 @@ const ALLOWED_PUBLIC_REPOS = [
   "fsmgdos-nvdi-metacog",
   "lcb-superlevel-gating",
   "cern-operational-metacognition",
+  "universe-map",
   "nuclide-research.com"
 ];
 
