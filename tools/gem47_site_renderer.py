@@ -466,10 +466,10 @@ GEM_INSTRUMENTS_ATLAS: tuple[tuple[str, str, str, str, str, str, str], ...] = (
     (
         "create",
         "blue",
-        "3D Flight · OpenGL 4.6",
+        "Open-World 3D · OpenGL 4.6",
         "gem-vtg-cosmos-flight.webp",
-        "VTG Cosmos 3D Flight Simulator",
-        "42-craft hardware-rasterized CAD fleet, 4-ship wingman formations, and 1-click launch from the GEM OS Canvas.",
+        "Open-World 3D Universe & Flight",
+        "20+ named worlds, 361,119 catalog objects, 42-craft CAD fleet, and on-foot EVA beside parked aircraft under local gravity.",
         "GEM-N VTG Cosmos 3D flight simulator showing AG-V5 Valkyrie Sovereign orbital carrier in 4-ship diamond formation over aurora ocean",
     ),
     (
@@ -484,10 +484,10 @@ GEM_INSTRUMENTS_ATLAS: tuple[tuple[str, str, str, str, str, str, str], ...] = (
     (
         "create",
         "pink",
-        "SkyMesh P2P · Shared Worlds",
+        "SkyMesh · Colonize The Starz",
         "gem-vtg-starlight-sanctuary.webp",
-        "SkyMesh P2P & Shared Cosmos",
-        "Decentralized Kademlia DHT mesh, SHA-384 Merkle world chunk swarming, spatial sector sharding, and 68/68 SymPy formal proofs.",
+        "Multi-Star CRDT Colonies",
+        "10 modules, closed-loop O2/Power/Water/Radiation life support, 6 tiers to Interstellar Capital, HLC CRDT SkyMesh P2P sync, /meet warping, and 74/74 SymPy proofs.",
         "GEM-N VTG Cosmos Starlight Sanctuary twilight observatory with collaboratively built bio-domes, obsidian spire, fire bowls, and parked spacecraft",
     ),
     (
@@ -505,7 +505,7 @@ GEM_INSTRUMENTS_ATLAS: tuple[tuple[str, str, str, str, str, str, str], ...] = (
         "FL850 · J58 Bleed-Bypass",
         "gem-vtg-sr71-mach32-fl850.webp",
         "Mach 3.2 FL850 Stratospheric Cruise",
-        "Standing J58 shock diamonds, 920 K stagnation glow, 68/68 SymPy proofs, USA Icarus Grit crew, and unarmed Habu RSO deck.",
+        "Standing J58 shock diamonds, 920 K stagnation glow, 74/74 SymPy proofs, USA Icarus Grit crew, and unarmed Habu RSO deck.",
         "SR-71A Blackbird cruising at Mach 3.23 and FL850 with J58 shock diamonds, leading-edge thermal glow, and Habu RSO HUD",
     ),
     (
@@ -3154,10 +3154,10 @@ def _render_research_tab(
               </thead>
               <tbody>
                 <tr data-res-row="true" data-res-cat="science modal" data-p="1" data-rk="100">
-                  <td><strong>Lockheed SR-71A Blackbird (Habu) &amp; 240 Hz 6-DOF Engine (VTG v13.0)</strong></td>
-                  <td><span class="pill-badge blue">Aerospace 6-DOF</span></td>
-                  <td class="table-num" data-an="100|blue">240 Hz RK4 6-DOF · 42 BET+NASA · 62/62 SymPy (M1-M54+) · 5,494-tri STL</td>
-                  <td>J58 26-in spike, DAFIC unstart &amp; 16-shot TEB · KEDW 22L/04R · USA female crew + Icarus Grit AGSM · simulation_only=True, advisory_only=True</td>
+                  <td><strong>VTG v16.0 Open-World Universe &amp; SR-71A 6-DOF Engine</strong></td>
+                  <td><span class="pill-badge blue">Open-World 6-DOF</span></td>
+                  <td class="table-num" data-an="100|blue">20+ worlds · 361,119 catalog · 74/74 SymPy (M1-M74) · 10 shaders · 13/13</td>
+                  <td>EVA [E]/exit/board · 10 colony modules (O2/Power/Water/Rad, 6 tiers -&gt; Interstellar Capital) · 0600 HLC CRDT SkyMesh P2P + /meet · 240 Hz 6-DOF · simulation_only=True</td>
                 </tr>
                 <tr data-res-row="true" data-res-cat="security science" data-p="1" data-rk="99">
                   <td><strong>Entry 055 External Replication (#14 · #18 · #19 · #9)</strong></td>
