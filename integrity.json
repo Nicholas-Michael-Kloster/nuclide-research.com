@@ -1,10 +1,10 @@
 {
   "contract": "nuclide-site-integrity/v1",
   "site_name": "nuclide-research.com",
-  "generated_at": "2027-01-01T01:07:54Z",
+  "generated_at": "2027-01-01T01:20:35Z",
   "hash_algorithm": "SHA-384",
   "file_count": 128,
-  "merkle_root_sha384": "0d8060e72d271a0e59e4ac1397785844d5df4f11e230bca51a577612026c361c2a6601f3dceb5ede6364804cff25d7ee",
+  "merkle_root_sha384": "ede21aeffeb9665ced158921ccb45e21dcb8a5baacf1b9796abe0905b7730a9d13dde1dd9949fe44a486faec3cde8e7b",
   "security_audit": {
     "external_cdn_refs": [],
     "inline_event_handlers": [],
@@ -688,10 +688,10 @@
     },
     {
       "path": "llms-full.txt",
-      "size_bytes": 110189,
-      "sha256": "09be0e66caa13ff8736f2717a0b1b5d27c2f6807600c6f96996c15a05c2c7e9d",
-      "sha384": "7dc838826c52a766603ffbf39f5957edb26e506921d009dc1f9c243b5eaf8dbb6f6ec5b248cdad4e76e09452fc80158c",
-      "sri": "sha384-fcg4gmxSp2ZgP/vzn1lX7bJuUGkh0AncH5wkO16vjbtvbsWySM2tTnbglFL8gBWM"
+      "size_bytes": 112494,
+      "sha256": "b4f6177fa26125b02b55ac44c987e56640d712cb2d28bbdfe8f8ba01b0b585ca",
+      "sha384": "365a17eb2b93f57837bf5841349047b71d931e58e1792707692770fd1f34db55bf900c3ddfddcf939a7b84b12ca34115",
+      "sri": "sha384-NloX6yuT9Xg3v1hBNJBHtx2THljheScHaSdw/R8021W/kAw9393Pk5p7hLEso0EV"
     },
     {
       "path": "llms.txt",
@@ -849,10 +849,10 @@
     },
     {
       "path": "tools/build_research_site.py",
-      "size_bytes": 185075,
-      "sha256": "7f44081429a34db309f670b1ef9b19b859b00f23b4a0457c3af0c312218bbf5a",
-      "sha384": "03f9ebf448838029a433333de49e4dac3492e412e8b87a2a03b50c9d66214200b117a8dd319e96bc4103e778587c4af9",
-      "sri": "sha384-A/nr9EiDgCmkMzM95J5NrDSS5BLouHoqA7UMnWYhQgCxF6jdMZ6WvEED53hYfEr5"
+      "size_bytes": 187391,
+      "sha256": "3f6d3f2bb3f7f7cab87586b6325b95fe4b0d213954a79f2e7509da2cf474af91",
+      "sha384": "2c46c7ce4b3b80aefa7eef007b6d6b040e728b5c6e4ffa2d428763e5d43eb3725a169d3156221d4701ea546d729c530e",
+      "sri": "sha384-LEbHzks7gK76fu8Ae21rBA5yi1xuT/otQodj5dQ+s3JaFp0xViIdRwHqVG1ynFMO"
     },
     {
       "path": "tools/build_rome_os_web.py",
