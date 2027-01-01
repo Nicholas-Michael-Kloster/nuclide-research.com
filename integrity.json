@@ -1,10 +1,10 @@
 {
   "contract": "nuclide-site-integrity/v1",
   "site_name": "nuclide-research.com",
-  "generated_at": "2027-01-01T16:44:54Z",
+  "generated_at": "2027-01-01T16:54:46Z",
   "hash_algorithm": "SHA-384",
   "file_count": 135,
-  "merkle_root_sha384": "3be2c6dad72e7110b779827004faa5dd0726a029ab0f32d053645ef6f7744c9e6800e6785d7edd9e7d1f59788e16cc0b",
+  "merkle_root_sha384": "7b7429483a77d9296ef46e26a5d783933eebd51c9340f7087e33cf3e462c7393c8c98b36ffd9bb6cfc54f06407da3362",
   "security_audit": {
     "external_cdn_refs": [],
     "inline_event_handlers": [],
@@ -618,24 +618,24 @@
     },
     {
       "path": "assets/screenshots/gem-vtg-sr71-kedw-chute.webp",
-      "size_bytes": 104876,
-      "sha256": "c0dd7bb15d1c3a08fcd3842320004ba6d4c748699439d4fcd10d6600df674b1b",
-      "sha384": "84afa53a905ac72e53ec961a7bddecedc1b5c2bd0fde271001b7ee862414692bcabd2e04bb02a6ba630b285340f7296d",
-      "sri": "sha384-hK+lOpBaxy5T7JYae93s7cG1wr0P3icQAbfuhiQUaSvKvS4EuwKmumMLKFNA9ylt"
+      "size_bytes": 95398,
+      "sha256": "d28da616f629f752032bfbc6f0e9b16e5a76fc16b9437de2ec5f12075bff04b9",
+      "sha384": "6e40aa6fb5a4ba580b0e456d9e36080fe8d9cb1d2dbfbcd6c920b19357c608ba78f060ba3b0ef5480a638fab22679a52",
+      "sri": "sha384-bkCqb7WkulgLDkVtnjYID+jZyx0tv7zWySCxk1fGCLp48GC6Ow71SApjj6siZ5pS"
     },
     {
       "path": "assets/screenshots/gem-vtg-sr71-mach32-fl850.webp",
-      "size_bytes": 107268,
-      "sha256": "cd5109243aee2401b50d989901dc21e6390bbf1dd739fd13a784fdd798097443",
-      "sha384": "68f103439c3a8cd8dad1e115c1eb25a49376dd63d7fffedb863d455eefaccd2b394ca28a3a04e6cfa6c5c33c8d458d3b",
-      "sri": "sha384-aPEDQ5w6jNja0eEVweslpJN23WPX//7bhj1FXu+szSs5TKKKOgTmz6bFwzyNRY07"
+      "size_bytes": 120064,
+      "sha256": "4e8c02e354e7b4f711166193e0c89e058aae28e1e480974f73117b852f9f9d84",
+      "sha384": "f5ce9eb7c2f32096f074522aa3663528344be9dc723e5998fca35d234f54530b1b20de85cc796ee9643b0b26a3cee181",
+      "sri": "sha384-9c6et8LzIJbwdFIqo2Y1KDRL6dxyPlmY/KNdI09UUwsbIN6FzHlu6WQ7CyajzuGB"
     },
     {
       "path": "assets/screenshots/gem-vtg-sr71-studio.webp",
-      "size_bytes": 79914,
-      "sha256": "f71bff0cb8e366f141392fae4b40085515911715b1e21e9775286f14a3ac6eab",
-      "sha384": "9a9000b300125ad16dcaae7c5c26f9c302ae0543d3af74b75a99cea2ec6067cd8d6710e8b0b872853b5112c3cbb5cc5f",
-      "sri": "sha384-mpAAswASWtFtyq58XCb5wwKuBUPTr3S3WpnOouxgZ82NZxDosLhyhTtREsPLtcxf"
+      "size_bytes": 81016,
+      "sha256": "25d5674222f7fbff84961cf6f985a16afc67b0bdcdf8b407c5b6e5a53b530d2f",
+      "sha384": "3d0ffa6d4f15e2b4b5c8a3cdf3b1a5f42cb1165838881004afec381d019ad278d73403ec9d2ede467103ae6c9d14443f",
+      "sri": "sha384-PQ/6bU8V4rS1yKPN87Gl9CyxFlg4iBAEr+w4HQGa0njXNAPsnS7eRnEDrmydFEQ/"
     },
     {
       "path": "assets/screenshots/gem-vtg-sr71-unstart-teb.webp",
