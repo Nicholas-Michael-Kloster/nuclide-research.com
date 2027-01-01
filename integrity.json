@@ -1,10 +1,10 @@
 {
   "contract": "nuclide-site-integrity/v1",
   "site_name": "nuclide-research.com",
-  "generated_at": "2026-12-31T23:57:33Z",
+  "generated_at": "2027-01-01T00:03:31Z",
   "hash_algorithm": "SHA-384",
   "file_count": 128,
-  "merkle_root_sha384": "bc5ba2d29c57a59a90b29cd773dc5d3b05198cf4f0fe081a17d39d71768b360df4040f43fd52629ef15c556019a3d3ec",
+  "merkle_root_sha384": "e2a8b80c353c7835701a2194933baf569d31062081db2769e5a8e98df0eff197e94d88498abc4fae7166e3174ec1afd2",
   "security_audit": {
     "external_cdn_refs": [],
     "inline_event_handlers": [],
@@ -688,10 +688,10 @@
     },
     {
       "path": "llms-full.txt",
-      "size_bytes": 106630,
-      "sha256": "e2d069e84bd47a31781048e2eeef3602f6578886e63a1f4efc26650ba7ec0d11",
-      "sha384": "858eb61f8fd3d48d138c94de8700237d1a0ec626cc44ecb42a2df1c23eaef4e41d41a40812ee529ce37eb17bb53e5cd1",
-      "sri": "sha384-hY62H4/T1I0TjJTehwAjfRoOxibMROy0Ki3xwj6u9OQdQaQIEu5SnON+sXu1PlzR"
+      "size_bytes": 106887,
+      "sha256": "2e78600dbbe295f755b30163e80693d006fec0c5cdaab7ad38771acbb768a76f",
+      "sha384": "22c3f02c8edfe6c6b0b698610ce1de3ea774208b2e72f25965156a468dc424812d0a30aa1b1e4e592f56ba05bfad2c20",
+      "sri": "sha384-IsPwLI7f5sawtphhDOHePqd0IIsucvJZZRVqRo3EJIEtCjCqGx5OWS9WugW/rSwg"
     },
     {
       "path": "llms.txt",
@@ -849,10 +849,10 @@
     },
     {
       "path": "tools/build_research_site.py",
-      "size_bytes": 181449,
-      "sha256": "4f85f073296edf884b0dc4a8cfb3580cf43a1fb08baba410e59a4af36cd98114",
-      "sha384": "00b7b703663a8bf38f6d865d527f02558560f4ad317e48ad19f800b2bfeb5d4dd42b6988f66d9780bce1f63105894de8",
-      "sri": "sha384-ALe3A2Y6i/OPbYZdUn8CVYVg9K0xfkitGfgAsr/rXU3UK2mI9m2XgLzh9jEFiU3o"
+      "size_bytes": 181706,
+      "sha256": "5c4672102b90e969c4259a048da8deca85bfd0415f7633b728c52c95e7706758",
+      "sha384": "2c193821b77629c4f39afc15cd183362846e75a96efe86e7be215e99ee93efd4e21e3f9dc1f36d49513d72deb6b0c417",
+      "sri": "sha384-LBk4Ibd2KcTzmvwVzRgzYoRudalu/obnviFeme6T79TiHj+dwfNtSVE9ct62sMQX"
     },
     {
       "path": "tools/build_rome_os_web.py",
