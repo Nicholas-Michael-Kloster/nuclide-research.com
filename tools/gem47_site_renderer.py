@@ -240,6 +240,10 @@ IMAGE_DIMS: dict[str, tuple[int, int]] = {
     "gem-tracking-2d-matrix.webp": (960, 484),
     "gem-vtg-cosmos-flight.webp": (1440, 900),
     "gem-vtg-orbital-docking.webp": (1440, 900),
+    "gem-vtg-sr71-kedw-chute.webp": (1878, 666),
+    "gem-vtg-sr71-mach32-fl850.webp": (1884, 666),
+    "gem-vtg-sr71-studio.webp": (1878, 666),
+    "gem-vtg-sr71-unstart-teb.webp": (1870, 666),
     "gem-vtg-starlight-sanctuary.webp": (1440, 900),
     "gem-web-engine.webp": (1240, 782),
     "gem-weights-3d-manifold.webp": (1600, 960),
@@ -404,7 +408,7 @@ GEM_INSTRUMENTS_ATLAS: tuple[tuple[str, str, str, str, str, str, str], ...] = (
         "Pop the Pink CLI agent pane onto a second monitor beside full-width Blue trace diagnostics.",
         "GEM Detachable Dual-Window Blue and Pink workspace running Claude Code beside live verifier",
     ),
-    # --- Suite 3: Charts, Publishing & 3D Cosmos (9) ---
+    # --- Suite 3: Charts, Publishing & 3D Cosmos (13) ---
     (
         "create",
         "blue",
@@ -483,8 +487,44 @@ GEM_INSTRUMENTS_ATLAS: tuple[tuple[str, str, str, str, str, str, str], ...] = (
         "Multiplayer · Shared Worlds",
         "gem-vtg-starlight-sanctuary.webp",
         "Human + AI Shared Cosmos",
-        "Token-gated LAN browser cockpit, CRDT collaborative custom worlds, and 48/48 SymPy formal aerospace proofs.",
+        "Token-gated LAN browser cockpit, CRDT collaborative custom worlds, and 62/62 SymPy formal aerospace proofs.",
         "GEM-N VTG Cosmos Starlight Sanctuary twilight observatory with collaboratively built bio-domes, obsidian spire, fire bowls, and parked spacecraft",
+    ),
+    (
+        "create",
+        "blue",
+        "SR-71A · 5,494-Tri CAD",
+        "gem-vtg-sr71-studio.webp",
+        "Lockheed SR-71A Blackbird CAD",
+        "32.74 m beta-titanium airframe with J58 conical spikes, V-windscreen, ANS dome, -15 deg canted tails, and binary STL export.",
+        "Lockheed SR-71A Blackbird 5,494-triangle 3D CAD studio view on Edwards AFB runway 22L with cobra chines, V-windscreen, and J58 nacelles",
+    ),
+    (
+        "create",
+        "pink",
+        "FL850 · J58 Bleed-Bypass",
+        "gem-vtg-sr71-mach32-fl850.webp",
+        "Mach 3.2 FL850 Stratospheric Cruise",
+        "Standing J58 shock diamonds, 920 K stagnation glow, 62/62 SymPy proofs, USA Icarus Grit crew, and unarmed Habu RSO deck.",
+        "SR-71A Blackbird cruising at Mach 3.23 and FL850 with J58 shock diamonds, leading-edge thermal glow, and Habu RSO HUD",
+    ),
+    (
+        "create",
+        "ok",
+        "KEDW 22L · 240 Hz 6-DOF",
+        "gem-vtg-sr71-kedw-chute.webp",
+        "240 Hz RK4 6-DOF & KEDW 22L Chute",
+        "42-aircraft BET and NASA wind-tunnel physics, Edwards AFB 22L/04R ILS, tricycle gear, and 40-ft ribbon drag chute.",
+        "SR-71A Blackbird rolling out on Edwards AFB KEDW 22L with tricycle landing gear and 40-ft ribbon drag chute deployed",
+    ),
+    (
+        "create",
+        "pink",
+        "J58 · Unstart & TEB Flash",
+        "gem-vtg-sr71-unstart-teb.webp",
+        "J58 Inlet Unstart & TEB Flash",
+        "Physical asymmetric unstart yaw kick with DAFIC auto-restart and 16-shot Triethylborane emerald-green ignition flash.",
+        "SR-71A Blackbird demonstrating left J58 inlet unstart DAFIC restart and emerald-green Triethylborane afterburner ignition flash",
     ),
     # --- Suite 4: Security & Signals (6) ---
     (
@@ -932,7 +972,7 @@ def _render_home_tab(up: str, h_tag: str, counts: dict[str, str | int], *, allow
 
                 <div class="cisco-outcomes-cta">
                   <button type="button" class="btn btn-cisco-white" data-jump-tab="appliances">Explore GEM-47 Mode</button>
-                  <button type="button" class="btn btn-cisco-outline" data-jump-tab="studio" data-jump-section="studio-capabilities">Browse All 30 Instruments</button>
+                  <button type="button" class="btn btn-cisco-outline" data-jump-tab="studio" data-jump-section="studio-capabilities">Browse All 34 Instruments</button>
                 </div>
               </div>
 
@@ -1834,21 +1874,21 @@ def _render_studio_atlas_band(up: str) -> str:
         )
 
     return (
-        '      <!-- Band 2: 27-Instrument Studio Gallery (Defaults to Diagnostics 9, All 27 Opt-In) -->\n'
+        '      <!-- Band 2: 34-Instrument Studio Gallery (Defaults to Diagnostics 9, All 34 Opt-In) -->\n'
         '      <section class="section-band" id="studio-capabilities" data-reveal="true">\n'
         '        <div class="rail">\n'
         '          <div class="section-head-row">\n'
         '            <div class="section-head">\n'
-        '              <span class="eyebrow eyebrow-blue">27 Native GEM Instruments · 4 Suites</span>\n'
+        '              <span class="eyebrow eyebrow-blue">34 Native GEM Instruments · 4 Suites</span>\n'
         '              <h2 class="section-title">Explore every instrument inside GEM</h2>\n'
-        '              <p class="section-desc">Switch engineering suites below or expand all 27 live captures. Click any visual to zoom full-screen.</p>\n'
+        '              <p class="section-desc">Switch engineering suites below or expand all 34 live captures. Click any visual to zoom full-screen.</p>\n'
         '            </div>\n'
         '            <div class="seg-control" role="tablist" aria-label="GEM instrument suite filter">\n'
         '              <button type="button" class="seg-btn" role="tab" data-cap-pillar="diagnostics" aria-selected="true">Diagnostics (9)</button>\n'
         '              <button type="button" class="seg-btn" role="tab" data-cap-pillar="runtime" aria-selected="false">OS &amp; Comms (6)</button>\n'
-        '              <button type="button" class="seg-btn" role="tab" data-cap-pillar="create" aria-selected="false">Publishing &amp; 3D (9)</button>\n'
+        '              <button type="button" class="seg-btn" role="tab" data-cap-pillar="create" aria-selected="false">Publishing &amp; 3D (13)</button>\n'
         '              <button type="button" class="seg-btn" role="tab" data-cap-pillar="security" aria-selected="false">Security &amp; RF (6)</button>\n'
-        '              <button type="button" class="seg-btn" role="tab" data-cap-pillar="all" aria-selected="false">All 30 Parts</button>\n'
+        '              <button type="button" class="seg-btn" role="tab" data-cap-pillar="all" aria-selected="false">All 34 Parts</button>\n'
         '            </div>\n'
         '          </div>\n'
         '          <div class="atlas-grid">\n'
@@ -3101,6 +3141,12 @@ def _render_research_tab(
                 </tr>
               </thead>
               <tbody>
+                <tr data-res-row="true" data-res-cat="science modal" data-p="1" data-rk="100">
+                  <td><strong>Lockheed SR-71A Blackbird (Habu) &amp; 240 Hz 6-DOF Engine (VTG v13.0)</strong></td>
+                  <td><span class="pill-badge blue">Aerospace 6-DOF</span></td>
+                  <td class="table-num" data-an="100|blue">240 Hz RK4 6-DOF · 42 BET+NASA · 62/62 SymPy (M1-M54+) · 5,494-tri STL</td>
+                  <td>J58 26-in spike, DAFIC unstart &amp; 16-shot TEB · KEDW 22L/04R · USA female crew + Icarus Grit AGSM · simulation_only=True, advisory_only=True</td>
+                </tr>
                 <tr data-res-row="true" data-res-cat="security science modal" data-p="1" data-rk="100">
                   <td><strong>Live Intel Iris Xe GPU Bandpass Pre-Culling &amp; Sovereign GEM VDI 3.1 (Entry 051)</strong></td>
                   <td><span class="pill-badge ok">GPU + VDI 3.1</span></td>
