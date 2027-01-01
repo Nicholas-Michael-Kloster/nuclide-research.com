@@ -4,7 +4,8 @@ Portal: https://www.nuclide-research.com/
 License: 100% Free & Open Source (GNU GPL v3.0, zero paywall)
 Focus: GEM-47 & GEM Studio - Adapt, Advance, Surpass
 Principal Researcher: Nicholas Michael Kloster
-Public GitHub Repositories (65/65 Public): https://github.com/Nicholas-Michael-Kloster
+Public GitHub Repositories (68/68 Public, 0 Private): https://github.com/Nicholas-Michael-Kloster
+Open Training Data & Telemetry Archive Mirror (Zero Redactions): https://github.com/Nicholas-Michael-Kloster/nuclide-open-training-and-telemetry
 GEM Source (LLM-Research-Dashboard): https://github.com/Nicholas-Michael-Kloster/LLM-Research-Dashboard
 GEM Core-47 AI & GEM OS v2.0 / RV64I Silicon RTL: https://github.com/Nicholas-Michael-Kloster/nuclide-gem-core47-ai
 Zoe Flagship Unified Runtime & Layered Brain: https://github.com/Nicholas-Michael-Kloster/Zoe
@@ -14,7 +15,7 @@ Complete Research Data Archive (Entries 001-051): https://www.nuclide-research.c
 SHA-384 Downloads Manifest: https://www.nuclide-research.com/downloads/SHA384SUMS.downloads.txt
 Sample Executive Audit PDF: https://www.nuclide-research.com/downloads/sample-audit-report.pdf
 Publications Library (48 Papers & Audio Overviews): https://papers.nuclide-research.com/
-Hugging Face Hub (18 Datasets, 4 GGUF Models, Live GEM Space https://huggingface.co/spaces/Frontal-Lobe/gem-workbench): https://huggingface.co/Frontal-Lobe
+Hugging Face Hub (24/24 Public Datasets, 0 Private, 4 GGUF Models, Live GEM Space https://huggingface.co/spaces/Frontal-Lobe/gem-workbench): https://huggingface.co/Frontal-Lobe
 Contact: nicholas@nuclide-research.com
 Constitutional Invariants: advisory_only=True; clinical_action_authorized=False; cure_claim=False; wet_lab_validation_required=True; sentience_claimed=False; zoe_clone_claimed=False; l5_agi_qualified=False
 

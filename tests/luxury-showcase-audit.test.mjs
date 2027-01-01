@@ -109,6 +109,7 @@ const ALLOWED_PUBLIC_REPOS = [
   "lcb-superlevel-gating",
   "cern-operational-metacognition",
   "universe-map",
+  "nuclide-open-training-and-telemetry",
   "nuclide-research.com"
 ];
 

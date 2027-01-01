@@ -284,7 +284,7 @@ BRIDGE_JS = r"""/* Nuclide Research ||| · Rome OS v2.0 Static Edge Bridge (Publ
           ok: true,
           count: 3,
           ideas: [
-            { id: "PUB-001", status: "DONE", priority: 1, category: "open-source", title: "100% Free GNU GPL v3.0 Release (65 Public Repos + OMR Data)", hypothesis: "All Nuclide Research software, Presentation Team source, and OMR Entries 001-051 are downloadable with SHA-384 verification." },
+            { id: "PUB-001", status: "DONE", priority: 1, category: "open-source", title: "100% Free GNU GPL v3.0 Release (68 Public Repos + 24 Public HF Datasets)", hypothesis: "Digital Research + Nuclide Research = Open Research: all training data, telemetry, software, and OMR Entries 001-053 are public with SHA-384 verification." },
             { id: "PUB-002", status: "DONE", priority: 1, category: "heritage", title: "Original GEM / FreeGEM Tribute to Gary & Dorothy Kildall", hypothesis: "42-volume GEM/GSX catalog + 35 verified GPL-2.0 Caldera/FreeGEM source packages." },
             { id: "PUB-003", status: "DONE", priority: 1, category: "os", title: "GEM / Rome OS v2.0 + Presentation Team 2.0 Public Web Edition", hypothesis: "Authentic Rome OS v2.0 desktop with 54 Nuclide Presentation Team .PTS vector slides live on nuclide-research.com/rome-os/." }
           ],

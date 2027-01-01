@@ -391,11 +391,11 @@ def render_all() -> None:
                 route_tag="Research &amp; Benchmarks",
                 title_html="Benchmarks &amp; Proofs.",
                 motto_html='<span class="blue">48 Papers</span><span class="amp">&middot;</span><span class="white">160+ Proofs</span><span class="amp">&middot;</span><span class="pink">62 Models</span>',
-                dek="Pre-registered record behind GEM: 51 SHA-384 sealed studies, 50 failure families, zero-residual SymPy proofs, and 18 Hugging Face datasets.",
+                dek="Pre-registered record behind GEM: 53 SHA-384 sealed studies, 50 failure families, zero-residual SymPy proofs, and 24 public Hugging Face datasets.",
                 kpis=[
                     ("t-pink", "1.0000", "Backdoor Vet AUROC"),
                     ("t-blue", "160+ Proofs", "SymPy &amp; Lockstep"),
-                    ("", "18 Datasets", "51 Sealed Studies"),
+                    ("", "24 Datasets", "Training + Live Traces"),
                 ],
                 host="www.nuclide-research.com/research",
                 footer_right="papers.nuclide-research.com · SHA-384 Sealed",

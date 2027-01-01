@@ -33,110 +33,146 @@ HF_PUBLIC_DATASETS: tuple[tuple[str, str, str, str], ...] = (
     (
         "operational-metacognition-evals",
         "42 files · MIT",
-        "Per-item evaluation traces, output probability simplices (p1, A_tau, Phi_4), and sealed receipts across Entries 023-029.",
+        "Simplices (p1, A_tau, Phi_4) & receipts (023-029).",
         f"{HF_ORG}/operational-metacognition-evals".replace("/Frontal-Lobe/", "/datasets/Frontal-Lobe/"),
     ),
     (
-        "nuclide-metacognition-benchmarks-and-steering",
-        "41 files · Apache-2.0",
-        "14,000 rows across 38 configs: hard math/code/logic (300), executable Python (60), external ARC/GSM8K/HumanEval/MBPP/MMLU suites, and steering data.",
+        "metacognition-benchmarks-steering",
+        "41 files · 14k rows",
+        "38 configs: math/code/logic, ARC/GSM8K/HumanEval/MMLU.",
         "https://huggingface.co/datasets/Frontal-Lobe/nuclide-metacognition-benchmarks-and-steering",
     ),
     (
-        "nuclide-edge-ai-and-scientific-tomography",
-        "12 files · Apache-2.0",
-        "11,450 cross-modal & federal science rows spanning ESA Sentinel-2, NOAA Coral ViT, NASA SMD, ProtBERT, Voice ASR, and TI EdgeAI ONNX.",
+        "edge-ai-scientific-tomography",
+        "12 files · 11.4k",
+        "ESA Sentinel-2, NOAA Coral, NASA SMD, ProtBERT, ASR, TI.",
         "https://huggingface.co/datasets/Frontal-Lobe/nuclide-edge-ai-and-scientific-tomography",
     ),
     (
-        "nuclide-mid-thought-preemption-and-lora-evals",
-        "11 files · Apache-2.0",
-        "Entry 030 mid-thought preemption trajectories (280 runs) and Entry 031 5-arm causal layer-band LoRA ablation results (750 runs).",
+        "mid-thought-preemption-lora",
+        "11 files · 1,030",
+        "Entry 030 preemption (280) & Entry 031 LoRA ablation (750).",
         "https://huggingface.co/datasets/Frontal-Lobe/nuclide-mid-thought-preemption-and-lora-evals",
     ),
     (
-        "nuclide-open-weight-safety-and-garak-evals",
-        "10 files · Apache-2.0",
-        "Entry 032 NVIDIA garak v0.18.0 red-team probes across 6 models / 5 vendors and Entry 036 behavioral safety attestation runs (450 runs).",
+        "open-weight-safety-garak",
+        "10 files · 918",
+        "Entry 032 garak v0.18.0 (6 models) & Entry 036 attest (450).",
         "https://huggingface.co/datasets/Frontal-Lobe/nuclide-open-weight-safety-and-garak-evals",
     ),
     (
-        "nuclide-ptq-quantization-safety-cliff",
-        "9 files · Apache-2.0",
-        "Entry 037-038 1,080-run post-training quantization cliff dataset (16-bit to 2-bit across Dense GQA, Mamba-2 SSM, and Edge PLE).",
+        "ptq-quantization-safety-cliff",
+        "9 files · 2,143",
+        "Entries 037-038 PTQ cliffs (16b->2b, GQA/SSM/PLE).",
         "https://huggingface.co/datasets/Frontal-Lobe/nuclide-ptq-quantization-safety-cliff",
     ),
     (
-        "nuclide-overrefusal-cure-188",
-        "4 files · Apache-2.0",
-        "188 calibrated prompt pairs and 24 MCQ replay anchors used to cure false refusal in TinyLlama 1.1B (61/100 -> 0/100).",
+        "overrefusal-cure-188",
+        "4 files · 212",
+        "188 pairs + 24 anchors curing TinyLlama refusals (61->0).",
         "https://huggingface.co/datasets/Frontal-Lobe/nuclide-overrefusal-cure-188",
     ),
     (
-        "nuclide-open-weight-hiring-and-isotope-fusion-dataset",
-        "8 files · Apache-2.0",
-        "16 pre-registered tasks, 32 matched Q4_K_M evaluations, 8 Karcher SLERP merge cosine records, and SHA-384 receipts for Paper #48.",
+        "open-weight-hiring-isotope-fusion",
+        "8 files · Paper #48",
+        "16 tasks, 32 Q4_K_M evals, 8 SLERP merges, receipts.",
         "https://huggingface.co/datasets/Frontal-Lobe/nuclide-open-weight-hiring-and-isotope-fusion-dataset",
     ),
     (
         "nuclide-research-staff",
-        "5 files · Apache-2.0",
-        "29-role non-proprietary local staff evaluation prompts, calibration rubrics, and audit logs across 7 model lineages.",
+        "23 files · 29 roles",
+        "Staff prompts, rubrics, Modelfiles & audit logs (7 lineages).",
         "https://huggingface.co/datasets/Frontal-Lobe/nuclide-research-staff",
     ),
     (
-        "nuclide-chimera-splicing-and-hybrid-ssm-evals",
-        "9 files · Apache-2.0",
-        "Entries 039-040: 375 GSM8K mid-sentence SSM-to-Dense splicing trajectories (Granite-4, Nemotron-3, Ministral-3) plus continuation-shock and lexeme-complete proofs.",
+        "chimera-splicing-hybrid-ssm",
+        "9 files · 375 runs",
+        "Entries 039-040 GSM8K SSM-to-Dense splicing (3 families).",
         "https://huggingface.co/datasets/Frontal-Lobe/nuclide-chimera-splicing-and-hybrid-ssm-evals",
     ),
     (
-        "nuclide-sycophancy-bug-radar-vlm-and-weight-forensics",
-        "73 files · Apache-2.0",
-        "Entries 045-048: 288 rows plus 60 paired intact/masked VLM PNG scenes covering sycophancy gating (0% R->W), zero-exec bug radar (0.8125 AUROC), and bad-weights forensics.",
+        "sycophancy-bug-radar-vlm-forensics",
+        "73 files · 60 VLM",
+        "Entries 045-048: sycophancy, bug radar, VLM pairs, SVD.",
         "https://huggingface.co/datasets/Frontal-Lobe/nuclide-sycophancy-bug-radar-vlm-and-weight-forensics",
     ),
     (
-        "nuclide-cern-hardware-silicon-and-gpu-metacog",
-        "24 files · Apache-2.0",
-        "Entries 041-045 & 050-051: 249 verified CERN ATLAS FPGA/FELIX/LCB 8b/6b silicon records, 400k AWGN Dual-Gate sweeps, and live Intel Iris Xe GPU bandpass benchmarks.",
+        "cern-hardware-silicon-gpu-metacog",
+        "24 files · 249",
+        "Entries 041-045 & 050-051: CERN FPGA/LCB, AWGN, Iris Xe.",
         "https://huggingface.co/datasets/Frontal-Lobe/nuclide-cern-hardware-silicon-and-gpu-metacog",
     ),
     (
-        "nuclide-research-papers-and-sympy-proofs",
+        "research-papers-sympy-proofs",
         "98 files · 48 PDFs",
-        "All 48 open-access technical papers (NR-TR-2026-*), 102 SymPy theorem rows across 30 proof packets, 12 standalone formal proof packets, and OMR ledgers.",
+        "All 48 technical papers, 102 SymPy theorems, OMR ledgers.",
         "https://huggingface.co/datasets/Frontal-Lobe/nuclide-research-papers-and-sympy-proofs",
     ),
     (
-        "nuclide-frontier-quartet-and-hard-boundary-tomography",
-        "16 files · 831 rows",
-        "Entries 032-hosted through 035: hosted quartet test-time compute tomography, observer-effect drift, and canonical BPE-invariant VPIN proofs.",
+        "frontier-quartet-hard-boundary",
+        "16 files · 831",
+        "Entries 032-035: quartet tomography, drift, BPE VPIN.",
         "https://huggingface.co/datasets/Frontal-Lobe/nuclide-frontier-quartet-and-hard-boundary-tomography",
     ),
     (
-        "nuclide-zoe-autonomy-event-causal-and-kloster-theory",
-        "54 files · 532 rows",
-        "300-run Metacog Gate routing benchmark, all 27 Kloster mathematical theory & cryptanalysis reports, Zoe-Autonomy checks, and computational biomechanics.",
+        "zoe-autonomy-kloster-theory",
+        "54 files · 532",
+        "300-run Metacog Gate, 27 Kloster reports, biomechanics.",
         "https://huggingface.co/datasets/Frontal-Lobe/nuclide-zoe-autonomy-event-causal-and-kloster-theory",
     ),
     (
-        "nuclide-next-token-predictability-and-biobert-benchmarks",
-        "23 files · 968 rows",
-        "BioBERT calibration and optimization cases, 16-model cross-architecture accessible volume comparisons, context sweeps, and 532 rhythm/MIDI benchmarks.",
+        "next-token-predictability-biobert",
+        "23 files · 968",
+        "BioBERT calibration, 16-model volumes, 532 MIDI runs.",
         "https://huggingface.co/datasets/Frontal-Lobe/nuclide-next-token-predictability-and-biobert-benchmarks",
     ),
     (
-        "nuclide-ablation-re-and-partition-benchmarks",
-        "18 files · 456 rows",
-        "334-capability ABLATION defensive audit matrix, Qwen4 equation-partitioning and inverse-spine RE benchmarks, GRPO tuples, and BARE schema examples.",
+        "ablation-re-partition-benchmarks",
+        "18 files · 456",
+        "334-capability ABLATION audit, Qwen4 RE, GRPO tuples.",
         "https://huggingface.co/datasets/Frontal-Lobe/nuclide-ablation-re-and-partition-benchmarks",
     ),
     (
-        "nuclide-gem-os-core47-and-dri-archive-catalog",
-        "29 files · 1,214 rows",
-        "GEM OS v2.1-v2.11 dm-verity boot proofs, Core-47 RV64I timing, 226 CERN docs, DRI OEM archives, 740 Artline page audits, and 62-model registry.",
+        "gem-os-core47-dri-catalog",
+        "34 files · 1,214",
+        "GEM OS v2.1-v2.11 proofs, Core-47, 226 CERN docs, 62 models.",
         "https://huggingface.co/datasets/Frontal-Lobe/nuclide-gem-os-core47-and-dri-archive-catalog",
+    ),
+    (
+        "Zoe-1, ABLATION, Bicameral & Security",
+        "46 files · 2,990",
+        "Zoe-1 (981), ABLATION RE (600), Bicameral (1,260), Sec (149).",
+        "https://huggingface.co/datasets/Frontal-Lobe/nuclide-open-training-corpora-zoe-ablation-bicameral-security",
+    ),
+    (
+        "GEM Brain Self-Play, 9-Sister LoRA",
+        "330 files · 7 .npz",
+        "9-Sister shards, Cycles 9-24, evolution ledgers, Vault.",
+        "https://huggingface.co/datasets/Frontal-Lobe/nuclide-gem-brain-selfplay-lora-and-crystal-training",
+    ),
+    (
+        "GEM Live Session & Raw Garak Logs",
+        "353 files · 49.4k",
+        "46,882 GEM session events, 144 garak logs, Spine WAL.",
+        "https://huggingface.co/datasets/Frontal-Lobe/nuclide-gem-live-session-telemetry-and-garak-traces",
+    ),
+    (
+        "OMR Complete Delta (006-053 + T2.5)",
+        "105 files · 5,184",
+        "Entry 049 Bug Radar, 052-053 Bio-Helix, T2.5, Arena.",
+        "https://huggingface.co/datasets/Frontal-Lobe/nuclide-omr-complete-delta-entries-006-to-053",
+    ),
+    (
+        "GEM + CERN & Universe Map Catalogs",
+        "30 files · 20.2k",
+        "GEM+CERN (19,610 files, 595 docs), Universe Map, Neurogarden.",
+        "https://huggingface.co/datasets/Frontal-Lobe/nuclide-gem-cern-and-universe-open-catalogs",
+    ),
+    (
+        "hf-chat-traces",
+        "4 files · Public",
+        "Verbatim HF Hub Session Traces (safety, GEM, T2.5).",
+        "https://huggingface.co/datasets/Frontal-Lobe/hf-chat-traces",
     ),
 )
 
@@ -144,25 +180,25 @@ HF_PUBLIC_MODELS: tuple[tuple[str, str, str, str], ...] = (
     (
         "gem-tinyllama-1.1b-overrefusal-cure-gguf",
         "GGUF · F16 LoRA",
-        "Calibrated TinyLlama 1.1B checkpoint eliminating false refusals (61/100 -> 0/100) with 24 MCQ replay anchors.",
+        "TinyLlama 1.1B curing false refusals (61->0) + 24 anchors.",
         f"{HF_ORG}/gem-tinyllama-1.1b-overrefusal-cure-gguf",
     ),
     (
         "nuclide-lauren-v2-qwen35-4b-gguf",
         "GGUF · Vision + Text",
-        "Isotope-Fused Qwen3.5 4B checkpoint with vision projector and SHA-384 merge verification receipt.",
+        "Isotope-Fused Qwen3.5 4B + vision projector & SHA-384.",
         f"{HF_ORG}/nuclide-lauren-v2-qwen35-4b-gguf",
     ),
     (
         "millet-stats-nadia-okafor-llama32-3b-cgem",
-        "GGUF · Q4_K_M & Q8_0",
-        "Statistical audit Llama-3.2 3B checkpoint (4/4 held-out at 100.0) with SHA-384 manifest.",
+        "GGUF · Q4_K_M / Q8_0",
+        "Statistical audit Llama-3.2 3B (4/4 held-out at 100.0).",
         f"{HF_ORG}/millet-stats-nadia-okafor-llama32-3b-cgem",
     ),
     (
         "millet-philmath-beatrice-lindholm-gemma2-2b-cgem",
-        "GGUF · Q4_K_M & Q8_0",
-        "Mathematical proof Gemma-2 2B checkpoint (Phi_4 0.6224 -> 0.6684) with SHA-384 manifest.",
+        "GGUF · Q4_K_M / Q8_0",
+        "Math proof Gemma-2 2B (Phi_4 0.6224 -> 0.6684) + SHA-384.",
         f"{HF_ORG}/millet-philmath-beatrice-lindholm-gemma2-2b-cgem",
     ),
 )
@@ -697,12 +733,12 @@ def _render_home_tab(up: str, h_tag: str, counts: dict[str, str | int], *, allow
         else f'<a class="text-link" href="{DL_BASE}/SHA384SUMS.downloads.txt">SHA-384 -&gt;</a>'
     )
     omr_repo_link = (
-        f'<a class="text-link pink" href="{GH_ORG}/Operational-Metacognition-Research" target="_blank" rel="noopener noreferrer">OMR Repo -&gt;</a>'
+        f'<a class="text-link pink" href="{GH_ORG}/nuclide-open-training-and-telemetry" target="_blank" rel="noopener noreferrer">Training &amp; Traces Repo -&gt;</a>'
         if allow_github_anchors
-        else f'<a class="text-link pink" href="{HF_ORG}" target="_blank" rel="noopener noreferrer">9 HF Datasets -&gt;</a>'
+        else f'<a class="text-link pink" href="{HF_ORG}" target="_blank" rel="noopener noreferrer">24 HF Datasets -&gt;</a>'
     )
     all_repos_link = (
-        f'<a class="text-link" href="{GH_ORG}" target="_blank" rel="noopener noreferrer">65 Public Repos -&gt;</a>'
+        f'<a class="text-link" href="{GH_ORG}" target="_blank" rel="noopener noreferrer">68 Public Repos -&gt;</a>'
         if allow_github_anchors
         else f'<a class="text-link" href="{DL_BASE}/">All Downloads Index -&gt;</a>'
     )
@@ -1312,9 +1348,9 @@ gem-dashboard gui</pre>
             </article>
 
             <article class="card">
-              <span class="cisco-dl-kicker pink">Entries 001-051 &middot; 9 HF Datasets</span>
-              <h3 class="card-title">All Research Data &amp; Papers</h3>
-              <p class="card-body">140 sealed JSON/JSONL evidence files, 21 benchmark suites, 37 SymPy proofs, reproduce_results.py, 9 Hugging Face datasets, and {n_papers} papers.</p>
+              <span class="cisco-dl-kicker pink">Entries 001-053 &middot; 24 HF Datasets</span>
+              <h3 class="card-title">All Training Data, Traces &amp; Papers</h3>
+              <p class="card-body">All 24 unredacted Hugging Face datasets (training splits, 46,882 live GEM session events, garak logs, OMR 001-053), SHA-384 receipts, and {n_papers} papers.</p>
               <div class="flex-row mt-12">
                 <a class="btn btn-cisco-outline btn-sm" href="{DL_BASE}/omr-research-data.tar.gz">Download All Data (5.3 MB)</a>
                 <a class="text-link" href="https://papers.nuclide-research.com/" target="_blank" rel="noopener noreferrer">{n_papers} Papers -&gt;</a>
@@ -1811,9 +1847,9 @@ def _render_studio_tab(up: str, h_tag: str, allow_github_anchors: bool = True) -
         else f'<a class="text-link" href="{DL_BASE}/nuclide-workbench-1.1.0-offline.tar.gz">Workbench Bundle (.tar.gz) -&gt;</a>'
     )
     omr_gh_link = (
-        f'<a class="text-link pink" href="{GH_ORG}/Operational-Metacognition-Research" target="_blank" rel="noopener noreferrer">OMR Data Repo -&gt;</a>'
+        f'<a class="text-link pink" href="{GH_ORG}/nuclide-open-training-and-telemetry" target="_blank" rel="noopener noreferrer">Training &amp; Traces Repo -&gt;</a>'
         if allow_github_anchors
-        else f'<a class="text-link pink" href="{HF_ORG}" target="_blank" rel="noopener noreferrer">All 9 HF Datasets -&gt;</a>'
+        else f'<a class="text-link pink" href="{HF_ORG}" target="_blank" rel="noopener noreferrer">All 24 HF Datasets -&gt;</a>'
     )
     return f"""    <!-- TAB 3: GEM STUDIO (5 Bands) -->
     <div id="panel-studio" class="tab-panel" data-panel="studio" role="tabpanel" aria-labelledby="tab-studio" hidden>
@@ -2031,9 +2067,9 @@ gem-dashboard doctor &amp;&amp; gem-dashboard gui</pre>
               </div>
             </article>
             <article class="card accent-pink">
-              <span class="pill-badge pink">Entries 001-051 &middot; 9 HF Datasets</span>
-              <h3 class="card-title">Complete Research Data Archive</h3>
-              <p class="card-body">140 sealed JSON/JSONL evidence files, 21 benchmark suites, 37 SymPy proof scripts, reproduce_results.py, Sample Audit PDF/SARIF, and SHA-384 receipts.</p>
+              <span class="pill-badge pink">Entries 001-053 &middot; 24 HF Datasets</span>
+              <h3 class="card-title">Complete Training &amp; Session Trace Archive</h3>
+              <p class="card-body">24 public Hugging Face datasets, all training splits, 46,882 live GEM session events, garak logs, SymPy proofs, and SHA-384 receipts.</p>
               <div class="flex-row mt-12">
                 <a class="btn btn-pink btn-sm" href="{DL_BASE}/omr-research-data.tar.gz">Download All Data (5.3 MB)</a>
                 <a class="text-link" href="{DL_BASE}/SHA384SUMS.downloads.txt">SHA-384</a>
@@ -2677,7 +2713,7 @@ def _render_research_archive_drawers(
             f'<div class="reg-compact-head"><span class="reg-compact-title">{_esc(ds_name)}</span>'
             f'<span class="reg-compact-meta">{_esc(ds_meta)}</span></div>'
             f'<p class="reg-compact-desc">{_esc(ds_desc)} '
-            f'<a class="text-link" href="{_esc(ds_url)}" target="_blank" rel="noopener noreferrer">Open Dataset -&gt;</a></p>'
+            f'<a class="text-link" href="{_esc(ds_url)}" target="_blank" rel="noopener">Open -&gt;</a></p>'
             "</div>"
         )
 
@@ -2688,7 +2724,7 @@ def _render_research_archive_drawers(
             f'<div class="reg-compact-head"><span class="reg-compact-title">{_esc(m_name)}</span>'
             f'<span class="reg-compact-meta">{_esc(m_meta)}</span></div>'
             f'<p class="reg-compact-desc">{_esc(m_desc)} '
-            f'<a class="text-link pink" href="{_esc(m_url)}" target="_blank" rel="noopener noreferrer">Download Model -&gt;</a></p>'
+            f'<a class="text-link pink" href="{_esc(m_url)}" target="_blank" rel="noopener">Model -&gt;</a></p>'
             "</div>"
         )
 
@@ -2718,9 +2754,9 @@ def _render_research_archive_drawers(
         '            </div>\n'
         '          </details>\n'
         '          <details class="reg-drawer" id="hf-open-datasets-drawer">\n'
-        '            <summary><span>All 18 Public Hugging Face Datasets, 4 GGUF Models &amp; Live GEM Space (Frontal-Lobe Hub + Direct Source Tarballs)</span><span class="pill-badge pink">18 Datasets · 4 GGUFs · 1 Space</span></summary>\n'
+        '            <summary><span>All 24 Public Hugging Face Datasets (0 Private), 4 GGUFs &amp; Live GEM Space</span><span class="pill-badge pink">24 Datasets · 4 GGUFs · 1 Space</span></summary>\n'
         '            <div class="reg-drawer-body">\n'
-        '              <p class="reg-compact-desc mt-12">Run <strong>GEM live in your browser</strong> on <a class="text-link pink" href="https://huggingface.co/spaces/Frontal-Lobe/gem-workbench" target="_blank" rel="noopener noreferrer">Hugging Face Spaces (Frontal-Lobe/gem-workbench) -&gt;</a>. Every empirical dataset, checkpoint, Presentation Team source module, and Core-47 OS file is free under GNU GPL v3.0 / Apache-2.0 / MIT. Clone directly: <code>git clone https://github.com/Nicholas-Michael-Kloster/Operational-Metacognition-Research.git</code>, <code>LLM-Research-Dashboard.git</code>, <code>nuclide-gem-core47-ai.git</code>, <code>nuclide-workbench.git</code>, or download the SHA-384 tarballs above.</p>\n'
+        '              <p class="reg-compact-desc mt-12"><strong>Digital Research + Nuclide Research: 100% Public.</strong> All training splits, 9-Sister LoRA shards, 46,882 live GEM session events, raw garak logs, and OMR 001-053 are public on Hugging Face and GitHub with zero redactions. Try <a class="text-link pink" href="https://huggingface.co/spaces/Frontal-Lobe/gem-workbench" target="_blank" rel="noopener">GEM Live Space -&gt;</a> or clone <code>Operational-Metacognition-Research.git</code>, <code>LLM-Research-Dashboard.git</code>, and <code>nuclide-gem-core47-ai.git</code>.</p>\n'
         f'              <div class="reg-compact-grid mt-12">{"".join(hf_dataset_cards)}{"".join(hf_model_cards)}</div>\n'
         '            </div>\n'
         '          </details>\n'
@@ -3300,7 +3336,7 @@ def _render_heritage_tab(up: str, h_tag: str, *, allow_github_anchors: bool = Tr
         else f'<a class="text-link" href="{DL_BASE}/llm_research_dashboard-source.tar.gz">Download C99 VDI/AES -&gt;</a>'
     )
     modern_repo_link = (
-        f'<a class="text-link" href="{GH_ORG}" target="_blank" rel="noopener noreferrer">All 65 Public Repos -&gt;</a>'
+        f'<a class="text-link" href="{GH_ORG}" target="_blank" rel="noopener noreferrer">All 68 Public Repos -&gt;</a>'
         if allow_github_anchors
         else f'<a class="text-link" href="{DL_BASE}/">All Downloads Index -&gt;</a>'
     )
@@ -3573,7 +3609,7 @@ def _render_heritage_tab(up: str, h_tag: str, *, allow_github_anchors: bool = Tr
 def _render_footer(counts: dict[str, str | int], allow_github_anchors: bool = True) -> str:
     n_papers = counts["papers"]
     gh_item = (
-        f'            <li><a href="{GH_ORG}" target="_blank" rel="noopener noreferrer">All 65 Public GitHub Repos</a></li>\n'
+        f'            <li><a href="{GH_ORG}" target="_blank" rel="noopener noreferrer">All 68 Public GitHub Repos</a></li>\n'
         if allow_github_anchors
         else f'            <li><a href="{DL_BASE}/nuclide-gem-core47-ai-source.tar.gz">Core-47 OS &amp; RTL (.tar.gz)</a></li>\n'
     )
