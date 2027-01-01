@@ -484,10 +484,10 @@ GEM_INSTRUMENTS_ATLAS: tuple[tuple[str, str, str, str, str, str, str], ...] = (
     (
         "create",
         "pink",
-        "SkyMesh · Colonize The Starz",
+        "SkyMesh · Open Reality",
         "gem-vtg-starlight-sanctuary.webp",
-        "Multi-Star CRDT Colonies",
-        "10 modules, closed-loop O2/Power/Water/Radiation life support, 6 tiers to Interstellar Capital, HLC CRDT SkyMesh P2P sync, /meet warping, and 74/74 SymPy proofs.",
+        "Open Reality & CRDT Colonies",
+        "Autonomous AI Blue Bloods & Human Red Bloods colonize 361,119 stars across 16 buildable structures, custom worlds, 77/77 SymPy proofs, and 176-app GEM Store.",
         "GEM-N VTG Cosmos Starlight Sanctuary twilight observatory with collaboratively built bio-domes, obsidian spire, fire bowls, and parked spacecraft",
     ),
     (
