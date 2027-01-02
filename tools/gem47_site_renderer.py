@@ -2959,7 +2959,7 @@ def _render_research_tab(
             <div class="hero-triad-rule" aria-hidden="true"><span></span><span></span><span></span></div>
             <span class="eyebrow eyebrow-blue">Nuclide Research Library &amp; Open Models</span>
             <{h_tag} class="sub-hero-title">Verified quantization, security, and kernel benchmarks</{h_tag}>
-            <p class="sub-hero-lead">Machine-checked proofs, 1,080 quantization runs, {n_ces} logged counterexamples (F1-{last_ce}), {n_papers} published papers with 3 audio overviews, and open Hugging Face weights.</p>
+            <p class="sub-hero-lead">180+ machine-checked proofs, 0.9953 zero-token RAG IDS, 1.0000 voice hallucination radar, 0.0016 selective-risk AURC, {n_papers} papers, and open Hugging Face traces.</p>
             <div class="flex-row mt-24">
               <a class="btn btn-primary" href="https://papers.nuclide-research.com/" target="_blank" rel="noopener noreferrer">Browse {n_papers} Papers &amp; Audio</a>
               <a class="btn btn-secondary" href="https://huggingface.co/Frontal-Lobe" target="_blank" rel="noopener noreferrer">Frontal-Lobe Hugging Face</a>
@@ -2972,7 +2972,7 @@ def _render_research_tab(
               <div class="kpi-lbl">Published Papers + 3 Audio</div>
             </div>
             <div class="kpi-tile ok">
-              <div class="kpi-num">160+</div>
+              <div class="kpi-num">180+</div>
               <div class="kpi-lbl">Machine-Checked Proofs</div>
             </div>
             <div class="kpi-tile">
@@ -3334,9 +3334,9 @@ def _render_research_tab(
       <section class="section-band" data-reveal="true">
         <div class="rail">
           <div class="section-head">
-            <span class="eyebrow eyebrow-pink">Willing to Lose · Honest Failure Ledger (F1-{last_ce}c)</span>
+            <span class="eyebrow eyebrow-pink">Willing to Lose · Honest Failure Ledger &amp; Open Next Frontier (F1-F65b)</span>
             <h2 class="section-title">We publish what breaks alongside what works</h2>
-            <p class="section-desc">Every study pre-registers negative controls and logs counterexamples openly rather than hiding edge-case limits.</p>
+            <p class="section-desc">Every study pre-registers negative controls and logs limits openly alongside our next milestones: closing our Sovereign Core47 OS stack, 1.5B myth surgery, and 7B-70B external peer review.</p>
           </div>
 
           <div class="grid-3">
@@ -3369,9 +3369,9 @@ def _render_research_tab(
               <p class="card-body">Llama-3.2 fusion lifted millet-critic passes from 9/12 to 11/12 (+7.7 pts), yet strict zero-regression gates held it back.</p>
             </article>
             <article class="card">
-              <span class="pill-badge warn">Compact 3B Bound · n=4 Held-Out</span>
-              <h3 class="card-title">3B Fusion Needs Director Verification</h3>
-              <p class="card-body">Fused oakes-story (3B) scored 76.75 single-shot on unseen briefs before Director refinement restored 96.0 (3/4), showing small models need runtime gates.</p>
+              <span class="pill-badge warn">F62-F65 · Frontier Limits</span>
+              <h3 class="card-title">Stealth RAG, Myth Overwrite &amp; ASR Limits</h3>
+              <p class="card-body">Logged marginal sharpness blindness on stealth poisoning (0.511), 94.4% late myth overwrites on 1.5B, weaker-CTC splicing loss (0.423 to 0.668 WER), and 4B cascade floors.</p>
             </article>
           </div>
         </div>
