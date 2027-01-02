@@ -484,10 +484,10 @@ GEM_INSTRUMENTS_ATLAS: tuple[tuple[str, str, str, str, str, str, str], ...] = (
     (
         "create",
         "pink",
-        "SkyMesh · Open Reality",
+        "Cosmos · Open Reality",
         "gem-vtg-starlight-sanctuary.webp",
-        "Open Reality & CRDT Colonies",
-        "Autonomous AI Blue Bloods & Human Red Bloods colonize 361,119 stars across 16 buildable structures, custom worlds, 77/77 SymPy proofs, and 176-app GEM Store.",
+        "Cosmos Unified Open Reality",
+        "Unified 3D Cosmos merging VTG flight & EVA with all-women Blue Blood AI & Red Blood citizens, Style Salon, Ollama chat, 2x PNG cards, and 176-app GEM Store.",
         "GEM-N VTG Cosmos Starlight Sanctuary twilight observatory with collaboratively built bio-domes, obsidian spire, fire bowls, and parked spacecraft",
     ),
     (
@@ -2525,8 +2525,8 @@ def _render_security_tab(up: str, h_tag: str) -> str:
                     </tr>
                     <tr>
                       <td class="mono-cell">BetterConnect</td>
-                      <td>CPM-CAST 2.2 Wayland &amp; Z80 broadcast studio (BIOS 0x40..0x4C, 188B IDR Upload live, pair codes, chat pin, 30s CLIP.COM, TUNNEL.COM + QR, VOD chat replay, YT dual-path, Privacy Shield).</td>
-                      <td class="mono-cell">56/56 tests &middot; 16 .COMs</td>
+                      <td>CPM-CAST 2.2 Wayland &amp; Z80 broadcast studio (BIOS 0x40..0x4C, PipeWire/V4L2 switcher, 80 Hz HPF + compressor DSP, 0 backwards-DTS flvmux, Stream Cosmos preset, Upload live, Privacy Shield).</td>
+                      <td class="mono-cell">58/58 tests &middot; 16 .COMs</td>
                     </tr>
                     <tr>
                       <td class="mono-cell">spectral</td>

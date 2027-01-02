@@ -1,10 +1,10 @@
 {
   "contract": "nuclide-site-integrity/v1",
   "site_name": "nuclide-research.com",
-  "generated_at": "2027-01-02T00:20:03Z",
+  "generated_at": "2027-01-02T00:37:44Z",
   "hash_algorithm": "SHA-384",
   "file_count": 135,
-  "merkle_root_sha384": "c54958edc5d2a2d924b4ccd0c96e9c392fc493df172e5868505883d2d0eefe9412c273a0e7fa81db9311cfd52b408c34",
+  "merkle_root_sha384": "ebedc51d50fd38adfd7d1bb22b38db8490425d9ecf3936c21a8f990cb3cd2ffd98c07c6e0b3e6825d0c788f3d7fe2a50",
   "security_audit": {
     "external_cdn_refs": [],
     "inline_event_handlers": [],
@@ -744,10 +744,10 @@
     },
     {
       "path": "llms.txt",
-      "size_bytes": 24590,
-      "sha256": "3c6879ad12940198caa0c40945571fea501423bb2d31fe34df31a09f36316eb9",
-      "sha384": "4445c11e5622f11ede6b6177c217e2efa5f198c5982f04a4610473a156aef0730a3ce22ab919934c99a564d88aa1afb3",
-      "sri": "sha384-REXBHlYi8R7ea2F3whfi76XxmMWYLwSkYQRzoVau8HMKPOIquRmTTJmlZNiKoa+z"
+      "size_bytes": 25208,
+      "sha256": "3e85ad304159f34cfba7790765c206198b52ec5fcfcb95fbe51039a20d36127d",
+      "sha384": "9af2c64104b366519812925b0f3c7b606286727955299c322de337fe1419a7210726d346d8c9ddecb98f1467262e6cf0",
+      "sri": "sha384-mvLGQQSzZlGYEpJbDzx7YGKGcnlVKZwyLeM3/hQZpyEHJtNG2Mnd7LmPFGcmLmzw"
     },
     {
       "path": "luxury.css",
@@ -919,10 +919,10 @@
     },
     {
       "path": "tools/gem47_site_renderer.py",
-      "size_bytes": 278244,
-      "sha256": "146dd9ef4b4ba2894abad9dab05509593615635740ac17cebee2086ae6cda7f5",
-      "sha384": "b44b052217693cb508d39bff28e12dcdd1d71079a201a502901cc82b61ac386b98de9177a07f7d74faa0fe20993ea808",
-      "sri": "sha384-tEsFIhdpPLUI05v/KOEtzdHXEHmiAaUCkBzIK2GsOGuY3pF3oH99dPqg/iCZPqgI"
+      "size_bytes": 278246,
+      "sha256": "fa12fbc70d5d1b2b1102296ae30023c1c5d038fa576fa58359813f1e202e2c92",
+      "sha384": "e4dec995540c404c4493aed77d3a40bd36e34efc9f460a76463706daea9a5535e0225ef6fb619a5846fef4f78e06f24e",
+      "sri": "sha384-5N7JlVQMQExEk67XfTpAvTbjTvyfRgp2RjcG2uqaVTXgIl72+2GaWEb+9PeOBvJO"
     },
     {
       "path": "tools/gem_icons_data.py",
