@@ -3159,11 +3159,11 @@ def _render_research_tab(
                   <td class="table-num" data-an="100|blue">20+ worlds · 361,119 catalog · 74/74 SymPy (M1-M74) · 10 shaders · 13/13</td>
                   <td>EVA [E]/exit/board · 10 colony modules (O2/Power/Water/Rad, 6 tiers -&gt; Interstellar Capital) · 0600 HLC CRDT SkyMesh P2P + /meet · 240 Hz 6-DOF · simulation_only=True</td>
                 </tr>
-                <tr data-res-row="true" data-res-cat="security science" data-p="1" data-rk="100">
-                  <td><strong>Entry 057 K_band Shootout &amp; 10^59 Braided Helix (B_2)</strong></td>
-                  <td><span class="pill-badge ok">E057 · B_2 · 10^59</span></td>
-                  <td class="table-num" data-an="100|ok">0.0% tail (24/0, p=1.07e-6) · K_band 0.824 · 10^59 (5.71 MiB, 2.6e-7)</td>
-                  <td>SmolLM2+Qwen0.5B (F57a 87.5-&gt;12.5%-&gt;62.5%, p=0.0078) · Live #14 0.762 · L1-L4, H7/H59 (F59a dim 2016)</td>
+                <tr data-res-row="true" data-res-cat="security science modal" data-p="1" data-rk="100">
+                  <td><strong>Entries 057-059: K_band Homotopy · Protein Seismograph · MIDI · 10^59 Helix</strong></td>
+                  <td><span class="pill-badge ok">E057-059 · 10^59</span></td>
+                  <td class="table-num" data-an="100|ok">F57b 81.25% (0% tail) · Protein Flank dPhi4 0.7324 (p=1e-4) · MIDI 1.000 · 1.01M stg/s</td>
+                  <td>OMR 5b2c8b6 · ProteinGym v1.3 (2,463 muts, ESM-2 vs ProtBERT, non-clinical) · 15,360 MIDI · K57.4/P58/M59</td>
                 </tr>
                 <tr data-res-row="true" data-res-cat="security science modal" data-p="1" data-rk="100">
                   <td><strong>Live Intel Iris Xe GPU Bandpass Pre-Culling &amp; Sovereign GEM VDI 3.1 (Entry 051)</strong></td>
