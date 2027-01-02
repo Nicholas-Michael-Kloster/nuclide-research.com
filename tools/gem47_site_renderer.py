@@ -3160,6 +3160,12 @@ def _render_research_tab(
                 </tr>
               </thead>
               <tbody>
+                <tr data-res-row="true" data-res-cat="security science modal" data-p="1" data-rk="100">
+                  <td><strong>Cycle 29/30+ Bio-Helix C99 AVX-512F &amp; Coding Hive (Entry 057)</strong></td>
+                  <td><span class="pill-badge ok">E057 · 60 Proofs</span></td>
+                  <td class="table-num" data-an="100|ok">96.3k/52.8k tok/s (92.9x/50.9x) · HE-50 44/50 (88%) · Code60 4/12</td>
+                  <td>0.5B/1.5B-Coder ECE 0.0454 norm 1.0 · rel_l2 8.32e-8 · :8080/:8770 .zbh29 · B37-B60 24/24 (0 res)</td>
+                </tr>
                 <tr data-res-row="true" data-res-cat="science modal" data-p="1" data-rk="100">
                   <td><strong>Repo Helix (repo_helix) &amp; 197-Repo GEM App Store</strong></td>
                   <td><span class="pill-badge blue">Helix · Epoch 10</span></td>
