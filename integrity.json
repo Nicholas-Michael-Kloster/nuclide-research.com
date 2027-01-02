@@ -1,10 +1,10 @@
 {
   "contract": "nuclide-site-integrity/v1",
   "site_name": "nuclide-research.com",
-  "generated_at": "2027-01-02T01:36:57Z",
+  "generated_at": "2027-01-02T01:49:50Z",
   "hash_algorithm": "SHA-384",
   "file_count": 135,
-  "merkle_root_sha384": "e063f6504568246757958e61452600bf89ee7ab2f8c6e082f161dff88f671bdfb4def5cc3f480c7635b04d30d4a9f911",
+  "merkle_root_sha384": "7f5fa6fa79794a7fdee8294689568be9688c6e66b15719065a711f6513e744b29aa431a5828ff218c632e9ba233f5b23",
   "security_audit": {
     "external_cdn_refs": [],
     "inline_event_handlers": [],
@@ -737,10 +737,10 @@
     },
     {
       "path": "llms-full.txt",
-      "size_bytes": 167328,
-      "sha256": "f289fe814d3d205043185c80f3f6e5dc56ee5060acdd04b46c90af057def49a3",
-      "sha384": "a594f1d91e63a2416f6bbca0a99e8593352da2cf5c565ff07d048a7c672001b3219c1dacaa255205b567ebf6f59988ab",
-      "sri": "sha384-pZTx2R5jokFva7ygqZ6FkzUtos9cVl/wfQSKfGcgAbMhnB2sqiVSBbVn6/b1mYir"
+      "size_bytes": 167539,
+      "sha256": "b9b07cd240074b1fb4ecffdc77b3ca8c097d8ecd7d5cb0f799e26de2490a7958",
+      "sha384": "de8d4ab59ed7c3041291ba92ae7ae2f5326e730d63907f006c93f6024ea463c3c9db5901cc896daf4f1fda1b24a41209",
+      "sri": "sha384-3o1KtZ7XwwQSkbqSrnri9TJucw1jkH8AbJP2Ak6kY8PJ21kBzIltr08f2hskpBIJ"
     },
     {
       "path": "llms.txt",
@@ -898,10 +898,10 @@
     },
     {
       "path": "tools/build_research_site.py",
-      "size_bytes": 244345,
-      "sha256": "b6186543502b3ac3b0d499d3407b6ff050b34bcce91a571f8815296311fd0270",
-      "sha384": "7abcbaf09ea706746808beb621e3ce38700a0f1a06afc4ec9a70ddd98906e53bb12f7adb786cc41fc4037535918d6ada",
-      "sri": "sha384-ery68J6nBnRoCL62IePOOHAKDxoGr8TsmnDd2YkG5TuxL3rbeGzEH8QDdTWRjWra"
+      "size_bytes": 244556,
+      "sha256": "b46339f8a7ee6ce299560fb3f358c10edc024ee6aa6a275e625a0502e9a8e1ce",
+      "sha384": "32e35a6ddf4c8081ef3068648200091aa4cd1a2bbb8abfa3bf68ce3d3b6d16cf4e39c9055d93a2fea92df5deba63a302",
+      "sri": "sha384-MuNabd9MgIHvMGhkggAJGqTNGiu7ir+jv2jOPTttFs9OOckFXZOi/qkt9d66Y6MC"
     },
     {
       "path": "tools/build_rome_os_web.py",
@@ -962,9 +962,9 @@
     {
       "path": "workers/wrangler.toml",
       "size_bytes": 835,
-      "sha256": "cb5cfd618afefcaeac303b7b2536fa42c77d774acadcbedf294565c957a9e50c",
-      "sha384": "53ba873e5887cc42fc9a637dfa3bedcd5255cd400795f3c88bc6d568bbb283407968bd518e3243743ece46fc67d12cc8",
-      "sri": "sha384-U7qHPliHzEL8mmN9+jvtzVJVzUAHlfPIi8bVaLuyg0B5aL1RjjJDdD7ORvxn0SzI"
+      "sha256": "3979172158db3c1895e046c9b2101a13002389fed3ad45880178061608826c7a",
+      "sha384": "a4cef969f2f98a1c3989ceae0d6438ff4aeb3c942b46a4df13b32fdd414dd5c8321d36b81aaeec2bc6ec2d4c657399db",
+      "sri": "sha384-pM75afL5ihw5ic6uDWQ4/0rrPJQrRqTfE7Mv3UFN1cgyHTa4Gq7sK8bsLUxlc5nb"
     }
   ]
 }
