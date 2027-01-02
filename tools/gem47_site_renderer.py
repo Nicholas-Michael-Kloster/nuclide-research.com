@@ -484,11 +484,11 @@ GEM_INSTRUMENTS_ATLAS: tuple[tuple[str, str, str, str, str, str, str], ...] = (
     (
         "create",
         "pink",
-        "Cosmos · Open Reality",
+        "Cosmos v18 · Living Worlds",
         "gem-vtg-starlight-sanctuary.webp",
-        "Cosmos Unified Open Reality",
-        "Unified 3D Cosmos merging VTG flight & EVA with all-women Blue Blood AI & Red Blood citizens, Style Salon, Ollama chat, 2x PNG cards, and 176-app GEM Store.",
-        "GEM-N VTG Cosmos Starlight Sanctuary twilight observatory with collaboratively built bio-domes, obsidian spire, fire bowls, and parked spacecraft",
+        "Cosmos Living Universe",
+        "Unified 3D Cosmos: 10-layer recursive graphics (100 gaps x 400 cycles), Touch Event Horizon, Floralverrse, Voynich, Hemocord, Mesozoic Eclipses, and Valkyrie Elysium.",
+        "Cosmos v18.0 Planet Mesozoic live 1440x900 render with Total Solar Eclipse corona, Quetzalcoatlus pterosaurs, sauropods, fern lagoon, and Obsidian promenade",
     ),
     (
         "create",
@@ -505,7 +505,7 @@ GEM_INSTRUMENTS_ATLAS: tuple[tuple[str, str, str, str, str, str, str], ...] = (
         "FL850 · J58 Bleed-Bypass",
         "gem-vtg-sr71-mach32-fl850.webp",
         "Mach 3.2 FL850 Stratospheric Cruise",
-        "Standing J58 shock diamonds, 920 K stagnation glow, 74/74 SymPy proofs, USA Icarus Grit crew, and unarmed Habu RSO deck.",
+        "Standing J58 shock diamonds, 920 K stagnation glow, 84/84 SymPy proofs, USA Icarus Grit crew, and unarmed Habu RSO deck.",
         "SR-71A Blackbird cruising at Mach 3.23 and FL850 with J58 shock diamonds, leading-edge thermal glow, and Habu RSO HUD",
     ),
     (
@@ -3154,10 +3154,10 @@ def _render_research_tab(
               </thead>
               <tbody>
                 <tr data-res-row="true" data-res-cat="science modal" data-p="1" data-rk="100">
-                  <td><strong>VTG v16.0 Open-World Universe &amp; SR-71A 6-DOF Engine</strong></td>
-                  <td><span class="pill-badge blue">Open-World 6-DOF</span></td>
-                  <td class="table-num" data-an="100|blue">20+ worlds · 361,119 catalog · 74/74 SymPy (M1-M74) · 10 shaders · 13/13</td>
-                  <td>EVA [E]/exit/board · 10 colony modules (O2/Power/Water/Rad, 6 tiers -&gt; Interstellar Capital) · 0600 HLC CRDT SkyMesh P2P + /meet · 240 Hz 6-DOF · simulation_only=True</td>
+                  <td><strong>Cosmos v18.0 &amp; VTG v17.0 Layered Graphics</strong></td>
+                  <td><span class="pill-badge blue">Cosmos v18</span></td>
+                  <td class="table-num" data-an="100|blue">100 gaps x 400 cyc · 84/84 SymPy · 26+ worlds · 77/77</td>
+                  <td>8d26a70 · AgX/TPDF/Kulla-Conty (V 0.78-&gt;0.00044) · Event Horizon · Floralverrse/Voynich/Hemocord/Mesozoic/Elysium · sim_only</td>
                 </tr>
                 <tr data-res-row="true" data-res-cat="security science modal" data-p="1" data-rk="100">
                   <td><strong>Entries 057-059: K_band Homotopy · Protein Seismograph · MIDI · 10^59 Helix</strong></td>
