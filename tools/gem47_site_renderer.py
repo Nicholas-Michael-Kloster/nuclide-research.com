@@ -484,11 +484,11 @@ GEM_INSTRUMENTS_ATLAS: tuple[tuple[str, str, str, str, str, str, str], ...] = (
     (
         "create",
         "pink",
-        "Cosmos v19 · CERN & Reactor",
+        "Cosmos v20 · 4 Physics Labs",
         "gem-vtg-starlight-sanctuary.webp",
         "Cosmos Living Universe",
-        "Unified 3D Cosmos: CERN LHC (13.6 TeV ATLAS), PWR-3400 Nuclear Reactor (Cherenkov & SCRAM), 90/90 SymPy proofs, 10-layer graphics, Voynich, Hemocord, Mesozoic Eclipses, and Floralverrse.",
-        "Cosmos v19.0 living universe showcasing CERN LHC Point 1 ATLAS, PWR-3400 Nuclear Reactor, Planet Mesozoic Total Solar Eclipse corona, and Obsidian promenade",
+        "Unified 3D Cosmos: 4-cavern CERN LHC + 27 km tunnel, PWR-3400 Reactor, ITER D-T Tokamak (Q=10), LIGO 4 km interferometer, and 98/98 SymPy proofs.",
+        "Cosmos v20.0 living universe showcasing 4-cavern CERN LHC, PWR-3400 Nuclear Reactor, ITER Tokamak Fusion, and LIGO 4 km Observatory",
     ),
     (
         "create",
@@ -3173,10 +3173,10 @@ def _render_research_tab(
                   <td>GEM fc1c1c5 · 9-strand Kuramoto/Kloster · 0600 local merge · 76/76 pytest (11/11 Helix)</td>
                 </tr>
                 <tr data-res-row="true" data-res-cat="science modal" data-p="1" data-rk="100">
-                  <td><strong>Cosmos v19.0: CERN LHC, Nuclear Reactor &amp; Living Universe</strong></td>
-                  <td><span class="pill-badge blue">Cosmos v19</span></td>
-                  <td class="table-num" data-an="100|blue">90/90 SymPy · 13.6 TeV ATLAS · 3,400 MWth PWR · 34/34</td>
-                  <td>69b7e3c · 6-group U-235, Cherenkov, SCRAM, LCB C_68, 10-layer graphics (V 0.78-&gt;0.00044) · sim_only</td>
+                  <td><strong>Cosmos v20.0: 4-Cavern CERN LHC, PWR-3400, ITER Fusion &amp; LIGO 4 km</strong></td>
+                  <td><span class="pill-badge blue">Cosmos v20</span></td>
+                  <td class="table-num" data-an="100|blue">98/98 SymPy · 4 LHC IPs · ITER Q=10 · LIGO 4km · 35/35</td>
+                  <td>43f415c · ATLAS/ALICE/CMS/LHCb + 27km tunnel, PWR Cherenkov/SCRAM, Grad-Shafranov MGI, GW150914/170817 · sim_only</td>
                 </tr>
                 <tr data-res-row="true" data-res-cat="security science modal" data-p="1" data-rk="100">
                   <td><strong>Entries 060-066: Sovereign Stack · 1.5B Surgery · RAG · ASR · AURC</strong></td>
