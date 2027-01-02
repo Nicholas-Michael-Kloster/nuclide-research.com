@@ -252,8 +252,8 @@ def main() -> int:
         and str(report["interactive"].get("facility_weights_src", "")).endswith("gem-weights-3d-manifold.webp")
         and str(report["interactive"].get("hero_log_src", "")).endswith("gem-chart-core47-log.webp")
         and report["interactive"].get("studio_default_visible") == 9
-        and report["interactive"].get("studio_all_visible") == 27
-        and report["interactive"].get("studio_create_visible") == 6
+        and report["interactive"].get("studio_all_visible") == 34
+        and report["interactive"].get("studio_create_visible") == 13
         and "DEAD-MIC" in str(report["interactive"].get("voice_deadmic", ""))
         and str(report["interactive"].get("sec_ptq_src", "")).endswith("gem-chart-ptq-cliffs.webp")
         and str(report["interactive"].get("res_ptq_src", "")).endswith("gem-chart-ptq-cliffs.webp")
